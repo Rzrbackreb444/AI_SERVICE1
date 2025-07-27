@@ -1,0 +1,63 @@
+/* Enhanced Navigation Dropdown Styles */
+[data-radix-navigation-menu-content] {
+  animation-duration: 250ms;
+  animation-timing-function: ease-out;
+}
+
+[data-radix-navigation-menu-content][data-state="open"] {
+  animation-name: slideDownAndFade;
+}
+
+[data-radix-navigation-menu-content][data-state="closed"] {
+  animation-name: slideUpAndFade;
+}
+
+@keyframes slideDownAndFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpAndFade {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Hover area extension for better UX */
+[data-radix-navigation-menu-trigger] {
+  position: relative;
+}
+
+[data-radix-navigation-menu-trigger]::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -50%;
+  right: -50%;
+  height: 8px;
+  background: transparent;
+  z-index: 10;
+}
+
+/* Improved dropdown positioning */
+[data-radix-navigation-menu-viewport] {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  top: 100%;
+  left: 0;
+  perspective: 2000px;
+  margin-top: 4px;
+}

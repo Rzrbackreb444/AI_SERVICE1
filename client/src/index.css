@@ -2,6 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Navigation dropdown hover improvements */
+[data-radix-navigation-menu-content] {
+  animation-duration: 250ms !important;
+  animation-timing-function: ease-out !important;
+}
+
+[data-radix-navigation-menu-trigger]:hover + [data-radix-navigation-menu-content],
+[data-radix-navigation-menu-content]:hover {
+  display: block !important;
+}
+
+/* Add invisible bridge between trigger and content */
+[data-radix-navigation-menu-trigger]::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  right: -20px;
+  height: 12px;
+  background: transparent;
+  z-index: 10;
+}
+
+/* Improved positioning */
+[data-radix-navigation-menu-viewport] {
+  margin-top: 4px !important;
+}
+
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(20, 14.3%, 4.1%);
