@@ -211,7 +211,15 @@ export const partsOrdersRelations = relations(partsOrders, ({ one }) => ({
   }),
 }));
 
-// Insert Schemas
+// Relations
+export const usersRelations = relations(users, ({ many }) => ({
+  locationAnalysisOrders: many(locationAnalysisOrders),
+  serviceRequests: many(serviceRequests),
+  consultations: many(consultations),
+  fundingApplications: many(fundingApplications),
+  partsOrders: many(partsOrders),
+}));
+
 // Schema exports
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;

@@ -1,5 +1,6 @@
 import { 
   users, 
+  magicTokens,
   locationAnalysisOrders,
   serviceRequests,
   consultations,
@@ -7,6 +8,8 @@ import {
   partsOrders,
   type User, 
   type InsertUser,
+  type MagicToken,
+  type InsertMagicToken,
   type LocationAnalysisOrder,
   type InsertLocationAnalysisOrder,
   type ServiceRequest,
