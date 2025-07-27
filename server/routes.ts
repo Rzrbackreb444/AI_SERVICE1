@@ -31,6 +31,8 @@ const partsService = new UnifiedPartsService({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  
+
   app.use(express.json());
   
   // Setup authentication
