@@ -65,16 +65,7 @@ function Router() {
       {/* Auth routes */}
       <Route path="/login" component={MagicLogin} />
       <Route path="/magic-login" component={MagicLogin} />
-      <Route path="/sign-in">
-        {() => {
-          const SignIn = lazy(() => import("@/pages/sign-in"));
-          return (
-            <div className="min-h-screen">
-              <SignIn />
-            </div>
-          );
-        }}
-      </Route>
+      <Route path="/sign-in" component={MagicLogin} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
