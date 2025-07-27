@@ -145,7 +145,7 @@ const LocationAnalysisPage = () => {
               Ready to Get Your Location Analysis?
             </h2>
             <p className="text-xl text-gray-300 mb-8">
-              Professional-grade location intelligence starting at $2,500 per location
+              Professional-grade location intelligence starting at just $299 per location
             </p>
             <div className="flex justify-center space-x-6">
               <Button 

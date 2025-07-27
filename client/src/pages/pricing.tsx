@@ -44,17 +44,17 @@ const PricingPage = () => {
       "offers": [
         {
           "@type": "Offer",
-          "name": "Essential Analysis",
-          "price": "2500",
+          "name": "Quick Analysis",
+          "price": "299",
           "priceCurrency": "USD",
-          "description": "Professional location analysis with real Census data"
+          "description": "Fast demographic overview with Census data"
         },
         {
           "@type": "Offer", 
-          "name": "Premium Intelligence",
-          "price": "5000",
+          "name": "Professional Analysis",
+          "price": "799",
           "priceCurrency": "USD",
-          "description": "Comprehensive analysis replacing $10K+ consulting fees"
+          "description": "Comprehensive location intelligence report"
         }
       ]
     };
@@ -99,62 +99,62 @@ const PricingPage = () => {
 
   const plans = [
     {
-      name: "Essential Analysis",
-      price: "$2,500",
+      name: "Quick Analysis",
+      price: "$299",
       period: "per location",
-      description: "Professional location analysis with real Census data",
+      description: "Fast demographic overview with Census data",
       popular: false,
       features: [
-        "Complete demographic analysis",
-        "Basic competition assessment", 
-        "Traffic pattern evaluation",
+        "Basic demographic analysis",
+        "Population & income data", 
+        "Simple competition check",
         "PEP Score calculation",
         "Success probability rating",
-        "PDF report delivery",
-        "48-hour turnaround",
+        "PDF summary report",
+        "24-hour turnaround",
         "Email support"
       ],
       icon: Target,
       color: "from-blue-500 to-cyan-500"
     },
     {
-      name: "Premium Intelligence", 
-      price: "$5,000",
+      name: "Professional Analysis", 
+      price: "$799",
       period: "per location",
-      description: "Comprehensive analysis replacing $10K+ consulting fees",
+      description: "Comprehensive location intelligence report",
       popular: true,
       features: [
-        "Everything in Essential",
-        "Deep demographic psychographics",
-        "Seasonal demand modeling", 
-        "Competition vulnerability assessment",
-        "Municipal records analysis",
-        "3-year revenue projections",
-        "Risk scenario modeling",
+        "Everything in Quick Analysis",
+        "Deep demographic analysis",
+        "Traffic pattern evaluation", 
+        "Competition assessment",
+        "Risk factor analysis",
+        "Revenue projections",
+        "Financing recommendations",
         "Interactive presentation",
         "Phone consultation included",
-        "24-hour priority turnaround"
+        "Same-day turnaround"
       ],
       icon: Crown,
       color: "from-purple-500 to-pink-500"
     },
     {
-      name: "Enterprise Portfolio",
-      price: "$15,000",
-      period: "per portfolio (5+ locations)",
-      description: "Multi-location analysis for serious investors",
+      name: "Enterprise Package",
+      price: "$1,999",
+      period: "per portfolio (3+ locations)",
+      description: "Multi-location analysis with ongoing support",
       popular: false,
       features: [
-        "Everything in Premium", 
-        "Portfolio optimization analysis",
+        "Everything in Professional", 
+        "Portfolio optimization",
         "Market penetration strategy",
-        "Competitive landscape mapping",
-        "Custom financing recommendations",
-        "ROI projections across locations",
-        "White-label reports available",
-        "Dedicated account manager",
-        "Monthly market updates",
-        "Custom data integrations"
+        "Competitive mapping",
+        "Custom financing plans",
+        "ROI projections",
+        "Quarterly market updates",
+        "Dedicated support",
+        "Priority processing",
+        "Custom integrations"
       ],
       icon: Rocket,
       color: "from-orange-500 to-red-500"
@@ -225,7 +225,7 @@ const PricingPage = () => {
             Professional Services Pricing
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Replace expensive consulting fees with AI-powered intelligence. 
+            Affordable AI-powered location intelligence starting at $299. 
             Real Census Bureau data, authentic analysis, immediate results.
           </p>
         </div>

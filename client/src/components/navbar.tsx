@@ -26,7 +26,7 @@ export default function Navbar() {
 
   const resources = [
     { name: "Loan Calculator", href: "/calculator", desc: "Estimate payments and terms" },
-    { name: "Location Analysis", href: "/location-analysis", desc: "$5K premium location intelligence" },
+    { name: "Location Analysis", href: "/location-analysis", desc: "Starting at $299 - Professional intelligence" },
     { name: "About TLFG", href: "/about", desc: "Three generations of expertise" },
   ];
 
