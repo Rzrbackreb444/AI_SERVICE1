@@ -14,11 +14,13 @@ import Acquisitions from "@/pages/acquisitions";
 import LocationAnalysis from "@/pages/location-analysis";
 import Calculator from "@/pages/calculator";
 import ServiceGuyAI from "@/pages/service-guy-ai";
+import ServiceGuyAICockpit from "@/pages/service-guy-ai-cockpit";
 import ServiceGuyDemo from "@/pages/service-guy-demo";
 import PartsCatalog from "@/pages/parts-catalog";
 import Pricing from "@/pages/pricing";
 import CommercialRealEstate from "@/pages/commercial-real-estate";
 import EquipmentFinancing from "@/pages/equipment-financing";
+import ApplyFunding from "@/pages/apply-funding";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
 import MagicLogin from "@/pages/magic-login";
@@ -49,6 +51,7 @@ function Router() {
       <Route path="/pricing" component={Pricing} />
       <Route path="/commercial-real-estate" component={CommercialRealEstate} />
       <Route path="/equipment-financing" component={EquipmentFinancing} />
+      <Route path="/apply-funding" component={ApplyFunding} />
       <Route path="/aadvantage-partner" component={AadvantagePartner} />
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
       
@@ -57,7 +60,7 @@ function Router() {
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
-        {isAuthenticated ? <ServiceGuyAI /> : <MagicLogin />}
+        {isAuthenticated ? <ServiceGuyAICockpit /> : <MagicLogin />}
       </Route>
       <Route path="/service-guy-demo">
         {isAuthenticated ? <ServiceGuyDemo /> : <MagicLogin />}

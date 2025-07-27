@@ -16,6 +16,7 @@ export default function Navbar() {
   const { toast } = useToast();
 
   const fundingOptions = [
+    { name: "Apply for Funding", href: "/apply-funding", desc: "Complete application with calculators for all funding types" },
     { name: "Startup Funding", href: "/startup-funding", desc: "Up to $500K using personal credit" },
     { name: "Business Financing", href: "/business-financing", desc: "$10K-$5M for established businesses" },
     { name: "Equipment Financing", href: "/equipment-financing", desc: "Commercial laundry equipment loans" },
