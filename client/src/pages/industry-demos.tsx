@@ -113,22 +113,22 @@ export default function IndustryDemos() {
         <div className="container mx-auto px-4 py-16">
           
           {/* Header */}
-          <div className="text-center mb-16">
-            <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-lg px-6 py-2 mb-6">
-              <Zap className="w-4 h-4 mr-2" />
+          <div className="text-center mb-12 md:mb-16 px-4">
+            <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-sm md:text-lg px-4 md:px-6 py-2 mb-4 md:mb-6">
+              <Zap className="w-3 h-3 md:w-4 md:h-4 mr-2" />
               LIVE INDUSTRY DETECTION DEMOS
             </Badge>
-            <h1 className="text-6xl font-bold mb-6">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight">
               Watch AI <span className="text-yellow-400">Auto-Detect</span> Any Industry
             </h1>
-            <p className="text-2xl mb-8 max-w-4xl mx-auto text-blue-200">
+            <p className="text-lg md:text-xl lg:text-2xl mb-6 md:mb-8 max-w-4xl mx-auto text-blue-200 leading-relaxed">
               Click any industry below to see our AI instantly transform into the perfect expert for that business.
               Real detection algorithm. Real AI personalities. Real magic.
             </p>
           </div>
 
           {/* Industry Demo Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12 md:mb-16 px-4">
             {industryExamples.map((example) => {
               const IconComponent = example.icon;
               const isSelected = selectedDemo === example.id;
@@ -144,37 +144,37 @@ export default function IndustryDemos() {
                   } text-white`}
                   onClick={() => runDemo(example)}
                 >
-                  <CardHeader className="text-center">
-                    <div className={`w-16 h-16 ${example.color} rounded-full flex items-center justify-center mx-auto mb-4 ${isActive ? 'animate-pulse' : ''}`}>
-                      <IconComponent className="w-8 h-8 text-white" />
+                  <CardHeader className="text-center p-4 md:p-6">
+                    <div className={`w-12 h-12 md:w-16 md:h-16 ${example.color} rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4 ${isActive ? 'animate-pulse' : ''}`}>
+                      <IconComponent className="w-6 h-6 md:w-8 md:h-8 text-white" />
                     </div>
-                    <CardTitle className="text-xl text-yellow-400">{example.name}</CardTitle>
-                    <div className="text-lg font-semibold text-green-400">{example.pricing}</div>
+                    <CardTitle className="text-lg md:text-xl text-yellow-400 mb-2">{example.name}</CardTitle>
+                    <div className="text-base md:text-lg font-semibold text-green-400">{example.pricing}</div>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-blue-200 mb-4 text-sm leading-relaxed">
+                  <CardContent className="text-center p-4 md:p-6 pt-0">
+                    <p className="text-blue-200 mb-4 text-xs md:text-sm leading-relaxed">
                       "{example.description}"
                     </p>
-                    <div className="text-center">
+                    <div className="text-center mb-3">
                       <Button 
-                        className={`${example.color} hover:opacity-90 text-white font-semibold ${isActive ? 'animate-pulse' : ''}`}
+                        className={`${example.color} hover:opacity-90 text-white font-semibold text-sm md:text-base px-4 py-2 w-full md:w-auto ${isActive ? 'animate-pulse' : ''}`}
                         disabled={isActive}
                       >
                         {isActive ? (
                           <>
-                            <Zap className="w-4 h-4 mr-2 animate-spin" />
+                            <Zap className="w-3 h-3 md:w-4 md:h-4 mr-2 animate-spin" />
                             Detecting...
                           </>
                         ) : (
                           <>
-                            <Wrench className="w-4 h-4 mr-2" />
+                            <Wrench className="w-3 h-3 md:w-4 md:h-4 mr-2" />
                             Run Demo
-                            <ArrowRight className="w-4 h-4 ml-2" />
+                            <ArrowRight className="w-3 h-3 md:w-4 md:h-4 ml-2" />
                           </>
                         )}
                       </Button>
                     </div>
-                    <div className="text-xs text-blue-300 mt-2">
+                    <div className="text-xs text-blue-300">
                       Expected AI: {example.expectedAI}
                     </div>
                   </CardContent>
@@ -185,44 +185,44 @@ export default function IndustryDemos() {
 
           {/* Detection Result Display */}
           {detectionResult && (
-            <Card className="bg-gradient-to-r from-green-600/30 to-blue-600/30 border-green-400/50 text-white max-w-4xl mx-auto">
-              <CardHeader>
-                <CardTitle className="text-3xl text-center text-green-400 flex items-center justify-center gap-3">
-                  <Zap className="w-8 h-8" />
-                  AUTO-DETECTION COMPLETE!
+            <Card className="bg-gradient-to-r from-green-600/30 to-blue-600/30 border-green-400/50 text-white max-w-4xl mx-auto mx-4">
+              <CardHeader className="p-4 md:p-6">
+                <CardTitle className="text-xl md:text-2xl lg:text-3xl text-center text-green-400 flex flex-col md:flex-row items-center justify-center gap-2 md:gap-3">
+                  <Zap className="w-6 h-6 md:w-8 md:h-8" />
+                  <span>AUTO-DETECTION COMPLETE!</span>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4 md:space-y-6 p-4 md:p-6">
                 
                 {/* Original Input */}
-                <div className="bg-white/10 rounded-lg p-4">
-                  <h3 className="text-lg font-semibold text-blue-300 mb-2">Customer Description:</h3>
-                  <p className="text-white italic">"{detectionResult.originalDescription}"</p>
+                <div className="bg-white/10 rounded-lg p-3 md:p-4">
+                  <h3 className="text-base md:text-lg font-semibold text-blue-300 mb-2">Customer Description:</h3>
+                  <p className="text-white italic text-sm md:text-base">"{detectionResult.originalDescription}"</p>
                 </div>
 
                 {/* Detection Results */}
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-white/10 rounded-lg p-4">
-                    <h3 className="text-lg font-semibold text-yellow-400 mb-3">🎯 DETECTED INDUSTRY</h3>
-                    <div className="text-2xl font-bold text-green-400 mb-2">{detectionResult.industry}</div>
-                    <div className="text-lg text-blue-200">Confidence: {Math.round(detectionResult.confidence * 100)}%</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                  <div className="bg-white/10 rounded-lg p-3 md:p-4">
+                    <h3 className="text-base md:text-lg font-semibold text-yellow-400 mb-2 md:mb-3">🎯 DETECTED INDUSTRY</h3>
+                    <div className="text-lg md:text-xl lg:text-2xl font-bold text-green-400 mb-2">{detectionResult.industry}</div>
+                    <div className="text-sm md:text-base lg:text-lg text-blue-200">Confidence: {Math.round(detectionResult.confidence * 100)}%</div>
                   </div>
 
-                  <div className="bg-white/10 rounded-lg p-4">
-                    <h3 className="text-lg font-semibold text-yellow-400 mb-3">🤖 AI PERSONALITY</h3>
-                    <div className="text-2xl font-bold text-green-400 mb-2">
+                  <div className="bg-white/10 rounded-lg p-3 md:p-4">
+                    <h3 className="text-base md:text-lg font-semibold text-yellow-400 mb-2 md:mb-3">🤖 AI PERSONALITY</h3>
+                    <div className="text-lg md:text-xl lg:text-2xl font-bold text-green-400 mb-2 leading-tight">
                       {detectionResult.aiPersonality}
                     </div>
-                    <div className="text-lg text-blue-200">Monthly: {detectionResult.pricing}</div>
+                    <div className="text-sm md:text-base lg:text-lg text-blue-200">Monthly: {detectionResult.pricing}</div>
                   </div>
                 </div>
 
                 {/* AI Response Preview */}
-                <div className="bg-gradient-to-r from-blue-700/30 to-purple-700/30 rounded-lg p-6">
-                  <h3 className="text-lg font-semibold text-yellow-400 mb-3">💬 AI EXPERT RESPONSE PREVIEW</h3>
-                  <div className="bg-white/10 rounded p-4">
-                    <div className="font-semibold text-green-400 mb-2">{detectionResult.aiPersonality} says:</div>
-                    <p className="text-white leading-relaxed">
+                <div className="bg-gradient-to-r from-blue-700/30 to-purple-700/30 rounded-lg p-4 md:p-6">
+                  <h3 className="text-base md:text-lg font-semibold text-yellow-400 mb-3">💬 AI EXPERT RESPONSE PREVIEW</h3>
+                  <div className="bg-white/10 rounded p-3 md:p-4">
+                    <div className="font-semibold text-green-400 mb-2 text-sm md:text-base">{detectionResult.aiPersonality} says:</div>
+                    <p className="text-white leading-relaxed text-sm md:text-base">
                       {detectionResult.industry === "Automotive Repair" && 
                         "Based on your description of squealing brakes on a 2005 Honda Civic, especially in wet conditions, this sounds like worn brake pads with possible glazed rotors. I recommend immediate inspection of the brake pad thickness and rotor surface condition. The moisture sensitivity suggests the pads may be down to the metal backing plate. This is a safety issue that needs attention within 500 miles maximum."}
                       
@@ -251,17 +251,18 @@ export default function IndustryDemos() {
                 </div>
 
                 {/* Call to Action */}
-                <div className="text-center pt-6">
+                <div className="text-center pt-4 md:pt-6">
                   <Button 
                     size="lg"
-                    className="bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-black font-bold text-xl px-8 py-4"
+                    className="bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-black font-bold text-lg md:text-xl px-6 md:px-8 py-3 md:py-4 w-full md:w-auto"
                     onClick={() => window.location.href = '/white-label-pricing'}
                   >
-                    <Zap className="w-6 h-6 mr-2" />
-                    License This Technology - $75K Setup
-                    <ArrowRight className="w-6 h-6 ml-2" />
+                    <Zap className="w-5 h-5 md:w-6 md:h-6 mr-2" />
+                    <span className="hidden md:inline">License This Technology - $75K Setup</span>
+                    <span className="md:hidden">License Technology - $75K</span>
+                    <ArrowRight className="w-5 h-5 md:w-6 md:h-6 ml-2" />
                   </Button>
-                  <div className="text-lg text-yellow-300 mt-4">
+                  <div className="text-base md:text-lg text-yellow-300 mt-3 md:mt-4 px-4">
                     This same magic works for ANY industry your customers describe
                   </div>
                 </div>
@@ -270,15 +271,15 @@ export default function IndustryDemos() {
           )}
 
           {/* How It Works */}
-          <div className="mt-16 text-center">
-            <h2 className="text-4xl font-bold mb-8 text-yellow-400">How The Magic Works</h2>
-            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="mt-12 md:mt-16 text-center px-4">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 md:mb-8 text-yellow-400">How The Magic Works</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
               <Card className="bg-white/10 border-white/20 text-white">
-                <CardHeader>
-                  <CardTitle className="text-xl text-blue-400">1. Customer Describes Problem</CardTitle>
+                <CardHeader className="p-4 md:p-6">
+                  <CardTitle className="text-lg md:text-xl text-blue-400">1. Customer Describes Problem</CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-blue-200">
+                <CardContent className="p-4 md:p-6 pt-0">
+                  <p className="text-blue-200 text-sm md:text-base leading-relaxed">
                     Customer types their business issue in plain English. No forms, no dropdowns, 
                     no complex setup. Just natural conversation.
                   </p>
@@ -286,11 +287,11 @@ export default function IndustryDemos() {
               </Card>
 
               <Card className="bg-white/10 border-white/20 text-white">
-                <CardHeader>
-                  <CardTitle className="text-xl text-yellow-400">2. AI Auto-Detects Industry</CardTitle>
+                <CardHeader className="p-4 md:p-6">
+                  <CardTitle className="text-lg md:text-xl text-yellow-400">2. AI Auto-Detects Industry</CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-blue-200">
+                <CardContent className="p-4 md:p-6 pt-0">
+                  <p className="text-blue-200 text-sm md:text-base leading-relaxed">
                     Our algorithm analyzes keywords, context, and patterns to instantly identify 
                     the industry and transform the AI personality.
                   </p>
@@ -298,11 +299,11 @@ export default function IndustryDemos() {
               </Card>
 
               <Card className="bg-white/10 border-white/20 text-white">
-                <CardHeader>
-                  <CardTitle className="text-xl text-green-400">3. Expert Solution Delivered</CardTitle>
+                <CardHeader className="p-4 md:p-6">
+                  <CardTitle className="text-lg md:text-xl text-green-400">3. Expert Solution Delivered</CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-blue-200">
+                <CardContent className="p-4 md:p-6 pt-0">
+                  <p className="text-blue-200 text-sm md:text-base leading-relaxed">
                     AI responds as the perfect industry expert with specific knowledge, 
                     terminology, and solutions for that exact business type.
                   </p>

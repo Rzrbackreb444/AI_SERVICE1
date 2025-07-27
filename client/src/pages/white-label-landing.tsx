@@ -24,31 +24,32 @@ export default function WhiteLabelLanding() {
       <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white">
         
         {/* Hero Section */}
-        <div className="container mx-auto px-4 py-16">
-          <div className="text-center mb-16">
-            <img src={tlgfLogo} alt="TLFG Logo" className="h-16 mx-auto mb-8" />
-            <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-lg px-6 py-2 mb-6">
-              <Crown className="w-4 h-4 mr-2" />
+        <div className="container mx-auto px-4 py-12 md:py-16">
+          <div className="text-center mb-12 md:mb-16">
+            <img src={tlgfLogo} alt="TLFG Logo" className="h-12 md:h-16 mx-auto mb-6 md:mb-8" />
+            <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-sm md:text-lg px-4 md:px-6 py-2 mb-4 md:mb-6">
+              <Crown className="w-3 h-3 md:w-4 md:h-4 mr-2" />
               REVOLUTIONARY PLATFORM LICENSING
             </Badge>
-            <h1 className="text-6xl font-bold mb-6">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight">
               License the <span className="text-yellow-400">Auto-Detecting</span> AI Revolution
             </h1>
-            <p className="text-2xl mb-8 max-w-4xl mx-auto text-blue-200">
+            <p className="text-lg md:text-xl lg:text-2xl mb-6 md:mb-8 max-w-4xl mx-auto text-blue-200 leading-relaxed">
               Your customers describe their business → Our AI instantly transforms into the perfect industry expert. 
               ONE PLATFORM. UNLIMITED INDUSTRIES. PROVEN RESULTS.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div className="flex flex-col gap-4 justify-center items-center">
               <Button 
                 size="lg" 
-                className="bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-black font-bold text-xl px-8 py-4"
+                className="bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-black font-bold text-lg md:text-xl px-6 md:px-8 py-3 md:py-4 w-full md:w-auto"
                 onClick={() => setIsModalOpen(true)}
               >
-                <Rocket className="w-6 h-6 mr-2" />
-                License Now - $75K Setup
-                <ArrowRight className="w-6 h-6 ml-2" />
+                <Rocket className="w-5 h-5 md:w-6 md:h-6 mr-2" />
+                <span className="hidden md:inline">License Now - $75K Setup</span>
+                <span className="md:hidden">License Now - $75K</span>
+                <ArrowRight className="w-5 h-5 md:w-6 md:h-6 ml-2" />
               </Button>
-              <div className="text-lg text-yellow-200">
+              <div className="text-base md:text-lg text-yellow-200">
                 + $8,000/month licensing fee
               </div>
             </div>
