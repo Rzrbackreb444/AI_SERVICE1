@@ -69,11 +69,15 @@ export default function ServiceGuyAI() {
             </div>
             
             <div className="lg:text-right">
-              <img 
-                src={serviceGuyImage} 
-                alt="Service Guy AI - Revolutionary Diagnostic Technology" 
-                className="w-full max-w-md mx-auto lg:ml-auto"
-              />
+              <div className="w-full max-w-md mx-auto lg:ml-auto bg-white/10 rounded-lg p-8 backdrop-blur-sm border border-white/20">
+                <div className="text-center">
+                  <div className="w-32 h-32 bg-yellow-400 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <Wrench className="h-16 w-16 text-tlfg-dark" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-yellow-300 mb-2">Service Guy AI</h3>
+                  <p className="text-gray-300">Your AI Master Technician</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
