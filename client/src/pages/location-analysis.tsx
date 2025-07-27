@@ -243,11 +243,26 @@ const LocationAnalysisPage = () => {
           </Card>
         ) : (
           <div className="mb-16">
-            <LocationAnalysisCockpitPremium 
-              onAnalysisComplete={(results) => {
-                console.log('Analysis completed:', results);
-              }}
-            />
+            <Card className="bg-gray-900/50 border-gray-700/50">
+              <CardHeader>
+                <CardTitle className="text-white text-center text-2xl">Premium Analysis Demo</CardTitle>
+              </CardHeader>
+              <CardContent className="p-8">
+                <div className="bg-blue-900/30 border border-blue-500/50 rounded-lg p-6">
+                  <h3 className="text-blue-300 font-semibold mb-4">Location Intelligence Preview</h3>
+                  <p className="text-blue-100 mb-4">
+                    Our premium analysis includes comprehensive demographic data, market penetration calculations, 
+                    and competitive intelligence using real Census Bureau APIs.
+                  </p>
+                  <Button 
+                    onClick={() => setShowDemo(false)}
+                    className="bg-blue-600 hover:bg-blue-700"
+                  >
+                    Hide Demo
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
 
