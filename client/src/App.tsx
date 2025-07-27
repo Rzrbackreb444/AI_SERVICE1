@@ -57,6 +57,9 @@ function Router() {
       <Route path="/aadvantage-partner" component={AadvantagePartner} />
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
       <Route path="/white-label" component={lazy(() => import("@/pages/white-label"))} />
+      <Route path="/white-label-pricing" component={lazy(() => import("@/pages/white-label-pricing"))} />
+      <Route path="/tlfg-pricing" component={lazy(() => import("@/pages/tlfg-pricing"))} />
+      <Route path="/payment-success" component={lazy(() => import("@/pages/payment-success"))} />
       
       {/* Auth routes */}
       <Route path="/login" component={MagicLogin} />

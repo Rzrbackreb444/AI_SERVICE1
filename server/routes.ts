@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, requireAuth, optionalAuth, hashPassword, verifyPassword } from "./auth";
+import { setupStripeRoutes } from "./stripe-integration";
 import { censusAPI } from "./census-api";
 import { UnifiedPartsService } from "./parts-integration";
 import express from "express";
@@ -693,6 +694,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ received: true });
     });
   }
+
+  // Setup Stripe routes
+  setupStripeRoutes(app);
 
   const httpServer = createServer(app);
   return httpServer;
