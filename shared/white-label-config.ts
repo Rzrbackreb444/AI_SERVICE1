@@ -1,5 +1,6 @@
-// WHITE-LABEL MODULAR PLATFORM CONFIGURATION
-// Supporting multiple industries: Laundromats, Hotels, Motels, Auto Repair, Crafts, Carpentry, General Business
+// UNLIMITED INDUSTRY MODULAR WHITE-LABEL PLATFORM
+// AI SERVICE TECH: Can be AI Guide, Teacher, Handyman, Carpenter, Mechanic, Chef, Doctor, Consultant - ANYTHING
+// LOCATION ANALYSIS: Works globally with Census API integration for ANY industry, ANY location
 
 export interface IndustryConfig {
   id: string;
@@ -251,22 +252,76 @@ export const INDUSTRY_CONFIGS: Record<string, IndustryConfig> = {
   }
 };
 
-// WHITE-LABEL PRICING STRUCTURE
-export const WHITE_LABEL_PRICING = {
+// TLFG CORE PRICING (Your Revenue Stream)
+export const TLFG_PRICING = {
+  locationAnalysis: {
+    single: { price: 799, cost: 50, margin: 749, features: ["Real US Census Data", "Professional Report", "Market Intelligence"] },
+    multi: { price: 1299, cost: 150, margin: 1149, features: ["Up to 5 Locations", "Comparative Analysis", "ROI Projections"] },
+    enterprise: { price: 2499, cost: 300, margin: 2199, features: ["Unlimited Locations", "Custom Reports", "Monitoring"] }
+  },
   serviceGuyAI: {
-    basic: { monthly: 199, annual: 1990, features: ["Basic Diagnostics", "Standard Support"] },
-    professional: { monthly: 499, annual: 4990, features: ["Advanced Diagnostics", "Parts Integration", "Priority Support"] },
-    enterprise: { monthly: 799, annual: 7990, features: ["Full Platform", "Custom Branding", "24/7 Support", "API Access"] }
+    basic: { monthly: 199, cost: 20, margin: 179, features: ["AI Diagnostics", "Basic Support"] },
+    professional: { monthly: 499, cost: 50, margin: 449, features: ["Advanced AI", "Parts Integration", "Priority Support"] },
+    enterprise: { monthly: 799, cost: 80, margin: 719, features: ["Full Platform", "Custom Branding", "24/7 Support"] }
+  }
+};
+
+// WHITE-LABEL LICENSING (Partner Revenue Stream)
+export const WHITE_LABEL_PRICING = {
+  // REVENUE SHARING: 70% Partner / 30% TLFG
+  aiServiceTech: {
+    unlimited: { 
+      setupFee: 19999, // One-time
+      monthlyLicense: 4999, // Per month
+      revenueShare: 0.70, // Partner keeps 70%
+      tlfgShare: 0.30, // TLFG keeps 30%
+      features: [
+        "Unlimited Industry Configurations",
+        "AI Guide/Teacher/Handyman/Expert for ANY field",
+        "Custom Cockpit Design Tools", 
+        "Complete Source Code Access",
+        "Parts API Integration (Any Industry)",
+        "Step-by-Step Diagnostic System",
+        "Custom Domain & Branding",
+        "24/7 Technical Support"
+      ]
+    }
   },
   locationAnalysis: {
-    single: { price: 799, features: ["Comprehensive Analysis", "Real Census Data", "Market Intelligence"] },
-    multi: { price: 1299, features: ["Up to 5 Locations", "Comparative Analysis", "ROI Projections"] },
-    enterprise: { price: 2499, features: ["Unlimited Locations", "Custom Reports", "Ongoing Monitoring"] }
+    unlimited: {
+      setupFee: 14999, // One-time  
+      monthlyLicense: 2999, // Per month
+      revenueShare: 0.70, // Partner keeps 70%
+      tlfgShare: 0.30, // TLFG keeps 30%
+      features: [
+        "Global Census API Integration",
+        "ANY Industry Location Analysis",
+        "Custom Cockpit Interfaces",
+        "Professional Report Generator",
+        "Multi-Country Data Support",
+        "Custom Branding & Domain",
+        "Unlimited Client Accounts",
+        "Priority API Access"
+      ]
+    }
   },
-  whiteLabelLicense: {
-    startup: { monthly: 2999, setup: 9999, features: ["Full Rebrand", "Custom Domain", "Basic Support"] },
-    professional: { monthly: 4999, setup: 19999, features: ["Multi-Industry Config", "Advanced Customization", "Priority Support"] },
-    enterprise: { monthly: 9999, setup: 49999, features: ["Unlimited Industries", "Full API Access", "Dedicated Success Manager"] }
+  fullPlatform: {
+    enterprise: {
+      setupFee: 49999, // One-time
+      monthlyLicense: 9999, // Per month  
+      revenueShare: 0.70, // Partner keeps 70%
+      tlfgShare: 0.30, // TLFG keeps 30%
+      features: [
+        "Complete Platform License",
+        "AI Service Tech + Location Analysis",
+        "Unlimited Industry Support", 
+        "Global Deployment Rights",
+        "White-Label Reseller Rights",
+        "Dedicated Success Manager",
+        "Custom Feature Development",
+        "Enterprise SLA & Support"
+      ]
+    }
   }
 };
 
