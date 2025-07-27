@@ -140,7 +140,7 @@ export default function DiagnosticCockpit() {
       {/* Header */}
       <div className="text-center mb-8">
         <div className="flex items-center justify-center mb-6">
-          <img src={serviceGuyLogo} alt="Service Guy AI" className="w-16 h-16 mr-4" />
+          <img src={serviceGuyLogo} alt="Service Guy AI" className="w-16 h-16 mr-4 drop-shadow-lg" style={{filter: 'brightness(0) saturate(100%) invert(16%) sepia(91%) saturate(1936%) hue-rotate(184deg) brightness(95%) contrast(88%)'}} />
           <div className="relative">
             <h1 className="text-5xl font-bold bg-gradient-to-r from-tlfg-primary via-blue-500 to-tlfg-secondary bg-clip-text text-transparent">
               Service Guy AI Diagnostic Cockpit
@@ -306,7 +306,7 @@ export default function DiagnosticCockpit() {
               {!equipmentType && (
                 <div className="text-center py-16">
                   <div className="mb-6">
-                    <img src={serviceGuyLogo} alt="Service Guy AI" className="w-20 h-20 mx-auto mb-4 opacity-50" />
+                    <img src={serviceGuyLogo} alt="Service Guy AI" className="w-20 h-20 mx-auto mb-4 opacity-50 drop-shadow-md" style={{filter: 'brightness(0) saturate(100%) invert(50%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%)'}} />
                   </div>
                   <AlertCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-gray-400">Select equipment type to begin diagnosis</p>
@@ -322,7 +322,7 @@ export default function DiagnosticCockpit() {
           <Card className="h-full bg-gradient-to-br from-white to-gray-50 border-gray-200 shadow-xl">
             <CardContent className="p-6">
               <div className="flex items-center mb-6">
-                <img src={serviceGuyLogo} alt="Service Guy AI" className="w-8 h-8 mr-3" />
+                <img src={serviceGuyLogo} alt="Service Guy AI" className="w-8 h-8 mr-3 drop-shadow-sm" style={{filter: 'brightness(0) saturate(100%) invert(16%) sepia(91%) saturate(1936%) hue-rotate(184deg) brightness(95%) contrast(88%)'}} />
                 <h3 className="text-xl font-bold text-tlfg-dark">Diagnostic Input</h3>
               </div>
               
@@ -428,7 +428,7 @@ export default function DiagnosticCockpit() {
               {diagnosticResults.length === 0 && !isAnalyzing && (
                 <div className="text-center py-16">
                   <div className="mb-4">
-                    <img src={serviceGuyLogo} alt="Service Guy AI" className="w-16 h-16 mx-auto mb-4 opacity-30" />
+                    <img src={serviceGuyLogo} alt="Service Guy AI" className="w-16 h-16 mx-auto mb-4 opacity-30 drop-shadow-sm" style={{filter: 'brightness(0) saturate(100%) invert(50%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%)'}} />
                   </div>
                   <AlertCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-gray-500">Results will appear here after diagnosis</p>

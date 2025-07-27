@@ -9,7 +9,7 @@ export default function ServiceGuyDemo() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <img src={serviceGuyLogo} alt="Service Guy AI" className="w-12 h-12 mr-4" />
+              <img src={serviceGuyLogo} alt="Service Guy AI" className="w-12 h-12 mr-4 drop-shadow-lg" style={{filter: 'brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(7500%) hue-rotate(180deg) brightness(100%) contrast(100%)'}} />
               <h1 className="text-4xl font-bold">Service Guy AI Live Demo</h1>
             </div>
             <p className="text-xl opacity-90">Experience the future of equipment diagnostics</p>
