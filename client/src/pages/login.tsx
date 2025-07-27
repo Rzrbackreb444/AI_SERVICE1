@@ -128,7 +128,9 @@ export default function LoginPage() {
                           <Input 
                             type="email" 
                             placeholder="your@email.com" 
-                            autoComplete="email"
+                            autoComplete="username"
+                            name="login-email"
+                            id="login-email"
                             {...field} 
                           />
                         </FormControl>
@@ -147,6 +149,8 @@ export default function LoginPage() {
                             type="password" 
                             placeholder="••••••••" 
                             autoComplete="current-password"
+                            name="login-password"
+                            id="login-password"
                             {...field} 
                           />
                         </FormControl>
@@ -205,6 +209,8 @@ export default function LoginPage() {
                             type="email" 
                             placeholder="your@email.com" 
                             autoComplete="email"
+                            name="register-email"
+                            id="register-email"
                             {...field} 
                           />
                         </FormControl>
