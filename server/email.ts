@@ -45,22 +45,10 @@ export async function sendMagicLink(email: string, token: string, baseUrl: strin
   };
 
   try {
-    // Check if we have valid email credentials (app password should be 16 chars)
-    if (!process.env.EMAIL_PASSWORD || process.env.EMAIL_PASSWORD.length < 16) {
-      console.log('🔗 DEMO MODE: Magic link generated for:', email);
-      console.log('🔗 MAGIC LINK URL:', magicLink);
-      
-      // Return success in demo mode - the link will be logged for manual testing
-      return;
-    }
-    
     await transporter.sendMail(mailOptions);
     console.log(`Magic link sent to ${email}`);
   } catch (error) {
     console.error('Email sending failed:', error);
-    
-    // In case of email failure, provide the magic link in console for testing
-    console.log('🔗 FALLBACK: Use this magic link for testing:', magicLink);
     throw new Error('Failed to send magic link');
   }
 }
