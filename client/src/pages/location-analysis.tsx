@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import LocationAnalysisCockpit from "@/components/location-analysis-cockpit";
+import { LocationAnalysisCockpitPremium } from "@/components/location-analysis-cockpit-premium";
 import LocationAnalysisLogo from "@/components/location-analysis-logo";
 import { MapPin, DollarSign, TrendingUp, Database } from "lucide-react";
 
@@ -130,7 +130,7 @@ const LocationAnalysisPage = () => {
           </Card>
         ) : (
           <div className="mb-16">
-            <LocationAnalysisCockpit 
+            <LocationAnalysisCockpitPremium 
               onAnalysisComplete={(results) => {
                 console.log('Analysis completed:', results);
               }}

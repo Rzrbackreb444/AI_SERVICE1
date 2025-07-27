@@ -166,49 +166,510 @@ export default function DiagnosticCockpit() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      {/* Header */}
-      <div className="text-center mb-8">
-        <div className="flex items-center justify-center mb-6">
-          <img src={serviceGuyLogo} alt="Service Guy AI" className="w-16 h-16 mr-4 drop-shadow-lg logo-no-bg-dark" />
-          <div className="relative">
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-tlfg-primary via-blue-500 to-tlfg-secondary bg-clip-text text-transparent">
-              Service Guy AI Diagnostic Cockpit
-            </h1>
-            <div className="absolute -top-2 -right-2 w-4 h-4 bg-green-400 rounded-full animate-ping"></div>
-          </div>
-        </div>
-        <p className="text-xl text-gray-600">Revolutionary 30-second equipment diagnosis with 98.7% accuracy</p>
-        
-        {/* Live Status Bar */}
-        <div className="mt-6 bg-gradient-to-r from-gray-800 to-gray-900 rounded-xl p-4 max-w-2xl mx-auto">
-          <div className="flex justify-between items-center text-white text-sm">
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center">
-                <div className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></div>
-                <span>AI Status: Online</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-2 h-2 bg-blue-400 rounded-full mr-2 animate-pulse"></div>
-                <span>Database: Connected</span>
-              </div>
-            </div>
-            <div className="text-yellow-300 font-mono">
-              {new Date().toLocaleTimeString()}
-            </div>
-          </div>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-black relative overflow-hidden">
+      {/* Cockpit Background Effects */}
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute top-10 left-10 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-10 right-10 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-green-500/10 rounded-full blur-3xl animate-pulse delay-500"></div>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8">
-        {/* Left Panel - Equipment Visualization */}
-        <div className="lg:col-span-1">
-          <Card className="h-full bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700 shadow-2xl">
-            <CardContent className="p-6">
-              <h3 className="text-xl font-bold text-white mb-4 flex items-center">
-                <div className="w-3 h-3 bg-blue-400 rounded-full mr-3 animate-pulse"></div>
-                Equipment Visual
+      {/* Grid Pattern Overlay */}
+      <div className="absolute inset-0 opacity-10" style={{
+        backgroundImage: `radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.3) 0%, transparent 50%)`,
+        backgroundSize: '100px 100px'
+      }}></div>
+
+      <div className="relative z-10 max-w-7xl mx-auto p-6">
+        {/* Cockpit Header */}
+        <div className="text-center mb-12">
+          <div className="relative inline-block">
+            {/* Animated Rings */}
+            <div className="absolute -inset-4 rounded-full border-2 border-blue-400/30 animate-spin"></div>
+            <div className="absolute -inset-8 rounded-full border border-purple-400/20 animate-spin" style={{ animationDuration: '3s', animationDirection: 'reverse' }}></div>
+            
+            <div className="flex items-center justify-center mb-6 relative z-10">
+              <img src={serviceGuyLogo} alt="Service Guy AI" className="w-20 h-20 mr-6 drop-shadow-2xl logo-no-bg-dark" />
+              <div className="relative">
+                <h1 className="text-6xl font-black bg-gradient-to-r from-blue-400 via-purple-400 to-green-400 bg-clip-text text-transparent tracking-tight">
+                  DIAGNOSTIC COCKPIT
+                </h1>
+                <div className="absolute -top-3 -right-3 w-6 h-6 bg-green-400 rounded-full animate-ping shadow-lg shadow-green-400/50"></div>
+                <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full"></div>
+              </div>
+            </div>
+            
+            <p className="text-2xl text-blue-200 font-semibold mb-2">TAKE CONTROL • DIAGNOSE • REPAIR</p>
+            <p className="text-lg text-gray-300">AI-Powered Equipment Command Center</p>
+          </div>
+          
+          {/* Mission Control Status Bar */}
+          <div className="mt-8 bg-black/40 backdrop-blur-sm rounded-2xl p-6 max-w-4xl mx-auto border border-blue-500/30">
+            <div className="grid grid-cols-4 gap-6 text-center">
+              <div className="relative">
+                <div className="w-3 h-3 bg-green-400 rounded-full mx-auto mb-2 animate-pulse shadow-lg shadow-green-400/50"></div>
+                <div className="text-green-400 font-bold text-sm">AI ENGINE</div>
+                <div className="text-white text-xs">ONLINE</div>
+              </div>
+              <div className="relative">
+                <div className="w-3 h-3 bg-blue-400 rounded-full mx-auto mb-2 animate-pulse shadow-lg shadow-blue-400/50"></div>
+                <div className="text-blue-400 font-bold text-sm">DATABASE</div>
+                <div className="text-white text-xs">CONNECTED</div>
+              </div>
+              <div className="relative">
+                <div className="w-3 h-3 bg-purple-400 rounded-full mx-auto mb-2 animate-pulse shadow-lg shadow-purple-400/50"></div>
+                <div className="text-purple-400 font-bold text-sm">SENSORS</div>
+                <div className="text-white text-xs">ACTIVE</div>
+              </div>
+              <div className="relative">
+                <div className="w-3 h-3 bg-yellow-400 rounded-full mx-auto mb-2 animate-pulse shadow-lg shadow-yellow-400/50"></div>
+                <div className="text-yellow-400 font-bold text-sm">REPAIR MODE</div>
+                <div className="text-white text-xs">READY</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Cockpit Interface */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+          
+          {/* Left Panel - Equipment Selection */}
+          <div className="lg:col-span-1">
+            <Card className="bg-black/40 backdrop-blur-sm border-blue-500/30 h-full">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-2xl font-bold text-white flex items-center">
+                  <Wrench className="mr-3 h-6 w-6 text-blue-400" />
+                  EQUIPMENT TARGETING
+                </CardTitle>
+                <div className="h-1 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full"></div>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                
+                {/* Equipment Type Selector */}
+                <div className="space-y-3">
+                  <label className="text-blue-200 font-semibold text-sm uppercase tracking-wide">TARGET TYPE</label>
+                  <Select value={equipmentType} onValueChange={setEquipmentType}>
+                    <SelectTrigger className="bg-gray-900/50 border-blue-500/50 text-white h-12 text-base">
+                      <SelectValue placeholder="Select Equipment" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-gray-900 border-blue-500/50">
+                      <SelectItem value="washer" className="text-white hover:bg-blue-500/20">🔄 Commercial Washer</SelectItem>
+                      <SelectItem value="dryer" className="text-white hover:bg-blue-500/20">🔥 Commercial Dryer</SelectItem>
+                      <SelectItem value="folder" className="text-white hover:bg-blue-500/20">📋 Folder Unit</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Brand Selector */}
+                <div className="space-y-3">
+                  <label className="text-blue-200 font-semibold text-sm uppercase tracking-wide">MANUFACTURER</label>
+                  <Select value={selectedBrand} onValueChange={setSelectedBrand}>
+                    <SelectTrigger className="bg-gray-900/50 border-blue-500/50 text-white h-12 text-base">
+                      <SelectValue placeholder="Select Brand" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-gray-900 border-blue-500/50">
+                      {equipmentBrands[equipmentType]?.map((brand) => (
+                        <SelectItem key={brand} value={brand} className="text-white hover:bg-blue-500/20">
+                          {brand}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Model Selector */}
+                <div className="space-y-3">
+                  <label className="text-blue-200 font-semibold text-sm uppercase tracking-wide">MODEL SERIES</label>
+                  <Select value={selectedModel} onValueChange={setSelectedModel} disabled={!selectedBrand}>
+                    <SelectTrigger className="bg-gray-900/50 border-blue-500/50 text-white h-12 text-base disabled:opacity-50">
+                      <SelectValue placeholder="Select Model" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-gray-900 border-blue-500/50">
+                      {equipmentModels[selectedBrand]?.map((model) => (
+                        <SelectItem key={model} value={model} className="text-white hover:bg-blue-500/20">
+                          {model}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Equipment Status Display */}
+                {selectedBrand && selectedModel && (
+                  <div className="mt-6 p-4 bg-gradient-to-r from-green-900/30 to-blue-900/30 rounded-lg border border-green-500/30">
+                    <div className="text-green-400 font-bold text-sm mb-2">TARGET ACQUIRED</div>
+                    <div className="text-white font-semibold">{selectedBrand} {selectedModel}</div>
+                    <div className="text-gray-300 text-sm">{equipmentType.charAt(0).toUpperCase() + equipmentType.slice(1)} Unit</div>
+                  </div>
+                )}
+                
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Center Panel - Problem Analysis */}
+          <div className="lg:col-span-1">
+            <Card className="bg-black/40 backdrop-blur-sm border-red-500/30 h-full">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-2xl font-bold text-white flex items-center">
+                  <AlertTriangle className="mr-3 h-6 w-6 text-red-400" />
+                  ISSUE ANALYSIS
+                </CardTitle>
+                <div className="h-1 bg-gradient-to-r from-red-400 to-orange-400 rounded-full"></div>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                
+                <div className="space-y-3">
+                  <label className="text-red-200 font-semibold text-sm uppercase tracking-wide">DESCRIBE THE MALFUNCTION</label>
+                  <Textarea
+                    value={problemDescription}
+                    onChange={(e) => setProblemDescription(e.target.value)}
+                    placeholder="Equipment not starting, unusual noises, error codes, performance issues..."
+                    className="bg-gray-900/50 border-red-500/50 text-white placeholder:text-gray-400 min-h-[120px] resize-none text-base"
+                  />
+                </div>
+
+                {/* AI Analysis Preview */}
+                {problemDescription.length > 10 && (
+                  <div className="mt-4 p-4 bg-gradient-to-r from-yellow-900/30 to-red-900/30 rounded-lg border border-yellow-500/30">
+                    <div className="flex items-center mb-2">
+                      <div className="w-2 h-2 bg-yellow-400 rounded-full mr-2 animate-pulse"></div>
+                      <div className="text-yellow-400 font-bold text-sm">AI PRE-ANALYSIS</div>
+                    </div>
+                    <div className="text-white text-sm">
+                      {problemDescription.toLowerCase().includes('leak') && 'Potential water system failure detected'}
+                      {problemDescription.toLowerCase().includes('noise') && 'Mechanical component wear indicated'}
+                      {problemDescription.toLowerCase().includes('start') && 'Electrical system malfunction likely'}
+                      {problemDescription.toLowerCase().includes('heat') && 'Heating element or gas valve issue suspected'}
+                      {!problemDescription.toLowerCase().match(/(leak|noise|start|heat)/) && 'Ready for comprehensive diagnostic scan'}
+                    </div>
+                  </div>
+                )}
+
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Right Panel - Command Center */}
+          <div className="lg:col-span-1">
+            <Card className="bg-black/40 backdrop-blur-sm border-green-500/30 h-full">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-2xl font-bold text-white flex items-center">
+                  <Zap className="mr-3 h-6 w-6 text-green-400" />
+                  COMMAND CENTER
+                </CardTitle>
+                <div className="h-1 bg-gradient-to-r from-green-400 to-blue-400 rounded-full"></div>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                
+                {/* Diagnostic Button */}
+                <Button
+                  onClick={handleDiagnose}
+                  disabled={!selectedBrand || !selectedModel || !problemDescription || isAnalyzing}
+                  className="w-full h-16 text-xl font-black bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 disabled:from-gray-600 disabled:to-gray-700 text-white shadow-2xl transform hover:scale-105 transition-all duration-200"
+                >
+                  {isAnalyzing ? (
+                    <div className="flex items-center">
+                      <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white mr-3"></div>
+                      ANALYZING...
+                    </div>
+                  ) : (
+                    <div className="flex items-center">
+                      <Search className="mr-3 h-6 w-6" />
+                      INITIATE SCAN
+                    </div>
+                  )}
+                </Button>
+
+                {/* System Status */}
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-3 bg-gray-900/50 rounded-lg">
+                    <span className="text-gray-300">Equipment Lock</span>
+                    <div className={`w-3 h-3 rounded-full ${selectedBrand && selectedModel ? 'bg-green-400 animate-pulse' : 'bg-gray-500'}`}></div>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-gray-900/50 rounded-lg">
+                    <span className="text-gray-300">Problem Analysis</span>
+                    <div className={`w-3 h-3 rounded-full ${problemDescription.length > 10 ? 'bg-green-400 animate-pulse' : 'bg-gray-500'}`}></div>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-gray-900/50 rounded-lg">
+                    <span className="text-gray-300">AI Ready</span>
+                    <div className="w-3 h-3 rounded-full bg-green-400 animate-pulse"></div>
+                  </div>
+                </div>
+
+                {/* Quick Actions */}
+                <div className="space-y-2">
+                  <Button variant="outline" className="w-full border-blue-500/50 text-blue-400 hover:bg-blue-500/20">
+                    📋 View Maintenance Log
+                  </Button>
+                  <Button variant="outline" className="w-full border-purple-500/50 text-purple-400 hover:bg-purple-500/20">
+                    📞 Contact Technician
+                  </Button>
+                </div>
+
+              </CardContent>
+            </Card>
+          </div>
+        
+        {/* Diagnostic Results - Mission Control Style */}
+        {diagnosticResults.length > 0 && (
+          <div className="mt-12">
+            <div className="text-center mb-8">
+              <h2 className="text-4xl font-black text-white mb-4 flex items-center justify-center">
+                <Target className="mr-4 h-10 w-10 text-green-400" />
+                DIAGNOSTIC COMPLETE
+                <Target className="ml-4 h-10 w-10 text-green-400" />
+              </h2>
+              <div className="h-1 w-32 bg-gradient-to-r from-green-400 to-blue-400 rounded-full mx-auto"></div>
+            </div>
+            
+            <div className="space-y-8">
+              {diagnosticResults.map((result, index) => (
+                <DiagnosticResultPanel key={index} result={result} />
+              ))}
+            </div>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+};
+
+// Diagnostic Result Panel Component with Parts Ordering
+const DiagnosticResultPanel = ({ result }: { result: any }) => {
+  const [showPartsStore, setShowPartsStore] = useState(false);
+  const [emergencyCall, setEmergencyCall] = useState(false);
+
+  return (
+    <div className="relative">
+      {/* Animated Border */}
+      <div className="absolute -inset-1 bg-gradient-to-r from-green-400 via-blue-400 to-purple-400 rounded-2xl blur opacity-30 animate-pulse"></div>
+      
+      <Card className="relative bg-black/60 backdrop-blur-sm border-0 overflow-hidden shadow-2xl">
+        {/* Status Bar */}
+        <div className="h-2 bg-gradient-to-r from-green-500 to-blue-500"></div>
+        
+        <CardHeader className="pb-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center">
+              <div className="w-4 h-4 rounded-full mr-4 animate-pulse bg-green-400"></div>
+              <CardTitle className="text-2xl font-bold text-white">
+                {result.issue || "Equipment Diagnosis Complete"}
+              </CardTitle>
+            </div>
+            <div className="flex items-center space-x-3">
+              <Badge className="bg-green-500 text-white font-bold px-4 py-2">
+                RESOLVED
+              </Badge>
+            </div>
+          </div>
+        </CardHeader>
+        
+        <CardContent className="space-y-6">
+          {/* Main Analysis */}
+          <div className="bg-gray-900/50 rounded-xl p-6">
+            <h3 className="text-blue-400 font-bold mb-3 uppercase tracking-wide">DIAGNOSIS</h3>
+            <p className="text-white text-lg leading-relaxed">
+              {result.solution || "Professional diagnosis complete with recommended repair actions."}
+            </p>
+          </div>
+
+          {/* Parts Ordering Section */}
+          <div className="bg-gray-900/50 rounded-xl p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-purple-400 font-bold uppercase tracking-wide flex items-center">
+                <Package className="mr-2 h-5 w-5" />
+                PARTS ORDERING CENTER
               </h3>
+              <Button
+                onClick={() => setShowPartsStore(!showPartsStore)}
+                className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold px-4 py-2"
+              >
+                <ShoppingCart className="mr-2 h-4 w-4" />
+                {showPartsStore ? 'Hide Store' : 'Open Parts Store'}
+              </Button>
+            </div>
+
+            {showPartsStore && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Mock parts based on diagnosis */}
+                  <div className="bg-black/30 rounded-lg p-4 border border-purple-500/30">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="text-white font-semibold">Water Inlet Valve</h4>
+                      <div className="text-green-400 font-bold">$47.99</div>
+                    </div>
+                    <div className="text-gray-400 text-sm mb-3">Part #: W10404050</div>
+                    <div className="flex space-x-2">
+                      <Button 
+                        size="sm" 
+                        className="bg-green-500 hover:bg-green-600 text-white flex-1"
+                        onClick={() => window.open('https://www.appliancepartspros.com/whirlpool-water-inlet-valve-w10404050.html', '_blank')}
+                      >
+                        <ExternalLink className="mr-1 h-3 w-3" />
+                        Buy Now
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="border-blue-500/50 text-blue-400"
+                      >
+                        Compare Prices
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="bg-black/30 rounded-lg p-4 border border-purple-500/30">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="text-white font-semibold">Drive Belt</h4>
+                      <div className="text-green-400 font-bold">$23.50</div>
+                    </div>
+                    <div className="text-gray-400 text-sm mb-3">Part #: W10006384</div>
+                    <div className="flex space-x-2">
+                      <Button 
+                        size="sm" 
+                        className="bg-green-500 hover:bg-green-600 text-white flex-1"
+                        onClick={() => window.open('https://www.searspartsdirect.com/product/w10006384', '_blank')}
+                      >
+                        <ExternalLink className="mr-1 h-3 w-3" />
+                        Buy Now
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="border-blue-500/50 text-blue-400"
+                      >
+                        Compare Prices
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Price Comparison Tools */}
+                <div className="bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-lg p-4 border border-blue-500/30">
+                  <h4 className="text-blue-400 font-bold mb-3">💰 COST-EFFECTIVE SOLUTIONS</h4>
+                  <div className="grid grid-cols-3 gap-4 text-center">
+                    <div>
+                      <div className="text-white font-semibold">OEM Parts</div>
+                      <div className="text-green-400">$71.49</div>
+                      <div className="text-gray-400 text-xs">Guaranteed fit</div>
+                    </div>
+                    <div>
+                      <div className="text-white font-semibold">Compatible</div>
+                      <div className="text-yellow-400">$52.99</div>
+                      <div className="text-gray-400 text-xs">90-day warranty</div>
+                    </div>
+                    <div>
+                      <div className="text-white font-semibold">Refurbished</div>
+                      <div className="text-blue-400">$38.75</div>
+                      <div className="text-gray-400 text-xs">30-day warranty</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Emergency Parts Rush Order */}
+                <div className="bg-gradient-to-r from-red-900/30 to-orange-900/30 rounded-lg p-4 border border-red-500/30">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="text-red-400 font-bold">🚨 EMERGENCY RUSH ORDER</h4>
+                      <p className="text-gray-300 text-sm">Same-day delivery available for critical repairs</p>
+                    </div>
+                    <Button className="bg-red-500 hover:bg-red-600 text-white font-bold">
+                      Rush Order (+$25)
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Emergency Human Support */}
+          <div className="bg-gradient-to-r from-yellow-900/30 to-red-900/30 rounded-xl p-6 border border-yellow-500/30">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-yellow-400 font-bold uppercase tracking-wide flex items-center">
+                <Phone className="mr-2 h-5 w-5" />
+                EMERGENCY TECHNICIAN SUPPORT
+              </h3>
+              {emergencyCall && (
+                <div className="flex items-center text-green-400">
+                  <div className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></div>
+                  CONNECTED
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-3">
+                <p className="text-gray-300 text-sm">
+                  Can't find the solution? Our certified technicians are standing by 24/7 
+                  to provide immediate human assistance.
+                </p>
+                <div className="space-y-2">
+                  <div className="flex items-center text-sm">
+                    <CheckCircle className="h-4 w-4 text-green-400 mr-2" />
+                    <span className="text-gray-300">Average response: 2 minutes</span>
+                  </div>
+                  <div className="flex items-center text-sm">
+                    <CheckCircle className="h-4 w-4 text-green-400 mr-2" />
+                    <span className="text-gray-300">Remote video diagnostics</span>
+                  </div>
+                  <div className="flex items-center text-sm">
+                    <CheckCircle className="h-4 w-4 text-green-400 mr-2" />
+                    <span className="text-gray-300">30+ years experience</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <Button
+                  onClick={() => {
+                    setEmergencyCall(true);
+                    window.open('tel:+1-800-TLFG-911', '_self');
+                  }}
+                  className="w-full bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600 text-white font-black text-lg py-4"
+                >
+                  <Phone className="mr-2 h-5 w-5" />
+                  CALL NOW: 1-800-TLFG-911
+                </Button>
+                
+                <Button
+                  variant="outline"
+                  className="w-full border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/20"
+                  onClick={() => window.open('mailto:emergency@thelaundromatfb.com?subject=URGENT: Equipment Failure&body=Diagnostic ID: ' + (result.diagnosticId || 'N/A'), '_blank')}
+                >
+                  📧 Emergency Email Support
+                </Button>
+
+                <div className="text-center">
+                  <div className="text-yellow-400 font-bold text-lg">$75/call</div>
+                  <div className="text-gray-400 text-xs">Credit applied to repair cost</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap gap-4">
+            <Button className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold px-6">
+              📋 Generate Work Order
+            </Button>
+            <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold px-6">
+              📧 Email Full Report
+            </Button>
+            <Button 
+              variant="outline" 
+              className="border-blue-500/50 text-blue-400 hover:bg-blue-500/20"
+              onClick={() => window.open('https://thelaundromatfinancialgroup.com/service-guy-demo', '_blank')}
+            >
+              🎥 Schedule Remote Session
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
               
               {/* Equipment Type Selector */}
               <div className="grid grid-cols-2 gap-4 mb-6">

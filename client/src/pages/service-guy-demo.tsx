@@ -1,155 +1,198 @@
-import DiagnosticCockpit from "@/components/diagnostic-cockpit";
-import serviceGuyLogo from "@assets/Service Guy AI_1753619536313.png";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import { DiagnosticCockpitPremium } from "@/components/diagnostic-cockpit-premium";
+import { ArrowLeft, Zap, Settings, AlertTriangle } from "lucide-react";
 
 export default function ServiceGuyDemo() {
+  const [showDiagnostic, setShowDiagnostic] = useState(false);
+  const [equipmentType, setEquipmentType] = useState("");
+  const [symptoms, setSymptoms] = useState<string[]>([]);
+
+  const equipmentTypes = [
+    "Commercial Washer",
+    "Commercial Dryer", 
+    "Card Reader System",
+    "Change Machine",
+    "Water Heater",
+    "HVAC System"
+  ];
+
+  const commonSymptoms = [
+    "Won't start",
+    "Strange noises",
+    "Not heating",
+    "Water leaking",
+    "Vibrating excessively",
+    "Display errors",
+    "Door won't close",
+    "Overheating",
+    "Poor cleaning performance",
+    "Electrical issues"
+  ];
+
+  const handleSymptomChange = (symptom: string, checked: boolean) => {
+    setSymptoms(prev => 
+      checked 
+        ? [...prev, symptom]
+        : prev.filter(s => s !== symptom)
+    );
+  };
+
+  const startDiagnosis = () => {
+    if (!equipmentType || symptoms.length === 0) {
+      return;
+    }
+    setShowDiagnostic(true);
+  };
+
+  if (showDiagnostic) {
+    return (
+      <DiagnosticCockpitPremium
+        equipmentType={equipmentType}
+        symptoms={symptoms}
+        onDiagnosisComplete={(result) => {
+          console.log("Diagnosis complete:", result);
+        }}
+      />
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-tlfg-dark to-gray-800">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-tlfg-dark to-tlfg-primary text-white py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
+      <div className="container mx-auto px-4 py-8">
+        {/* Header */}
+        <div className="mb-8">
+          <Button 
+            variant="ghost" 
+            onClick={() => window.history.back()}
+            className="text-blue-400 hover:text-blue-300 mb-4"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Service Guy AI
+          </Button>
+          
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              <img src={serviceGuyLogo} alt="Service Guy AI" className="h-16 mr-6 drop-shadow-lg" />
-              <h1 className="text-4xl font-bold">Live Demo</h1>
+              <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <Zap className="w-8 h-8" />
+              </div>
+              <div>
+                <h1 className="text-4xl font-bold">Service Guy AI™ Demo</h1>
+                <p className="text-blue-300 text-lg">Experience Premium Equipment Diagnostics</p>
+              </div>
             </div>
-            <p className="text-xl opacity-90">Experience the future of equipment diagnostics</p>
-            <div className="mt-4 flex justify-center space-x-8 text-sm">
-              <div className="flex items-center">
-                <div className="w-3 h-3 bg-green-400 rounded-full mr-2 animate-pulse"></div>
-                <span>98.7% Accuracy</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-3 h-3 bg-blue-400 rounded-full mr-2 animate-pulse"></div>
-                <span>30-Second Analysis</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-3 h-3 bg-yellow-400 rounded-full mr-2 animate-pulse"></div>
-                <span>24/7 Available</span>
-              </div>
+            
+            <div className="flex justify-center space-x-4">
+              <Badge className="bg-green-500/20 text-green-300 border border-green-500/30">
+                <Zap className="w-3 h-3 mr-1" />
+                AI-Powered
+              </Badge>
+              <Badge className="bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                <Settings className="w-3 h-3 mr-1" />
+                Real-Time Analysis
+              </Badge>
+              <Badge className="bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                <AlertTriangle className="w-3 h-3 mr-1" />
+                Parts Ordering
+              </Badge>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Diagnostic Interface */}
-      <div className="py-8">
-        <DiagnosticCockpit />
-      </div>
-
-      {/* Pricing Section */}
-      <div className="bg-gradient-to-r from-tlfg-primary to-tlfg-secondary text-white py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Service Guy AI Pricing</h2>
-            <p className="text-xl opacity-90">Professional-grade diagnostics that pay for themselves</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Starter Plan */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20 hover:border-white/40 transition-all">
-              <div className="text-center">
-                <h3 className="text-2xl font-bold mb-2">Starter</h3>
-                <div className="text-4xl font-bold mb-1">$199</div>
-                <div className="text-sm opacity-75 mb-6">/month per location</div>
-                
-                <ul className="space-y-3 text-sm mb-8">
-                  <li>• Up to 50 diagnostics/month</li>
-                  <li>• Basic equipment database</li>
-                  <li>• Email support</li>
-                  <li>• Standard repair guides</li>
-                  <li>• Parts identification</li>
-                </ul>
-                
-                <div className="bg-green-500/20 border border-green-400/30 rounded-lg p-3 mb-6">
-                  <div className="text-sm font-medium">ROI: $2,000-5,000/month savings</div>
-                </div>
-                
-                <button className="w-full bg-yellow-400 text-tlfg-dark font-bold py-3 rounded-lg hover:bg-yellow-300 transition-colors">
-                  Start Free Trial
-                </button>
-              </div>
-            </div>
-
-            {/* Professional Plan */}
-            <div className="bg-white/15 backdrop-blur-sm rounded-xl p-8 border-2 border-yellow-400 hover:border-yellow-300 transition-all relative">
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                <div className="bg-yellow-400 text-tlfg-dark px-4 py-1 rounded-full text-sm font-bold">
-                  MOST POPULAR
-                </div>
-              </div>
+        {/* Setup Form */}
+        <div className="max-w-2xl mx-auto">
+          <Card className="bg-slate-800/50 border-slate-700 backdrop-blur">
+            <CardContent className="p-8">
+              <h2 className="text-2xl font-semibold mb-6 text-center">Equipment Setup</h2>
               
-              <div className="text-center">
-                <h3 className="text-2xl font-bold mb-2">Professional</h3>
-                <div className="text-4xl font-bold mb-1">$399</div>
-                <div className="text-sm opacity-75 mb-6">/month per location</div>
-                
-                <ul className="space-y-3 text-sm mb-8">
-                  <li>• Unlimited diagnostics</li>
-                  <li>• Complete equipment database</li>
-                  <li>• Priority phone support</li>
-                  <li>• Step-by-step video guides</li>
-                  <li>• Automated parts ordering</li>
-                  <li>• IoT sensor integration</li>
-                  <li>• Predictive maintenance alerts</li>
-                </ul>
-                
-                <div className="bg-green-500/20 border border-green-400/30 rounded-lg p-3 mb-6">
-                  <div className="text-sm font-medium">ROI: $8,000-15,000/month savings</div>
+              {/* Equipment Type Selection */}
+              <div className="mb-6">
+                <Label htmlFor="equipment" className="text-lg font-medium mb-3 block">
+                  What equipment needs diagnosis?
+                </Label>
+                <div className="grid grid-cols-2 gap-3">
+                  {equipmentTypes.map((type) => (
+                    <Button
+                      key={type}
+                      variant={equipmentType === type ? "default" : "outline"}
+                      onClick={() => setEquipmentType(type)}
+                      className={`text-left justify-start h-auto p-4 ${
+                        equipmentType === type
+                          ? "bg-blue-600 hover:bg-blue-700 text-white"
+                          : "border-slate-600 text-gray-300 hover:border-slate-500"
+                      }`}
+                    >
+                      {type}
+                    </Button>
+                  ))}
                 </div>
-                
-                <button className="w-full bg-yellow-400 text-tlfg-dark font-bold py-3 rounded-lg hover:bg-yellow-300 transition-colors">
-                  Start Free Trial
-                </button>
               </div>
-            </div>
 
-            {/* Enterprise Plan */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20 hover:border-white/40 transition-all">
-              <div className="text-center">
-                <h3 className="text-2xl font-bold mb-2">Enterprise</h3>
-                <div className="text-4xl font-bold mb-1">$799</div>
-                <div className="text-sm opacity-75 mb-6">/month per location</div>
-                
-                <ul className="space-y-3 text-sm mb-8">
-                  <li>• Multi-location management</li>
-                  <li>• Custom equipment profiles</li>
-                  <li>• 24/7 phone support</li>
-                  <li>• On-site training included</li>
-                  <li>• Custom integrations</li>
-                  <li>• Advanced analytics dashboard</li>
-                  <li>• Dedicated account manager</li>
-                </ul>
-                
-                <div className="bg-green-500/20 border border-green-400/30 rounded-lg p-3 mb-6">
-                  <div className="text-sm font-medium">ROI: $15,000-25,000/month savings</div>
+              {/* Symptom Selection */}
+              <div className="mb-8">
+                <Label className="text-lg font-medium mb-3 block">
+                  What symptoms are you experiencing? (Select all that apply)
+                </Label>
+                <div className="grid grid-cols-2 gap-3">
+                  {commonSymptoms.map((symptom) => (
+                    <div key={symptom} className="flex items-center space-x-2 p-3 rounded-lg border border-slate-600 hover:border-slate-500">
+                      <Checkbox
+                        id={symptom}
+                        checked={symptoms.includes(symptom)}
+                        onCheckedChange={(checked) => handleSymptomChange(symptom, checked as boolean)}
+                        className="border-slate-500 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
+                      />
+                      <Label 
+                        htmlFor={symptom} 
+                        className="text-gray-300 cursor-pointer flex-1"
+                      >
+                        {symptom}
+                      </Label>
+                    </div>
+                  ))}
                 </div>
-                
-                <button className="w-full bg-yellow-400 text-tlfg-dark font-bold py-3 rounded-lg hover:bg-yellow-300 transition-colors">
-                  Contact Sales
-                </button>
               </div>
-            </div>
-          </div>
 
-          {/* Volume Discounts */}
-          <div className="mt-12 text-center">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 max-w-4xl mx-auto">
-              <h3 className="text-xl font-bold mb-4">Volume Discounts Available</h3>
-              <div className="grid md:grid-cols-3 gap-6 text-sm">
-                <div>
-                  <div className="text-2xl font-bold text-yellow-300">10-25</div>
-                  <div>locations: 15% off</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-yellow-300">26-50</div>
-                  <div>locations: 25% off</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-yellow-300">50+</div>
-                  <div>locations: 35% off</div>
-                </div>
+              {/* Start Button */}
+              <div className="text-center">
+                <Button
+                  onClick={startDiagnosis}
+                  disabled={!equipmentType || symptoms.length === 0}
+                  size="lg"
+                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold px-12 py-4 text-lg"
+                >
+                  <Zap className="w-5 h-5 mr-2" />
+                  Start AI Diagnosis
+                </Button>
+                
+                {(!equipmentType || symptoms.length === 0) && (
+                  <p className="text-gray-400 text-sm mt-2">
+                    Please select equipment type and at least one symptom
+                  </p>
+                )}
               </div>
-            </div>
+            </CardContent>
+          </Card>
+
+          {/* Demo Notice */}
+          <div className="mt-6 text-center">
+            <Card className="bg-yellow-500/10 border-yellow-500/30">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-center text-yellow-300">
+                  <AlertTriangle className="w-5 h-5 mr-2" />
+                  <span className="font-medium">Demo Mode</span>
+                </div>
+                <p className="text-yellow-200 text-sm mt-1">
+                  This is a demonstration of our AI diagnostic capabilities. 
+                  Results are simulated for demo purposes.
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
