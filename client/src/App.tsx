@@ -7,7 +7,7 @@ import Footer from "@/components/footer";
 import ContactModal from "@/components/contact-modal";
 import SEOMetaManager from "@/components/seo-meta-manager";
 import { useAuth } from "@/hooks/useAuth";
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import Home from "@/pages/home";
 import About from "@/pages/about";
 import StartupFunding from "@/pages/startup-funding";

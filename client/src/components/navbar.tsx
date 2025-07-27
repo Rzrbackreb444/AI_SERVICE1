@@ -68,8 +68,8 @@ export default function Navbar() {
           <Link href="/" className="flex items-center space-x-3">
             <img 
               src={tlfgLogo} 
-              alt="TLFG Logo" 
-              className="h-10 w-auto"
+              alt="The Laundromat Financial Group - Honoring three generations of commercial laundry expertise" 
+              className="h-12 w-auto"
             />
           </Link>
 
