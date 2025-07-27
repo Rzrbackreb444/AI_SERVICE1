@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import ContactModal from "@/components/contact-modal";
+import SEOMetaManager from "@/components/seo-meta-manager";
 import { useAuth } from "@/hooks/useAuth";
 import { lazy } from "react";
 import Home from "@/pages/home";
@@ -55,6 +56,7 @@ function Router() {
       <Route path="/apply-funding" component={ApplyFunding} />
       <Route path="/aadvantage-partner" component={AadvantagePartner} />
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
+      <Route path="/white-label" component={lazy(() => import("@/pages/white-label"))} />
       
       {/* Auth routes */}
       <Route path="/login" component={MagicLogin} />
@@ -97,6 +99,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <div className="min-h-screen flex flex-col">
+          <SEOMetaManager />
           <Navbar />
           <main className="flex-1">
             <Router />

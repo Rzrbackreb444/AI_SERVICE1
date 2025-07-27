@@ -35,6 +35,7 @@ export default function Navbar() {
   const resources = [
     { name: "Loan Calculator", href: "/calculator", desc: "Estimate payments and terms" },
     { name: "Location Analysis", href: "/location-analysis", desc: "Starting at $299 - Professional intelligence" },
+    { name: "White-Label Platform", href: "/white-label", desc: "Modular AI tools for multiple industries" },
     { name: "About TLFG", href: "/about", desc: "Three generations of expertise" },
   ];
 
@@ -149,9 +150,9 @@ export default function Navbar() {
             <Button 
               variant="ghost" 
               size="icon"
-              onClick={() => window.open('https://www.facebook.com/TheLaundromatFinancialGroup/', '_blank')}
+              onClick={() => window.open('https://facebook.com/groups/thelaundromat', '_blank')}
               className="text-gray-700 hover:text-[#1877F2] transition-colors"
-              title="Follow us on Facebook"
+              title="Join The Laundromat Facebook Group"
             >
               <Facebook className="h-5 w-5" />
             </Button>
