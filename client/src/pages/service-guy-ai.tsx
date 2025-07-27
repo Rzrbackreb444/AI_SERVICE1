@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Clock, Camera, Wifi, AlertTriangle, TrendingUp, Wrench, DollarSign } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
-import serviceGuyImage from "@assets/image_1753619398073.png";
+import serviceGuyImage from "@assets/Service Guy AI_1753619536313.png";
 
 export default function ServiceGuyAI() {
   return (
