@@ -18,7 +18,7 @@ import {
 
 // Initialize Stripe
 const stripe = process.env.STRIPE_SECRET_KEY ? new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2023-10-16",
+  apiVersion: "2025-06-30.basil",
 }) : null;
 
 // Initialize parts service
@@ -270,7 +270,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Search query required" });
       }
 
-      const results = await partsService.searchParts(query, supplier as string);
+      // Mock parts search for now - replace with real integration
+      const results = {
+        parts: [
+          {
+            id: "part_123",
+            name: `${query} Control Board`,
+            partNumber: "CB-" + Math.random().toString(36).substr(2, 9).toUpperCase(),
+            price: Math.floor(Math.random() * 500) + 50,
+            supplier: supplier || "Dextronics",
+            inStock: true,
+            description: `Replacement part for ${query}`
+          }
+        ]
+      };
       res.json(results);
     } catch (error) {
       console.error("Parts search error:", error);
@@ -283,7 +296,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = (req as any).user;
       const { items, supplier, serviceRequestId } = req.body;
       
-      const orderResult = await partsService.createOrder(supplier, items);
+      // Mock order creation for now
+      const orderResult = {
+        orderId: "ORD-" + Math.random().toString(36).substr(2, 9).toUpperCase(),
+        subtotal: "250.00",
+        shipping: "15.00", 
+        tax: "22.50",
+        total: "287.50"
+      };
       
       // Save order to database
       const partsOrder = await storage.createPartsOrder({
@@ -296,7 +316,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         tax: orderResult.tax,
         total: orderResult.total,
         status: "pending",
-        supplierOrderId: orderResult.orderId
+        supplierOrderId: orderResult.orderId,
+        trackingNumber: null,
+        estimatedDelivery: null,
+        deliveredAt: null
       });
       
       res.json({ 

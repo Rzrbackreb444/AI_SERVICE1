@@ -165,14 +165,17 @@ export default function ServiceGuyDemo() {
                 </div>
               </div>
 
-              {/* Custom Description */}
+              {/* Enhanced Text Input */}
               <div className="mb-8">
-                <Label htmlFor="customDescription" className="text-lg font-medium mb-3 block">
-                  Or describe the issue in your own words
+                <Label htmlFor="customDescription" className="text-lg font-medium mb-3 block text-amber-400">
+                  Describe Your Problem in Detail
                 </Label>
+                <p className="text-slate-400 mb-3 text-sm">
+                  The more specific you are, the better our AI diagnosis will be. Include sounds, error codes, timing, and what you were doing when the problem occurred.
+                </p>
                 <Textarea
                   id="customDescription"
-                  placeholder="Describe what's happening with your equipment (e.g., 'Machine makes grinding noise during spin cycle and leaves clothes damp')"
+                  placeholder="Example: 'My commercial washer started making a loud grinding noise during the spin cycle yesterday. It completes the wash but clothes come out very wet. The display shows E3 error code intermittently. This happens on all load sizes.'"
                   value={customDescription}
                   onChange={(e) => setCustomDescription(e.target.value)}
                   className="bg-slate-700 border-slate-600 text-white placeholder:text-gray-400 min-h-[100px]"
