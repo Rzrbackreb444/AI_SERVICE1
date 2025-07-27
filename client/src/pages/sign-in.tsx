@@ -31,11 +31,20 @@ const SignInPage = () => {
       setEmail("");
     },
     onError: (error: any) => {
-      toast({
-        title: "Sign-In Failed",
-        description: error.message || "Please try again or contact support",
-        variant: "destructive",
-      });
+      const errorData = error.message ? JSON.parse(error.message) : error;
+      if (errorData.needsRegistration) {
+        toast({
+          title: "Account Not Found",
+          description: "Please register first with your full name",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Sign-In Failed",
+          description: error.message || "Please try again or contact support",
+          variant: "destructive",
+        });
+      }
     },
   });
 
@@ -60,7 +69,10 @@ const SignInPage = () => {
           <LogIn className="h-16 w-16 text-blue-400 mx-auto mb-4" />
           <h1 className="text-3xl font-bold text-white mb-2">Welcome Back</h1>
           <p className="text-gray-300">
-            Sign in to your TLFG account with a secure magic link
+            Sign in to your existing TLFG account with a secure magic link
+          </p>
+          <p className="text-gray-400 text-sm mt-2">
+            New user? <Link href="/register" className="text-blue-400 hover:text-blue-300 underline">Register here</Link>
           </p>
         </div>
 

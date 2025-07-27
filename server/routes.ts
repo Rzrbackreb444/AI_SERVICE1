@@ -225,10 +225,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userData = magicLinkRequestSchema.parse(req.body);
       
-      // Create or get existing user
+      // Check if user exists - if not, require registration first
       let user = await storage.getUserByEmail(userData.email);
       if (!user) {
-        // Create new user without password
+        // If no user found and this is a sign-in attempt (missing required fields)
+        if (!userData.firstName || !userData.lastName) {
+          return res.status(400).json({ 
+            error: "Account not found. Please register first with your full name.",
+            needsRegistration: true 
+          });
+        }
+        // Create new user during registration
         user = await storage.createUser({
           email: userData.email,
           firstName: userData.firstName,
