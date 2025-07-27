@@ -7,6 +7,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { AlertCircle, Wrench, Book, CheckCircle, ArrowRight, ShoppingCart } from "lucide-react";
+import serviceGuyLogo from "@assets/Guy_1753616232480.png";
 
 // Equipment data
 const equipmentBrands = {
@@ -138,11 +139,14 @@ export default function DiagnosticCockpit() {
     <div className="max-w-7xl mx-auto p-6">
       {/* Header */}
       <div className="text-center mb-8">
-        <div className="relative">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-tlfg-primary via-blue-500 to-tlfg-secondary bg-clip-text text-transparent mb-4">
-            Service Guy AI Diagnostic Cockpit
-          </h1>
-          <div className="absolute -top-2 -right-2 w-4 h-4 bg-green-400 rounded-full animate-ping"></div>
+        <div className="flex items-center justify-center mb-6">
+          <img src={serviceGuyLogo} alt="Service Guy AI" className="w-16 h-16 mr-4" />
+          <div className="relative">
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-tlfg-primary via-blue-500 to-tlfg-secondary bg-clip-text text-transparent">
+              Service Guy AI Diagnostic Cockpit
+            </h1>
+            <div className="absolute -top-2 -right-2 w-4 h-4 bg-green-400 rounded-full animate-ping"></div>
+          </div>
         </div>
         <p className="text-xl text-gray-600">Revolutionary 30-second equipment diagnosis with 98.7% accuracy</p>
         
@@ -301,8 +305,12 @@ export default function DiagnosticCockpit() {
 
               {!equipmentType && (
                 <div className="text-center py-16">
-                  <AlertCircle className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-500">Select equipment type to begin</p>
+                  <div className="mb-6">
+                    <img src={serviceGuyLogo} alt="Service Guy AI" className="w-20 h-20 mx-auto mb-4 opacity-50" />
+                  </div>
+                  <AlertCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-400">Select equipment type to begin diagnosis</p>
+                  <p className="text-xs text-gray-500 mt-2">AI-powered technician ready to assist</p>
                 </div>
               )}
             </CardContent>
@@ -311,9 +319,12 @@ export default function DiagnosticCockpit() {
 
         {/* Center Panel - Diagnostic Form */}
         <div className="lg:col-span-1">
-          <Card className="h-full">
+          <Card className="h-full bg-gradient-to-br from-white to-gray-50 border-gray-200 shadow-xl">
             <CardContent className="p-6">
-              <h3 className="text-xl font-bold text-tlfg-dark mb-6">Diagnostic Input</h3>
+              <div className="flex items-center mb-6">
+                <img src={serviceGuyLogo} alt="Service Guy AI" className="w-8 h-8 mr-3" />
+                <h3 className="text-xl font-bold text-tlfg-dark">Diagnostic Input</h3>
+              </div>
               
               <div className="space-y-6">
                 {/* Brand Selection */}
@@ -407,14 +418,21 @@ export default function DiagnosticCockpit() {
 
         {/* Right Panel - Results */}
         <div className="lg:col-span-1">
-          <Card className="h-full">
+          <Card className="h-full bg-gradient-to-br from-gray-50 to-white border-gray-200 shadow-xl">
             <CardContent className="p-6">
-              <h3 className="text-xl font-bold text-tlfg-dark mb-6">Diagnostic Results</h3>
+              <div className="flex items-center mb-6">
+                <Wrench className="h-6 w-6 text-tlfg-primary mr-3" />
+                <h3 className="text-xl font-bold text-tlfg-dark">Diagnostic Results</h3>
+              </div>
               
               {diagnosticResults.length === 0 && !isAnalyzing && (
                 <div className="text-center py-16">
-                  <AlertCircle className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                  <div className="mb-4">
+                    <img src={serviceGuyLogo} alt="Service Guy AI" className="w-16 h-16 mx-auto mb-4 opacity-30" />
+                  </div>
+                  <AlertCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-gray-500">Results will appear here after diagnosis</p>
+                  <p className="text-xs text-gray-400 mt-2">30+ years of technician expertise at your fingertips</p>
                 </div>
               )}
 

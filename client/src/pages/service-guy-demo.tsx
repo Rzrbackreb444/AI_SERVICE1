@@ -1,4 +1,5 @@
 import DiagnosticCockpit from "@/components/diagnostic-cockpit";
+import serviceGuyLogo from "@assets/Guy_1753616232480.png";
 
 export default function ServiceGuyDemo() {
   return (
@@ -7,7 +8,10 @@ export default function ServiceGuyDemo() {
       <div className="bg-gradient-to-r from-tlfg-dark to-tlfg-primary text-white py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl font-bold mb-2">Service Guy AI Live Demo</h1>
+            <div className="flex items-center justify-center mb-4">
+              <img src={serviceGuyLogo} alt="Service Guy AI" className="w-12 h-12 mr-4" />
+              <h1 className="text-4xl font-bold">Service Guy AI Live Demo</h1>
+            </div>
             <p className="text-xl opacity-90">Experience the future of equipment diagnostics</p>
             <div className="mt-4 flex justify-center space-x-8 text-sm">
               <div className="flex items-center">
