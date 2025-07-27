@@ -15,6 +15,10 @@ export default function WhiteLabelLanding() {
         customTitle="White-Label Auto-Detecting AI Platform | Unlimited Industry Licensing"
         customDescription="License our revolutionary auto-detecting AI platform that transforms into the perfect expert for ANY industry. $75K setup + $8K/month. Proven $36M+ revenue potential."
         customKeywords="white label AI platform, industry detection software, licensing opportunities, automotive AI, restaurant AI, medical AI"
+        customImage={window.location.hostname === 'thelaundromatfinancialgroup.com' 
+          ? 'https://thelaundromatfinancialgroup.com/assets/white-label-social-share.jpg'
+          : `${window.location.origin}/assets/white-label-demo-share.jpg`}
+        customUrl={window.location.href}
       />
       
       <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white">

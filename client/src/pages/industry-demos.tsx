@@ -103,6 +103,10 @@ export default function IndustryDemos() {
         customTitle="Interactive Industry Demos | Auto-Detecting AI Platform"
         customDescription="See our auto-detecting AI platform transform into the perfect expert for any industry. Live demos for automotive, restaurant, medical, pet breeding, and more."
         customKeywords="AI industry detection demo, automotive AI, restaurant AI, medical AI, interactive platform demo"
+        customImage={window.location.hostname === 'thelaundromatfinancialgroup.com' 
+          ? 'https://thelaundromatfinancialgroup.com/assets/industry-demos-social.jpg'
+          : `${window.location.origin}/assets/industry-demos-share.jpg`}
+        customUrl={window.location.href}
       />
       
       <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white">

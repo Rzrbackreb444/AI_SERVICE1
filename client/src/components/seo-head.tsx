@@ -7,6 +7,8 @@ interface SEOHeadProps {
   customTitle?: string;
   customDescription?: string;
   customKeywords?: string;
+  customImage?: string;
+  customUrl?: string;
 }
 
 export default function SEOHead({ 
@@ -14,7 +16,9 @@ export default function SEOHead({
   page = "home",
   customTitle,
   customDescription,
-  customKeywords
+  customKeywords,
+  customImage,
+  customUrl
 }: SEOHeadProps) {
   
   useEffect(() => {
@@ -32,17 +36,33 @@ export default function SEOHead({
     // Set meta keywords
     updateMetaTag("keywords", customKeywords || seoData.keywords);
     
-    // Set Open Graph tags
+    // Dynamic domain detection for Facebook sharing
+    const currentDomain = window.location.hostname;
+    const isCustomDomain = currentDomain === 'thelaundromatfinancialgroup.com';
+    const defaultImage = isCustomDomain 
+      ? 'https://thelaundromatfinancialgroup.com/assets/social-share-custom.jpg'
+      : `${window.location.origin}/assets/social-share-replit.jpg`;
+    
+    // Set Open Graph tags for Facebook
     updateMetaTag("og:title", customTitle || seoData.title, "property");
     updateMetaTag("og:description", customDescription || seoData.description, "property");
     updateMetaTag("og:type", "website", "property");
-    updateMetaTag("og:url", window.location.href, "property");
-    updateMetaTag("og:site_name", `${config.displayName} Solutions`, "property");
+    updateMetaTag("og:url", customUrl || window.location.href, "property");
+    updateMetaTag("og:site_name", isCustomDomain ? "The Laundromat Financial Group" : "TLFG Platform Demo", "property");
+    updateMetaTag("og:image", customImage || defaultImage, "property");
+    updateMetaTag("og:image:width", "1200", "property");
+    updateMetaTag("og:image:height", "630", "property");
+    updateMetaTag("og:image:alt", customTitle || seoData.title, "property");
+    
+    // Facebook App ID (if you have one)
+    updateMetaTag("fb:app_id", "YOUR_FACEBOOK_APP_ID", "property");
     
     // Set Twitter Card tags
     updateMetaTag("twitter:card", "summary_large_image", "name");
     updateMetaTag("twitter:title", customTitle || seoData.title, "name");
     updateMetaTag("twitter:description", customDescription || seoData.description, "name");
+    updateMetaTag("twitter:image", customImage || defaultImage, "name");
+    updateMetaTag("twitter:site", "@TLFGSolutions", "name");
     
     // Industry-specific structured data
     const structuredData = {
@@ -75,7 +95,7 @@ export default function SEOHead({
     }
     structuredDataScript.textContent = JSON.stringify(structuredData);
     
-  }, [industry, page, customTitle, customDescription, customKeywords]);
+  }, [industry, page, customTitle, customDescription, customKeywords, customImage, customUrl]);
 
   return null;
 }
