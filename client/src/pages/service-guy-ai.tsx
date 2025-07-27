@@ -19,7 +19,7 @@ export default function ServiceGuyAI() {
               <h1 className="text-5xl font-bold mb-6">
                 Service Guy AI
               </h1>
-              <p className="text-xl mb-4 text-yellow-300">
+              <p className="text-xl mb-4 text-yellow-400">
                 Your 24/7 Master Technician with 30+ Years Embedded Experience
               </p>
               <p className="text-lg mb-8 text-gray-300">
@@ -30,25 +30,25 @@ export default function ServiceGuyAI() {
               <div className="grid md:grid-cols-2 gap-4 mb-8">
                 <Card className="bg-white/10 backdrop-blur-sm border-white/20">
                   <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-yellow-300 mb-1">98.7%</div>
+                    <div className="text-2xl font-bold text-yellow-400 mb-1">98.7%</div>
                     <div className="text-sm">Diagnostic Accuracy</div>
                   </CardContent>
                 </Card>
                 <Card className="bg-white/10 backdrop-blur-sm border-white/20">
                   <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-yellow-300 mb-1">30 Sec</div>
+                    <div className="text-2xl font-bold text-yellow-400 mb-1">30 Sec</div>
                     <div className="text-sm">Analysis Time</div>
                   </CardContent>
                 </Card>
                 <Card className="bg-white/10 backdrop-blur-sm border-white/20">
                   <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-yellow-300 mb-1">24/7</div>
+                    <div className="text-2xl font-bold text-yellow-400 mb-1">24/7</div>
                     <div className="text-sm">Emergency Support</div>
                   </CardContent>
                 </Card>
                 <Card className="bg-white/10 backdrop-blur-sm border-white/20">
                   <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-yellow-300 mb-1">$25K</div>
+                    <div className="text-2xl font-bold text-yellow-400 mb-1">$25K</div>
                     <div className="text-sm">Annual Savings</div>
                   </CardContent>
                 </Card>

@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Check, Truck, Wrench, MapPin, Star } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
 import aadvantageImage from "@assets/Aadvantage Marketing Material_1753609576134.jpg";
+import dexterUSAImage from "@assets/image_1753623776033.png";
 
 export default function AadvantagePartner() {
   return (
@@ -30,26 +31,26 @@ export default function AadvantagePartner() {
                 <h3 className="text-2xl font-bold mb-4">Why Choose Aadvantage</h3>
                 <div className="grid md:grid-cols-2 gap-3 text-lg">
                   <div className="flex items-center">
-                    <Check className="h-6 w-6 text-yellow-300 mr-3" />
+                    <Check className="h-6 w-6 text-yellow-400 mr-3" />
                     Parts in stock - no overseas wait times
                   </div>
                   <div className="flex items-center">
-                    <Check className="h-6 w-6 text-yellow-300 mr-3" />
+                    <Check className="h-6 w-6 text-yellow-400 mr-3" />
                     No tariff hikes on USA-built equipment
                   </div>
                   <div className="flex items-center">
-                    <Check className="h-6 w-6 text-yellow-300 mr-3" />
+                    <Check className="h-6 w-6 text-yellow-400 mr-3" />
                     Nationwide sales and support
                   </div>
                   <div className="flex items-center">
-                    <Check className="h-6 w-6 text-yellow-300 mr-3" />
+                    <Check className="h-6 w-6 text-yellow-400 mr-3" />
                     Premium brand partnerships
                   </div>
                 </div>
               </CardContent>
             </Card>
             
-            <ContactModal defaultTab="partners">
+            <ContactModal defaultTab="partnership">
               <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold mr-4">
                 Connect with Aadvantage
               </Button>
@@ -64,6 +65,52 @@ export default function AadvantagePartner() {
                 Connect with Aadvantage
               </Button>
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* USA Built Advantage */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-tlfg-dark mb-4">Built in the USA Advantage</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Avoid delays and rising costs with American-made Dexter equipment
+            </p>
+          </div>
+          
+          <div className="mb-8">
+            <img 
+              src={dexterUSAImage}
+              alt="Avoid delays and rising costs - Choose Dexter, Built in the USA. Parts in stock, no overseas wait times, no tariff hikes."
+              className="rounded-xl shadow-2xl w-full h-auto mx-auto"
+            />
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="bg-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <Truck className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-tlfg-dark mb-3">Parts in Stock</h3>
+                <p className="text-gray-600">No overseas wait times for critical components and repairs</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <Star className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-tlfg-dark mb-3">No Tariff Hikes</h3>
+                <p className="text-gray-600">USA manufacturing protects against import tariff increases</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-white shadow-lg">
+              <CardContent className="p-6 text-center">
+                <Wrench className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-tlfg-dark mb-3">Local Support</h3>
+                <p className="text-gray-600">Nationwide service network with faster response times</p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
