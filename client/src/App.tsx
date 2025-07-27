@@ -6,6 +6,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import ContactModal from "@/components/contact-modal";
 import { useAuth } from "@/hooks/useAuth";
+import { lazy } from "react";
 import Home from "@/pages/home";
 import About from "@/pages/about";
 import StartupFunding from "@/pages/startup-funding";
@@ -57,6 +58,17 @@ function Router() {
       
       {/* Auth routes */}
       <Route path="/login" component={MagicLogin} />
+      <Route path="/magic-login" component={MagicLogin} />
+      <Route path="/sign-in">
+        {() => {
+          const SignIn = lazy(() => import("@/pages/sign-in"));
+          return (
+            <div className="min-h-screen">
+              <SignIn />
+            </div>
+          );
+        }}
+      </Route>
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">

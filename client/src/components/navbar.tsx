@@ -186,12 +186,19 @@ export default function Navbar() {
                 </Button>
               </div>
             ) : (
-              <Link href="/login">
-                <Button variant="outline" size="sm" className="text-sm">
-                  <User className="h-4 w-4 mr-1" />
-                  Login
-                </Button>
-              </Link>
+              <div className="flex items-center space-x-2">
+                <Link href="/sign-in">
+                  <Button variant="outline" size="sm" className="text-sm">
+                    <User className="h-4 w-4 mr-1" />
+                    Sign In
+                  </Button>
+                </Link>
+                <Link href="/magic-login">
+                  <Button size="sm" className="text-sm bg-blue-600 hover:bg-blue-700">
+                    Get Started
+                  </Button>
+                </Link>
+              </div>
             )}
 
             {/* Mobile menu trigger */}

@@ -224,6 +224,16 @@ export default function MagicLogin() {
             </p>
           </div>
 
+          {/* Sign-in link for existing users */}
+          <div className="mt-6 text-center">
+            <p className="text-gray-600 text-sm">
+              Already have an account?{" "}
+              <Link href="/sign-in" className="text-blue-600 hover:text-blue-500 font-medium">
+                Sign in here
+              </Link>
+            </p>
+          </div>
+
           <div className="text-center">
             <Link href="/">
               <Button variant="outline" className="w-full">
