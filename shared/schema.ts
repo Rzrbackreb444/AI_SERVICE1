@@ -19,7 +19,6 @@ export const sessions = pgTable(
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: text("email").notNull().unique(),
-  password: text("password").notNull(),
   firstName: text("first_name"),
   lastName: text("last_name"),
   phone: text("phone"),
@@ -28,10 +27,20 @@ export const users = pgTable("users", {
   stripeSubscriptionId: text("stripe_subscription_id"),
   subscriptionStatus: text("subscription_status").default("none"), // none, active, canceled, past_due
   role: text("role").default("customer"), // customer, admin
-  isVerified: boolean("is_verified").default(false),
+  isVerified: boolean("is_verified").default(true), // Auto-verified with magic links
   lastLogin: timestamp("last_login"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// Magic link tokens for secure authentication
+export const magicTokens = pgTable("magic_tokens", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: text("email").notNull(),
+  token: text("token").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  used: boolean("used").default(false),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 // Location analysis orders with real payment tracking
@@ -203,6 +212,13 @@ export const partsOrdersRelations = relations(partsOrders, ({ one }) => ({
 }));
 
 // Insert Schemas
+// Schema exports
+export type User = typeof users.$inferSelect;
+export type InsertUser = typeof users.$inferInsert;
+
+export type MagicToken = typeof magicTokens.$inferSelect;
+export type InsertMagicToken = typeof magicTokens.$inferInsert;
+
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
   createdAt: true,
@@ -212,11 +228,22 @@ export const insertUserSchema = createInsertSchema(users).omit({
   lastLogin: true,
 }).extend({
   email: z.string().email(),
-  password: z.string().min(8),
   firstName: z.string().optional(),
   lastName: z.string().optional(),
   phone: z.string().optional(),
   company: z.string().optional(),
+});
+
+// Magic link authentication schemas
+export const magicLinkRequestSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  firstName: z.string().min(1, "First name is required").optional(),
+  lastName: z.string().min(1, "Last name is required").optional(),
+  company: z.string().optional(),
+});
+
+export const magicLinkVerifySchema = z.object({
+  token: z.string().min(1, "Token is required"),
 });
 
 export const insertLocationAnalysisOrderSchema = createInsertSchema(locationAnalysisOrders).omit({

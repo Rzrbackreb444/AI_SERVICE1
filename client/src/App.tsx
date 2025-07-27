@@ -21,7 +21,7 @@ import CommercialRealEstate from "@/pages/commercial-real-estate";
 import EquipmentFinancing from "@/pages/equipment-financing";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
-import LoginPage from "@/pages/login";
+import MagicLogin from "@/pages/magic-login";
 import Dashboard from "@/pages/dashboard";
 import NotFound from "@/pages/not-found";
 import { Toaster } from "@/components/ui/toaster";
@@ -53,23 +53,23 @@ function Router() {
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
       
       {/* Auth routes */}
-      <Route path="/login" component={LoginPage} />
+      <Route path="/login" component={MagicLogin} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
-        {isAuthenticated ? <ServiceGuyAI /> : <LoginPage />}
+        {isAuthenticated ? <ServiceGuyAI /> : <MagicLogin />}
       </Route>
       <Route path="/service-guy-demo">
-        {isAuthenticated ? <ServiceGuyDemo /> : <LoginPage />}
+        {isAuthenticated ? <ServiceGuyDemo /> : <MagicLogin />}
       </Route>
       <Route path="/parts-catalog">
-        {isAuthenticated ? <PartsCatalog /> : <LoginPage />}
+        {isAuthenticated ? <PartsCatalog /> : <MagicLogin />}
       </Route>
       <Route path="/location-analysis">
-        {isAuthenticated ? <LocationAnalysis /> : <LoginPage />}
+        {isAuthenticated ? <LocationAnalysis /> : <MagicLogin />}
       </Route>
       <Route path="/dashboard">
-        {isAuthenticated ? <Dashboard /> : <LoginPage />}
+        {isAuthenticated ? <Dashboard /> : <MagicLogin />}
       </Route>
       
       <Route component={NotFound} />

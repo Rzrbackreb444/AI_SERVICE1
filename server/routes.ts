@@ -12,9 +12,11 @@ import {
   insertServiceRequestSchema,
   insertConsultationSchema,
   insertFundingApplicationSchema,
-  loginSchema,
-  registerSchema
+  magicLinkRequestSchema,
+  magicLinkVerifySchema
 } from "@shared/schema";
+import { sendMagicLink } from "./email";
+import crypto from "crypto";
 
 // Comprehensive parts database for all commercial laundry equipment brands
 function generatePartsForQuery(query: string, supplier?: string): any[] {
@@ -156,57 +158,80 @@ export async function registerRoutes(app: Express): Promise<Server> {
   setupAuth(app);
 
   // ==========================================
-  // AUTHENTICATION ROUTES - REAL USER SYSTEM
+  // MAGIC LINK AUTHENTICATION - NO PASSWORDS
   // ==========================================
   
-  app.post("/api/auth/register", async (req, res) => {
+  app.post("/api/auth/magic-link", async (req, res) => {
     try {
-      const userData = registerSchema.parse(req.body);
+      const userData = magicLinkRequestSchema.parse(req.body);
       
-      // Check if user already exists
-      const existingUser = await storage.getUserByEmail(userData.email);
-      if (existingUser) {
-        return res.status(400).json({ error: "User already exists" });
+      // Create or get existing user
+      let user = await storage.getUserByEmail(userData.email);
+      if (!user) {
+        // Create new user without password
+        user = await storage.createUser({
+          email: userData.email,
+          firstName: userData.firstName,
+          lastName: userData.lastName,
+          company: userData.company,
+        });
       }
       
-      // Hash password and create user
-      const hashedPassword = await hashPassword(userData.password);
-      const user = await storage.createUser({
-        ...userData,
-        password: hashedPassword
+      // Generate secure token
+      const token = crypto.randomBytes(32).toString('hex');
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+      
+      // Store magic token
+      await storage.createMagicToken({
+        email: userData.email,
+        token,
+        expiresAt,
       });
       
-      // Set session
-      (req.session as any).user = { id: user.id, email: user.email };
+      // Send magic link email
+      const baseUrl = req.protocol + '://' + req.get('host');
+      await sendMagicLink(userData.email, token, baseUrl);
       
-      res.json({ user: { id: user.id, email: user.email, firstName: user.firstName, lastName: user.lastName } });
+      res.json({ 
+        message: "Magic link sent to your email", 
+        email: userData.email 
+      });
     } catch (error) {
-      console.error("Registration error:", error);
-      res.status(400).json({ error: "Registration failed" });
+      console.error("Magic link error:", error);
+      res.status(400).json({ error: "Failed to send magic link" });
     }
   });
 
-  app.post("/api/auth/login", async (req, res) => {
+  app.get("/auth/verify", async (req, res) => {
     try {
-      const { email, password } = loginSchema.parse(req.body);
+      const { token } = magicLinkVerifySchema.parse(req.query);
       
-      const user = await storage.getUserByEmail(email);
-      if (!user) {
-        return res.status(401).json({ error: "Invalid credentials" });
+      // Verify magic token
+      const magicToken = await storage.getMagicToken(token);
+      if (!magicToken || magicToken.used || new Date() > magicToken.expiresAt) {
+        return res.redirect('/?error=invalid-token');
       }
       
-      const isValid = await verifyPassword(password, user.password);
-      if (!isValid) {
-        return res.status(401).json({ error: "Invalid credentials" });
+      // Mark token as used
+      await storage.useMagicToken(token);
+      
+      // Get user and set session
+      const user = await storage.getUserByEmail(magicToken.email);
+      if (!user) {
+        return res.redirect('/?error=user-not-found');
       }
       
       // Set session
       (req.session as any).user = { id: user.id, email: user.email };
       
-      res.json({ user: { id: user.id, email: user.email, firstName: user.firstName, lastName: user.lastName } });
+      // Update last login
+      await storage.updateUserLastLogin(user.id);
+      
+      // Redirect to Service Guy AI
+      res.redirect('/service-guy-ai');
     } catch (error) {
-      console.error("Login error:", error);
-      res.status(400).json({ error: "Login failed" });
+      console.error("Magic link verification error:", error);
+      res.redirect('/?error=verification-failed');
     }
   });
 

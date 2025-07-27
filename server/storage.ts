@@ -27,6 +27,12 @@ export interface IStorage {
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(insertUser: InsertUser): Promise<User>;
   updateUserStripeInfo(id: string, stripeCustomerId: string, stripeSubscriptionId?: string): Promise<User>;
+  updateUserLastLogin(id: string): Promise<void>;
+  
+  // Magic token operations
+  createMagicToken(token: InsertMagicToken): Promise<MagicToken>;
+  getMagicToken(token: string): Promise<MagicToken | undefined>;
+  useMagicToken(token: string): Promise<void>;
   
   // Location analysis operations
   createLocationAnalysisOrder(order: InsertLocationAnalysisOrder & { userId: string }): Promise<LocationAnalysisOrder>;
@@ -87,6 +93,37 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.id, id))
       .returning();
     return user;
+  }
+
+  async updateUserLastLogin(id: string): Promise<void> {
+    await db
+      .update(users)
+      .set({ lastLogin: new Date() })
+      .where(eq(users.id, id));
+  }
+
+  // Magic token operations
+  async createMagicToken(token: InsertMagicToken): Promise<MagicToken> {
+    const [result] = await db
+      .insert(magicTokens)
+      .values(token)
+      .returning();
+    return result;
+  }
+
+  async getMagicToken(token: string): Promise<MagicToken | undefined> {
+    const [result] = await db
+      .select()
+      .from(magicTokens)
+      .where(eq(magicTokens.token, token));
+    return result || undefined;
+  }
+
+  async useMagicToken(token: string): Promise<void> {
+    await db
+      .update(magicTokens)
+      .set({ used: true })
+      .where(eq(magicTokens.token, token));
   }
 
   // Location analysis operations
