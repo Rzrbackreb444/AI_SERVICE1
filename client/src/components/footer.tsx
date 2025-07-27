@@ -97,6 +97,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/industry-demos" className="hover:text-green-400 transition-colors font-semibold">
+                  🎯 Live Industry Demos
+                </Link>
+              </li>
+              <li>
                 <Link href="/adaptive-ai" className="hover:text-tlfg-primary transition-colors">
                   Auto-Detecting AI Demo
                 </Link>

@@ -134,34 +134,56 @@ export default function WhiteLabelLanding() {
             </Card>
           </div>
 
-          {/* Industry Coverage */}
+          {/* Interactive Industry Demos */}
           <Card className="bg-white/10 border-white/20 text-white mb-16">
             <CardHeader>
               <CardTitle className="text-3xl text-center text-yellow-400">
-                Industries Already Configured
+                🎯 LIVE INDUSTRY DETECTION DEMOS
               </CardTitle>
               <p className="text-center text-blue-200 text-lg">
-                Platform automatically detects and adapts to these industries (and easily adds more)
+                Click any industry to see the AI instantly transform into the perfect expert
               </p>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {[
-                  { name: 'Automotive Repair', customers: '150K shops', revenue: '$599/mo' },
-                  { name: 'Restaurants', customers: '1M locations', revenue: '$299/mo' },
-                  { name: 'Medical Practices', customers: '250K practices', revenue: '$899/mo' },
-                  { name: 'Pet Breeding', customers: '50K breeders', revenue: '$449/mo' },
-                  { name: 'Retail & E-commerce', customers: '500K stores', revenue: '$299/mo' },
-                  { name: 'HVAC Contractors', customers: '120K businesses', revenue: '$499/mo' },
-                  { name: 'Manufacturing', customers: '250K facilities', revenue: '$1,299/mo' },
-                  { name: 'ANY Industry', customers: 'Unlimited', revenue: 'Auto-priced' }
+                  { name: 'Automotive Repair', customers: '150K shops', revenue: '$599/mo', route: '/industry-demos', demo: 'squealing-brakes' },
+                  { name: 'Restaurants', customers: '1M locations', revenue: '$299/mo', route: '/industry-demos', demo: 'pizza-oven' },
+                  { name: 'Medical Practices', customers: '250K practices', revenue: '$899/mo', route: '/industry-demos', demo: 'ultrasound' },
+                  { name: 'Pet Breeding', customers: '50K breeders', revenue: '$449/mo', route: '/industry-demos', demo: 'whelping-box' },
+                  { name: 'Retail & E-commerce', customers: '500K stores', revenue: '$299/mo', route: '/industry-demos', demo: 'pos-system' },
+                  { name: 'HVAC Contractors', customers: '120K businesses', revenue: '$499/mo', route: '/industry-demos', demo: 'rooftop-unit' },
+                  { name: 'Manufacturing', customers: '250K facilities', revenue: '$1,299/mo', route: '/industry-demos', demo: 'injection-molding' },
+                  { name: 'See ALL Demos', customers: 'Interactive', revenue: 'Live AI', route: '/industry-demos', demo: 'all' }
                 ].map((industry) => (
-                  <div key={industry.name} className="bg-gradient-to-br from-blue-600/30 to-purple-600/30 p-4 rounded-lg text-center">
+                  <div 
+                    key={industry.name} 
+                    className="bg-gradient-to-br from-blue-600/30 to-purple-600/30 p-4 rounded-lg text-center cursor-pointer hover:from-blue-500/40 hover:to-purple-500/40 transition-all duration-300 border-2 border-transparent hover:border-yellow-400/50"
+                    onClick={() => window.location.href = industry.route}
+                  >
                     <div className="font-bold text-white mb-2">{industry.name}</div>
                     <div className="text-sm text-blue-200 mb-1">{industry.customers}</div>
-                    <div className="text-lg font-semibold text-yellow-400">{industry.revenue}</div>
+                    <div className="text-lg font-semibold text-yellow-400 mb-2">{industry.revenue}</div>
+                    <Button 
+                      size="sm" 
+                      className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-semibold"
+                    >
+                      <Zap className="w-3 h-3 mr-1" />
+                      LIVE DEMO
+                    </Button>
                   </div>
                 ))}
+              </div>
+              <div className="text-center mt-8">
+                <Button 
+                  size="lg"
+                  className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold text-xl px-8 py-4"
+                  onClick={() => window.location.href = '/industry-demos'}
+                >
+                  <Zap className="w-6 h-6 mr-2" />
+                  See ALL Industry Demos
+                  <ArrowRight className="w-6 h-6 ml-2" />
+                </Button>
               </div>
             </CardContent>
           </Card>
