@@ -28,7 +28,7 @@ export default function WhiteLabelPricing() {
               License the <span className="text-yellow-400">Auto-Detecting AI</span> Revolution
             </h1>
             <p className="text-xl text-blue-200 mb-8 max-w-4xl mx-auto">
-              Complete platform licensing with your branding. Proven $36M+ revenue potential in Year 1.
+              Complete platform licensing with your branding. Start with automotive, expand to any industry.
             </p>
           </div>
 
@@ -140,7 +140,7 @@ export default function WhiteLabelPricing() {
                     <div>
                       <div className="text-3xl font-bold text-purple-400">500%+</div>
                       <div className="text-lg text-purple-200">Year 1 ROI Potential</div>
-                      <div className="text-sm text-blue-200">With 100+ customers</div>
+                      <div className="text-sm text-blue-200">After 2-3 years growth</div>
                     </div>
                   </div>
                 </div>
@@ -151,42 +151,42 @@ export default function WhiteLabelPricing() {
             <div className="grid md:grid-cols-3 gap-8 mb-12">
               <Card className="bg-white/10 border-white/20 text-white">
                 <CardHeader>
-                  <CardTitle className="text-xl text-blue-400 text-center">Conservative Scenario</CardTitle>
+                  <CardTitle className="text-xl text-blue-400 text-center">Start Small</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center space-y-4">
-                  <div className="text-3xl font-bold text-blue-400">50 Customers</div>
+                  <div className="text-3xl font-bold text-blue-400">25 Customers</div>
                   <div className="space-y-2">
-                    <div className="text-lg text-blue-200">Monthly Revenue: $29,950</div>
-                    <div className="text-lg text-blue-200">Annual Revenue: $359,400</div>
-                    <div className="text-sm text-green-300">ROI: 320% Year 1</div>
+                    <div className="text-lg text-blue-200">Monthly Revenue: $12,475</div>
+                    <div className="text-lg text-blue-200">Annual Revenue: $149,700</div>
+                    <div className="text-sm text-green-300">Break even in 8 months</div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-white/10 border-white/20 text-white border-yellow-400">
                 <CardHeader>
-                  <CardTitle className="text-xl text-yellow-400 text-center">Realistic Scenario</CardTitle>
+                  <CardTitle className="text-xl text-yellow-400 text-center">Growth Mode</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center space-y-4">
-                  <div className="text-3xl font-bold text-yellow-400">150 Customers</div>
+                  <div className="text-3xl font-bold text-yellow-400">75 Customers</div>
                   <div className="space-y-2">
-                    <div className="text-lg text-yellow-200">Monthly Revenue: $89,850</div>
-                    <div className="text-lg text-yellow-200">Annual Revenue: $1,078,200</div>
-                    <div className="text-sm text-green-300">ROI: 950% Year 1</div>
+                    <div className="text-lg text-yellow-200">Monthly Revenue: $37,425</div>
+                    <div className="text-lg text-yellow-200">Annual Revenue: $449,100</div>
+                    <div className="text-sm text-green-300">Strong ROI after Year 1</div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-white/10 border-white/20 text-white">
                 <CardHeader>
-                  <CardTitle className="text-xl text-green-400 text-center">Aggressive Scenario</CardTitle>
+                  <CardTitle className="text-xl text-green-400 text-center">Established Business</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center space-y-4">
-                  <div className="text-3xl font-bold text-green-400">500 Customers</div>
+                  <div className="text-3xl font-bold text-green-400">150 Customers</div>
                   <div className="space-y-2">
-                    <div className="text-lg text-green-200">Monthly Revenue: $299,500</div>
-                    <div className="text-lg text-green-200">Annual Revenue: $3,594,000</div>
-                    <div className="text-sm text-green-300">ROI: 3,100% Year 1</div>
+                    <div className="text-lg text-green-200">Monthly Revenue: $74,850</div>
+                    <div className="text-lg text-green-200">Annual Revenue: $898,200</div>
+                    <div className="text-sm text-green-300">Sustainable growth achieved</div>
                   </div>
                 </CardContent>
               </Card>

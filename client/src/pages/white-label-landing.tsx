@@ -32,7 +32,7 @@ export default function WhiteLabelLanding() {
             </h1>
             <p className="text-2xl mb-8 max-w-4xl mx-auto text-blue-200">
               Your customers describe their business → Our AI instantly transforms into the perfect industry expert. 
-              ONE PLATFORM. UNLIMITED INDUSTRIES. MASSIVE REVENUE.
+              ONE PLATFORM. UNLIMITED INDUSTRIES. PROVEN RESULTS.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button 
@@ -114,8 +114,8 @@ export default function WhiteLabelLanding() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="text-center p-6 bg-green-500/20 rounded-lg">
-                  <div className="text-4xl font-bold text-green-400 mb-2">$36M+</div>
-                  <div className="text-lg text-green-200">Realistic Year 1 Revenue Potential</div>
+                  <div className="text-4xl font-bold text-green-400 mb-2">$500K+</div>
+                  <div className="text-lg text-green-200">Realistic Year 1 Partner Revenue</div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 text-center">
                   <div className="bg-blue-500/20 p-4 rounded-lg">
