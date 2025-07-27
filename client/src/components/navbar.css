@@ -1,0 +1,39 @@
+/* Enhanced Navigation Menu Hover Behavior */
+.navigation-menu-content {
+  --delay-in: 50ms;
+  --delay-out: 800ms;
+}
+
+/* Make dropdown content stay open longer on hover */
+[data-radix-navigation-menu-content] {
+  animation-duration: 250ms;
+  animation-timing-function: ease;
+}
+
+/* Add gap between trigger and content to prevent accidental close */
+[data-radix-navigation-menu-content]:before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: transparent;
+  z-index: 1;
+}
+
+/* Improved hover states for better UX */
+[data-radix-navigation-menu-trigger]:hover {
+  background-color: rgba(29, 181, 132, 0.05);
+  transition: all 200ms ease;
+}
+
+[data-radix-navigation-menu-trigger][data-state="open"] {
+  background-color: rgba(29, 181, 132, 0.1);
+  color: #1db584;
+}
+
+/* Better dropdown positioning */
+[data-radix-navigation-menu-content] {
+  margin-top: 4px;
+}
