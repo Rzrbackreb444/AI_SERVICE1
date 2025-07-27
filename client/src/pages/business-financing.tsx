@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
-import businessImage from "@assets/AdobeStock_711286802_1753610298500.jpeg";
+import businessImage from "@assets/AdobeStock_711286802_1753641801693.jpeg";
 
 export default function BusinessFinancing() {
   return (

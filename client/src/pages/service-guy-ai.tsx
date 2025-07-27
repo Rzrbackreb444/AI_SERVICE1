@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Clock, Camera, Wifi, AlertTriangle, TrendingUp, Wrench, DollarSign, Package } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
 import serviceGuyImage from "@assets/Service Guy AI_1753619536313.png";
+import serviceGuyHero from "@assets/AdobeStock_790549884_1753641814371.jpeg";
+import serviceGuyFeature from "@assets/image_1753619398073.png";
 
 export default function ServiceGuyAI() {
   return (
@@ -74,12 +76,21 @@ export default function ServiceGuyAI() {
               </div>
             </div>
             
-            <div className="lg:text-right">
-              <img 
-                src={serviceGuyImage} 
-                alt="Service Guy AI - Revolutionary Diagnostic Technology" 
-                className="w-full max-w-md mx-auto lg:ml-auto"
-              />
+            <div className="relative">
+              <div 
+                className="rounded-xl shadow-2xl w-full max-w-lg mx-auto h-96 bg-cover bg-center"
+                style={{
+                  backgroundImage: `url(${serviceGuyHero})`,
+                }}
+              >
+                <div className="absolute inset-0 bg-black/40 rounded-xl flex items-center justify-center">
+                  <img 
+                    src={serviceGuyImage} 
+                    alt="Service Guy AI Diagnostic Interface" 
+                    className="w-3/4 h-3/4 object-contain rounded-lg"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>

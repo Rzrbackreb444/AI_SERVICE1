@@ -5,7 +5,7 @@ import { Rocket, TrendingUp, Handshake, Calculator, Building, CreditCard, Users,
 import SocialMedia from "@/components/social-media";
 import ContactModal from "@/components/contact-modal";
 import FootTrafficLogo from "@/components/foot-traffic-logo";
-import laundromatHero from "@assets/big dexter laundromat_1753609031017.jpg";
+import laundromatHero from "@assets/Twin Cities Laundromat_1753641832379.jpg";
 import aadvantageImage from "@assets/Aadvantage Marketing Material_1753609576134.jpg";
 import laundromatInterior from "@assets/Dexter Laundromat_1753610326196.jpg";
 import professionalLaundry from "@assets/AdobeStock_507641449_1753610310844.jpeg";

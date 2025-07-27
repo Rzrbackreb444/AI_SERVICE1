@@ -2,7 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Wrench, Clock, DollarSign } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
-import equipmentImage from "@assets/AdobeStock_790549884_1753610306832.jpeg";
+import equipmentImage from "@assets/AdobeStock_790549884_1753641814371.jpeg";
+import commercialEquipment from "@assets/AdobeStock_328444813_1753641805451.jpeg";
 
 export default function EquipmentFinancing() {
   return (
@@ -12,7 +13,7 @@ export default function EquipmentFinancing() {
         <div 
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `linear-gradient(rgba(29, 181, 132, 0.85), rgba(15, 118, 110, 0.85)), url(${equipmentImage})`,
+            backgroundImage: `linear-gradient(rgba(29, 181, 132, 0.85), rgba(15, 118, 110, 0.85)), url(${commercialEquipment})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}

@@ -2,7 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Download } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
-import professionalLaundry from "@assets/AdobeStock_824530835_1753609025954.jpeg";
+import professionalLaundry from "@assets/AdobeStock_824530835_1753641819463.jpeg";
+import startupHeroImage from "@assets/AdobeStock_111864759_1753641809765.jpeg";
 
 export default function StartupFunding() {
   return (

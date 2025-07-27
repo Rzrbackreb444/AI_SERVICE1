@@ -9,6 +9,8 @@ import FootTrafficLogo from "@/components/foot-traffic-logo";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { MapPin, DollarSign, TrendingUp, Database, Loader2 } from "lucide-react";
+import locationAnalysisHero from "@assets/Twin Cities Laundromat_1753641832379.jpg";
+import professionalAnalysis from "@assets/The Laundromat Business Solutions_1753607471874.png";
 
 const LocationAnalysisPage = () => {
   const [showDemo, setShowDemo] = useState(false);
@@ -63,17 +65,26 @@ const LocationAnalysisPage = () => {
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900">
       <div className="container mx-auto px-4 py-16">
         
-        {/* Header Section */}
-        <div className="text-center mb-16">
-          <FootTrafficLogo className="justify-center mb-8" size={150} showText={false} />
-          <h1 className="text-6xl font-bold text-white mb-6">
-            Premium Location Intelligence
-          </h1>
-          <p className="text-xl text-gray-300 max-w-4xl mx-auto mb-8">
-            Replace $5,000+ human consulting with AI-powered location analysis. 
-            Real Census Bureau data, 47 authenticated sources, instant results.
-          </p>
-          <div className="flex justify-center space-x-4 mb-8">
+        {/* Header Section with Background Image */}
+        <div className="relative text-center mb-16 rounded-xl overflow-hidden">
+          <div 
+            className="absolute inset-0 z-0"
+            style={{
+              backgroundImage: `linear-gradient(rgba(17, 24, 39, 0.85), rgba(29, 78, 216, 0.85)), url(${locationAnalysisHero})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center'
+            }}
+          />
+          <div className="relative z-10 py-16 px-8">
+            <FootTrafficLogo className="justify-center mb-8" size={150} showText={false} />
+            <h1 className="text-6xl font-bold text-white mb-6">
+              Premium Location Intelligence
+            </h1>
+            <p className="text-xl text-gray-300 max-w-4xl mx-auto mb-8">
+              Replace $5,000+ human consulting with AI-powered location analysis. 
+              Real Census Bureau data, 47 authenticated sources, instant results.
+            </p>
+            <div className="flex justify-center space-x-4 mb-8">
             <div className="bg-green-500/20 text-green-300 px-6 py-3 rounded-lg border border-green-500/30">
               <Database className="h-6 w-6 inline mr-2" />
               Census Bureau Certified
@@ -85,6 +96,7 @@ const LocationAnalysisPage = () => {
             <div className="bg-purple-500/20 text-purple-300 px-6 py-3 rounded-lg border border-purple-500/30">
               <DollarSign className="h-6 w-6 inline mr-2" />
               $5K+ Value
+            </div>
             </div>
           </div>
         </div>
