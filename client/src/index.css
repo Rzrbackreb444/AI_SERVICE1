@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(170, 76%, 42%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(174, 83%, 23%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(123, 61%, 52%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(170, 76%, 42%);
+  --radius: 0.5rem;
+  
+  /* TLFG Brand Colors */
+  --tlfg-primary: hsl(170, 76%, 42%);
+  --tlfg-secondary: hsl(174, 83%, 23%);
+  --tlfg-accent: hsl(123, 61%, 52%);
+  --tlfg-dark: hsl(215, 25%, 17%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(170, 76%, 42%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .tlfg-primary {
+    color: var(--tlfg-primary);
+  }
+  
+  .bg-tlfg-primary {
+    background-color: var(--tlfg-primary);
+  }
+  
+  .tlfg-secondary {
+    color: var(--tlfg-secondary);
+  }
+  
+  .bg-tlfg-secondary {
+    background-color: var(--tlfg-secondary);
+  }
+  
+  .tlfg-accent {
+    color: var(--tlfg-accent);
+  }
+  
+  .bg-tlfg-accent {
+    background-color: var(--tlfg-accent);
+  }
+  
+  .tlfg-dark {
+    color: var(--tlfg-dark);
+  }
+  
+  .bg-tlfg-dark {
+    background-color: var(--tlfg-dark);
+  }
+}
