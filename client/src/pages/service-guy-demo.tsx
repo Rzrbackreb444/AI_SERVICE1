@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Textarea } from "@/components/ui/textarea";
 import { DiagnosticCockpitPremium } from "@/components/diagnostic-cockpit-premium";
 import { ArrowLeft, Zap, Settings, AlertTriangle } from "lucide-react";
 
@@ -12,6 +13,7 @@ export default function ServiceGuyDemo() {
   const [showDiagnostic, setShowDiagnostic] = useState(false);
   const [equipmentType, setEquipmentType] = useState("");
   const [symptoms, setSymptoms] = useState<string[]>([]);
+  const [customDescription, setCustomDescription] = useState("");
 
   const equipmentTypes = [
     "Commercial Washer",
@@ -44,17 +46,22 @@ export default function ServiceGuyDemo() {
   };
 
   const startDiagnosis = () => {
-    if (!equipmentType || symptoms.length === 0) {
+    if (!equipmentType || (symptoms.length === 0 && !customDescription.trim())) {
       return;
     }
     setShowDiagnostic(true);
   };
 
   if (showDiagnostic) {
+    const allSymptoms = [...symptoms];
+    if (customDescription.trim()) {
+      allSymptoms.push(`Custom: ${customDescription.trim()}`);
+    }
+    
     return (
       <DiagnosticCockpitPremium
         equipmentType={equipmentType}
-        symptoms={symptoms}
+        symptoms={allSymptoms}
         onDiagnosisComplete={(result) => {
           console.log("Diagnosis complete:", result);
         }}
@@ -158,11 +165,28 @@ export default function ServiceGuyDemo() {
                 </div>
               </div>
 
+              {/* Custom Description */}
+              <div className="mb-8">
+                <Label htmlFor="customDescription" className="text-lg font-medium mb-3 block">
+                  Or describe the issue in your own words
+                </Label>
+                <Textarea
+                  id="customDescription"
+                  placeholder="Describe what's happening with your equipment (e.g., 'Machine makes grinding noise during spin cycle and leaves clothes damp')"
+                  value={customDescription}
+                  onChange={(e) => setCustomDescription(e.target.value)}
+                  className="bg-slate-700 border-slate-600 text-white placeholder:text-gray-400 min-h-[100px]"
+                />
+                <div className="text-sm text-gray-400 mt-2">
+                  AI will analyze your description and adjust the diagnosis accordingly
+                </div>
+              </div>
+
               {/* Start Button */}
               <div className="text-center">
                 <Button
                   onClick={startDiagnosis}
-                  disabled={!equipmentType || symptoms.length === 0}
+                  disabled={!equipmentType || (symptoms.length === 0 && !customDescription.trim())}
                   size="lg"
                   className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold px-12 py-4 text-lg"
                 >
@@ -170,9 +194,9 @@ export default function ServiceGuyDemo() {
                   Start AI Diagnosis
                 </Button>
                 
-                {(!equipmentType || symptoms.length === 0) && (
+                {(!equipmentType || (symptoms.length === 0 && !customDescription.trim())) && (
                   <p className="text-gray-400 text-sm mt-2">
-                    Please select equipment type and at least one symptom
+                    Please select equipment type and either check symptoms or describe the issue
                   </p>
                 )}
               </div>
