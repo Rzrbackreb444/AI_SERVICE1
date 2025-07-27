@@ -1,4 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Users, Award, TrendingUp, MessageCircle, Facebook, Star } from "lucide-react";
+import nickKremersPhoto from "@assets/460672100_531600456183583_4302237929172513944_n_1753613127753.jpg";
 
 export default function About() {
   return (
@@ -20,8 +23,8 @@ export default function About() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <img 
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600" 
-                alt="Nick Kremers - TLFG Founder" 
+                src={nickKremersPhoto} 
+                alt="Nick Kremers - TLFG Founder and 43-year stroke survivor" 
                 className="rounded-xl shadow-lg w-full max-w-md mx-auto"
               />
             </div>
