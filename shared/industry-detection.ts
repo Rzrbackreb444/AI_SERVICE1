@@ -18,6 +18,23 @@ export interface IndustryProfile {
 
 export const INDUSTRY_PROFILES: IndustryProfile[] = [
   {
+    id: 'pet-breeding',
+    name: 'Pet Breeding & Care',
+    keywords: ['dog', 'puppy', 'breeding', 'poodle', 'doodle', 'golden', 'akc', 'stud', 'litter', 'canine', 'pet', 'animal', 'vet', 'grooming'],
+    aiPersonality: {
+      role: 'Professional Dog Breeding Consultant',
+      experience: '30+ years in professional dog breeding and pet care',
+      expertise: ['Breeding program management', 'Genetic health screening', 'Puppy care protocols', 'Stud services', 'Pet retail operations'],
+      tone: 'caring, knowledgeable, health-focused'
+    },
+    equipmentTypes: ['Whelping boxes', 'Incubators', 'Health monitoring systems', 'Grooming equipment', 'Exercise equipment'],
+    commonIssues: ['Breeding timing', 'Health certifications', 'Puppy socialization', 'Temperature control', 'Record keeping'],
+    partsSuppliers: ['Petco', 'PetSmart', 'Chewy', 'Revival Animal Health'],
+    diagnosticApproach: 'Health and wellness first, then behavioral and environmental factors',
+    pricingTier: 'premium',
+    monthlyRate: 449
+  },
+  {
     id: 'automotive',
     name: 'Automotive Repair',
     keywords: ['car', 'auto', 'vehicle', 'engine', 'transmission', 'brake', 'tire', 'mechanic', 'garage', 'shop'],
@@ -69,6 +86,23 @@ export const INDUSTRY_PROFILES: IndustryProfile[] = [
     monthlyRate: 899
   },
   {
+    id: 'retail-ecommerce',
+    name: 'Retail & E-commerce',
+    keywords: ['store', 'shop', 'retail', 'ecommerce', 'dropship', 'inventory', 'shipping', 'products', 'sales', 'online'],
+    aiPersonality: {
+      role: 'Retail Operations Manager',
+      experience: '25+ years in retail and e-commerce operations',
+      expertise: ['Inventory management', 'Order fulfillment', 'Customer service', 'Product sourcing', 'Online marketing'],
+      tone: 'business-focused, customer-oriented, results-driven'
+    },
+    equipmentTypes: ['POS systems', 'Inventory scanners', 'Shipping equipment', 'Display systems', 'Security cameras'],
+    commonIssues: ['Inventory tracking', 'Order processing', 'Payment systems', 'Shipping delays', 'Customer complaints'],
+    partsSuppliers: ['Square', 'Shopify', 'Amazon', 'UPS Store'],
+    diagnosticApproach: 'Customer experience first, then operational efficiency analysis',
+    pricingTier: 'basic',
+    monthlyRate: 299
+  },
+  {
     id: 'general',
     name: 'General Business',
     keywords: ['business', 'office', 'equipment', 'maintenance', 'repair', 'commercial'],
@@ -90,17 +124,36 @@ export const INDUSTRY_PROFILES: IndustryProfile[] = [
 export function detectIndustry(businessDescription: string, equipment: string[] = []): IndustryProfile {
   const text = `${businessDescription} ${equipment.join(' ')}`.toLowerCase();
   
-  // Score each industry based on keyword matches
+  // Score each industry based on keyword matches with weighted scoring
   const scores = INDUSTRY_PROFILES.map(profile => {
-    const matches = profile.keywords.filter(keyword => text.includes(keyword)).length;
-    return { profile, score: matches };
+    let score = 0;
+    
+    // Check for exact keyword matches
+    profile.keywords.forEach(keyword => {
+      const keywordLower = keyword.toLowerCase();
+      if (text.includes(keywordLower)) {
+        // Give higher weight to longer, more specific keywords
+        score += keywordLower.length > 4 ? 3 : 1;
+      }
+    });
+    
+    // Bonus for multiple keyword matches (indicates strong industry fit)
+    const matchCount = profile.keywords.filter(keyword => text.includes(keyword.toLowerCase())).length;
+    if (matchCount > 1) {
+      score += matchCount * 2;
+    }
+    
+    return { profile, score };
   });
   
   // Sort by score and return the highest match
   scores.sort((a, b) => b.score - a.score);
   
-  // If no good match, return general
-  return scores[0].score > 0 ? scores[0].profile : INDUSTRY_PROFILES.find(p => p.id === 'general')!;
+  // Debug logging
+  console.log('Detection scores:', scores.map(s => ({ industry: s.profile.name, score: s.score })));
+  
+  // If no good match (score < 2), return general
+  return scores[0].score >= 2 ? scores[0].profile : INDUSTRY_PROFILES.find(p => p.id === 'general')!;
 }
 
 export function customizeAIPersonality(profile: IndustryProfile, customerNeeds?: string[]): string {
