@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Rocket, TrendingUp, Handshake, Calculator } from "lucide-react";
+import { Rocket, TrendingUp, Handshake, Calculator, Building, CreditCard, Users, Shield } from "lucide-react";
+import laundromatHero from "@assets/big dexter laundromat_1753609031017.jpg";
 
 export default function Home() {
   const showContactModal = () => {
@@ -11,100 +12,131 @@ export default function Home() {
 
   return (
     <div>
-      {/* Hero Section */}
+      {/* Hero Section - Startup Funding Focus */}
       <section className="relative bg-gradient-to-r from-tlfg-primary to-tlfg-secondary min-h-screen flex items-center">
         <div 
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `linear-gradient(rgba(29, 181, 132, 0.9), rgba(15, 118, 110, 0.9)), url('https://images.unsplash.com/photo-1582735689369-4fe89db7114c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')`,
+            backgroundImage: `linear-gradient(rgba(29, 181, 132, 0.9), rgba(15, 118, 110, 0.9)), url(${laundromatHero})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <h1 className="text-5xl md:text-7xl font-bold mb-6">
-            Fund Your<br />
-            <span className="text-yellow-300">Laundromat Dreams</span>
+            <span className="text-yellow-300">Startup Funding</span><br />
+            Up to $500K
           </h1>
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
-            Professional funding consultation for the commercial laundry industry. 
-            From startup capital to equipment financing – we help build your success.
+            Personal credit-based funding for new laundromat ventures. No business credit required. 
+            Three generations of industry expertise guiding your success.
           </p>
           
           <div className="grid md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
             <Card className="bg-white/10 backdrop-blur-sm border-white/20">
               <CardContent className="p-6 text-center">
-                <h3 className="text-2xl font-bold mb-2">Up to $500K</h3>
-                <p className="text-lg">Startup Funding</p>
+                <h3 className="text-2xl font-bold mb-2">650+ Credit</h3>
+                <p className="text-lg">Minimum Score</p>
               </CardContent>
             </Card>
             <Card className="bg-white/10 backdrop-blur-sm border-white/20">
               <CardContent className="p-6 text-center">
-                <h3 className="text-2xl font-bold mb-2">$10K - $5M</h3>
-                <p className="text-lg">Business Financing</p>
+                <h3 className="text-2xl font-bold mb-2">Personal Credit</h3>
+                <p className="text-lg">Based Funding</p>
               </CardContent>
             </Card>
             <Card className="bg-white/10 backdrop-blur-sm border-white/20">
               <CardContent className="p-6 text-center">
-                <h3 className="text-2xl font-bold mb-2">Same Day</h3>
-                <p className="text-lg">Funding Available</p>
+                <h3 className="text-2xl font-bold mb-2">Fast Approval</h3>
+                <p className="text-lg">7-10 Days</p>
               </CardContent>
             </Card>
           </div>
           
           <div className="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex justify-center">
-            <Link href="/startup-funding">
+            <a
+              href="https://preferredfundinggroup.wufoo.com/forms/z84eu6p0dp3x12/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold w-full sm:w-auto">
-                Get Startup Funding
+                Apply for Startup Funding
               </Button>
-            </Link>
+            </a>
             <Link href="/calculator">
               <Button variant="outline" className="bg-white/20 backdrop-blur-sm text-white border-white hover:bg-white hover:text-tlfg-primary px-8 py-4 text-lg font-bold w-full sm:w-auto">
-                Calculate Loan
+                Calculate Payments
               </Button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Services Overview */}
+      {/* Funding Options Overview */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-tlfg-dark mb-4">Complete Funding Solutions</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Three decades of industry expertise helping laundromat owners secure the right funding at every stage of their business journey.
+              Comprehensive financing options for every stage of your laundromat business journey, backed by three generations of industry expertise.
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             <Link href="/startup-funding">
-              <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
+              <Card className="hover:shadow-xl transition-shadow cursor-pointer h-full border-2 border-tlfg-primary/20">
                 <CardContent className="p-8">
                   <Rocket className="h-12 w-12 text-tlfg-primary mb-4" />
-                  <h3 className="text-xl font-bold text-tlfg-dark mb-4">Startup Funding</h3>
-                  <p className="text-gray-600 mb-4">Personal credit-based funding up to $500,000 for new laundromat ventures.</p>
-                  <div className="text-tlfg-primary font-semibold">Learn More →</div>
+                  <h3 className="text-xl font-bold text-tlfg-dark mb-2">Startup Funding</h3>
+                  <p className="text-2xl font-bold text-tlfg-primary mb-2">Up to $500K</p>
+                  <p className="text-gray-600 mb-4">Personal credit-based funding for new ventures. No business credit required.</p>
+                  <div className="text-tlfg-primary font-semibold">Apply Now →</div>
                 </CardContent>
               </Card>
             </Link>
             
             <Link href="/business-financing">
-              <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
+              <Card className="hover:shadow-xl transition-shadow cursor-pointer h-full">
                 <CardContent className="p-8">
                   <TrendingUp className="h-12 w-12 text-tlfg-primary mb-4" />
-                  <h3 className="text-xl font-bold text-tlfg-dark mb-4">Business Financing</h3>
-                  <p className="text-gray-600 mb-4">ROK Financial partnership providing $10K-$5M for established businesses.</p>
+                  <h3 className="text-xl font-bold text-tlfg-dark mb-2">Business Financing</h3>
+                  <p className="text-2xl font-bold text-tlfg-primary mb-2">$10K - $5M</p>
+                  <p className="text-gray-600 mb-4">ROK Financial partnership for established businesses with same-day funding.</p>
+                  <div className="text-tlfg-primary font-semibold">Learn More →</div>
+                </CardContent>
+              </Card>
+            </Link>
+            
+            <Link href="/equipment-financing">
+              <Card className="hover:shadow-xl transition-shadow cursor-pointer h-full">
+                <CardContent className="p-8">
+                  <Building className="h-12 w-12 text-tlfg-primary mb-4" />
+                  <h3 className="text-xl font-bold text-tlfg-dark mb-2">Equipment Financing</h3>
+                  <p className="text-2xl font-bold text-tlfg-primary mb-2">100% Financing</p>
+                  <p className="text-gray-600 mb-4">Commercial laundry equipment loans with competitive rates and terms.</p>
+                  <div className="text-tlfg-primary font-semibold">Learn More →</div>
+                </CardContent>
+              </Card>
+            </Link>
+            
+            <Link href="/commercial-real-estate">
+              <Card className="hover:shadow-xl transition-shadow cursor-pointer h-full">
+                <CardContent className="p-8">
+                  <Building className="h-12 w-12 text-tlfg-primary mb-4" />
+                  <h3 className="text-xl font-bold text-tlfg-dark mb-2">Commercial Real Estate</h3>
+                  <p className="text-2xl font-bold text-tlfg-primary mb-2">75-80% LTV</p>
+                  <p className="text-gray-600 mb-4">Property purchase and refinancing with SBA options available.</p>
                   <div className="text-tlfg-primary font-semibold">Learn More →</div>
                 </CardContent>
               </Card>
             </Link>
             
             <Link href="/acquisitions">
-              <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
+              <Card className="hover:shadow-xl transition-shadow cursor-pointer h-full">
                 <CardContent className="p-8">
                   <Handshake className="h-12 w-12 text-tlfg-primary mb-4" />
-                  <h3 className="text-xl font-bold text-tlfg-dark mb-4">Acquisitions</h3>
+                  <h3 className="text-xl font-bold text-tlfg-dark mb-2">Business Acquisitions</h3>
+                  <p className="text-2xl font-bold text-tlfg-primary mb-2">Up to $5M</p>
                   <p className="text-gray-600 mb-4">Specialized funding for purchasing existing laundromat businesses.</p>
                   <div className="text-tlfg-primary font-semibold">Learn More →</div>
                 </CardContent>
@@ -112,12 +144,47 @@ export default function Home() {
             </Link>
             
             <Link href="/calculator">
-              <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
+              <Card className="hover:shadow-xl transition-shadow cursor-pointer h-full">
                 <CardContent className="p-8">
                   <Calculator className="h-12 w-12 text-tlfg-primary mb-4" />
-                  <h3 className="text-xl font-bold text-tlfg-dark mb-4">Loan Calculator</h3>
-                  <p className="text-gray-600 mb-4">Interactive tool to estimate funding needs and payment schedules.</p>
+                  <h3 className="text-xl font-bold text-tlfg-dark mb-2">Loan Calculator</h3>
+                  <p className="text-2xl font-bold text-tlfg-primary mb-2">Estimate</p>
+                  <p className="text-gray-600 mb-4">Interactive tool to calculate payments and make informed decisions.</p>
                   <div className="text-tlfg-primary font-semibold">Calculate Now →</div>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Partners Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-tlfg-dark mb-4">Industry Partners & Services</h2>
+            <p className="text-xl text-gray-600">Complete business solutions beyond funding</p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-8">
+            <Link href="/aadvantage-partner">
+              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <CardContent className="p-8 text-center">
+                  <Users className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
+                  <h3 className="text-xl font-bold text-tlfg-dark mb-2">Aadvantage Laundry Systems</h3>
+                  <p className="text-gray-600 mb-4">Nationwide Dexter & Continental-Girbau equipment sales. USA-built, no tariff hikes, parts in stock.</p>
+                  <div className="text-tlfg-primary font-semibold">Learn More →</div>
+                </CardContent>
+              </Card>
+            </Link>
+            
+            <Link href="/atm-depot-partner">
+              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <CardContent className="p-8 text-center">
+                  <CreditCard className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
+                  <h3 className="text-xl font-bold text-tlfg-dark mb-2">ATM Depot Partnership</h3>
+                  <p className="text-gray-600 mb-4">Generate $200-1,500+ monthly passive income through strategic ATM placement in your locations.</p>
+                  <div className="text-tlfg-primary font-semibold">Learn More →</div>
                 </CardContent>
               </Card>
             </Link>

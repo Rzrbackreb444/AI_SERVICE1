@@ -10,6 +10,10 @@ import Home from "@/pages/home";
 import StartupFunding from "@/pages/startup-funding";
 import BusinessFinancing from "@/pages/business-financing";
 import Acquisitions from "@/pages/acquisitions";
+import EquipmentFinancing from "@/pages/equipment-financing";
+import CommercialRealEstate from "@/pages/commercial-real-estate";
+import AadvantagePartner from "@/pages/aadvantage-partner";
+import AtmDepotPartner from "@/pages/atm-depot-partner";
 import Calculator from "@/pages/calculator";
 import About from "@/pages/about";
 import NotFound from "@/pages/not-found";
@@ -21,6 +25,10 @@ function Router() {
       <Route path="/startup-funding" component={StartupFunding} />
       <Route path="/business-financing" component={BusinessFinancing} />
       <Route path="/acquisitions" component={Acquisitions} />
+      <Route path="/equipment-financing" component={EquipmentFinancing} />
+      <Route path="/commercial-real-estate" component={CommercialRealEstate} />
+      <Route path="/aadvantage-partner" component={AadvantagePartner} />
+      <Route path="/atm-depot-partner" component={AtmDepotPartner} />
       <Route path="/calculator" component={Calculator} />
       <Route path="/about" component={About} />
       <Route component={NotFound} />
