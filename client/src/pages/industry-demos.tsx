@@ -85,9 +85,12 @@ export default function IndustryDemos() {
     // Simulate the auto-detection process
     await new Promise(resolve => setTimeout(resolve, 1500));
     
-    const result = detectIndustry(example.description);
+    const profile = detectIndustry(example.description);
     setDetectionResult({
-      ...result,
+      industry: profile.name,
+      confidence: 0.95, // High confidence for demo
+      aiPersonality: profile.aiPersonality.role,
+      pricing: `$${profile.monthlyRate}/month`,
       originalDescription: example.description,
       expectedAI: example.expectedAI
     });
@@ -203,7 +206,9 @@ export default function IndustryDemos() {
 
                   <div className="bg-white/10 rounded-lg p-4">
                     <h3 className="text-lg font-semibold text-yellow-400 mb-3">🤖 AI PERSONALITY</h3>
-                    <div className="text-2xl font-bold text-green-400 mb-2">{detectionResult.aiPersonality}</div>
+                    <div className="text-2xl font-bold text-green-400 mb-2">
+                      {detectionResult.aiPersonality}
+                    </div>
                     <div className="text-lg text-blue-200">Monthly: {detectionResult.pricing}</div>
                   </div>
                 </div>
