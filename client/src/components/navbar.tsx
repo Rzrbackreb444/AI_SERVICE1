@@ -172,7 +172,7 @@ export default function Navbar() {
                 <Link href="/service-guy-ai">
                   <Button variant="outline" size="sm" className="text-sm">
                     <User className="h-4 w-4 mr-1" />
-                    {user?.firstName || 'Dashboard'}
+                    Dashboard
                   </Button>
                 </Link>
                 <Button 

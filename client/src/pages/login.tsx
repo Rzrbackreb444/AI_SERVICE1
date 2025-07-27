@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { loginSchema, registerSchema } from "@shared/schema";
 import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Link, useLocation } from "wouter";
 import { z } from "zod";
@@ -41,13 +41,16 @@ export default function LoginPage() {
 
   const loginMutation = useMutation({
     mutationFn: async (data: z.infer<typeof loginSchema>) => {
-      return apiRequest("POST", "/api/auth/login", data);
+      const response = await apiRequest("POST", "/api/auth/login", data);
+      return response;
     },
     onSuccess: () => {
       toast({
         title: "Login Successful",
         description: "Welcome back to TLFG!",
       });
+      // Invalidate auth cache to refresh user state
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       // Redirect to Service Guy AI as the primary SaaS tool
       setLocation("/service-guy-ai");
     },
@@ -62,7 +65,8 @@ export default function LoginPage() {
 
   const registerMutation = useMutation({
     mutationFn: async (data: z.infer<typeof registerSchema>) => {
-      return apiRequest("POST", "/api/auth/register", data);
+      const response = await apiRequest("POST", "/api/auth/register", data);
+      return response;
     },
     onSuccess: () => {
       toast({
