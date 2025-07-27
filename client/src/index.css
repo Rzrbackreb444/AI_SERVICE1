@@ -95,4 +95,19 @@
   .bg-tlfg-dark {
     background-color: var(--tlfg-dark);
   }
+  
+  .logo-no-bg {
+    mix-blend-mode: multiply;
+    filter: contrast(1.2) brightness(0.8);
+  }
+
+  .logo-no-bg-white {
+    mix-blend-mode: screen;
+    filter: invert(1) brightness(1.2);
+  }
+
+  .logo-no-bg-dark {
+    mix-blend-mode: overlay;
+    filter: brightness(0) saturate(100%) invert(16%) sepia(91%) saturate(1936%) hue-rotate(184deg) brightness(95%) contrast(88%);
+  }
 }
