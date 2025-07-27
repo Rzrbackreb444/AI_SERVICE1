@@ -8,7 +8,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
-import "./navigation-styles.css";
+
 
 
 export default function Navbar() {
@@ -74,7 +74,7 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1">
-            <NavigationMenu delayDuration={0} skipDelayDuration={800}>
+            <NavigationMenu delayDuration={100} skipDelayDuration={1200}>
               <NavigationMenuList className="space-x-1">
                 <NavigationMenuItem>
                   <Link href="/" className={`px-3 py-2 text-sm font-medium transition-colors ${location === "/" ? "text-tlfg-primary" : "text-gray-700 hover:text-tlfg-primary"}`}>
@@ -92,13 +92,12 @@ export default function Navbar() {
                   <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary data-[state=open]:text-tlfg-primary data-[state=open]:bg-tlfg-primary/10">
                     Funding
                   </NavigationMenuTrigger>
-                  <NavigationMenuContent className="w-[500px] left-0 top-full mt-2">
-                    <div className="p-6 bg-white shadow-2xl border border-gray-200 rounded-lg">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Funding Solutions</h3>
-                      <div className="grid gap-3">
+                  <NavigationMenuContent>
+                    <div className="w-96 p-6">
+                      <div className="grid gap-4">
                         {fundingOptions.map((item) => (
-                          <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-tlfg-primary/5 transition-all duration-200 border border-gray-100 hover:border-tlfg-primary/30 hover:shadow-md">
-                            <div className="font-semibold text-gray-900 mb-1 hover:text-tlfg-primary transition-colors">{item.name}</div>
+                          <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-100 hover:border-tlfg-primary/20">
+                            <div className="font-semibold text-gray-900 mb-1">{item.name}</div>
                             <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
                           </Link>
                         ))}
@@ -111,13 +110,12 @@ export default function Navbar() {
                   <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary data-[state=open]:text-tlfg-primary data-[state=open]:bg-tlfg-primary/10">
                     Partners
                   </NavigationMenuTrigger>
-                  <NavigationMenuContent className="w-[400px] left-0 top-full mt-2">
-                    <div className="p-6 bg-white shadow-2xl border border-gray-200 rounded-lg">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Strategic Partners</h3>
-                      <div className="grid gap-3">
+                  <NavigationMenuContent>
+                    <div className="w-80 p-6">
+                      <div className="grid gap-4">
                         {partnerships.map((item) => (
-                          <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-tlfg-primary/5 transition-all duration-200 border border-gray-100 hover:border-tlfg-primary/30 hover:shadow-md">
-                            <div className="font-semibold text-gray-900 mb-1 hover:text-tlfg-primary transition-colors">{item.name}</div>
+                          <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-100 hover:border-tlfg-primary/20">
+                            <div className="font-semibold text-gray-900 mb-1">{item.name}</div>
                             <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
                           </Link>
                         ))}
@@ -130,13 +128,12 @@ export default function Navbar() {
                   <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary data-[state=open]:text-tlfg-primary data-[state=open]:bg-tlfg-primary/10">
                     Resources
                   </NavigationMenuTrigger>
-                  <NavigationMenuContent className="w-[400px] left-0 top-full mt-2">
-                    <div className="p-6 bg-white shadow-2xl border border-gray-200 rounded-lg">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Business Resources</h3>
-                      <div className="grid gap-3">
+                  <NavigationMenuContent>
+                    <div className="w-80 p-6">
+                      <div className="grid gap-4">
                         {resources.map((item) => (
-                          <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-tlfg-primary/5 transition-all duration-200 border border-gray-100 hover:border-tlfg-primary/30 hover:shadow-md">
-                            <div className="font-semibold text-gray-900 mb-1 hover:text-tlfg-primary transition-colors">{item.name}</div>
+                          <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-100 hover:border-tlfg-primary/20">
+                            <div className="font-semibold text-gray-900 mb-1">{item.name}</div>
                             <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
                           </Link>
                         ))}
