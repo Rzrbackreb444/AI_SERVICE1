@@ -25,6 +25,8 @@ import ApplyFunding from "@/pages/apply-funding";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
 import AdaptiveServiceAI from "@/pages/adaptive-service-ai";
+import WhiteLabelLanding from "@/pages/white-label-landing";
+import WhiteLabelPricing from "@/pages/white-label-pricing";
 import MagicLogin from "@/pages/magic-login";
 import Dashboard from "@/pages/dashboard";
 import NotFound from "@/pages/not-found";
@@ -57,8 +59,8 @@ function Router() {
       <Route path="/aadvantage-partner" component={AadvantagePartner} />
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
       <Route path="/adaptive-ai" component={AdaptiveServiceAI} />
-      <Route path="/white-label" component={AdaptiveServiceAI} />
-      <Route path="/white-label-pricing" component={AdaptiveServiceAI} />
+      <Route path="/white-label" component={WhiteLabelLanding} />
+      <Route path="/white-label-pricing" component={WhiteLabelPricing} />
       <Route path="/tlfg-pricing" component={AdaptiveServiceAI} />
       <Route path="/payment-success" component={Home} />
       

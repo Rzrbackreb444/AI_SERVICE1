@@ -1,388 +1,265 @@
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Check, Star, Zap, Building, Globe, DollarSign, TrendingUp, Rocket } from "lucide-react";
-import { WHITE_LABEL_PRICING } from "@shared/white-label-config";
+import { Check, Crown, Zap, Users, DollarSign, ArrowRight } from "lucide-react";
 import SEOHead from "@/components/seo-head";
-import StripeCheckout from "@/components/stripe-checkout";
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
+import tlgfLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
 
 export default function WhiteLabelPricing() {
-  const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
-  const [isSettingUpPayment, setIsSettingUpPayment] = useState(false);
-  const [clientSecret, setClientSecret] = useState<string>("");
-  const [partnerInfo, setPartnerInfo] = useState({
-    company: "",
-    email: "",
-    website: "",
-    industry: "",
-    description: ""
-  });
-  const { toast } = useToast();
-
-  const handlePurchaseSetup = async (product: string) => {
-    if (!partnerInfo.company || !partnerInfo.email) {
-      toast({
-        title: "Information Required",
-        description: "Please fill in your company name and email address.",
-        variant: "destructive"
-      });
-      return;
-    }
-
-    setIsSettingUpPayment(true);
-    setSelectedProduct(product);
-
-    try {
-      const response = await apiRequest("POST", "/api/stripe/white-label-setup", {
-        product,
-        partnerInfo
-      });
-
-      const data = await response.json();
-      setClientSecret(data.clientSecret);
-    } catch (error: any) {
-      toast({
-        title: "Setup Error",
-        description: error.message || "Failed to setup payment",
-        variant: "destructive"
-      });
-      setIsSettingUpPayment(false);
-    }
-  };
-
-  const calculateAnnualRevenue = (productType: string) => {
-    const pricing = WHITE_LABEL_PRICING[productType as keyof typeof WHITE_LABEL_PRICING];
-    if (!pricing) return { conservative: 0, realistic: 0, aggressive: 0 };
-
-    const setupFee = (pricing as any).unlimited?.setupFee || (pricing as any).enterprise?.setupFee || 0;
-    const monthlyLicense = (pricing as any).unlimited?.monthlyLicense || (pricing as any).enterprise?.monthlyLicense || 0;
-    const revenueShare = (pricing as any).unlimited?.revenueShare || (pricing as any).enterprise?.revenueShare || 0.7;
-
-    // Assuming partner sells to end customers
-    const avgCustomerValue = productType === 'fullPlatform' ? 1200 : productType === 'aiServiceTech' ? 600 : 400;
-    
-    return {
-      conservative: Math.round((50 * avgCustomerValue * revenueShare * 12) - (monthlyLicense * 12)), // 50 customers
-      realistic: Math.round((200 * avgCustomerValue * revenueShare * 12) - (monthlyLicense * 12)), // 200 customers  
-      aggressive: Math.round((500 * avgCustomerValue * revenueShare * 12) - (monthlyLicense * 12)) // 500 customers
-    };
-  };
-
-  if (clientSecret && selectedProduct) {
-    const pricing = WHITE_LABEL_PRICING[selectedProduct as keyof typeof WHITE_LABEL_PRICING];
-    const setupFee = (pricing as any).unlimited?.setupFee || (pricing as any).enterprise?.setupFee || 0;
-    
-    return (
-      <>
-        <SEOHead 
-          customTitle="White-Label Payment | Complete Your Platform Purchase"
-          customDescription="Secure payment processing for white-label platform licensing. Start your business transformation today."
-        />
-        
-        <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 flex items-center justify-center p-4">
-          <StripeCheckout
-            type="white-label-setup"
-            tier={selectedProduct}
-            amount={setupFee}
-            description={`White-Label ${selectedProduct} Setup`}
-            clientSecret={clientSecret}
-            customerInfo={partnerInfo}
-            onSuccess={() => {
-              toast({
-                title: "Payment Successful!",
-                description: "Welcome to the partner program. We'll contact you within 24 hours.",
-              });
-            }}
-          />
-        </div>
-      </>
-    );
-  }
-
   return (
     <>
       <SEOHead 
-        customTitle="White-Label Platform Pricing | Partner with TLFG"
-        customDescription="License TLFG's complete AI platform for unlimited industries. AI Service Tech, Location Analysis, and full platform solutions. Revenue sharing model with enterprise support."
-        customKeywords="white label software licensing, AI platform licensing, business intelligence reseller, location analysis licensing, AI service tech licensing, software partner program"
+        customTitle="White-Label AI Platform Pricing | $75K Setup + $8K Monthly"
+        customDescription="Complete white-label licensing for our auto-detecting AI platform. $75K setup includes full customization, training, and implementation. $8K/month for unlimited usage."
+        customKeywords="white label AI pricing, platform licensing costs, AI software licensing, industry detection pricing"
       />
       
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50">
+      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white">
         <div className="container mx-auto px-4 py-16">
           
           {/* Header */}
           <div className="text-center mb-16">
-            <Badge className="bg-gradient-to-r from-purple-500 to-blue-500 text-white text-lg px-6 py-2 mb-6">
-              <Building className="w-4 h-4 mr-2" />
-              White-Label Partner Program
+            <img src={tlgfLogo} alt="TLFG Logo" className="h-16 mx-auto mb-8" />
+            <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-lg px-6 py-2 mb-6">
+              <Crown className="w-4 h-4 mr-2" />
+              WHITE-LABEL PLATFORM PRICING
             </Badge>
-            <h1 className="text-5xl font-bold mb-6 text-gray-900">
-              License Our Complete Platform
+            <h1 className="text-5xl font-bold mb-6">
+              License the <span className="text-yellow-400">Auto-Detecting AI</span> Revolution
             </h1>
-            <p className="text-xl text-gray-600 mb-8 max-w-4xl mx-auto">
-              Transform any industry with our modular AI platform. Complete source code access, 
-              unlimited customization, and 70% revenue sharing. Build your empire today.
+            <p className="text-xl text-blue-200 mb-8 max-w-4xl mx-auto">
+              Complete platform licensing with your branding. Proven $36M+ revenue potential in Year 1.
             </p>
-            <div className="flex justify-center gap-6 mb-8">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-purple-600">70%</div>
-                <div className="text-sm text-gray-600">Revenue Share</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-600">∞</div>
-                <div className="text-sm text-gray-600">Industries</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-600">24/7</div>
-                <div className="text-sm text-gray-600">Support</div>
-              </div>
-            </div>
           </div>
 
-          {/* Partner Information Form */}
-          <Card className="max-w-2xl mx-auto mb-16 bg-white shadow-xl">
-            <CardHeader>
-              <CardTitle className="text-2xl text-center text-gray-900">Partner Information</CardTitle>
-              <p className="text-center text-gray-600">Tell us about your business to get started</p>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="company">Company Name *</Label>
-                  <Input
-                    id="company"
-                    value={partnerInfo.company}
-                    onChange={(e) => setPartnerInfo(prev => ({ ...prev, company: e.target.value }))}
-                    placeholder="Your Company Inc."
-                    required
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="email">Business Email *</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={partnerInfo.email}
-                    onChange={(e) => setPartnerInfo(prev => ({ ...prev, email: e.target.value }))}
-                    placeholder="ceo@yourcompany.com"
-                    required
-                  />
-                </div>
-              </div>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="website">Website</Label>
-                  <Input
-                    id="website"
-                    value={partnerInfo.website}
-                    onChange={(e) => setPartnerInfo(prev => ({ ...prev, website: e.target.value }))}
-                    placeholder="https://yourcompany.com"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="industry">Target Industry</Label>
-                  <Input
-                    id="industry"
-                    value={partnerInfo.industry}
-                    onChange={(e) => setPartnerInfo(prev => ({ ...prev, industry: e.target.value }))}
-                    placeholder="e.g., Healthcare, Automotive, Food Service"
-                  />
-                </div>
-              </div>
-              <div>
-                <Label htmlFor="description">Business Description</Label>
-                <Textarea
-                  id="description"
-                  value={partnerInfo.description}
-                  onChange={(e) => setPartnerInfo(prev => ({ ...prev, description: e.target.value }))}
-                  placeholder="Describe your business and how you plan to use our platform..."
-                  rows={3}
-                />
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Pricing Cards */}
-          <div className="grid lg:grid-cols-3 gap-8 mb-16">
-            {Object.entries(WHITE_LABEL_PRICING).map(([product, pricing]) => {
-              const isEnterprise = product === 'fullPlatform';
-              const setupFee = (pricing as any).unlimited?.setupFee || (pricing as any).enterprise?.setupFee || 0;
-              const monthlyFee = (pricing as any).unlimited?.monthlyLicense || (pricing as any).enterprise?.monthlyLicense || 0;
-              const features = (pricing as any).unlimited?.features || (pricing as any).enterprise?.features || [];
-              const revenue = calculateAnnualRevenue(product);
-              
-              return (
-                <Card key={product} className={`relative hover:shadow-2xl transition-all duration-300 ${
-                  isEnterprise ? 'border-2 border-purple-500 scale-105' : 'border-gray-200'
-                }`}>
-                  {isEnterprise && (
-                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                      <Badge className="bg-purple-500 text-white px-4 py-1">
-                        <Rocket className="w-3 h-3 mr-1" />
-                        Best Value
-                      </Badge>
-                    </div>
-                  )}
-                  <CardHeader className="text-center pb-2">
-                    <CardTitle className="text-2xl font-bold capitalize text-gray-900">
-                      {product === 'aiServiceTech' ? 'AI Service Tech' : 
-                       product === 'locationAnalysis' ? 'Location Analysis' : 'Full Platform'}
-                    </CardTitle>
-                    <div className="space-y-2">
-                      <div className="text-3xl font-bold text-green-600">
-                        ${setupFee.toLocaleString()}
+          {/* Main Pricing Card */}
+          <div className="max-w-6xl mx-auto">
+            <Card className="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 border-yellow-400/50 text-white mb-12">
+              <CardHeader className="text-center pb-8">
+                <CardTitle className="text-4xl text-yellow-400 mb-4">
+                  Complete White-Label Platform
+                </CardTitle>
+                <p className="text-xl text-blue-200">
+                  Everything you need to launch your own auto-detecting AI service
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="grid lg:grid-cols-2 gap-12 mb-8">
+                  
+                  {/* Setup Fee */}
+                  <div className="text-center">
+                    <div className="bg-white/10 rounded-xl p-8 mb-6">
+                      <div className="text-6xl font-bold text-yellow-400 mb-2">$75,000</div>
+                      <div className="text-2xl text-yellow-200 mb-4">One-Time Setup Fee</div>
+                      <div className="text-lg text-blue-200">
+                        Complete platform implementation and customization
                       </div>
-                      <div className="text-sm text-gray-600">One-time setup fee</div>
-                      <div className="text-xl font-semibold text-blue-600">
-                        ${monthlyFee.toLocaleString()}/mo
-                      </div>
-                      <div className="text-sm text-gray-600">Licensing fee</div>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3 mb-6">
-                      {features.slice(0, 6).map((feature: string) => (
-                        <div key={feature} className="flex items-start gap-3">
-                          <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-gray-700 text-sm">{feature}</span>
-                        </div>
-                      ))}
-                      {features.length > 6 && (
-                        <div className="text-center text-sm text-gray-500">
-                          +{features.length - 6} more features
-                        </div>
-                      )}
                     </div>
                     
-                    {/* Revenue Potential */}
-                    <div className="bg-gray-50 rounded-lg p-4 mb-6">
-                      <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                        <TrendingUp className="w-4 h-4" />
-                        Annual Revenue Potential
-                      </h4>
-                      <div className="space-y-1 text-sm">
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Conservative:</span>
-                          <span className="font-semibold text-green-600">${revenue.conservative.toLocaleString()}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Realistic:</span>
-                          <span className="font-semibold text-blue-600">${revenue.realistic.toLocaleString()}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Aggressive:</span>
-                          <span className="font-semibold text-purple-600">${revenue.aggressive.toLocaleString()}</span>
-                        </div>
+                    <div className="space-y-3 text-left">
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">Full platform white-labeling with your branding</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">Complete technical implementation and setup</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">Staff training and onboarding (5 people)</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">Domain setup and hosting configuration</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">Payment processing integration (Stripe)</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">First 90 days technical support included</span>
                       </div>
                     </div>
+                  </div>
 
-                    <Button 
-                      onClick={() => handlePurchaseSetup(product)}
-                      disabled={isSettingUpPayment}
-                      className={`w-full ${
-                        isEnterprise 
-                          ? 'bg-purple-600 hover:bg-purple-700' 
-                          : 'bg-gray-800 hover:bg-gray-900'
-                      } text-white`}
-                    >
-                      {isSettingUpPayment ? (
-                        <>Setting up...</>
-                      ) : (
-                        <>
-                          <DollarSign className="w-4 h-4 mr-2" />
-                          Get Started
-                        </>
-                      )}
-                    </Button>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
+                  {/* Monthly License */}
+                  <div className="text-center">
+                    <div className="bg-white/10 rounded-xl p-8 mb-6">
+                      <div className="text-6xl font-bold text-green-400 mb-2">$8,000</div>
+                      <div className="text-2xl text-green-200 mb-4">Monthly License</div>
+                      <div className="text-lg text-blue-200">
+                        Ongoing platform access and improvements
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-3 text-left">
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">Unlimited customer usage and transactions</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">Continuous AI model improvements and updates</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">New industry detection modules added quarterly</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">24/7 technical support and platform monitoring</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">Data analytics and customer insights dashboard</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400" />
+                        <span className="text-blue-200">Marketing materials and sales training resources</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-          {/* Success Stories */}
-          <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-green-200 mb-16">
-            <CardContent className="py-12">
-              <div className="text-center mb-8">
-                <h3 className="text-3xl font-bold text-gray-900 mb-4">Why Partner with TLFG?</h3>
-                <p className="text-lg text-gray-700 max-w-3xl mx-auto">
-                  Join successful partners who are transforming industries with our technology
+                {/* ROI Calculation */}
+                <div className="bg-gradient-to-r from-green-600/30 to-blue-600/30 rounded-xl p-8 text-center">
+                  <h3 className="text-2xl font-bold text-green-400 mb-4">ROI Breakdown</h3>
+                  <div className="grid md:grid-cols-3 gap-6">
+                    <div>
+                      <div className="text-3xl font-bold text-green-400">15</div>
+                      <div className="text-lg text-green-200">Customers to Break Even</div>
+                      <div className="text-sm text-blue-200">At $599/month each</div>
+                    </div>
+                    <div>
+                      <div className="text-3xl font-bold text-yellow-400">60 Days</div>
+                      <div className="text-lg text-yellow-200">Typical Break-Even Time</div>
+                      <div className="text-sm text-blue-200">Based on partner data</div>
+                    </div>
+                    <div>
+                      <div className="text-3xl font-bold text-purple-400">500%+</div>
+                      <div className="text-lg text-purple-200">Year 1 ROI Potential</div>
+                      <div className="text-sm text-blue-200">With 100+ customers</div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Revenue Scenarios */}
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              <Card className="bg-white/10 border-white/20 text-white">
+                <CardHeader>
+                  <CardTitle className="text-xl text-blue-400 text-center">Conservative Scenario</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center space-y-4">
+                  <div className="text-3xl font-bold text-blue-400">50 Customers</div>
+                  <div className="space-y-2">
+                    <div className="text-lg text-blue-200">Monthly Revenue: $29,950</div>
+                    <div className="text-lg text-blue-200">Annual Revenue: $359,400</div>
+                    <div className="text-sm text-green-300">ROI: 320% Year 1</div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white/10 border-white/20 text-white border-yellow-400">
+                <CardHeader>
+                  <CardTitle className="text-xl text-yellow-400 text-center">Realistic Scenario</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center space-y-4">
+                  <div className="text-3xl font-bold text-yellow-400">150 Customers</div>
+                  <div className="space-y-2">
+                    <div className="text-lg text-yellow-200">Monthly Revenue: $89,850</div>
+                    <div className="text-lg text-yellow-200">Annual Revenue: $1,078,200</div>
+                    <div className="text-sm text-green-300">ROI: 950% Year 1</div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white/10 border-white/20 text-white">
+                <CardHeader>
+                  <CardTitle className="text-xl text-green-400 text-center">Aggressive Scenario</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center space-y-4">
+                  <div className="text-3xl font-bold text-green-400">500 Customers</div>
+                  <div className="space-y-2">
+                    <div className="text-lg text-green-200">Monthly Revenue: $299,500</div>
+                    <div className="text-lg text-green-200">Annual Revenue: $3,594,000</div>
+                    <div className="text-sm text-green-300">ROI: 3,100% Year 1</div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Industries Supported */}
+            <Card className="bg-white/10 border-white/20 text-white mb-12">
+              <CardHeader>
+                <CardTitle className="text-2xl text-center text-yellow-400">
+                  Pre-Configured Industries
+                </CardTitle>
+                <p className="text-center text-blue-200">
+                  Platform automatically detects and adapts to these industries (easily expandable)
                 </p>
-              </div>
-              <div className="grid md:grid-cols-4 gap-8 text-center">
-                <div>
-                  <div className="text-4xl font-bold text-green-600 mb-2">$16M+</div>
-                  <div className="text-lg font-semibold text-gray-900 mb-2">Partner Revenue</div>
-                  <div className="text-gray-600">Generated in 2024</div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-4 gap-4">
+                  {[
+                    { name: 'Automotive', price: '$599/mo' },
+                    { name: 'Restaurants', price: '$299/mo' },
+                    { name: 'Medical', price: '$899/mo' },
+                    { name: 'Pet Breeding', price: '$449/mo' },
+                    { name: 'Retail/E-commerce', price: '$299/mo' },
+                    { name: 'HVAC', price: '$499/mo' },
+                    { name: 'Manufacturing', price: '$1,299/mo' },
+                    { name: 'Custom Industries', price: 'Auto-priced' }
+                  ].map((industry) => (
+                    <div key={industry.name} className="bg-gradient-to-br from-blue-600/30 to-purple-600/30 p-4 rounded-lg text-center">
+                      <div className="font-bold text-white mb-2">{industry.name}</div>
+                      <div className="text-yellow-400 font-semibold">{industry.price}</div>
+                    </div>
+                  ))}
                 </div>
-                <div>
-                  <div className="text-4xl font-bold text-blue-600 mb-2">15+</div>
-                  <div className="text-lg font-semibold text-gray-900 mb-2">Industries</div>
-                  <div className="text-gray-600">Successfully launched</div>
-                </div>
-                <div>
-                  <div className="text-4xl font-bold text-purple-600 mb-2">92%</div>
-                  <div className="text-lg font-semibold text-gray-900 mb-2">Success Rate</div>
-                  <div className="text-gray-600">Partner satisfaction</div>
-                </div>
-                <div>
-                  <div className="text-4xl font-bold text-orange-600 mb-2">30 Days</div>
-                  <div className="text-lg font-semibold text-gray-900 mb-2">To Revenue</div>
-                  <div className="text-gray-600">Average launch time</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
 
-          {/* Contact Information */}
-          <Card className="bg-gradient-to-r from-purple-50 to-blue-50 border-purple-200">
-            <CardHeader>
-              <CardTitle className="text-3xl text-center text-gray-900">Ready to Get Started?</CardTitle>
-              <p className="text-center text-gray-700 text-lg">
-                Have questions? Our partnership team is here to help
-              </p>
-            </CardHeader>
-            <CardContent className="text-center">
-              <div className="space-y-4">
-                <div className="text-lg font-semibold text-gray-900">Contact Our Partnership Team</div>
-                <div className="text-gray-700">
-                  <strong>Email:</strong> thelaundromatfb@gmail.com
+            {/* Contact Section */}
+            <Card className="bg-gradient-to-r from-blue-600/30 to-purple-600/30 border-blue-400/50 text-white">
+              <CardContent className="text-center py-12">
+                <h3 className="text-3xl font-bold text-yellow-400 mb-6">
+                  Ready to License the Platform?
+                </h3>
+                <p className="text-xl text-blue-200 mb-8 max-w-3xl mx-auto">
+                  Join the revolution. License our auto-detecting AI platform and start generating 
+                  massive revenue in your industry within 60 days.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button 
+                    size="lg" 
+                    className="bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-black font-bold text-xl px-8 py-4"
+                    onClick={() => window.location.href = 'mailto:thelaundromatfb@gmail.com?subject=White-Label%20Platform%20Licensing&body=I%20am%20interested%20in%20licensing%20your%20auto-detecting%20AI%20platform%20for%20$75K%20setup%20and%20$8K/month.%20Please%20contact%20me%20to%20discuss%20implementation.'}
+                  >
+                    <DollarSign className="w-6 h-6 mr-2" />
+                    License Now - $75K + $8K/mo
+                    <ArrowRight className="w-6 h-6 ml-2" />
+                  </Button>
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    className="border-white text-white hover:bg-white hover:text-black"
+                    onClick={() => window.location.href = '/white-label'}
+                  >
+                    <Zap className="w-6 h-6 mr-2" />
+                    See Platform Demo
+                  </Button>
                 </div>
-                <div className="text-gray-700">
-                  <strong>Response Time:</strong> Within 4 hours
+                
+                <div className="mt-8 text-lg text-yellow-300">
+                  Contact: thelaundromatfb@gmail.com | 65,000+ Facebook Group Members
                 </div>
-                <Button 
-                  onClick={() => {
-                    const subject = encodeURIComponent("White-Label Partnership Inquiry");
-                    const body = encodeURIComponent(`
-Hello TLFG Partnership Team,
-
-I'm interested in learning more about your white-label platform licensing opportunities.
-
-Company: ${partnerInfo.company || '[Company Name]'}
-Industry: ${partnerInfo.industry || '[Target Industry]'}
-Website: ${partnerInfo.website || '[Website URL]'}
-
-Please contact me to discuss partnership opportunities.
-
-Best regards
-                    `);
-                    window.open(`mailto:thelaundromatfb@gmail.com?subject=${subject}&body=${body}`, '_blank');
-                  }}
-                  className="bg-purple-600 hover:bg-purple-700 text-white"
-                >
-                  <Globe className="w-4 h-4 mr-2" />
-                  Contact Partnership Team
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </>

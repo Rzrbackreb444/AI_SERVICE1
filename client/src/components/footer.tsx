@@ -84,16 +84,21 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold mb-4">Industry Partners</h4>
+            <h4 className="text-lg font-bold mb-4">Platform Solutions</h4>
             <ul className="space-y-2 text-gray-300">
               <li>
-                <Link href="/aadvantage-partner" className="hover:text-tlfg-primary transition-colors">
-                  Aadvantage Laundry Systems
+                <Link href="/white-label" className="hover:text-yellow-400 transition-colors font-semibold">
+                  🚀 White-Label AI Platform
                 </Link>
               </li>
               <li>
-                <Link href="/atm-depot-partner" className="hover:text-tlfg-primary transition-colors">
-                  ATM Depot Partnership
+                <Link href="/white-label-pricing" className="hover:text-yellow-400 transition-colors font-semibold">
+                  💰 Platform Pricing ($75K Setup)
+                </Link>
+              </li>
+              <li>
+                <Link href="/adaptive-ai" className="hover:text-tlfg-primary transition-colors">
+                  Auto-Detecting AI Demo
                 </Link>
               </li>
               <li>
@@ -105,16 +110,6 @@ export default function Footer() {
                 <Link href="/about" className="hover:text-tlfg-primary transition-colors">
                   About TLFG
                 </Link>
-              </li>
-              <li>
-                <a
-                  href="https://preferredfundinggroup.com/credit-report/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-tlfg-primary transition-colors"
-                >
-                  Credit Report Guide
-                </a>
               </li>
             </ul>
           </div>
