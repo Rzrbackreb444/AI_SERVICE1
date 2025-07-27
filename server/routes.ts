@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import type { User, InsertUser, Consultation, InsertConsultation, Connection, InsertConnection, FundingApplication, InsertFundingApplication } from "@shared/schema";
 import { insertUserSchema, insertConsultationSchema, insertConnectionSchema, insertFundingApplicationSchema } from "@shared/schema";
 import express from "express";
+import { CensusAPI } from "./census-api";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
