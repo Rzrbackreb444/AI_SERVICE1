@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LocationAnalysisCockpitPremium } from "@/components/location-analysis-cockpit-premium";
+// import { LocationAnalysisCockpitPremium } from "@/components/location-analysis-cockpit-premium";
 import LocationAnalysisLogo from "@/components/location-analysis-logo";
 import FootTrafficLogo from "@/components/foot-traffic-logo";
 import { useQuery } from "@tanstack/react-query";
@@ -141,25 +141,25 @@ const LocationAnalysisPage = () => {
                     <div>
                       <p className="text-gray-400">Population:</p>
                       <p className="text-white font-semibold">
-                        {censusData.population?.toLocaleString() || 'N/A'}
+                        {(censusData as any).population?.toLocaleString() || 'N/A'}
                       </p>
                     </div>
                     <div>
                       <p className="text-gray-400">Median Income:</p>
                       <p className="text-white font-semibold">
-                        ${censusData.medianIncome?.toLocaleString() || 'N/A'}
+                        ${(censusData as any).medianIncome?.toLocaleString() || 'N/A'}
                       </p>
                     </div>
                     <div>
                       <p className="text-gray-400">Housing Units:</p>
                       <p className="text-white font-semibold">
-                        {censusData.housingUnits?.toLocaleString() || 'N/A'}
+                        {(censusData as any).housingUnits?.toLocaleString() || 'N/A'}
                       </p>
                     </div>
                     <div>
                       <p className="text-gray-400">Location Score:</p>
                       <p className="text-white font-semibold">
-                        {censusData.viabilityScore || 'N/A'}/100
+                        {(censusData as any).viabilityScore || 'N/A'}/100
                       </p>
                     </div>
                   </div>

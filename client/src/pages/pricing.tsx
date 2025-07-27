@@ -87,6 +87,9 @@ const PricingPage = () => {
   const locationAnalysisFeatures = [
     "Real Census Bureau API Integration",
     "47+ Authenticated Data Sources",
+    "COMPREHENSIVE PARTS SYSTEM INCLUDED",
+    "14 Equipment Brands + 8 Suppliers",
+    "Service Guy AI Premium Diagnostics",
     "PEP Score Algorithm (Population-Exposure-Parking)",
     "2.3 Million Data Points Analysis",
     "Progressive Analysis (60 sec - 7 min)",
@@ -95,7 +98,9 @@ const PricingPage = () => {
     "Revenue Projection Modeling",
     "Competition Intelligence Reports",
     "Risk Assessment Matrix",
-    "Financing Probability Score"
+    "Financing Probability Score",
+    "Parts Ordering & Shopping Cart",
+    "Emergency Parts Priority Support"
   ];
 
   const plans = [
@@ -119,10 +124,10 @@ const PricingPage = () => {
       color: "from-blue-500 to-cyan-500"
     },
     {
-      name: "Professional Analysis", 
-      price: "$799",
-      period: "per location",
-      description: "Comprehensive location intelligence report",
+      name: "Professional Analysis + Parts Access", 
+      price: "$1,299",
+      period: "per location + 6 months parts",
+      description: "Complete location intelligence + comprehensive parts system",
       popular: true,
       features: [
         "Everything in Quick Analysis",
@@ -134,16 +139,22 @@ const PricingPage = () => {
         "Financing recommendations",
         "Interactive presentation",
         "Phone consultation included",
-        "Same-day turnaround"
+        "Same-day turnaround",
+        "FULL PARTS SYSTEM ACCESS (6 months)",
+        "14 Major Equipment Brands Coverage",
+        "8 Supplier Integrations",
+        "Parts Ordering & Shopping Cart",
+        "Service Guy AI Premium Diagnostics",
+        "Emergency Parts Priority Support"
       ],
       icon: Crown,
       color: "from-purple-500 to-pink-500"
     },
     {
-      name: "Enterprise Package",
-      price: "$1,999",
-      period: "per portfolio (3+ locations)",
-      description: "Multi-location analysis with ongoing support",
+      name: "Enterprise Package + Full System",
+      price: "$2,499",
+      period: "per portfolio (3+ locations) + 12 months",
+      description: "Multi-location analysis + complete parts system access",
       popular: false,
       features: [
         "Everything in Professional", 
@@ -155,7 +166,13 @@ const PricingPage = () => {
         "Quarterly market updates",
         "Dedicated support",
         "Priority processing",
-        "Custom integrations"
+        "Custom integrations",
+        "COMPLETE PARTS SYSTEM (12 months)",
+        "Multi-location parts management",
+        "Bulk pricing negotiations",
+        "Emergency technician support",
+        "Custom parts procurement",
+        "Inventory management system"
       ],
       icon: Rocket,
       color: "from-orange-500 to-red-500"
