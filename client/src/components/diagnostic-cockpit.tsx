@@ -97,49 +97,67 @@ export default function DiagnosticCockpit() {
   const handleDiagnose = async () => {
     setIsAnalyzing(true);
     
-    // Simulate AI diagnosis with realistic results
-    setTimeout(() => {
-      const mockResults: DiagnosticResult[] = [
-        {
-          severity: "critical",
-          issue: "F1 Lid Lock Error - Safety Interlock Failure",
-          solution: "Replace lid lock assembly and check wiring harness connections",
-          parts: [
-            { name: "Lid Lock Assembly", partNumber: "W10404050", price: "$47.99" },
-            { name: "Wire Harness", partNumber: "W10525738", price: "$23.50" }
-          ],
-          steps: [
-            "Disconnect power and unplug machine",
-            "Remove top panel by lifting rear and sliding forward",
-            "Locate lid lock assembly on right side",
-            "Disconnect wire harness from lock assembly",
-            "Remove two screws securing lock to cabinet",
-            "Install new lock assembly and reconnect wiring",
-            "Test operation before reassembly"
-          ],
-          timeEstimate: "30-45 minutes"
+    try {
+      // REAL API call to Service Guy AI backend
+      const response = await fetch('/api/service-guy-diagnose', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
         },
-        {
-          severity: "warning",
-          issue: "Secondary Issue - Worn Drive Belt",
-          solution: "Inspect and replace drive belt to prevent future failures",
-          parts: [
-            { name: "Drive Belt", partNumber: "W10006384", price: "$19.99" }
-          ],
-          steps: [
-            "Remove front panel access",
-            "Check belt tension and condition",
-            "If worn, remove old belt",
-            "Install new belt following routing diagram",
-            "Test spin cycle operation"
-          ],
-          timeEstimate: "20-30 minutes"
-        }
-      ];
+        body: JSON.stringify({
+          equipmentType,
+          brand: selectedBrand,
+          model: selectedModel,
+          problemDescription
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Diagnosis failed: ${response.statusText}`);
+      }
+
+      const diagnosisData = await response.json();
       
-      setDiagnosticResults(mockResults);
+      // Transform AI response to frontend format
+      const transformedResult: DiagnosticResult = {
+        severity: diagnosisData.diagnosis.urgency === "critical" ? "critical" :
+                 diagnosisData.diagnosis.urgency === "high" ? "critical" : "warning",
+        issue: `${diagnosisData.diagnosis.likelyCause} (${diagnosisData.diagnosis.confidence}% confidence)`,
+        solution: diagnosisData.diagnosis.additionalNotes || "Professional repair recommended",
+        parts: diagnosisData.diagnosis.requiredParts.map((part: string) => ({
+          name: part,
+          partNumber: "Contact TLFG for part numbers",
+          price: "Quote on request"
+        })),
+        steps: diagnosisData.diagnosis.troubleshooting || [],
+        timeEstimate: diagnosisData.diagnosis.diyFriendly ? "1-2 hours" : "Professional service required",
+        safetyWarnings: diagnosisData.diagnosis.safetyWarnings || [],
+        estimatedCost: diagnosisData.diagnosis.estimatedCost,
+        diagnosticId: diagnosisData.diagnosis.diagnosticId,
+        aiPowered: diagnosisData.diagnosis.aiPowered
+      };
+      
+      setDiagnosticResults([transformedResult]);
+      
+    } catch (error) {
+      console.error('Diagnosis error:', error);
+      
+      // Fallback result if API fails
+      const fallbackResult: DiagnosticResult = {
+        severity: "warning",
+        issue: "Connection Error - Unable to reach Service Guy AI",
+        solution: "Please check your internet connection and try again, or contact TLFG support",
+        parts: [],
+        steps: ["Check internet connection", "Refresh page and try again", "Contact TLFG if problem persists"],
+        timeEstimate: "Immediate",
+        safetyWarnings: [],
+        estimatedCost: "N/A"
+      };
+      
+      setDiagnosticResults([fallbackResult]);
+    } finally {
       setIsAnalyzing(false);
-    }, 2000);
+    }
   };
 
   const handleSelectSolution = (solution: DiagnosticResult) => {
