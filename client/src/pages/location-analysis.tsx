@@ -136,10 +136,14 @@ const LocationAnalysisPage = () => {
               {censusError && (
                 <div className="bg-red-900/50 border border-red-500/50 rounded-lg p-4">
                   <p className="text-red-300">
-                    Error loading real Census data: {censusError.message}
+                    {censusError.message.includes('requires location analysis purchase') 
+                      ? 'Census data access requires location analysis purchase'
+                      : `Error loading Census data: ${censusError.message}`}
                   </p>
                   <p className="text-red-400 text-sm mt-2">
-                    Please verify ZIP code and Census API access
+                    {censusError.message.includes('requires location analysis purchase')
+                      ? 'Purchase location analysis below to access real Census Bureau data'
+                      : 'Please verify ZIP code and try again'}
                   </p>
                 </div>
               )}
@@ -153,37 +157,37 @@ const LocationAnalysisPage = () => {
                     <div>
                       <p className="text-gray-400">Total Households:</p>
                       <p className="text-white font-semibold">
-                        {(censusData as any).totalHouseholds?.toLocaleString() || 'N/A'}
+                        {censusData.totalHouseholds?.toLocaleString() || 'N/A'}
                       </p>
                     </div>
                     <div>
                       <p className="text-gray-400">No Vehicle:</p>
                       <p className="text-white font-semibold">
-                        {(censusData as any).householdsWithoutVehicle?.toLocaleString() || 'N/A'}
+                        {censusData.householdsWithoutVehicle?.toLocaleString() || 'N/A'}
                       </p>
                     </div>
                     <div>
                       <p className="text-gray-400">One Vehicle:</p>
                       <p className="text-white font-semibold">
-                        {(censusData as any).householdsWithOneVehicle?.toLocaleString() || 'N/A'}
+                        {censusData.householdsWithOneVehicle?.toLocaleString() || 'N/A'}
                       </p>
                     </div>
                     <div>
                       <p className="text-gray-400">Market Penetration:</p>
                       <p className="text-white font-semibold">
-                        {(censusData as any).marketPenetrationRate || 'N/A'}%
+                        {censusData.marketPenetrationRate || 'N/A'}%
                       </p>
                     </div>
                     <div>
                       <p className="text-gray-400">ZIP Code:</p>
                       <p className="text-white font-semibold">
-                        {(censusData as any).zipCode || searchZip}
+                        {censusData.zipCode || searchZip}
                       </p>
                     </div>
                     <div>
                       <p className="text-gray-400">High Dependency:</p>
                       <p className="text-white font-semibold">
-                        {(censusData as any).highDependencyHouseholds?.toLocaleString() || 'N/A'} households
+                        {censusData.highDependencyHouseholds?.toLocaleString() || 'N/A'} households
                       </p>
                     </div>
                   </div>

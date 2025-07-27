@@ -531,6 +531,95 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // ==========================================
+  // CENSUS DATA API - REAL US GOVERNMENT DATA
+  // ==========================================
+
+  app.get("/api/census-data/:zipCode", requireAuth, async (req, res) => {
+    try {
+      const { zipCode } = req.params;
+      const user = (req as any).user;
+      
+      if (!zipCode || zipCode.length !== 5) {
+        return res.status(400).json({ error: "Valid 5-digit ZIP code required" });
+      }
+
+      // Check if user has purchased location analysis for this ZIP code
+      const userOrders = await storage.getUserLocationAnalysisOrders(user.id);
+      const hasValidOrder = userOrders.some(order => 
+        order.locationZip === zipCode && 
+        (order.status === 'completed' || order.status === 'paid')
+      );
+
+      if (!hasValidOrder) {
+        return res.status(403).json({ 
+          error: "Census data access requires location analysis purchase",
+          message: "Purchase location analysis to access real Census Bureau data for this ZIP code",
+          requiresPurchase: true
+        });
+      }
+
+      // Use real Census API to get vehicle ownership data for the ZIP code
+      const apiKey = process.env.CENSUS_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ error: "Census API key not configured" });
+      }
+
+      // Table S2503: Vehicle Available for households
+      const censusUrl = `https://api.census.gov/data/2022/acs/acs5/subject`;
+      const params = new URLSearchParams({
+        get: 'S2503_C01_001E,S2503_C01_002E,S2503_C01_003E,NAME', // Total households, No vehicle, 1 vehicle, Area name
+        for: `zip code tabulation area:${zipCode}`,
+        key: apiKey
+      });
+
+      const response = await fetch(`${censusUrl}?${params}`);
+      
+      if (!response.ok) {
+        console.error(`Census API error: ${response.status} ${response.statusText}`);
+        return res.status(500).json({ error: "Census API request failed" });
+      }
+
+      const data = await response.json();
+      
+      if (!data || data.length < 2) {
+        return res.status(404).json({ error: "No data found for this ZIP code" });
+      }
+
+      // Parse Census response
+      const [headers, values] = data;
+      const totalHouseholds = parseInt(values[0]) || 0;
+      const householdsWithoutVehicle = parseInt(values[1]) || 0;
+      const householdsWithOneVehicle = parseInt(values[2]) || 0;
+      const areaName = values[3] || '';
+
+      // Calculate market penetration and dependency rates
+      const marketPenetrationRate = totalHouseholds > 0 
+        ? Math.round(((householdsWithoutVehicle + householdsWithOneVehicle) / totalHouseholds) * 100)
+        : 0;
+
+      const highDependencyHouseholds = householdsWithoutVehicle + Math.floor(householdsWithOneVehicle * 0.6);
+
+      // Return structured data that matches frontend expectations
+      const censusData = {
+        zipCode,
+        areaName,
+        totalHouseholds,
+        householdsWithoutVehicle,
+        householdsWithOneVehicle,
+        marketPenetrationRate,
+        highDependencyHouseholds,
+        dataSource: 'US Census Bureau ACS 2022',
+        lastUpdated: new Date().toISOString()
+      };
+
+      res.json(censusData);
+    } catch (error) {
+      console.error("Census data error:", error);
+      res.status(500).json({ error: "Failed to fetch Census data" });
+    }
+  });
+
+  // ==========================================
   // CONSULTATION & FUNDING ROUTES
   // ==========================================
 
