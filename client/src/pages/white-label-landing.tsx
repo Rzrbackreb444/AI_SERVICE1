@@ -21,10 +21,10 @@ export default function WhiteLabelLanding() {
         customUrl={window.location.href}
       />
       
-      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white">
+      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white overflow-x-hidden">
         
         {/* Hero Section */}
-        <div className="container mx-auto px-4 py-12 md:py-16">
+        <div className="container mx-auto max-w-7xl px-4 py-12 md:py-16">
           <div className="text-center mb-12 md:mb-16">
             <img src={tlgfLogo} alt="TLFG Logo" className="h-12 md:h-16 mx-auto mb-6 md:mb-8" />
             <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-sm md:text-lg px-4 md:px-6 py-2 mb-4 md:mb-6">

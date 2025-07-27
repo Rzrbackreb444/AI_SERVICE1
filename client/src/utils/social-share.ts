@@ -1,114 +1,80 @@
-// Social sharing utilities for optimal Facebook and Twitter engagement
-
 export interface SocialShareConfig {
   title: string;
   description: string;
-  url: string;
-  image?: string;
+  url?: string;
   hashtags?: string[];
+  image?: string;
 }
 
-export function generateOptimalSocialShare(config: SocialShareConfig) {
-  const currentDomain = window.location.hostname;
-  const isCustomDomain = currentDomain === 'thelaundromatfinancialgroup.com';
-  
-  // Domain-specific messaging
-  const baseConfig = isCustomDomain ? {
-    siteName: "The Laundromat Financial Group",
-    defaultImage: "https://thelaundromatfinancialgroup.com/assets/tlfg-social-share.jpg",
-    brandHashtags: ["#LaundryFinancing", "#CommercialLaundry", "#TLFGSolutions"]
-  } : {
-    siteName: "TLFG Auto-Detecting AI Platform - Live Demo",
-    defaultImage: `${window.location.origin}/assets/ai-platform-demo-share.jpg`,
-    brandHashtags: ["#AutoDetectingAI", "#PlatformDemo", "#TLFGTech"]
-  };
-
-  return {
-    // Facebook optimized
-    facebook: {
-      title: config.title,
-      description: config.description,
-      url: config.url,
-      image: config.image || baseConfig.defaultImage,
-      siteName: baseConfig.siteName
-    },
-    
-    // Twitter optimized
-    twitter: {
-      text: `${config.title}\n\n${config.description}`,
-      url: config.url,
-      hashtags: [...(config.hashtags || []), ...baseConfig.brandHashtags].join(',')
-    },
-    
-    // LinkedIn optimized
-    linkedin: {
-      title: config.title,
-      summary: config.description,
-      url: config.url
-    }
-  };
-}
+export const SOCIAL_SHARE_CONFIGS = {
+  home: {
+    title: "Commercial Laundry Funding & AI Solutions - TLFG",
+    description: "Expert funding solutions up to $500K and revolutionary Service Guy AI for the commercial laundry industry. Three generations of expertise.",
+    hashtags: ["LaundryFunding", "CommercialLaundry", "TLFGSolutions", "StartupFunding"]
+  },
+  industryDemos: {
+    title: "Auto-Detecting AI Platform - Live Industry Demos",
+    description: "Watch AI instantly transform into the perfect expert for any industry. Live demos for automotive, restaurant, medical, and more!",
+    hashtags: ["AutoDetectingAI", "PlatformDemo", "TLFGTech", "IndustryAI"]
+  },
+  whiteLabelLanding: {
+    title: "White-Label AI Platform Licensing - Unlimited Industries",
+    description: "License our revolutionary auto-detecting AI platform. $75K setup + $8K/month. Proven revenue potential across unlimited industries.",
+    hashtags: ["WhiteLabelAI", "PlatformLicensing", "AITechnology", "BusinessOpportunity"]
+  },
+  whiteLabelPricing: {
+    title: "Honest Revenue Projections - White-Label AI Platform",
+    description: "Real numbers, no inflated promises. Complete platform licensing with honest $500K+ Year 1 revenue projections.",
+    hashtags: ["RevenueProjections", "PlatformPricing", "WhiteLabelAI", "HonestBusiness"]
+  },
+  serviceGuyAI: {
+    title: "Service Guy AI - Revolutionary Diagnostic Technology",
+    description: "24/7 AI diagnostic expert for commercial laundry equipment. Instant problem detection and cost-effective solutions.",
+    hashtags: ["ServiceGuyAI", "LaundryTech", "DiagnosticAI", "EquipmentSupport"]
+  }
+};
 
 export function createFacebookShareUrl(config: SocialShareConfig): string {
-  const social = generateOptimalSocialShare(config);
+  const url = config.url || window.location.href;
   const params = new URLSearchParams({
-    u: social.facebook.url,
-    quote: `${social.facebook.title} - ${social.facebook.description}`
+    u: url,
+    t: config.title
   });
+  
+  if (config.hashtags?.length) {
+    params.append('hashtag', '#' + config.hashtags[0]);
+  }
   
   return `https://www.facebook.com/sharer/sharer.php?${params.toString()}`;
 }
 
 export function createTwitterShareUrl(config: SocialShareConfig): string {
-  const social = generateOptimalSocialShare(config);
+  const url = config.url || window.location.href;
+  const text = config.description + (config.hashtags?.length ? ' ' + config.hashtags.map(h => '#' + h).join(' ') : '');
+  
   const params = new URLSearchParams({
-    text: social.twitter.text,
-    url: social.twitter.url,
-    hashtags: social.twitter.hashtags
+    url: url,
+    text: text
   });
   
   return `https://twitter.com/intent/tweet?${params.toString()}`;
 }
 
 export function createLinkedInShareUrl(config: SocialShareConfig): string {
-  const social = generateOptimalSocialShare(config);
+  const url = config.url || window.location.href;
   const params = new URLSearchParams({
-    mini: 'true',
-    url: social.linkedin.url,
-    title: social.linkedin.title,
-    summary: social.linkedin.summary
+    url: url,
+    title: config.title,
+    summary: config.description,
+    source: getDomainName()
   });
   
   return `https://www.linkedin.com/sharing/share-offsite/?${params.toString()}`;
 }
 
-// Pre-configured sharing for key pages
-export const SOCIAL_SHARE_CONFIGS = {
-  homepage: {
-    title: "Revolutionary Auto-Detecting AI Platform",
-    description: "Watch AI instantly transform into the perfect expert for ANY industry. Live demos available!",
-    url: window.location.origin,
-    hashtags: ["AutoDetectingAI", "AITransformation", "IndustryExpert"]
-  },
-  
-  industryDemos: {
-    title: "Live Industry Detection Demos - AI Magic in Action",
-    description: "Click any industry to see AI become Master Mechanic, Executive Chef, Medical Technician, and more!",
-    url: `${window.location.origin}/industry-demos`,
-    hashtags: ["LiveDemo", "AIDetection", "IndustryExpert"]
-  },
-  
-  whiteLabelPlatform: {
-    title: "White-Label AI Platform Licensing - $75K Setup",
-    description: "License our auto-detecting AI platform. Honest $500K+ Year 1 revenue projections for partners.",
-    url: `${window.location.origin}/white-label`,
-    hashtags: ["WhiteLabel", "PlatformLicensing", "AIRevenue"]
-  },
-  
-  laundryServices: {
-    title: "Commercial Laundry Funding & AI Diagnostics",
-    description: "Funding solutions, location analysis, and revolutionary Service Guy AI for commercial laundromats.",
-    url: window.location.origin,
-    hashtags: ["LaundryFunding", "CommercialLaundry", "ServiceAI"]
-  }
-};
+function getDomainName(): string {
+  const hostname = window.location.hostname;
+  return hostname === 'thelaundromatfinancialgroup.com' 
+    ? 'The Laundromat Financial Group'
+    : 'TLFG Auto-Detecting AI Platform';
+}

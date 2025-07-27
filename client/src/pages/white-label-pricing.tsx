@@ -14,8 +14,8 @@ export default function WhiteLabelPricing() {
         customKeywords="white label AI pricing, platform licensing costs, AI software licensing, industry detection pricing"
       />
       
-      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white">
-        <div className="container mx-auto px-4 py-16">
+      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 text-white overflow-x-hidden">
+        <div className="container mx-auto max-w-7xl px-4 py-12 md:py-16">
           
           {/* Header */}
           <div className="text-center mb-16">

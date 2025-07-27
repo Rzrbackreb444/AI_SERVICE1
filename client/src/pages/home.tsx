@@ -28,17 +28,17 @@ export default function Home() {
             backgroundPosition: 'center'
           }}
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white w-full">
+          <h1 className="text-3xl md:text-5xl lg:text-7xl font-bold mb-6">
             <span className="text-yellow-300">Startup Funding</span><br />
             Up to $500K
           </h1>
-          <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl lg:text-2xl mb-8 max-w-3xl mx-auto">
             Personal credit-based funding for new laundromat ventures. No business credit required. 
             Three generations of industry expertise guiding your success.
           </p>
           
-          <div className="grid md:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12 max-w-4xl mx-auto">
             <Card className="bg-white/10 backdrop-blur-sm border-white/20">
               <CardContent className="p-6 text-center">
                 <h3 className="text-2xl font-bold mb-2">650+ Credit</h3>
@@ -59,7 +59,7 @@ export default function Home() {
             </Card>
           </div>
           
-          <div className="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-lg mx-auto">
             <ContactModal defaultTab="funding">
               <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold w-full sm:w-auto">
                 Apply for Startup Funding
