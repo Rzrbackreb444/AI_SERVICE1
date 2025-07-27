@@ -15,6 +15,7 @@ import LocationAnalysis from "@/pages/location-analysis";
 import Calculator from "@/pages/calculator";
 import ServiceGuyAI from "@/pages/service-guy-ai";
 import ServiceGuyDemo from "@/pages/service-guy-demo";
+import PartsCatalog from "@/pages/parts-catalog";
 import Pricing from "@/pages/pricing";
 import CommercialRealEstate from "@/pages/commercial-real-estate";
 import EquipmentFinancing from "@/pages/equipment-financing";
@@ -47,6 +48,7 @@ function Router() {
       <Route path="/calculator" component={Calculator} />
       <Route path="/service-guy-ai" component={ServiceGuyAI} />
       <Route path="/service-guy-demo" component={ServiceGuyDemo} />
+      <Route path="/parts-catalog" component={PartsCatalog} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/commercial-real-estate" component={CommercialRealEstate} />
       <Route path="/equipment-financing" component={EquipmentFinancing} />

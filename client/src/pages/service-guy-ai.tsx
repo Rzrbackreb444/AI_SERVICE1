@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, Clock, Camera, Wifi, AlertTriangle, TrendingUp, Wrench, DollarSign } from "lucide-react";
+import { CheckCircle, Clock, Camera, Wifi, AlertTriangle, TrendingUp, Wrench, DollarSign, Package } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
 import serviceGuyImage from "@assets/Service Guy AI_1753619536313.png";
 
@@ -54,10 +54,16 @@ export default function ServiceGuyAI() {
                 </Card>
               </div>
               
-              <div className="flex gap-4">
+              <div className="flex flex-wrap gap-4">
                 <a href="/service-guy-demo">
                   <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
                     🚀 Try Live Demo
+                  </Button>
+                </a>
+                <a href="/parts-catalog">
+                  <Button variant="outline" className="border-amber-500 text-amber-400 hover:bg-amber-500/10 px-8 py-4 text-lg font-bold">
+                    <Package className="w-5 h-5 mr-2" />
+                    Parts Catalog
                   </Button>
                 </a>
                 <a href="/pricing">
