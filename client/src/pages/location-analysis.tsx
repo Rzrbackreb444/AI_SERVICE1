@@ -139,27 +139,39 @@ const LocationAnalysisPage = () => {
                   </h3>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <p className="text-gray-400">Population:</p>
+                      <p className="text-gray-400">Total Households:</p>
                       <p className="text-white font-semibold">
-                        {(censusData as any).population?.toLocaleString() || 'N/A'}
+                        {(censusData as any).totalHouseholds?.toLocaleString() || 'N/A'}
                       </p>
                     </div>
                     <div>
-                      <p className="text-gray-400">Median Income:</p>
+                      <p className="text-gray-400">No Vehicle:</p>
                       <p className="text-white font-semibold">
-                        ${(censusData as any).medianIncome?.toLocaleString() || 'N/A'}
+                        {(censusData as any).householdsWithoutVehicle?.toLocaleString() || 'N/A'}
                       </p>
                     </div>
                     <div>
-                      <p className="text-gray-400">Housing Units:</p>
+                      <p className="text-gray-400">One Vehicle:</p>
                       <p className="text-white font-semibold">
-                        {(censusData as any).housingUnits?.toLocaleString() || 'N/A'}
+                        {(censusData as any).householdsWithOneVehicle?.toLocaleString() || 'N/A'}
                       </p>
                     </div>
                     <div>
-                      <p className="text-gray-400">Location Score:</p>
+                      <p className="text-gray-400">Market Penetration:</p>
                       <p className="text-white font-semibold">
-                        {(censusData as any).viabilityScore || 'N/A'}/100
+                        {(censusData as any).marketPenetrationRate || 'N/A'}%
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-gray-400">ZIP Code:</p>
+                      <p className="text-white font-semibold">
+                        {(censusData as any).zipCode || searchZip}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-gray-400">High Dependency:</p>
+                      <p className="text-white font-semibold">
+                        {(censusData as any).highDependencyHouseholds?.toLocaleString() || 'N/A'} households
                       </p>
                     </div>
                   </div>

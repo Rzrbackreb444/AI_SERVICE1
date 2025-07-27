@@ -123,7 +123,7 @@ function generateCompatibleModels(brand: string): string[] {
 }
 
 function generatePartFeatures(partType: string): string[] {
-  const features = {
+  const features: Record<string, string[]> = {
     "Control Board": ["Digital Display", "Error Code Diagnostics", "Energy Efficient", "Water Level Control"],
     "Motor Assembly": ["High Torque", "Variable Speed", "Energy Star Rated", "Low Noise Operation"],
     "Water Valve": ["Stainless Steel", "High Flow Rate", "Anti-Scale Design", "Quick Connect"],

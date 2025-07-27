@@ -133,7 +133,7 @@ export class DatabaseStorage implements IStorage {
   async createLocationAnalysisOrder(order: InsertLocationAnalysisOrder & { userId: string }): Promise<LocationAnalysisOrder> {
     const [result] = await db
       .insert(locationAnalysisOrders)
-      .values(order)
+      .values([order])
       .returning();
     return result;
   }
@@ -195,7 +195,7 @@ export class DatabaseStorage implements IStorage {
   async createConsultation(consultation: InsertConsultation & { userId?: string }): Promise<Consultation> {
     const [result] = await db
       .insert(consultations)
-      .values(consultation)
+      .values([consultation])
       .returning();
     return result;
   }
@@ -219,7 +219,7 @@ export class DatabaseStorage implements IStorage {
   async createFundingApplication(application: InsertFundingApplication & { userId?: string }): Promise<FundingApplication> {
     const [result] = await db
       .insert(fundingApplications)
-      .values(application)
+      .values([application])
       .returning();
     return result;
   }
