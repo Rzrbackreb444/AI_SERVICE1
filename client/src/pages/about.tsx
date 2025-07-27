@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, Award, TrendingUp, MessageCircle, Facebook, Star } from "lucide-react";
+import SocialMedia from "@/components/social-media";
 import nickKremersPhoto from "@assets/460672100_531600456183583_4302237929172513944_n_1753613127753.jpg";
 
 export default function About() {
@@ -155,6 +156,19 @@ export default function About() {
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      {/* Social Media Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Connect With Nick & TLFG</h2>
+            <p className="text-lg text-gray-600">
+              Stay updated with industry insights, funding opportunities, and success stories
+            </p>
+          </div>
+          <SocialMedia className="max-w-lg mx-auto" />
         </div>
       </section>
     </div>

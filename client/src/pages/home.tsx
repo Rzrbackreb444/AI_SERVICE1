@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Rocket, TrendingUp, Handshake, Calculator, Building, CreditCard, Users, Shield } from "lucide-react";
+import SocialMedia from "@/components/social-media";
 import laundromatHero from "@assets/big dexter laundromat_1753609031017.jpg";
 
 export default function Home() {
@@ -209,6 +210,19 @@ export default function Home() {
               <div className="text-lg">Funding Available</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Social Media Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Stay Connected</h2>
+            <p className="text-lg text-gray-600">
+              Follow us on Facebook for industry insights, funding tips, and success stories
+            </p>
+          </div>
+          <SocialMedia className="max-w-lg mx-auto" />
         </div>
       </section>
     </div>

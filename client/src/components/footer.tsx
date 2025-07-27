@@ -21,14 +21,15 @@ export default function Footer() {
               />
             </div>
             <p className="text-gray-300 mb-4">
-              The Laundromat Financial Group - Three generations of industry expertise helping entrepreneurs succeed in commercial laundry.
+              Professional commercial financing specialists. Three generations of industry expertise helping entrepreneurs succeed with SBA loans, equipment financing, and business acquisition funding.
             </p>
             <div className="flex space-x-4">
               <a 
-                href="https://www.facebook.com/groups/thelaundromat" 
+                href="https://www.facebook.com/TheLaundromatFinancialGroup/" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-gray-300 hover:text-tlfg-primary transition-colors"
+                className="text-gray-300 hover:text-[#1877F2] transition-colors"
+                title="Follow The Laundromat Financial Group on Facebook"
               >
                 <Facebook className="h-5 w-5" />
               </a>

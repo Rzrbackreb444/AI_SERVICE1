@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
-import { Menu, Waves } from "lucide-react";
+import { Menu, Waves, Facebook } from "lucide-react";
 import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
 
 export default function Navbar() {
@@ -113,6 +113,16 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center space-x-3">
+            <Button 
+              variant="ghost" 
+              size="icon"
+              onClick={() => window.open('https://www.facebook.com/TheLaundromatFinancialGroup/', '_blank')}
+              className="text-gray-700 hover:text-[#1877F2] transition-colors"
+              title="Follow us on Facebook"
+            >
+              <Facebook className="h-5 w-5" />
+            </Button>
+            
             <Button 
               onClick={showContactModal}
               className="bg-tlfg-primary hover:bg-tlfg-secondary text-white text-sm px-4 py-2"

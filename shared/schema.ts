@@ -90,18 +90,30 @@ export const insertConsultationSchema = createInsertSchema(consultations).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  phone: z.string().optional(),
+  message: z.string().optional(),
 });
 
 export const insertConnectionSchema = createInsertSchema(connections).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  phone: z.string().optional(),
+  website: z.string().optional(),
+  businessType: z.string().optional(),
 });
 
 export const insertFundingApplicationSchema = createInsertSchema(fundingApplications).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  phone: z.string().optional(),
+  purpose: z.string().optional(),
+  businessExperience: z.string().optional(),
+  notes: z.string().optional(),
 });
 
 // Types
