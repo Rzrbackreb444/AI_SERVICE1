@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import LocationAnalysisLogo from "@/components/location-analysis-logo";
+import FootTrafficLogo from "@/components/foot-traffic-logo";
 import { 
   Check, 
   Star, 
@@ -220,7 +221,7 @@ const PricingPage = () => {
         
         {/* Header */}
         <div className="text-center mb-16">
-          <LocationAnalysisLogo size="xl" className="justify-center mb-8" />
+          <FootTrafficLogo className="justify-center mb-8" size={140} showText={false} />
           <h1 className="text-5xl font-bold text-white mb-6">
             Professional Services Pricing
           </h1>

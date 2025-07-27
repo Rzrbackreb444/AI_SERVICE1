@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { LocationAnalysisCockpitPremium } from "@/components/location-analysis-cockpit-premium";
 import LocationAnalysisLogo from "@/components/location-analysis-logo";
+import FootTrafficLogo from "@/components/foot-traffic-logo";
 import { MapPin, DollarSign, TrendingUp, Database } from "lucide-react";
 
 const LocationAnalysisPage = () => {
@@ -44,7 +45,7 @@ const LocationAnalysisPage = () => {
         
         {/* Header Section */}
         <div className="text-center mb-16">
-          <LocationAnalysisLogo size="xl" className="justify-center mb-8" />
+          <FootTrafficLogo className="justify-center mb-8" size={150} showText={false} />
           <h1 className="text-6xl font-bold text-white mb-6">
             Premium Location Intelligence
           </h1>

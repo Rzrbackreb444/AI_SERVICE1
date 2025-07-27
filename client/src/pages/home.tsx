@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Rocket, TrendingUp, Handshake, Calculator, Building, CreditCard, Users, Shield } from "lucide-react";
 import SocialMedia from "@/components/social-media";
 import ContactModal from "@/components/contact-modal";
+import FootTrafficLogo from "@/components/foot-traffic-logo";
 import laundromatHero from "@assets/big dexter laundromat_1753609031017.jpg";
 import aadvantageImage from "@assets/Aadvantage Marketing Material_1753609576134.jpg";
 import laundromatInterior from "@assets/Dexter Laundromat_1753610326196.jpg";
