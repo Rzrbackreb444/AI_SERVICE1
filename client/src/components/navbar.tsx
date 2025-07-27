@@ -58,6 +58,12 @@ export default function Navbar() {
                 </NavigationMenuItem>
                 
                 <NavigationMenuItem>
+                  <Link href="/pricing" className={`px-3 py-2 text-sm font-medium transition-colors font-bold ${location === "/pricing" ? "text-green-600" : "text-green-600 hover:text-green-700"}`}>
+                    PRICING
+                  </Link>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary">
                     Funding
                   </NavigationMenuTrigger>
@@ -196,6 +202,24 @@ export default function Navbar() {
                         </Link>
                       ))}
                     </div>
+                  </div>
+                  
+                  <div className="pt-4 border-t border-gray-200">
+                    <Link href="/pricing" onClick={() => setIsOpen(false)}>
+                      <Button className="w-full bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold py-3 text-lg">
+                        PRICING
+                      </Button>
+                    </Link>
+                    
+                    <Button 
+                      onClick={() => {
+                        setIsOpen(false);
+                        showContactModal();
+                      }}
+                      className="w-full mt-3 bg-tlfg-primary hover:bg-tlfg-secondary text-white font-bold py-3"
+                    >
+                      Connect with TLFG
+                    </Button>
                   </div>
                 </div>
               </SheetContent>

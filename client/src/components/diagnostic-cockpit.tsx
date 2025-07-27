@@ -7,7 +7,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { AlertCircle, Wrench, Book, CheckCircle, ArrowRight, ShoppingCart } from "lucide-react";
-import serviceGuyLogo from "@assets/Guy_1753616232480.png";
+import serviceGuyLogo from "@assets/Service Guy AI_1753619536313.png";
 
 // Equipment data
 const equipmentBrands = {
@@ -60,6 +60,18 @@ export default function DiagnosticCockpit() {
   const [diagnosticResults, setDiagnosticResults] = useState<DiagnosticResult[]>([]);
   const [selectedSolution, setSelectedSolution] = useState<DiagnosticResult | null>(null);
   const [showSteps, setShowSteps] = useState(false);
+
+  // Reset function to clear all diagnostic data
+  const resetDiagnostic = () => {
+    setEquipmentType(null);
+    setSelectedBrand("");
+    setSelectedModel("");
+    setProblemDescription("");
+    setIsAnalyzing(false);
+    setDiagnosticResults([]);
+    setSelectedSolution(null);
+    setShowSteps(false);
+  };
 
   // Auto-detect equipment type based on problem description
   useEffect(() => {
@@ -393,11 +405,27 @@ export default function DiagnosticCockpit() {
                     )}
                   </Button>
                   
-                  <Button variant="outline">
-                    <Book className="h-4 w-4 mr-2" />
-                    Service Manual
+                  <Button 
+                    variant="outline" 
+                    onClick={resetDiagnostic}
+                    className="border-gray-300 hover:border-red-400 hover:text-red-600"
+                  >
+                    <AlertCircle className="h-4 w-4 mr-2" />
+                    Reset
                   </Button>
                 </div>
+                
+                {(diagnosticResults.length > 0 || selectedSolution) && (
+                  <div className="mt-4">
+                    <Button 
+                      onClick={resetDiagnostic}
+                      variant="outline"
+                      className="w-full border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400"
+                    >
+                      🔄 Start New Diagnosis
+                    </Button>
+                  </div>
+                )}
 
                 {/* AI Status */}
                 {isAnalyzing && (

@@ -55,14 +55,14 @@ export default function ServiceGuyAI() {
               </div>
               
               <div className="flex gap-4">
-                <ContactModal defaultTab="consultation">
-                  <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
-                    Get Service Guy AI Demo
-                  </Button>
-                </ContactModal>
                 <a href="/service-guy-demo">
+                  <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
+                    🚀 Try Live Demo
+                  </Button>
+                </a>
+                <a href="/pricing">
                   <Button variant="outline" className="border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-tlfg-dark px-8 py-4 text-lg font-bold">
-                    Try Live Demo
+                    View Pricing
                   </Button>
                 </a>
               </div>
