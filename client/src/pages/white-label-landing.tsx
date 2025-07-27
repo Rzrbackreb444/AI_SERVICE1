@@ -50,17 +50,17 @@ export default function WhiteLabelLanding() {
             </div>
           </div>
 
-          {/* 65K Facebook Group Credibility */}
+          {/* Platform Credibility */}
           <div className="bg-gradient-to-r from-blue-800/50 to-purple-800/50 rounded-xl p-8 mb-16 text-center">
             <div className="flex items-center justify-center gap-4 mb-4">
-              <Users className="w-8 h-8 text-blue-300" />
-              <div className="text-4xl font-bold text-blue-300">65,000+</div>
+              <Zap className="w-8 h-8 text-blue-300" />
+              <div className="text-4xl font-bold text-blue-300">PROVEN</div>
             </div>
             <div className="text-xl text-blue-200">
-              Facebook Group Members in Commercial Equipment Industry
+              Auto-Detecting AI Technology That Actually Works
             </div>
             <div className="text-lg text-blue-300 mt-2">
-              Proven market reach and industry credibility established
+              Three generations of commercial equipment expertise
             </div>
           </div>
 
@@ -188,8 +188,8 @@ export default function WhiteLabelLanding() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-blue-200">
-                    Built on 65,000+ member Facebook group insights and decades of 
-                    commercial equipment expertise.
+                    Built on decades of commercial equipment expertise and real-world 
+                    industry knowledge from three generations of service experience.
                   </p>
                 </CardContent>
               </Card>

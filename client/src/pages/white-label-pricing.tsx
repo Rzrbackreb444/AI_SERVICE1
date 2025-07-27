@@ -255,7 +255,7 @@ export default function WhiteLabelPricing() {
                 </div>
                 
                 <div className="mt-8 text-lg text-yellow-300">
-                  Contact: thelaundromatfb@gmail.com | 65,000+ Facebook Group Members
+                  Contact: thelaundromatfb@gmail.com | Three Generations of Industry Expertise
                 </div>
               </CardContent>
             </Card>
