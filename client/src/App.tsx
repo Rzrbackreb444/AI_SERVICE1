@@ -18,6 +18,8 @@ import ServiceGuyAI from "@/pages/service-guy-ai";
 import ServiceGuyDemo from "@/pages/service-guy-demo";
 import Calculator from "@/pages/calculator";
 import About from "@/pages/about";
+import PricingPage from "@/pages/pricing";
+import LocationAnalysisPage from "@/pages/location-analysis";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -34,6 +36,8 @@ function Router() {
       <Route path="/service-guy-ai" component={ServiceGuyAI} />
       <Route path="/service-guy-demo" component={ServiceGuyDemo} />
       <Route path="/calculator" component={Calculator} />
+      <Route path="/pricing" component={PricingPage} />
+      <Route path="/location-analysis" component={LocationAnalysisPage} />
       <Route path="/about" component={About} />
       <Route component={NotFound} />
     </Switch>
