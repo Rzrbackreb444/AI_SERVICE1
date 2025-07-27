@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star } from "lucide-react";
+import ContactModal from "@/components/contact-modal";
+import businessImage from "@assets/AdobeStock_711286802_1753610298500.jpeg";
 
 export default function BusinessFinancing() {
   return (
@@ -10,7 +12,7 @@ export default function BusinessFinancing() {
         <div 
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `linear-gradient(rgba(15, 118, 110, 0.85), rgba(30, 41, 59, 0.85)), url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=600')`,
+            backgroundImage: `linear-gradient(rgba(15, 118, 110, 0.85), rgba(30, 41, 59, 0.85)), url(${businessImage})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}
@@ -43,15 +45,11 @@ export default function BusinessFinancing() {
               </Card>
             </div>
             
-            <a
-              href="https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <ContactModal defaultTab="funding">
               <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
                 Apply for Business Financing
               </Button>
-            </a>
+            </ContactModal>
           </div>
         </div>
       </section>

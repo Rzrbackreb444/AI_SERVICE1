@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Truck, Wrench, MapPin, Star } from "lucide-react";
+import ContactModal from "@/components/contact-modal";
 import aadvantageImage from "@assets/Aadvantage Marketing Material_1753609576134.jpg";
 
 export default function AadvantagePartner() {
@@ -47,6 +48,12 @@ export default function AadvantagePartner() {
                 </div>
               </CardContent>
             </Card>
+            
+            <ContactModal defaultTab="partners">
+              <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold mr-4">
+                Connect with Aadvantage
+              </Button>
+            </ContactModal>
             
             <a
               href="https://go.laundry.equipment/laundromat-fb-group-aadvantage-laundry?fbclid=IwY2xjawLLP8BleHRuA2FlbQIxMABicmlkETF1VW1taGZaV051M0JWODNkAR5QCEhZZ33mlS6TBQu7yoUErBTsOfd-T3ELcGqgaPBqYQbnxdgakR0DeXxJjA_aem_zHpZDphH7ErGrN_a4hin4Q"

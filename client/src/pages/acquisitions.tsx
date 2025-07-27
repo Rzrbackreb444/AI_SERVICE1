@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check } from "lucide-react";
+import ContactModal from "@/components/contact-modal";
+import acquisitionImage from "@assets/hottie in laundromat_1753610334526.jpg";
 
 export default function Acquisitions() {
   const showContactModal = () => {
@@ -15,7 +17,7 @@ export default function Acquisitions() {
         <div 
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `linear-gradient(rgba(30, 41, 59, 0.85), rgba(17, 24, 39, 0.85)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=600')`,
+            backgroundImage: `linear-gradient(rgba(30, 41, 59, 0.85), rgba(17, 24, 39, 0.85)), url(${acquisitionImage})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}
@@ -51,12 +53,11 @@ export default function Acquisitions() {
               </CardContent>
             </Card>
             
-            <Button 
-              onClick={showContactModal}
-              className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold"
-            >
-              Get Acquisition Consultation
-            </Button>
+            <ContactModal defaultTab="funding">
+              <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
+                Get Acquisition Consultation
+              </Button>
+            </ContactModal>
           </div>
         </div>
       </section>

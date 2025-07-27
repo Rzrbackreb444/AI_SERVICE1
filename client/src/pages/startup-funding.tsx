@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Download } from "lucide-react";
+import ContactModal from "@/components/contact-modal";
+import professionalLaundry from "@assets/AdobeStock_824530835_1753609025954.jpeg";
 
 export default function StartupFunding() {
   return (
@@ -10,7 +12,7 @@ export default function StartupFunding() {
         <div 
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `linear-gradient(rgba(29, 181, 132, 0.85), rgba(15, 118, 110, 0.85)), url('https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=600')`,
+            backgroundImage: `linear-gradient(rgba(29, 181, 132, 0.85), rgba(15, 118, 110, 0.85)), url(${professionalLaundry})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}
@@ -46,15 +48,11 @@ export default function StartupFunding() {
               </CardContent>
             </Card>
             
-            <a
-              href="https://preferredfundinggroup.wufoo.com/forms/z84eu6p0dp3x12/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <ContactModal defaultTab="funding">
               <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
                 Apply for Startup Funding
               </Button>
-            </a>
+            </ContactModal>
           </div>
         </div>
       </section>

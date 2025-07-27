@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Building, MapPin, TrendingUp, Shield } from "lucide-react";
+import ContactModal from "@/components/contact-modal";
+import realEstateImage from "@assets/dexter laundromat corner pic_1753607594077.jpeg";
 
 export default function CommercialRealEstate() {
   return (
@@ -10,7 +12,7 @@ export default function CommercialRealEstate() {
         <div 
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `linear-gradient(rgba(30, 41, 59, 0.85), rgba(17, 24, 39, 0.85)), url('@assets/Twin Cities Laundromat_1753609048171.jpg')`,
+            backgroundImage: `linear-gradient(rgba(30, 41, 59, 0.85), rgba(17, 24, 39, 0.85)), url(${realEstateImage})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}
@@ -53,15 +55,11 @@ export default function CommercialRealEstate() {
               </Card>
             </div>
             
-            <a
-              href="https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <ContactModal defaultTab="funding">
               <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
                 Apply for Real Estate Financing
               </Button>
-            </a>
+            </ContactModal>
           </div>
         </div>
       </section>

@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, Wrench, Clock, DollarSign } from "lucide-react";
+import ContactModal from "@/components/contact-modal";
+import equipmentImage from "@assets/AdobeStock_790549884_1753610306832.jpeg";
 
 export default function EquipmentFinancing() {
   return (
@@ -10,7 +12,7 @@ export default function EquipmentFinancing() {
         <div 
           className="absolute inset-0 z-0"
           style={{
-            backgroundImage: `linear-gradient(rgba(29, 181, 132, 0.85), rgba(15, 118, 110, 0.85)), url('@assets/big dexter laundromat_1753609031017.jpg')`,
+            backgroundImage: `linear-gradient(rgba(29, 181, 132, 0.85), rgba(15, 118, 110, 0.85)), url(${equipmentImage})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}
@@ -46,15 +48,11 @@ export default function EquipmentFinancing() {
               </Card>
             </div>
             
-            <a
-              href="https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <ContactModal defaultTab="funding">
               <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
                 Apply for Equipment Financing
               </Button>
-            </a>
+            </ContactModal>
           </div>
         </div>
       </section>

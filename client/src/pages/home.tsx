@@ -3,7 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Rocket, TrendingUp, Handshake, Calculator, Building, CreditCard, Users, Shield } from "lucide-react";
 import SocialMedia from "@/components/social-media";
+import ContactModal from "@/components/contact-modal";
 import laundromatHero from "@assets/big dexter laundromat_1753609031017.jpg";
+import aadvantageImage from "@assets/Aadvantage Marketing Material_1753609576134.jpg";
+import laundromatInterior from "@assets/Dexter Laundromat_1753610326196.jpg";
+import professionalLaundry from "@assets/AdobeStock_507641449_1753610310844.jpeg";
 
 export default function Home() {
   const showContactModal = () => {
@@ -55,15 +59,11 @@ export default function Home() {
           </div>
           
           <div className="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex justify-center">
-            <a
-              href="https://preferredfundinggroup.wufoo.com/forms/z84eu6p0dp3x12/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <ContactModal defaultTab="funding">
               <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold w-full sm:w-auto">
                 Apply for Startup Funding
               </Button>
-            </a>
+            </ContactModal>
             <Link href="/calculator">
               <Button variant="outline" className="bg-white/20 backdrop-blur-sm text-white border-white hover:bg-white hover:text-tlfg-primary px-8 py-4 text-lg font-bold w-full sm:w-auto">
                 Calculate Payments
@@ -170,8 +170,14 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8">
             <Link href="/aadvantage-partner">
               <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <div className="relative h-48 w-full">
+                  <img 
+                    src={aadvantageImage} 
+                    alt="Aadvantage Laundry Systems - Dexter & Continental Equipment" 
+                    className="w-full h-full object-cover rounded-t-lg"
+                  />
+                </div>
                 <CardContent className="p-8 text-center">
-                  <Users className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
                   <h3 className="text-xl font-bold text-tlfg-dark mb-2">Aadvantage Laundry Systems</h3>
                   <p className="text-gray-600 mb-4">Nationwide Dexter & Continental-Girbau equipment sales. USA-built, no tariff hikes, parts in stock.</p>
                   <div className="text-tlfg-primary font-semibold">Learn More →</div>
@@ -181,8 +187,14 @@ export default function Home() {
             
             <Link href="/atm-depot-partner">
               <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <div className="relative h-48 w-full">
+                  <img 
+                    src={laundromatInterior} 
+                    alt="ATM Depot Partnership - Passive Income Opportunities" 
+                    className="w-full h-full object-cover rounded-t-lg"
+                  />
+                </div>
                 <CardContent className="p-8 text-center">
-                  <CreditCard className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
                   <h3 className="text-xl font-bold text-tlfg-dark mb-2">ATM Depot Partnership</h3>
                   <p className="text-gray-600 mb-4">Generate $200-1,500+ monthly passive income through strategic ATM placement in your locations.</p>
                   <div className="text-tlfg-primary font-semibold">Learn More →</div>
