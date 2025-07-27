@@ -1,27 +1,70 @@
-import { users, consultations, connections, fundingApplications, type User, type InsertUser, type Consultation, type InsertConsultation, type Connection, type InsertConnection, type FundingApplication, type InsertFundingApplication } from "@shared/schema";
+import { 
+  users, 
+  locationAnalysisOrders,
+  serviceRequests,
+  consultations,
+  fundingApplications,
+  partsOrders,
+  type User, 
+  type InsertUser,
+  type LocationAnalysisOrder,
+  type InsertLocationAnalysisOrder,
+  type ServiceRequest,
+  type InsertServiceRequest,
+  type Consultation,
+  type InsertConsultation,
+  type FundingApplication,
+  type InsertFundingApplication,
+  type PartsOrder
+} from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 
-interface IStorage {
+// Interface for complete business operations
+export interface IStorage {
+  // User operations
   getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
-  createConsultation(consultation: InsertConsultation): Promise<Consultation>;
-  createConnection(connection: InsertConnection): Promise<Connection>;
-  createFundingApplication(application: InsertFundingApplication): Promise<FundingApplication>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  createUser(insertUser: InsertUser): Promise<User>;
+  updateUserStripeInfo(id: string, stripeCustomerId: string, stripeSubscriptionId?: string): Promise<User>;
+  
+  // Location analysis operations
+  createLocationAnalysisOrder(order: InsertLocationAnalysisOrder & { userId: string }): Promise<LocationAnalysisOrder>;
+  updateLocationAnalysisOrder(id: string, updates: Partial<LocationAnalysisOrder>): Promise<LocationAnalysisOrder>;
+  getLocationAnalysisOrder(id: string): Promise<LocationAnalysisOrder | undefined>;
+  getUserLocationAnalysisOrders(userId: string): Promise<LocationAnalysisOrder[]>;
+  
+  // Service request operations
+  createServiceRequest(request: InsertServiceRequest & { userId: string }): Promise<ServiceRequest>;
+  updateServiceRequest(id: string, updates: Partial<ServiceRequest>): Promise<ServiceRequest>;
+  getServiceRequest(id: string): Promise<ServiceRequest | undefined>;
+  getUserServiceRequests(userId: string): Promise<ServiceRequest[]>;
+  
+  // Consultation operations
+  createConsultation(consultation: InsertConsultation & { userId?: string }): Promise<Consultation>;
   getConsultations(): Promise<Consultation[]>;
-  getConnections(): Promise<Connection[]>;
+  getUserConsultations(userId: string): Promise<Consultation[]>;
+  
+  // Funding application operations
+  createFundingApplication(application: InsertFundingApplication & { userId?: string }): Promise<FundingApplication>;
   getFundingApplications(): Promise<FundingApplication[]>;
+  getUserFundingApplications(userId: string): Promise<FundingApplication[]>;
+  
+  // Parts order operations
+  createPartsOrder(order: Omit<PartsOrder, 'id' | 'createdAt' | 'updatedAt'>): Promise<PartsOrder>;
+  updatePartsOrder(id: string, updates: Partial<PartsOrder>): Promise<PartsOrder>;
+  getUserPartsOrders(userId: string): Promise<PartsOrder[]>;
 }
 
 export class DatabaseStorage implements IStorage {
+  // User operations
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user || undefined;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.username, username));
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
     return user || undefined;
   }
 
@@ -33,7 +76,83 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  async createConsultation(consultation: InsertConsultation): Promise<Consultation> {
+  async updateUserStripeInfo(id: string, stripeCustomerId: string, stripeSubscriptionId?: string): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({ 
+        stripeCustomerId,
+        stripeSubscriptionId,
+        updatedAt: new Date()
+      })
+      .where(eq(users.id, id))
+      .returning();
+    return user;
+  }
+
+  // Location analysis operations
+  async createLocationAnalysisOrder(order: InsertLocationAnalysisOrder & { userId: string }): Promise<LocationAnalysisOrder> {
+    const [result] = await db
+      .insert(locationAnalysisOrders)
+      .values(order)
+      .returning();
+    return result;
+  }
+
+  async updateLocationAnalysisOrder(id: string, updates: Partial<LocationAnalysisOrder>): Promise<LocationAnalysisOrder> {
+    const [result] = await db
+      .update(locationAnalysisOrders)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(locationAnalysisOrders.id, id))
+      .returning();
+    return result;
+  }
+
+  async getLocationAnalysisOrder(id: string): Promise<LocationAnalysisOrder | undefined> {
+    const [order] = await db.select().from(locationAnalysisOrders).where(eq(locationAnalysisOrders.id, id));
+    return order || undefined;
+  }
+
+  async getUserLocationAnalysisOrders(userId: string): Promise<LocationAnalysisOrder[]> {
+    return await db
+      .select()
+      .from(locationAnalysisOrders)
+      .where(eq(locationAnalysisOrders.userId, userId))
+      .orderBy(desc(locationAnalysisOrders.createdAt));
+  }
+
+  // Service request operations
+  async createServiceRequest(request: InsertServiceRequest & { userId: string }): Promise<ServiceRequest> {
+    const [result] = await db
+      .insert(serviceRequests)
+      .values(request)
+      .returning();
+    return result;
+  }
+
+  async updateServiceRequest(id: string, updates: Partial<ServiceRequest>): Promise<ServiceRequest> {
+    const [result] = await db
+      .update(serviceRequests)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(serviceRequests.id, id))
+      .returning();
+    return result;
+  }
+
+  async getServiceRequest(id: string): Promise<ServiceRequest | undefined> {
+    const [request] = await db.select().from(serviceRequests).where(eq(serviceRequests.id, id));
+    return request || undefined;
+  }
+
+  async getUserServiceRequests(userId: string): Promise<ServiceRequest[]> {
+    return await db
+      .select()
+      .from(serviceRequests)
+      .where(eq(serviceRequests.userId, userId))
+      .orderBy(desc(serviceRequests.createdAt));
+  }
+
+  // Consultation operations
+  async createConsultation(consultation: InsertConsultation & { userId?: string }): Promise<Consultation> {
     const [result] = await db
       .insert(consultations)
       .values(consultation)
@@ -41,15 +160,23 @@ export class DatabaseStorage implements IStorage {
     return result;
   }
 
-  async createConnection(connection: InsertConnection): Promise<Connection> {
-    const [result] = await db
-      .insert(connections)
-      .values(connection)
-      .returning();
-    return result;
+  async getConsultations(): Promise<Consultation[]> {
+    return await db
+      .select()
+      .from(consultations)
+      .orderBy(desc(consultations.createdAt));
   }
 
-  async createFundingApplication(application: InsertFundingApplication): Promise<FundingApplication> {
+  async getUserConsultations(userId: string): Promise<Consultation[]> {
+    return await db
+      .select()
+      .from(consultations)
+      .where(eq(consultations.userId, userId))
+      .orderBy(desc(consultations.createdAt));
+  }
+
+  // Funding application operations
+  async createFundingApplication(application: InsertFundingApplication & { userId?: string }): Promise<FundingApplication> {
     const [result] = await db
       .insert(fundingApplications)
       .values(application)
@@ -57,16 +184,45 @@ export class DatabaseStorage implements IStorage {
     return result;
   }
 
-  async getConsultations(): Promise<Consultation[]> {
-    return await db.select().from(consultations);
-  }
-
-  async getConnections(): Promise<Connection[]> {
-    return await db.select().from(connections);
-  }
-
   async getFundingApplications(): Promise<FundingApplication[]> {
-    return await db.select().from(fundingApplications);
+    return await db
+      .select()
+      .from(fundingApplications)
+      .orderBy(desc(fundingApplications.createdAt));
+  }
+
+  async getUserFundingApplications(userId: string): Promise<FundingApplication[]> {
+    return await db
+      .select()
+      .from(fundingApplications)
+      .where(eq(fundingApplications.userId, userId))
+      .orderBy(desc(fundingApplications.createdAt));
+  }
+
+  // Parts order operations
+  async createPartsOrder(order: Omit<PartsOrder, 'id' | 'createdAt' | 'updatedAt'>): Promise<PartsOrder> {
+    const [result] = await db
+      .insert(partsOrders)
+      .values(order)
+      .returning();
+    return result;
+  }
+
+  async updatePartsOrder(id: string, updates: Partial<PartsOrder>): Promise<PartsOrder> {
+    const [result] = await db
+      .update(partsOrders)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(partsOrders.id, id))
+      .returning();
+    return result;
+  }
+
+  async getUserPartsOrders(userId: string): Promise<PartsOrder[]> {
+    return await db
+      .select()
+      .from(partsOrders)
+      .where(eq(partsOrders.userId, userId))
+      .orderBy(desc(partsOrders.createdAt));
   }
 }
 
