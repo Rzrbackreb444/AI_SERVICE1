@@ -3,12 +3,17 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
-import { Menu, Waves, Facebook } from "lucide-react";
+import { Menu, Waves, Facebook, User, LogOut } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
 
 export default function Navbar() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const { isAuthenticated, user } = useAuth();
+  const { toast } = useToast();
 
   const fundingOptions = [
     { name: "Startup Funding", href: "/startup-funding", desc: "Up to $500K using personal credit" },
@@ -33,6 +38,23 @@ export default function Navbar() {
   const showContactModal = () => {
     const event = new CustomEvent('showContactModal');
     window.dispatchEvent(event);
+  };
+
+  const handleLogout = async () => {
+    try {
+      await apiRequest("POST", "/api/auth/logout");
+      toast({
+        title: "Logged Out",
+        description: "You have been successfully logged out.",
+      });
+      window.location.href = "/";
+    } catch (error) {
+      toast({
+        title: "Logout Error",
+        description: "There was an issue logging out.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -143,6 +165,33 @@ export default function Navbar() {
             >
               Connect with TLFG
             </Button>
+
+            {/* Auth buttons */}
+            {isAuthenticated ? (
+              <div className="flex items-center space-x-2">
+                <Link href="/service-guy-ai">
+                  <Button variant="outline" size="sm" className="text-sm">
+                    <User className="h-4 w-4 mr-1" />
+                    {user?.firstName || 'Dashboard'}
+                  </Button>
+                </Link>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={handleLogout}
+                  className="text-sm"
+                >
+                  <LogOut className="h-4 w-4" />
+                </Button>
+              </div>
+            ) : (
+              <Link href="/login">
+                <Button variant="outline" size="sm" className="text-sm">
+                  <User className="h-4 w-4 mr-1" />
+                  Login
+                </Button>
+              </Link>
+            )}
 
             {/* Mobile menu trigger */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>

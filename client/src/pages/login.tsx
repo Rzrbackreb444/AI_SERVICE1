@@ -48,7 +48,8 @@ export default function LoginPage() {
         title: "Login Successful",
         description: "Welcome back to TLFG!",
       });
-      setLocation("/dashboard");
+      // Redirect to Service Guy AI as the primary SaaS tool
+      setLocation("/service-guy-ai");
     },
     onError: (error: any) => {
       toast({

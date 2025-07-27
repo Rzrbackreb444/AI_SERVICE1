@@ -46,9 +46,6 @@ function Router() {
       <Route path="/business-financing" component={BusinessFinancing} />
       <Route path="/acquisitions" component={Acquisitions} />
       <Route path="/calculator" component={Calculator} />
-      <Route path="/service-guy-ai" component={ServiceGuyAI} />
-      <Route path="/service-guy-demo" component={ServiceGuyDemo} />
-      <Route path="/parts-catalog" component={PartsCatalog} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/commercial-real-estate" component={CommercialRealEstate} />
       <Route path="/equipment-financing" component={EquipmentFinancing} />
@@ -58,12 +55,21 @@ function Router() {
       {/* Auth routes */}
       <Route path="/login" component={LoginPage} />
       
-      {/* Protected routes */}
-      <Route path="/dashboard">
-        {isAuthenticated ? <Dashboard /> : <LoginPage />}
+      {/* Protected SaaS Tools */}
+      <Route path="/service-guy-ai">
+        {isAuthenticated ? <ServiceGuyAI /> : <LoginPage />}
+      </Route>
+      <Route path="/service-guy-demo">
+        {isAuthenticated ? <ServiceGuyDemo /> : <LoginPage />}
+      </Route>
+      <Route path="/parts-catalog">
+        {isAuthenticated ? <PartsCatalog /> : <LoginPage />}
       </Route>
       <Route path="/location-analysis">
         {isAuthenticated ? <LocationAnalysis /> : <LoginPage />}
+      </Route>
+      <Route path="/dashboard">
+        {isAuthenticated ? <Dashboard /> : <LoginPage />}
       </Route>
       
       <Route component={NotFound} />
