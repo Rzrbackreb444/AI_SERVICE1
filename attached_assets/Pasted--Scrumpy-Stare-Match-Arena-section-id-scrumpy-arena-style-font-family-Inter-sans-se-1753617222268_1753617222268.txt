@@ -1,0 +1,139 @@
+<!-- 👾 Scrumpy Stare Match Arena -->
+<section id="scrumpy-arena" style="font-family:'Inter',sans-serif;background:#1B1B1B;color:#00FFD1;padding:20px;border-radius:16px;max-width:900px;margin:auto;">
+  <h2>👁️ Challenge Wallace Scrumpy</h2>
+  <p>Powered by AI blink detection. Scrumpy evolves based on your emotions.</p>
+
+  <!-- 🎥 Webcam & Avatar -->
+  <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-bottom:20px;">
+    <video id="webcam" autoplay playsinline muted style="width:400px;border:3px solid #5A42DC;border-radius:12px;"></video>
+    <img src="https://stareoffbet.com/wp-content/uploads/2025/02/Wallace_Scrumpy.png" id="scrumpyAvatar" style="width:300px;border:3px solid #00FFD1;border-radius:12px;" />
+  </div>
+
+  <!-- ⏱ Match Controls -->
+  <label for="duration">Select Duration:</label>
+  <select id="duration">
+    <option value="5">5 Seconds</option>
+    <option value="10">10 Seconds</option>
+    <option value="15">15 Seconds</option>
+  </select><br>
+  <button onclick="startMatch()" class="pro-button">Start</button>
+  <button onclick="endMatch()" class="pro-button alt">End</button>
+
+  <!-- 🎯 Status -->
+  <p id="status">Waiting to begin...</p>
+  <p id="countdown">Time Left: --</p>
+  <p id="result" style="font-weight:bold;"></p>
+  <audio id="scrumpyVoice" src="/audio/scrumpy-taunt.mp3" preload="auto"></audio>
+</section>
+
+<style>
+.pro-button {
+  background:#5A42DC;color:white;font-weight:bold;padding:12px 28px;
+  margin:10px 5px;border:none;cursor:pointer;border-radius:8px;text-transform:uppercase;
+  clip-path:polygon(0% 0%,90% 0%,100% 50%,90% 100%,0% 100%);transition:0.3s ease;
+}
+.pro-button:hover { background:#4628C5; transform:scale(1.05);}
+.pro-button.alt { background:#00FFD1; color:black; }
+.pro-button.alt:hover { background:#00ccaa; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+<script>
+let gameRunning = false, blinkDetected = false, scrumpyBlinked = false;
+let countdownTimer, blinkTimeout, streak = 0;
+let blinkLog = [];
+
+function startMatch() {
+  let duration = parseInt(document.getElementById("duration").value);
+  gameRunning = true;
+  scrumpyBlinked = false;
+  blinkDetected = false;
+  document.getElementById("result").innerText = "";
+  document.getElementById("status").innerText = "🟢 Match started. Don't blink!";
+  document.getElementById("countdown").innerText = "⏳ Time Left: " + duration + "s";
+
+  blinkTimeout = setTimeout(() => {
+    if (gameRunning) {
+      scrumpyBlinked = true;
+      gameRunning = false;
+      streak++;
+      document.getElementById("result").innerText = "🎉 Scrumpy blinked. You win!";
+      document.getElementById("scrumpyVoice").play();
+      sendEmotionTelemetry("win", calculatePressure());
+    }
+  }, Math.random() * duration * 1000);
+
+  let timeLeft = duration;
+  countdownTimer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("countdown").innerText = "⏳ Time Left: " + timeLeft + "s";
+    if (timeLeft <= 0) endMatch();
+  }, 1000);
+}
+
+function endMatch() {
+  gameRunning = false;
+  clearInterval(countdownTimer);
+  clearTimeout(blinkTimeout);
+  if (!blinkDetected && !scrumpyBlinked) {
+    document.getElementById("result").innerText = "😐 Nobody blinked. It's a tie.";
+    sendEmotionTelemetry("tie", calculatePressure());
+  }
+}
+
+function logBlink(timeStamp, EAR) {
+  blinkLog.push({ time: timeStamp, EAR });
+  if (blinkLog.length > 100) blinkLog.shift();
+}
+
+function calculatePressure() {
+  if (blinkLog.length === 0) return "unknown";
+  const recent = blinkLog.slice(-10).map(b => b.EAR);
+  const avg = recent.reduce((a,b) => a+b) / recent.length;
+  return avg < 0.19 ? "twitchy" : avg < 0.21 ? "nervous" : "calm";
+}
+
+function sendEmotionTelemetry(result, pressure) {
+  fetch("https://stareoffbet.com/api/scrumpy-emotion", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ 
+      userId: "nick-dev", 
+      matchResult: result, 
+      pressureLevel: pressure, 
+      streak: streak 
+    })
+  }).then(res => console.log("📡 Emotion sent:", result, pressure));
+}
+
+function isBlink(lm) {
+  const leftEAR = getEAR([33,160,158,133,153,144], lm);
+  const rightEAR = getEAR([362,385,387,263,373,380], lm);
+  return (leftEAR + rightEAR)/2 < 0.21;
+}
+
+function getEAR(i,l){return(distance(l[i[1]],l[i[5]])+distance(l[i[2]],l[i[4]]))/(2*distance(l[i[0]],l[i[3]]));}
+function distance(p1,p2){return Math.hypot(p1.x-p2.x, p1.y-p2.y);}
+
+const mesh = new FaceMesh({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}` });
+mesh.setOptions({ maxNumFaces: 1, refineLandmarks: true });
+mesh.onResults(r => {
+  if (!gameRunning || scrumpyBlinked || !r.multiFaceLandmarks.length) return;
+  if (isBlink(r.multiFaceLandmarks[0])) {
+    blinkDetected = true;
+    gameRunning = false;
+    streak = 0;
+    document.getElementById("result").innerText = "💀 You blinked first! Scrumpy wins.";
+    document.getElementById("scrumpyVoice").play();
+    sendEmotionTelemetry("loss", calculatePressure());
+  } else {
+    logBlink(Date.now(), getEAR([33,160,158,133,153,144], r.multiFaceLandmarks[0]));
+  }
+});
+new Camera(document.getElementById("webcam"), {
+  onFrame: async () => await mesh.send({ image: document.getElementById("webcam") }),
+  width: 640, height: 480
+}).start();
+</script>
