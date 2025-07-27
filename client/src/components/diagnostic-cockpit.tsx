@@ -335,13 +335,13 @@ export default function DiagnosticCockpit() {
             <CardContent className="p-6">
               <div className="flex items-center mb-6">
                 <img src={serviceGuyLogo} alt="Service Guy AI" className="w-8 h-8 mr-3 drop-shadow-sm logo-no-bg-dark" />
-                <h3 className="text-xl font-bold text-tlfg-dark">Diagnostic Input</h3>
+                <h3 className="text-xl font-bold text-dark">Diagnostic Input</h3>
               </div>
               
               <div className="space-y-6">
                 {/* Brand Selection */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Brand</label>
+                  <label className="block text-sm font-medium text-dark mb-2">Brand</label>
                   <Select value={selectedBrand} onValueChange={setSelectedBrand} disabled={!equipmentType}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select brand" />
@@ -356,7 +356,7 @@ export default function DiagnosticCockpit() {
 
                 {/* Model Selection */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Model</label>
+                  <label className="block text-sm font-medium text-dark mb-2">Model</label>
                   <Select value={selectedModel} onValueChange={setSelectedModel} disabled={!selectedBrand || !equipmentType}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select model" />
@@ -371,7 +371,7 @@ export default function DiagnosticCockpit() {
 
                 {/* Problem Description */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Problem Description</label>
+                  <label className="block text-sm font-medium text-dark mb-2">Problem Description</label>
                   <Textarea
                     value={problemDescription}
                     onChange={(e) => setProblemDescription(e.target.value)}
@@ -450,7 +450,7 @@ export default function DiagnosticCockpit() {
             <CardContent className="p-6">
               <div className="flex items-center mb-6">
                 <Wrench className="h-6 w-6 text-tlfg-primary mr-3" />
-                <h3 className="text-xl font-bold text-tlfg-dark">Diagnostic Results</h3>
+                <h3 className="text-xl font-bold text-dark">Diagnostic Results</h3>
               </div>
               
               {diagnosticResults.length === 0 && !isAnalyzing && (

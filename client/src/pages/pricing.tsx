@@ -224,7 +224,7 @@ const PricingPage = () => {
           <h1 className="text-5xl font-bold text-white mb-6">
             Professional Services Pricing
           </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-200 max-w-3xl mx-auto font-medium">
             Affordable AI-powered location intelligence starting at $299. 
             Real Census Bureau data, authentic analysis, immediate results.
           </p>
