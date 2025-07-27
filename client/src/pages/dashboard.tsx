@@ -18,20 +18,33 @@ import {
 export default function Dashboard() {
   const { user } = useAuth();
 
-  const { data: orders } = useQuery({
+  const { data: orders = [] } = useQuery({
     queryKey: ["/api/user/orders"],
     enabled: !!user
   });
 
-  const { data: consultations } = useQuery({
+  const { data: consultations = [] } = useQuery({
     queryKey: ["/api/user/consultations"],
     enabled: !!user
   });
 
-  const { data: applications } = useQuery({
+  const { data: applications = [] } = useQuery({
     queryKey: ["/api/user/funding-applications"],
     enabled: !!user
   });
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-xl font-semibold mb-4">Please log in to access your dashboard</h2>
+          <Link href="/login">
+            <Button>Go to Login</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -40,7 +53,7 @@ export default function Dashboard() {
           <div className="flex justify-between items-center py-6">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">
-                Welcome back, {user?.firstName}!
+                Welcome back, {user.firstName || 'User'}!
               </h1>
               <p className="text-gray-600">
                 Manage your laundromat investments and services
@@ -134,7 +147,7 @@ export default function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {orders && orders.length > 0 ? (
+              {Array.isArray(orders) && orders.length > 0 ? (
                 <div className="space-y-4">
                   {orders.slice(0, 3).map((order: any) => (
                     <div key={order.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -171,7 +184,7 @@ export default function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {applications && applications.length > 0 ? (
+              {Array.isArray(applications) && applications.length > 0 ? (
                 <div className="space-y-4">
                   {applications.slice(0, 3).map((app: any) => (
                     <div key={app.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -205,7 +218,7 @@ export default function Dashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-600">Total Orders</p>
-                  <p className="text-2xl font-bold">{orders?.length || 0}</p>
+                  <p className="text-2xl font-bold">{Array.isArray(orders) ? orders.length : 0}</p>
                 </div>
                 <FileText className="w-8 h-8 text-blue-600" />
               </div>
@@ -217,7 +230,7 @@ export default function Dashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-600">Applications</p>
-                  <p className="text-2xl font-bold">{applications?.length || 0}</p>
+                  <p className="text-2xl font-bold">{Array.isArray(applications) ? applications.length : 0}</p>
                 </div>
                 <DollarSign className="w-8 h-8 text-green-600" />
               </div>
@@ -229,7 +242,7 @@ export default function Dashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-600">Consultations</p>
-                  <p className="text-2xl font-bold">{consultations?.length || 0}</p>
+                  <p className="text-2xl font-bold">{Array.isArray(consultations) ? consultations.length : 0}</p>
                 </div>
                 <Users className="w-8 h-8 text-purple-600" />
               </div>

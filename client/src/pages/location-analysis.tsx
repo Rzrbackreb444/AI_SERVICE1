@@ -1,13 +1,33 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { LocationAnalysisCockpitPremium } from "@/components/location-analysis-cockpit-premium";
 import LocationAnalysisLogo from "@/components/location-analysis-logo";
 import FootTrafficLogo from "@/components/foot-traffic-logo";
-import { MapPin, DollarSign, TrendingUp, Database } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { MapPin, DollarSign, TrendingUp, Database, Loader2 } from "lucide-react";
 
 const LocationAnalysisPage = () => {
   const [showDemo, setShowDemo] = useState(false);
+  const [zipCode, setZipCode] = useState("");
+  const [searchZip, setSearchZip] = useState("");
+
+  // Real Census data integration - NO MORE MOCK DATA
+  const { data: censusData, isLoading: censusLoading, error: censusError } = useQuery({
+    queryKey: ["/api/census-data", searchZip],
+    queryFn: () => apiRequest("GET", `/api/census-data/${searchZip}`),
+    enabled: !!searchZip && searchZip.length === 5,
+    retry: 1
+  });
+
+  const handleZipSearch = () => {
+    if (zipCode.length === 5) {
+      setSearchZip(zipCode);
+    }
+  };
 
   // Set page meta data
   useEffect(() => {
@@ -67,6 +87,86 @@ const LocationAnalysisPage = () => {
               $5K+ Value
             </div>
           </div>
+        </div>
+
+        {/* Real Data Search Interface */}
+        <div className="max-w-2xl mx-auto mb-16">
+          <Card className="bg-gray-900/50 border-gray-700/50">
+            <CardHeader>
+              <CardTitle className="text-white text-center text-2xl">
+                Enter ZIP Code for Real Analysis
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex gap-4">
+                <div className="flex-1">
+                  <Label htmlFor="zipcode" className="text-gray-300">ZIP Code</Label>
+                  <Input
+                    id="zipcode"
+                    value={zipCode}
+                    onChange={(e) => setZipCode(e.target.value)}
+                    placeholder="Enter 5-digit ZIP code"
+                    maxLength={5}
+                    className="bg-gray-800 border-gray-600 text-white"
+                  />
+                </div>
+                <div className="flex items-end">
+                  <Button 
+                    onClick={handleZipSearch}
+                    disabled={zipCode.length !== 5 || censusLoading}
+                    className="bg-blue-600 hover:bg-blue-700"
+                  >
+                    {censusLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Analyze"}
+                  </Button>
+                </div>
+              </div>
+              
+              {censusError && (
+                <div className="bg-red-900/50 border border-red-500/50 rounded-lg p-4">
+                  <p className="text-red-300">
+                    Error loading real Census data: {censusError.message}
+                  </p>
+                  <p className="text-red-400 text-sm mt-2">
+                    Please verify ZIP code and Census API access
+                  </p>
+                </div>
+              )}
+              
+              {censusData && (
+                <div className="bg-green-900/50 border border-green-500/50 rounded-lg p-4">
+                  <h3 className="text-green-300 font-semibold mb-2">
+                    Real Census Data Retrieved
+                  </h3>
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <p className="text-gray-400">Population:</p>
+                      <p className="text-white font-semibold">
+                        {censusData.population?.toLocaleString() || 'N/A'}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-gray-400">Median Income:</p>
+                      <p className="text-white font-semibold">
+                        ${censusData.medianIncome?.toLocaleString() || 'N/A'}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-gray-400">Housing Units:</p>
+                      <p className="text-white font-semibold">
+                        {censusData.housingUnits?.toLocaleString() || 'N/A'}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-gray-400">Location Score:</p>
+                      <p className="text-white font-semibold">
+                        {censusData.viabilityScore || 'N/A'}/100
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </div>
 
         {/* Value Proposition */}
