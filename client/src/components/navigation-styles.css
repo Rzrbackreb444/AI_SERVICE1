@@ -1,0 +1,64 @@
+/* Enhanced Navigation Menu Positioning and Behavior */
+
+/* Ensure dropdown content appears directly under the trigger */
+[data-radix-navigation-menu-content] {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  margin-top: 8px !important;
+  z-index: 50 !important;
+  min-width: 300px;
+  animation-duration: 200ms !important;
+  animation-timing-function: ease-out !important;
+}
+
+/* Add a buffer zone to prevent accidental closure */
+[data-radix-navigation-menu-content]:before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: transparent;
+  z-index: 1;
+}
+
+/* Improved hover states */
+[data-radix-navigation-menu-trigger]:hover {
+  background-color: rgba(29, 181, 132, 0.05) !important;
+  transition: all 200ms ease !important;
+}
+
+[data-radix-navigation-menu-trigger][data-state="open"] {
+  background-color: rgba(29, 181, 132, 0.1) !important;
+  color: #1db584 !important;
+}
+
+/* Keep dropdowns open longer */
+[data-radix-navigation-menu-viewport] {
+  --delay-out: 1000ms;
+}
+
+/* Smooth animations */
+[data-radix-navigation-menu-content] {
+  --entering-opacity: 0;
+  --entering-scale: 0.95;
+  --entering-translate-y: -4px;
+  
+  opacity: var(--entering-opacity);
+  transform: scale(var(--entering-scale)) translateY(var(--entering-translate-y));
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+[data-radix-navigation-menu-content][data-state="open"] {
+  --entering-opacity: 1;
+  --entering-scale: 1;
+  --entering-translate-y: 0px;
+}
+
+/* Enhanced shadow and border */
+[data-radix-navigation-menu-content] {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}

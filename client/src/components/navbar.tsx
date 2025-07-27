@@ -2,18 +2,18 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 import { Menu, Waves, Facebook, User, LogOut } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
+import "./navigation-styles.css";
 
 
 export default function Navbar() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const { isAuthenticated, user } = useAuth();
   const { toast } = useToast();
 
@@ -74,34 +74,78 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1">
-            <Link href="/" className={`px-3 py-2 text-sm font-medium transition-colors ${location === "/" ? "text-tlfg-primary" : "text-gray-700 hover:text-tlfg-primary"}`}>
-              Home
-            </Link>
-            
-            <Link href="/pricing" className={`px-3 py-2 text-sm font-medium transition-colors font-bold ${location === "/pricing" ? "text-green-600" : "text-green-600 hover:text-green-700"}`}>
-              PRICING
-            </Link>
-            
-            <button
-              onClick={() => setActiveDropdown(activeDropdown === 'funding' ? null : 'funding')}
-              className={`px-3 py-2 text-sm font-medium transition-colors ${activeDropdown === 'funding' ? 'text-tlfg-primary bg-tlfg-primary/5' : 'text-gray-700 hover:text-tlfg-primary hover:bg-gray-50'}`}
-            >
-              Funding
-            </button>
+            <NavigationMenu delayDuration={0} skipDelayDuration={800}>
+              <NavigationMenuList className="space-x-1">
+                <NavigationMenuItem>
+                  <Link href="/" className={`px-3 py-2 text-sm font-medium transition-colors ${location === "/" ? "text-tlfg-primary" : "text-gray-700 hover:text-tlfg-primary"}`}>
+                    Home
+                  </Link>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <Link href="/pricing" className={`px-3 py-2 text-sm font-medium transition-colors font-bold ${location === "/pricing" ? "text-green-600" : "text-green-600 hover:text-green-700"}`}>
+                    PRICING
+                  </Link>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary data-[state=open]:text-tlfg-primary data-[state=open]:bg-tlfg-primary/10">
+                    Funding
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent className="w-[500px] left-0 top-full mt-2">
+                    <div className="p-6 bg-white shadow-2xl border border-gray-200 rounded-lg">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Funding Solutions</h3>
+                      <div className="grid gap-3">
+                        {fundingOptions.map((item) => (
+                          <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-tlfg-primary/5 transition-all duration-200 border border-gray-100 hover:border-tlfg-primary/30 hover:shadow-md">
+                            <div className="font-semibold text-gray-900 mb-1 hover:text-tlfg-primary transition-colors">{item.name}</div>
+                            <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
 
-            <button
-              onClick={() => setActiveDropdown(activeDropdown === 'partners' ? null : 'partners')}
-              className={`px-3 py-2 text-sm font-medium transition-colors ${activeDropdown === 'partners' ? 'text-tlfg-primary bg-tlfg-primary/5' : 'text-gray-700 hover:text-tlfg-primary hover:bg-gray-50'}`}
-            >
-              Partners
-            </button>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary data-[state=open]:text-tlfg-primary data-[state=open]:bg-tlfg-primary/10">
+                    Partners
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent className="w-[400px] left-0 top-full mt-2">
+                    <div className="p-6 bg-white shadow-2xl border border-gray-200 rounded-lg">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Strategic Partners</h3>
+                      <div className="grid gap-3">
+                        {partnerships.map((item) => (
+                          <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-tlfg-primary/5 transition-all duration-200 border border-gray-100 hover:border-tlfg-primary/30 hover:shadow-md">
+                            <div className="font-semibold text-gray-900 mb-1 hover:text-tlfg-primary transition-colors">{item.name}</div>
+                            <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
 
-            <button
-              onClick={() => setActiveDropdown(activeDropdown === 'resources' ? null : 'resources')}
-              className={`px-3 py-2 text-sm font-medium transition-colors ${activeDropdown === 'resources' ? 'text-tlfg-primary bg-tlfg-primary/5' : 'text-gray-700 hover:text-tlfg-primary hover:bg-gray-50'}`}
-            >
-              Resources
-            </button>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary data-[state=open]:text-tlfg-primary data-[state=open]:bg-tlfg-primary/10">
+                    Resources
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent className="w-[400px] left-0 top-full mt-2">
+                    <div className="p-6 bg-white shadow-2xl border border-gray-200 rounded-lg">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4">Business Resources</h3>
+                      <div className="grid gap-3">
+                        {resources.map((item) => (
+                          <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-tlfg-primary/5 transition-all duration-200 border border-gray-100 hover:border-tlfg-primary/30 hover:shadow-md">
+                            <div className="font-semibold text-gray-900 mb-1 hover:text-tlfg-primary transition-colors">{item.name}</div>
+                            <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
           </div>
 
           <div className="flex items-center space-x-3">
@@ -245,78 +289,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Full-Width Dropdown Drawers */}
-        {activeDropdown && (
-          <div className="border-t border-gray-200 bg-white shadow-lg">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-              {activeDropdown === 'funding' && (
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-6">Funding Solutions</h3>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {fundingOptions.map((item) => (
-                      <Link 
-                        key={item.name} 
-                        href={item.href} 
-                        className="block p-6 rounded-lg hover:bg-tlfg-primary/5 transition-all duration-200 border border-gray-100 hover:border-tlfg-primary/30 hover:shadow-md group"
-                        onClick={() => setActiveDropdown(null)}
-                      >
-                        <div className="font-semibold text-gray-900 mb-2 group-hover:text-tlfg-primary transition-colors">{item.name}</div>
-                        <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeDropdown === 'partners' && (
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-6">Strategic Partners</h3>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {partnerships.map((item) => (
-                      <Link 
-                        key={item.name} 
-                        href={item.href} 
-                        className="block p-6 rounded-lg hover:bg-tlfg-primary/5 transition-all duration-200 border border-gray-100 hover:border-tlfg-primary/30 hover:shadow-md group"
-                        onClick={() => setActiveDropdown(null)}
-                      >
-                        <div className="font-semibold text-gray-900 mb-2 group-hover:text-tlfg-primary transition-colors">{item.name}</div>
-                        <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeDropdown === 'resources' && (
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-6">Business Resources</h3>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {resources.map((item) => (
-                      <Link 
-                        key={item.name} 
-                        href={item.href} 
-                        className="block p-6 rounded-lg hover:bg-tlfg-primary/5 transition-all duration-200 border border-gray-100 hover:border-tlfg-primary/30 hover:shadow-md group"
-                        onClick={() => setActiveDropdown(null)}
-                      >
-                        <div className="font-semibold text-gray-900 mb-2 group-hover:text-tlfg-primary transition-colors">{item.name}</div>
-                        <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
       </div>
-
-      {/* Close dropdown when clicking outside */}
-      {activeDropdown && (
-        <div 
-          className="fixed inset-0 z-40" 
-          onClick={() => setActiveDropdown(null)}
-        />
-      )}
     </nav>
   );
 }
