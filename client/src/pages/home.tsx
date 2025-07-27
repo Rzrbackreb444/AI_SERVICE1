@@ -167,7 +167,7 @@ export default function Home() {
             <p className="text-xl text-gray-600">Complete business solutions beyond funding</p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-3 gap-8">
             <Link href="/aadvantage-partner">
               <Card className="hover:shadow-lg transition-shadow cursor-pointer">
                 <div className="relative h-48 w-full">
@@ -197,6 +197,23 @@ export default function Home() {
                 <CardContent className="p-8 text-center">
                   <h3 className="text-xl font-bold text-tlfg-dark mb-2">ATM Depot Partnership</h3>
                   <p className="text-gray-600 mb-4">Generate $200-1,500+ monthly passive income through strategic ATM placement in your locations.</p>
+                  <div className="text-tlfg-primary font-semibold">Learn More →</div>
+                </CardContent>
+              </Card>
+            </Link>
+            
+            <Link href="/service-guy-ai">
+              <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+                <div className="relative h-48 w-full">
+                  <img 
+                    src={professionalLaundry} 
+                    alt="Service Guy AI - Revolutionary Diagnostic Technology" 
+                    className="w-full h-full object-cover rounded-t-lg"
+                  />
+                </div>
+                <CardContent className="p-8 text-center">
+                  <h3 className="text-xl font-bold text-tlfg-dark mb-2">Service Guy AI</h3>
+                  <p className="text-gray-600 mb-4">Revolutionary 24/7 diagnostic system with 30+ years of embedded technician experience and 98.7% accuracy.</p>
                   <div className="text-tlfg-primary font-semibold">Learn More →</div>
                 </CardContent>
               </Card>

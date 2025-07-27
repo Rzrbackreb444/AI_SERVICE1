@@ -21,6 +21,7 @@ export default function Navbar() {
   const partnerships = [
     { name: "Aadvantage Laundry", href: "/aadvantage-partner", desc: "Dexter & Continental equipment" },
     { name: "ATM Depot", href: "/atm-depot-partner", desc: "ATM placement and revenue" },
+    { name: "Service Guy AI", href: "/service-guy-ai", desc: "24/7 diagnostic technology" },
   ];
 
   const resources = [

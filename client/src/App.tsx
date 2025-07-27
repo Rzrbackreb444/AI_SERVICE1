@@ -14,6 +14,7 @@ import EquipmentFinancing from "@/pages/equipment-financing";
 import CommercialRealEstate from "@/pages/commercial-real-estate";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
+import ServiceGuyAI from "@/pages/service-guy-ai";
 import Calculator from "@/pages/calculator";
 import About from "@/pages/about";
 import NotFound from "@/pages/not-found";
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/commercial-real-estate" component={CommercialRealEstate} />
       <Route path="/aadvantage-partner" component={AadvantagePartner} />
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
+      <Route path="/service-guy-ai" component={ServiceGuyAI} />
       <Route path="/calculator" component={Calculator} />
       <Route path="/about" component={About} />
       <Route component={NotFound} />
@@ -46,7 +48,9 @@ function App() {
             <Router />
           </main>
           <Footer />
-          <ContactModal />
+          <ContactModal>
+            <></>
+          </ContactModal>
         </div>
         <Toaster />
       </TooltipProvider>

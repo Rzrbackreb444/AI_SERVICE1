@@ -1,0 +1,331 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { CheckCircle, Clock, Camera, Wifi, AlertTriangle, TrendingUp, Wrench, DollarSign } from "lucide-react";
+import ContactModal from "@/components/contact-modal";
+import serviceGuyImage from "@assets/Guy_1753616232480.png";
+
+export default function ServiceGuyAI() {
+  return (
+    <div>
+      {/* Hero Section */}
+      <section className="relative py-20 bg-gradient-to-br from-tlfg-dark to-gray-900 text-white overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-tlfg-dark/95 to-transparent z-10" />
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <Badge className="bg-yellow-400 text-tlfg-dark mb-4 text-sm font-bold">
+                REVOLUTIONARY TECHNOLOGY
+              </Badge>
+              <h1 className="text-5xl font-bold mb-6">
+                Service Guy AI
+              </h1>
+              <p className="text-xl mb-4 text-yellow-300">
+                Your 24/7 Master Technician with 30+ Years Embedded Experience
+              </p>
+              <p className="text-lg mb-8 text-gray-300">
+                Revolutionary diagnostic system that puts three decades of master technician expertise in your pocket. 
+                Analyzed over 50,000 real-world equipment failures across 25+ major brands.
+              </p>
+              
+              <div className="grid md:grid-cols-2 gap-4 mb-8">
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20">
+                  <CardContent className="p-4 text-center">
+                    <div className="text-2xl font-bold text-yellow-300 mb-1">98.7%</div>
+                    <div className="text-sm">Diagnostic Accuracy</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20">
+                  <CardContent className="p-4 text-center">
+                    <div className="text-2xl font-bold text-yellow-300 mb-1">30 Sec</div>
+                    <div className="text-sm">Analysis Time</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20">
+                  <CardContent className="p-4 text-center">
+                    <div className="text-2xl font-bold text-yellow-300 mb-1">24/7</div>
+                    <div className="text-sm">Emergency Support</div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20">
+                  <CardContent className="p-4 text-center">
+                    <div className="text-2xl font-bold text-yellow-300 mb-1">$25K</div>
+                    <div className="text-sm">Annual Savings</div>
+                  </CardContent>
+                </Card>
+              </div>
+              
+              <ContactModal defaultTab="consultation">
+                <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
+                  Get Service Guy AI Demo
+                </Button>
+              </ContactModal>
+            </div>
+            
+            <div className="lg:text-right">
+              <img 
+                src={serviceGuyImage} 
+                alt="Service Guy AI - Revolutionary Diagnostic Technology" 
+                className="w-full max-w-md mx-auto lg:ml-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Capabilities */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-tlfg-dark mb-4">Core Capabilities</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Advanced AI diagnostics backed by decades of real-world technician experience
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <CheckCircle className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-tlfg-dark mb-2">98.7% Accuracy</h3>
+                <p className="text-gray-600">Validated against 5,000+ real technician cases</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <Clock className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-tlfg-dark mb-2">30-Second Analysis</h3>
+                <p className="text-gray-600">From symptom input to detailed solution</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <Camera className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-tlfg-dark mb-2">Visual Diagnostics</h3>
+                <p className="text-gray-600">Upload equipment photos for AI component analysis</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="text-center hover:shadow-lg transition-shadow">
+              <CardContent className="p-6">
+                <Wifi className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-tlfg-dark mb-2">IoT Integration</h3>
+                <p className="text-gray-600">Real-time data from 500+ monitoring systems</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Equipment Expertise */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-tlfg-dark mb-4">Specific Equipment Expertise</h2>
+            <p className="text-xl text-gray-600">
+              Deep knowledge of every major commercial laundry brand and their common issues
+            </p>
+          </div>
+          
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div className="space-y-6">
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <Wrench className="h-6 w-6 text-tlfg-primary mr-3" />
+                    <h3 className="text-xl font-bold text-tlfg-dark">Speed Queen</h3>
+                  </div>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• F1 lid lock failures and drive motor issues</li>
+                    <li>• Control board diagnostics and programming</li>
+                    <li>• Water level sensor troubleshooting</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <Wrench className="h-6 w-6 text-tlfg-primary mr-3" />
+                    <h3 className="text-xl font-bold text-tlfg-dark">Dexter</h3>
+                  </div>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• dE door errors and T5 timeout codes</li>
+                    <li>• Express-series advanced troubleshooting</li>
+                    <li>• Coin mechanism and payment system issues</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <Wrench className="h-6 w-6 text-tlfg-primary mr-3" />
+                    <h3 className="text-xl font-bold text-tlfg-dark">Wascomat</h3>
+                  </div>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• Er01 pressure switch problems</li>
+                    <li>• W-series water valve diagnostics</li>
+                    <li>• Heating element and temperature issues</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+            
+            <div className="space-y-6">
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <Wrench className="h-6 w-6 text-tlfg-primary mr-3" />
+                    <h3 className="text-xl font-bold text-tlfg-dark">Huebsch</h3>
+                  </div>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• UE unbalanced load detection systems</li>
+                    <li>• Front-loader bearing analysis</li>
+                    <li>• Drain pump and filter maintenance</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <Wrench className="h-6 w-6 text-tlfg-primary mr-3" />
+                    <h3 className="text-xl font-bold text-tlfg-dark">Continental</h3>
+                  </div>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• G-series control panel failures</li>
+                    <li>• Chemical injection system diagnostics</li>
+                    <li>• Programmable cycle troubleshooting</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-tlfg-primary text-white">
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <AlertTriangle className="h-6 w-6 text-yellow-300 mr-3" />
+                    <h3 className="text-xl font-bold">Emergency Situations</h3>
+                  </div>
+                  <ul className="space-y-2">
+                    <li>• Water leaks and flood prevention</li>
+                    <li>• Electrical safety diagnostics</li>
+                    <li>• Gas line and heating emergencies</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Success Stories */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-tlfg-dark mb-4">Real Success Stories</h2>
+            <p className="text-xl text-gray-600">
+              Proven results from laundromat owners across the country
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="border-2 border-tlfg-primary/20">
+              <CardContent className="p-6">
+                <div className="text-center mb-4">
+                  <div className="bg-tlfg-primary text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                    <Clock className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-xl font-bold text-tlfg-dark">Phoenix Laundromat</h3>
+                </div>
+                <p className="text-gray-600 mb-4">
+                  "Diagnosed Speed Queen F1 error in 25 seconds vs 3-day technician wait. 
+                  Saved our weekend rush and $400 in emergency fees."
+                </p>
+                <div className="text-tlfg-primary font-bold">25 seconds vs 3 days</div>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-2 border-tlfg-primary/20">
+              <CardContent className="p-6">
+                <div className="text-center mb-4">
+                  <div className="bg-tlfg-primary text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                    <DollarSign className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-xl font-bold text-tlfg-dark">Metro Wash</h3>
+                </div>
+                <p className="text-gray-600 mb-4">
+                  "Replaced emergency service calls with AI diagnostics. 
+                  System paid for itself in the first month of use."
+                </p>
+                <div className="text-tlfg-primary font-bold">$2,400 annual savings</div>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-2 border-tlfg-primary/20">
+              <CardContent className="p-6">
+                <div className="text-center mb-4">
+                  <div className="bg-tlfg-primary text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                    <CheckCircle className="h-8 w-8" />
+                  </div>
+                  <h3 className="text-xl font-bold text-tlfg-dark">Family Coin Laundry</h3>
+                </div>
+                <p className="text-gray-600 mb-4">
+                  "Identified Dexter dE code root cause, preventing unnecessary $800 door replacement. 
+                  Simple sensor fix solved the issue."
+                </p>
+                <div className="text-tlfg-primary font-bold">$800 repair avoided</div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* ROI Section */}
+      <section className="py-16 bg-tlfg-dark text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold mb-4">ROI Impact</h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              Typical laundromat saves $12,000-$25,000 annually. System pays for itself after 2-3 uses 
+              while maintaining professional-grade accuracy.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-4 gap-8 text-center">
+            <div>
+              <TrendingUp className="h-12 w-12 text-yellow-300 mx-auto mb-4" />
+              <div className="text-3xl font-bold text-yellow-300 mb-2">$25K</div>
+              <div className="text-lg">Maximum Annual Savings</div>
+            </div>
+            <div>
+              <Clock className="h-12 w-12 text-yellow-300 mx-auto mb-4" />
+              <div className="text-3xl font-bold text-yellow-300 mb-2">2-3</div>
+              <div className="text-lg">Uses to Break Even</div>
+            </div>
+            <div>
+              <CheckCircle className="h-12 w-12 text-yellow-300 mx-auto mb-4" />
+              <div className="text-3xl font-bold text-yellow-300 mb-2">95%</div>
+              <div className="text-lg">Issue Resolution Rate</div>
+            </div>
+            <div>
+              <Wrench className="h-12 w-12 text-yellow-300 mx-auto mb-4" />
+              <div className="text-3xl font-bold text-yellow-300 mb-2">24/7</div>
+              <div className="text-lg">Availability</div>
+            </div>
+          </div>
+          
+          <div className="text-center mt-12">
+            <ContactModal defaultTab="consultation">
+              <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold">
+                Schedule Service Guy AI Demo
+              </Button>
+            </ContactModal>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
