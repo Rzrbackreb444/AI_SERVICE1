@@ -9,6 +9,7 @@ import SEOMetaManager from "@/components/seo-meta-manager";
 import { useAuth } from "@/hooks/useAuth";
 import SimpleHome from "@/pages/simple-home";
 import EnterpriseHomepage from "@/pages/EnterpriseHomepage";
+import LaundryIQHomepage from "@/pages/LaundryIQHomepage";
 import EnterpriseHome from "@/pages/enterprise-home";
 import About from "@/pages/about";
 import ComprehensivePOS from "@/pages/comprehensive-pos";
@@ -60,8 +61,8 @@ function Router() {
   return (
     <Switch>
       {/* Public routes */}
-      <Route path="/" component={EnterpriseHomepage} />
-      <Route path="/old-home" component={EnterpriseHomepage} />
+      <Route path="/" component={LaundryIQHomepage} />
+      <Route path="/funding" component={EnterpriseHomepage} />
       <Route path="/simple" component={SimpleHome} />
       <Route path="/enterprise-home" component={EnterpriseHome} />
       <Route path="/about" component={About} />
