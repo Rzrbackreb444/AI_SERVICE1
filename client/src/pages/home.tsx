@@ -432,21 +432,27 @@ export default function Home() {
             <div className="flex justify-center gap-4 mb-8">
               <SocialShareButton
                 platform="facebook"
-                url={window.location.href}
-                title="Launch Your Laundromat Empire with Smart Funding + AI Power"
-                description="Get up to $500K in startup capital with zero business credit needed. Plus AI tools that automate everything."
+                config={{
+                  url: window.location.href,
+                  title: "Launch Your Laundromat Empire with Smart Funding + AI Power",
+                  description: "Get up to $500K in startup capital with zero business credit needed. Plus AI tools that automate everything."
+                }}
               />
               <SocialShareButton
                 platform="twitter"
-                url={window.location.href}
-                title="Launch Your Laundromat Empire with Smart Funding + AI Power"
-                description="Get up to $500K in startup capital with zero business credit needed. Plus AI tools that automate everything."
+                config={{
+                  url: window.location.href,
+                  title: "Launch Your Laundromat Empire with Smart Funding + AI Power",
+                  description: "Get up to $500K in startup capital with zero business credit needed. Plus AI tools that automate everything."
+                }}
               />
               <SocialShareButton
                 platform="linkedin"
-                url={window.location.href}
-                title="Launch Your Laundromat Empire with Smart Funding + AI Power"
-                description="Get up to $500K in startup capital with zero business credit needed. Plus AI tools that automate everything."
+                config={{
+                  url: window.location.href,
+                  title: "Launch Your Laundromat Empire with Smart Funding + AI Power",
+                  description: "Get up to $500K in startup capital with zero business credit needed. Plus AI tools that automate everything."
+                }}
               />
             </div>
           </div>
