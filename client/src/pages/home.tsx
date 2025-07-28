@@ -252,7 +252,7 @@ export default function Home() {
           </div>
           
           <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-8">
               <ServiceCard
                 icon={
                   <div className="w-20 h-20 bg-gradient-to-br from-[#00D4FF] to-[#0099CC] rounded-2xl p-3 shadow-2xl">
@@ -279,15 +279,15 @@ export default function Home() {
               />
             </div>
             
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-2">
               <ServiceCard
               icon={
-                <div className="relative w-20 h-20">
+                <div className="relative w-16 h-16">
                   {/* Main magnifying glass with glow effect */}
-                  <div className="w-20 h-20 bg-gradient-to-br from-[#A8E6CF] via-[#7DE3B7] to-[#52D9A7] rounded-2xl flex items-center justify-center shadow-2xl ring-4 ring-[#A8E6CF]/30 hover:ring-[#A8E6CF]/50 transition-all duration-300">
+                  <div className="w-16 h-16 bg-gradient-to-br from-[#A8E6CF] via-[#7DE3B7] to-[#52D9A7] rounded-2xl flex items-center justify-center shadow-2xl ring-4 ring-[#A8E6CF]/30 hover:ring-[#A8E6CF]/50 transition-all duration-300">
                     <div className="relative">
                       {/* Magnifying glass lens with reflection */}
-                      <svg className="w-12 h-12 text-white drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-10 h-10 text-white drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
                         <circle cx="9.5" cy="9.5" r="6.5" stroke="currentColor" strokeWidth="2" fill="none" opacity="0.8"/>
                         <circle cx="9.5" cy="9.5" r="4" fill="currentColor" opacity="0.1"/>
                         <path d="M16 16l4.35 4.35" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
@@ -338,7 +338,7 @@ export default function Home() {
             />
             </div>
             
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-2">
               <ServiceCard
               icon={<Wrench className="w-12 h-12 text-[#FF6B6B]" />}
               title="Smart Parts AI System"
