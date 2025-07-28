@@ -25,10 +25,10 @@ const LaundryIQHomepage: React.FC = () => {
               </h1>
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6">
-              The Complete AI-Powered Laundromat Management Platform
+              The Alpha and Omega of Commercial Laundry Software
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Replace 12 separate software tools with one intelligent platform. AI equipment diagnostics, smart POS, customer intelligence, and business analytics - all unified at $149/month vs competitors' $1,821/month.
+              Built from comprehensive research of all leading POS companies and LaundryOS platforms, taking the best from each to create the ultimate all-in-one solution. Complete POS with WDF, dropoff services, Service Guy AI diagnostics, and automated parts ordering from all suppliers - at $149/month vs competitors' $1,821/month.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <EnterpriseButton size="lg" className="px-8 py-4">
@@ -43,25 +43,29 @@ const LaundryIQHomepage: React.FC = () => {
         </div>
       </section>
 
-      {/* AI Intelligence Results */}
+      {/* Competitive Analysis Results */}
       <section className="py-16 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-8">
+            <h3 className="text-2xl font-bold mb-2">Research-Driven Competitive Advantage</h3>
+            <p className="text-blue-100">Built by analyzing every leading laundry POS platform and taking the best from each</p>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="text-2xl font-bold mb-1">94%</div>
-              <div className="text-sm opacity-90">AI Accuracy</div>
+              <div className="text-2xl font-bold mb-1">91%</div>
+              <div className="text-sm opacity-90">Cost Savings vs All Competitors</div>
             </div>
             <div>
               <div className="text-2xl font-bold mb-1">$149</div>
-              <div className="text-sm opacity-90">vs $1,821 competitors</div>
+              <div className="text-sm opacity-90">vs $1,821 Combined Cost</div>
             </div>
             <div>
-              <div className="text-2xl font-bold mb-1">47%</div>
-              <div className="text-sm opacity-90">Revenue Increase</div>
+              <div className="text-2xl font-bold mb-1">12+ Tools</div>
+              <div className="text-sm opacity-90">Unified in One Platform</div>
             </div>
             <div>
-              <div className="text-2xl font-bold mb-1">7 Days</div>
-              <div className="text-sm opacity-90">AI Learning Period</div>
+              <div className="text-2xl font-bold mb-1">Alpha & Omega</div>
+              <div className="text-sm opacity-90">Complete Business Suite</div>
             </div>
           </div>
         </div>
@@ -293,6 +297,77 @@ const LaundryIQHomepage: React.FC = () => {
                   View Market Intelligence
                 </EnterpriseButton>
               </EnterpriseCard>
+            </div>
+          </div>
+
+          {/* Competitive Research Foundation */}
+          <div className="bg-gradient-to-r from-slate-50 to-blue-50 rounded-2xl p-12 mb-20">
+            <div className="text-center mb-10">
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Built from Comprehensive Competitive Research</h3>
+              <p className="text-gray-600">We analyzed every leading laundry POS platform and LaundryOS system to identify strengths, weaknesses, and gaps</p>
+            </div>
+            
+            <div className="grid md:grid-cols-3 gap-8 mb-10">
+              <div className="bg-white rounded-xl p-6 border border-gray-200">
+                <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <Target className="w-5 h-5 text-blue-500" />
+                  Research Phase: Competitive Analysis
+                </h4>
+                <div className="space-y-3 text-sm text-gray-600">
+                  <div>• Analyzed all leading laundry POS companies</div>
+                  <div>• Deep-dive study of LaundryOS.org & LaundryOS.com</div>
+                  <div>• Mapped strengths and weaknesses of each platform</div>
+                  <div>• Identified critical gaps in current solutions</div>
+                  <div>• Documented pricing structures ($1,821/month total)</div>
+                </div>
+              </div>
+              
+              <div className="bg-white rounded-xl p-6 border border-gray-200">
+                <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <Cpu className="w-5 h-5 text-purple-500" />
+                  Optimization Phase: Best-of-All Design
+                </h4>
+                <div className="space-y-3 text-sm text-gray-600">
+                  <div>• Combined best features from each competitor</div>
+                  <div>• Enhanced capabilities beyond current market</div>
+                  <div>• Unified architecture eliminating platform silos</div>
+                  <div>• AI-powered intelligence across all functions</div>
+                  <div>• Fortune 500-grade professional standards</div>
+                </div>
+              </div>
+              
+              <div className="bg-white rounded-xl p-6 border border-green-200">
+                <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-500" />
+                  Result: Alpha & Omega Solution
+                </h4>
+                <div className="space-y-3 text-sm text-gray-600">
+                  <div>• Complete POS with WDF and dropoff services</div>
+                  <div>• Service Guy AI with all parts company integration</div>
+                  <div>• Unified platform replacing 12+ separate tools</div>
+                  <div>• 91% cost savings vs competitor combinations</div>
+                  <div>• Definitive beginning-to-end business solution</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              <div>
+                <div className="text-3xl font-black text-blue-600 mb-2">ALL</div>
+                <div className="text-sm font-semibold text-gray-700">Leading POS Companies Analyzed</div>
+              </div>
+              <div>
+                <div className="text-3xl font-black text-purple-600 mb-2">BEST</div>
+                <div className="text-sm font-semibold text-gray-700">Features Combined & Enhanced</div>
+              </div>
+              <div>
+                <div className="text-3xl font-black text-emerald-600 mb-2">ONE</div>
+                <div className="text-sm font-semibold text-gray-700">Unified Alpha & Omega Platform</div>
+              </div>
+              <div>
+                <div className="text-3xl font-black text-orange-600 mb-2">91%</div>
+                <div className="text-sm font-semibold text-gray-700">Cost Savings vs All Competitors</div>
+              </div>
             </div>
           </div>
 
