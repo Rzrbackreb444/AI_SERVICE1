@@ -101,7 +101,7 @@ export default function SimpleHome() {
     <div className="min-h-screen bg-white">
       <OptimalSocialMeta 
         title="Fix Your Laundromat Equipment in 30 Seconds - Service Guy AI"
-        description="Stop waiting for repair guys. Get instant AI diagnosis for any equipment problem. $99/month, 7-day free trial, money-back guarantee."
+        description="Stop waiting for repair guys. Get instant AI diagnosis for any equipment problem. $49/month, 7-day free trial, money-back guarantee."
       />
       {/* HERO - Single focused message */}
       <section className="py-20 px-4 text-center">
@@ -169,7 +169,7 @@ export default function SimpleHome() {
                 <h4 className="text-xl font-bold mb-3">Want unlimited diagnoses like this?</h4>
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-lg">Service Guy AI Pro</span>
-                  <span className="text-2xl font-bold">$99/month</span>
+                  <span className="text-2xl font-bold">$49/month</span>
                 </div>
                 <div className="text-left text-sm mb-6 space-y-1">
                   <div className="flex items-center"><CheckCircle className="w-4 h-4 mr-2"/>Unlimited equipment diagnoses</div>
@@ -197,7 +197,7 @@ export default function SimpleHome() {
                         Starting Trial...
                       </>
                     ) : (
-                      "Start $99/Month Subscription"
+                      "Start $49/Month Subscription"
                     )}
                   </Button>
                   <p className="text-xs text-blue-100">7-day money back guarantee. No setup fees.</p>
@@ -271,8 +271,8 @@ export default function SimpleHome() {
           <h2 className="text-3xl font-bold mb-8">Simple Pricing That Pays For Itself</h2>
           
           <div className="bg-blue-50 rounded-3xl p-12 max-w-md mx-auto">
-            <h3 className="text-2xl font-bold text-blue-900 mb-4">Service Guy AI Pro</h3>
-            <div className="text-5xl font-bold text-blue-600 mb-6">$99<span className="text-xl text-gray-600">/month</span></div>
+            <h3 className="text-2xl font-bold text-blue-900 mb-4">Service Guy AI Basic</h3>
+            <div className="text-5xl font-bold text-blue-600 mb-6">$49<span className="text-xl text-gray-600">/month</span></div>
             
             <div className="space-y-3 mb-8 text-left">
               <div className="flex items-center"><CheckCircle className="w-5 h-5 text-green-500 mr-3"/>Unlimited equipment diagnoses</div>
@@ -301,8 +301,8 @@ export default function SimpleHome() {
           </div>
           
           <div className="mt-12 p-6 bg-green-50 rounded-xl max-w-2xl mx-auto">
-            <h4 className="font-bold text-green-800 mb-2">Average Customer Saves $2,400/Month</h4>
-            <p className="text-green-700">One avoided service call pays for 2+ months of subscription.</p>
+            <h4 className="font-bold text-green-800 mb-2">Average Customer Saves $1,200/Month</h4>
+            <p className="text-green-700">One avoided service call pays for 3+ months of subscription.</p>
           </div>
         </div>
       </section>

@@ -48,28 +48,28 @@ export default function RealisticPricing() {
 
   const pricingPlans = {
     basic: {
-      name: "Service Guy AI Basic",
-      monthlyPrice: 49,
-      annualPrice: 39,
+      name: "Service Guy AI Starter",
+      monthlyPrice: 29,
+      annualPrice: 19,
       features: [
-        "5 equipment diagnoses per month",
+        "3 equipment diagnoses per month",
         "Basic repair instructions",
         "Email support",
         "Common part recommendations"
       ],
       notIncluded: [
         "24/7 support",
-        "Emergency diagnostics",
+        "Emergency diagnostics", 
         "Parts ordering integration",
-        "Advanced analytics"
+        "Phone support"
       ],
       badge: null,
-      description: "Perfect for small laundromats with 1-2 locations"
+      description: "Perfect for small laundromats testing the waters"
     },
     pro: {
-      name: "Service Guy AI Pro",
-      monthlyPrice: 99,
-      annualPrice: 79,
+      name: "Service Guy AI Pro", 
+      monthlyPrice: 49,
+      annualPrice: 39,
       features: [
         "Unlimited equipment diagnoses",
         "24/7 instant responses",
