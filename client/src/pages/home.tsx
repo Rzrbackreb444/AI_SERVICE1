@@ -11,6 +11,7 @@ import LoanCalculator from "@/components/loan-calculator";
 import SocialShareButton from "@/components/social-share-button";
 import { ReactNode } from "react";
 import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
+import serviceGuyAILogo from "@assets/service guy ai_1753665639958.png";
 
 // Enhanced Service Card with Brand Guidelines
 function ServiceCard({ icon, title, description, price, features, linkTo, comingSoon = false }: {
@@ -186,12 +187,21 @@ export default function Home() {
               </div>
             </div>
             <div className="inline-flex items-center px-8 py-4 rounded-2xl bg-gradient-to-r from-[#0A1F44] to-[#1A2F54] text-white text-xl font-bold mb-8 shadow-2xl hover:shadow-3xl transition-all duration-300">
-              <img 
-                src={tlfgLogo} 
-                alt="TLFG Logo" 
-                className="w-10 h-10 rounded-lg mr-4 border-2 border-white/30"
-              />
-              Nick Kremers' 3-Generation AI Revolution
+              <div className="flex items-center gap-3 mr-4">
+                <img 
+                  src={tlfgLogo} 
+                  alt="TLFG Logo" 
+                  className="w-10 h-10 rounded-lg border-2 border-white/30"
+                />
+                <div className="w-8 h-8 bg-white/20 rounded-lg p-1">
+                  <img 
+                    src={serviceGuyAILogo} 
+                    alt="Service Guy AI" 
+                    className="w-full h-full object-contain filter brightness-0 invert"
+                  />
+                </div>
+              </div>
+              Your Dad's 3-Generation AI Revolution
             </div>
             <h2 className="font-['Montserrat'] text-5xl lg:text-7xl font-black text-[#0A1F44] mb-6 leading-tight">
               Enterprise AI Tools
@@ -244,26 +254,30 @@ export default function Home() {
           <div className="grid lg:grid-cols-3 gap-12">
             <ServiceCard
               icon={
-                <div className="relative">
+                <div className="relative flex items-center gap-3">
                   <img 
                     src={tlfgLogo} 
-                    alt="Service Guy AI by TLFG" 
-                    className="w-16 h-16 rounded-xl shadow-lg"
+                    alt="TLFG Logo" 
+                    className="w-12 h-12 rounded-lg shadow-lg"
                   />
-                  <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#00D4FF] rounded-full flex items-center justify-center">
-                    <Bot className="w-3 h-3 text-white" />
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#00D4FF] to-[#0099CC] rounded-lg p-1 shadow-lg">
+                    <img 
+                      src={serviceGuyAILogo} 
+                      alt="Service Guy AI" 
+                      className="w-full h-full object-contain filter brightness-0 invert"
+                    />
                   </div>
                 </div>
               }
               title="Service Guy AI™"
-              description="Nick Kremers' 30+ years of expertise powered by enterprise AI. Your virtual master technician who never sleeps, built from three generations of laundromat knowledge."
+              description="Your dad's 30+ years of expertise meets cutting-edge AI. The virtual master technician that never sleeps, powered by three generations of Kremers family knowledge."
               price="$299-1,299/mo"
               linkTo="/service-guy-ai"
               features={[
-                "🏆 Built on Nick's 3-generation family expertise",
+                "🏆 Built on your dad's 3-generation family expertise",
                 "💰 Replace $50K/year technician costs instantly", 
                 "🔮 Predicts equipment failures 30 days early",
-                "📱 Text Nick-level advice to your phone 24/7",
+                "📱 Get dad-level advice texted to your phone 24/7",
                 "🚀 Auto-orders exact parts before breakdowns",
                 "📊 Profit optimization from real laundromat data",
                 "🔧 Emergency diagnostics in under 60 seconds"
