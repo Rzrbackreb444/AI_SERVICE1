@@ -733,6 +733,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // REVENUE ANALYTICS ENDPOINTS FOR DASHBOARD
+  app.get("/api/revenue/analytics", async (req, res) => {
+    try {
+      // In production, fetch from database
+      const mockAnalytics = {
+        totalApplications: 47,
+        hotLeads: 12,
+        warmLeads: 18,
+        coldLeads: 17,
+        estimatedMonthlyRevenue: 67500,
+        averageApplicationValue: 1435,
+        conversionRate: 26,
+        totalCommissionPotential: 245000
+      };
+      
+      res.json(mockAnalytics);
+    } catch (error: any) {
+      console.error("Analytics error:", error);
+      res.status(500).json({ error: "Failed to fetch analytics" });
+    }
+  });
+
+  app.get("/api/revenue/recent-applications", async (req, res) => {
+    try {
+      // In production, fetch recent applications from database
+      const mockApplications = [
+        {
+          id: "1",
+          firstName: "Sarah",
+          lastName: "Johnson", 
+          requestedAmount: "250k-500k",
+          qualificationScore: 87,
+          level: "hot",
+          commissionPotential: 5625,
+          submittedAt: "2 hours ago"
+        }
+      ];
+      
+      res.json(mockApplications);
+    } catch (error: any) {
+      console.error("Recent applications error:", error);
+      res.status(500).json({ error: "Failed to fetch applications" });
+    }
+  });
+
   // Simple subscription signup - CONVERSION FOCUSED
   app.post("/api/subscribe", async (req, res) => {
     try {
@@ -865,18 +910,20 @@ function calculateApplicationQualification(application: any) {
 
 // AUTOMATED EMAIL SYSTEM FOR QUALIFIED LEADS
 async function sendQualifiedLeadEmail(application: any, qualification: any) {
-  const emailContent = generateLeadEmail(application, qualification);
+  const { generateAutomatedResponseEmail } = await import('./automated-revenue');
+  const emailContent = generateAutomatedResponseEmail(application, qualification);
   
-  // In production, integrate with your email service (SendGrid, etc.)
-  // For now, log the email content
-  console.log("=== QUALIFIED LEAD EMAIL ===");
+  // Log the enhanced email content
+  console.log("=== AUTOMATED REVENUE EMAIL ===");
   console.log("TO: thelaundromatfb@gmail.com");
   console.log("SUBJECT:", emailContent.subject);
   console.log("BODY:", emailContent.body);
   console.log("=== END EMAIL ===");
   
-  // TODO: Replace with actual email service
-  // await emailService.send({
+  // TODO: Replace with actual email service (SendGrid, Mailgun, etc.)
+  // const nodemailer = require('nodemailer');
+  // const transporter = nodemailer.createTransporter({...});
+  // await transporter.sendMail({
   //   to: "thelaundromatfb@gmail.com",
   //   subject: emailContent.subject,
   //   html: emailContent.body

@@ -23,6 +23,9 @@ import CommercialRealEstate from "@/pages/commercial-real-estate";
 import EquipmentFinancing from "@/pages/equipment-financing";
 import ApplyFunding from "@/pages/apply-funding";
 import FundingApplication from "@/pages/funding-application";
+import AutomatedFundingPortal from "@/pages/automated-funding-portal";
+import FundingSuccess from "@/pages/funding-success";
+import RevenueDashboard from "@/pages/revenue-dashboard";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
 import AdaptiveServiceAI from "@/pages/adaptive-service-ai";
@@ -61,7 +64,9 @@ function Router() {
       <Route path="/commercial-real-estate" component={CommercialRealEstate} />
       <Route path="/equipment-financing" component={EquipmentFinancing} />
       <Route path="/apply-funding" component={ApplyFunding} />
-      <Route path="/funding-application" component={FundingApplication} />
+      <Route path="/funding-application" component={AutomatedFundingPortal} />
+      <Route path="/funding-portal" component={FundingApplication} />
+      <Route path="/funding-success" component={FundingSuccess} />
       <Route path="/aadvantage-partner" component={AadvantagePartner} />
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
       <Route path="/adaptive-ai" component={AdaptiveServiceAI} />
@@ -71,6 +76,9 @@ function Router() {
       <Route path="/enterprise" component={Enterprise} />
       <Route path="/tlfg-pricing" component={AdaptiveServiceAI} />
       <Route path="/payment-success" component={SimpleHome} />
+      
+      {/* Revenue Dashboard - Owner Only */}
+      <Route path="/revenue-dashboard" component={RevenueDashboard} />
       
       {/* Auth routes */}
       <Route path="/login" component={MagicLogin} />
