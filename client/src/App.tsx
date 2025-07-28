@@ -45,6 +45,7 @@ import SimpleAnalytics from "@/pages/simple-analytics";
 import AdaptiveIndustryDetection from "@/pages/adaptive-industry-detection";
 import NotFound from "@/pages/not-found";
 import { Toaster } from "@/components/ui/toaster";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -132,22 +133,24 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <div className="min-h-screen flex flex-col">
-          <SEOMetaManager />
-          <Navbar />
-          <main className="flex-1">
-            <Router />
-          </main>
-          <Footer />
-          <ContactModal>
-            <></>
-          </ContactModal>
-        </div>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <div className="min-h-screen flex flex-col">
+            <SEOMetaManager />
+            <Navbar />
+            <main className="flex-1">
+              <Router />
+            </main>
+            <Footer />
+            <ContactModal>
+              <></>
+            </ContactModal>
+          </div>
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 

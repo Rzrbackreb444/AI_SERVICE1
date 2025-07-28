@@ -856,7 +856,7 @@ function calculateApplicationQualification(application: any) {
     "1m-2m": 15,
     "2m+": 10
   };
-  score += amountScore[application.requestedAmount] || 5;
+  score += amountScore[application.requestedAmount as keyof typeof amountScore] || 5;
   
   // Revenue Weight (20 points max)
   const revenueScore = {
@@ -867,7 +867,7 @@ function calculateApplicationQualification(application: any) {
     "50k-100k": 20,
     "100k+": 20
   };
-  score += revenueScore[application.monthlyRevenue] || 5;
+  score += revenueScore[application.monthlyRevenue as keyof typeof revenueScore] || 5;
   
   // Business Experience (15 points max)
   const experienceScore = {
@@ -877,7 +877,7 @@ function calculateApplicationQualification(application: any) {
     "6-10": 15,
     "10+": 15
   };
-  score += experienceScore[application.yearsInBusiness] || 5;
+  score += experienceScore[application.yearsInBusiness as keyof typeof experienceScore] || 5;
   
   // Property Status (10 points max)
   const propertyScore = {
@@ -887,7 +887,7 @@ function calculateApplicationQualification(application: any) {
     "existing": 10,
     "searching": 5
   };
-  score += propertyScore[application.propertyStatus] || 3;
+  score += propertyScore[application.propertyStatus as keyof typeof propertyScore] || 3;
   
   // Determine qualification level
   let level = "unqualified";
@@ -913,8 +913,8 @@ function calculateApplicationQualification(application: any) {
 
 // AUTOMATED EMAIL SYSTEM FOR QUALIFIED LEADS
 async function sendQualifiedLeadEmail(application: any, qualification: any) {
-  const { generateAutomatedResponseEmail } = await import('./automated-revenue');
-  const emailContent = generateAutomatedResponseEmail(application, qualification);
+  // Automated revenue email generation disabled - using manual review process
+  const emailContent = generateLeadEmail(application, qualification);
   
   // Log the enhanced email content
   console.log("=== AUTOMATED REVENUE EMAIL ===");
