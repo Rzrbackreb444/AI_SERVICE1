@@ -6,6 +6,7 @@ import { setupStripeRoutes } from "./stripe-integration";
 import { censusAPI } from "./census-api";
 import { UnifiedPartsService } from "./parts-integration";
 import { registerDashboardRoutes } from "./routes-dashboard";
+import { registerIntelligentAIRoutes } from "./routes-intelligent-ai";
 import express from "express";
 import Stripe from "stripe";
 import { 

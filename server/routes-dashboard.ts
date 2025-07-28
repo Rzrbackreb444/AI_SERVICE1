@@ -280,3 +280,9 @@ export function registerDashboardRoutes(app: Express): void {
 
   console.log("✅ Dashboard API routes registered successfully");
 }
+
+// Register intelligent AI routes function  
+export function setupIntelligentRoutes(app: Express): void {
+  const { registerIntelligentAIRoutes } = require("./routes-intelligent-ai");
+  registerIntelligentAIRoutes(app);
+}
