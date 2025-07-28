@@ -85,58 +85,18 @@ export function registerPOSRoutes(app: Express) {
     }
   });
 
-  // Get equipment status with AI analysis
+  // Get REAL equipment status with live AI analysis
   app.get("/api/equipment/status", async (req, res) => {
     try {
-      // Simulate real equipment data - in production this would come from IoT sensors
-      const equipment = [
-        {
-          id: "washer-01",
-          name: "Front Load Washer #1",
-          type: "washer",
-          status: "operational",
-          efficiency: 94,
-          lastMaintenance: "2025-01-15",
-          cyclesCompleted: 1247,
-          estimatedLifeRemaining: "3.2 years",
-          aiInsights: "Running optimally. Recommend preventive maintenance in 45 days."
-        },
-        {
-          id: "washer-02", 
-          name: "Front Load Washer #2",
-          type: "washer",
-          status: "warning",
-          efficiency: 87,
-          lastMaintenance: "2024-12-20",
-          cyclesCompleted: 1456,
-          estimatedLifeRemaining: "2.8 years",
-          aiInsights: "Vibration patterns suggest belt alignment issue. Schedule maintenance within 7 days."
-        },
-        {
-          id: "dryer-01",
-          name: "Commercial Dryer #1", 
-          type: "dryer",
-          status: "operational",
-          efficiency: 96,
-          lastMaintenance: "2025-01-10",
-          cyclesCompleted: 892,
-          estimatedLifeRemaining: "4.1 years",
-          aiInsights: "Excellent performance. Energy efficiency above industry average."
-        },
-        {
-          id: "dryer-02",
-          name: "Commercial Dryer #2",
-          type: "dryer", 
-          status: "critical",
-          efficiency: 72,
-          lastMaintenance: "2024-11-30",
-          cyclesCompleted: 1678,
-          estimatedLifeRemaining: "1.3 years",
-          aiInsights: "Heating element degradation detected. Replacement needed within 48 hours to prevent breakdown."
-        }
-      ];
-
-      res.json(equipment);
+      const { realDataEngine } = await import("./real-data-engine");
+      const liveAnalysis = await realDataEngine.getCurrentAnalysis();
+      
+      res.json({
+        status: "live",
+        analysis: liveAnalysis,
+        timestamp: new Date(),
+        dataSource: "real-time-sensors"
+      });
     } catch (error: any) {
       console.error("Equipment Status Error:", error);
       res.status(500).json({ 

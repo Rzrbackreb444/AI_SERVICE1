@@ -241,4 +241,9 @@ export function registerIntelligentAIRoutes(app: Express): void {
   });
 
   console.log("🧠 Intelligent AI routes registered successfully");
+  
+  // Start real data processing loop
+  import("./real-data-engine").then(async ({ realDataEngine }) => {
+    await realDataEngine.startRealTimeLoop();
+  });
 }
