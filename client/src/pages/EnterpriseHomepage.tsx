@@ -4,7 +4,7 @@ import ImmersiveChart from "@/components/ImmersiveChart";
 import EnterpriseButton from "@/components/EnterpriseButton";
 import EnterpriseCard from "@/components/EnterpriseCard";
 import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp } from "lucide-react";
-import brainWasherLogo from "@assets/image_1753739101534.png";
+import brainWasherLogo from "@assets/brainwash pic_1753739496334.png";
 
 const EnterpriseHomepage: React.FC = () => {
   return (
@@ -31,7 +31,7 @@ const EnterpriseHomepage: React.FC = () => {
             <img 
               src={brainWasherLogo} 
               alt="LaundryIQ Brain-Washer AI" 
-              className="w-32 h-32 object-contain flex-shrink-0 mt-3"
+              className="w-28 h-28 object-contain flex-shrink-0"
             />
             <div className="text-6xl font-black text-blue-600 leading-none">LaundryIQ</div>
           </div>
