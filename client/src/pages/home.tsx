@@ -251,55 +251,74 @@ export default function Home() {
             </div>
           </div>
           
-          <div className="grid lg:grid-cols-3 gap-12">
-            <ServiceCard
-              icon={
-                <div className="relative flex items-center gap-3">
-                  <img 
-                    src={tlfgLogo} 
-                    alt="TLFG Logo" 
-                    className="w-12 h-12 rounded-lg shadow-lg"
-                  />
-                  <div className="w-12 h-12 bg-gradient-to-br from-[#00D4FF] to-[#0099CC] rounded-lg p-1 shadow-lg">
+          <div className="grid lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-6">
+              <ServiceCard
+                icon={
+                  <div className="w-20 h-20 bg-gradient-to-br from-[#00D4FF] to-[#0099CC] rounded-2xl p-3 shadow-2xl">
                     <img 
                       src={serviceGuyAILogo} 
                       alt="Service Guy AI" 
                       className="w-full h-full object-contain filter brightness-0 invert"
                     />
                   </div>
-                </div>
-              }
-              title="Service Guy AI™"
-              description="Your dad's 30+ years of expertise meets cutting-edge AI. The virtual master technician that never sleeps, powered by three generations of Kremers family knowledge."
-              price="$299-1,299/mo"
-              linkTo="/service-guy-ai"
-              features={[
-                "🏆 Built on your dad's 3-generation family expertise",
-                "💰 Replace $50K/year technician costs instantly", 
-                "🔮 Predicts equipment failures 30 days early",
-                "📱 Get dad-level advice texted to your phone 24/7",
-                "🚀 Auto-orders exact parts before breakdowns",
-                "📊 Profit optimization from real laundromat data",
-                "🔧 Emergency diagnostics in under 60 seconds"
-              ]}
-            />
+                }
+                title="Service Guy AI™"
+                description="Your dad's 30+ years of expertise meets cutting-edge AI. The virtual master technician that never sleeps, powered by three generations of Kremers family knowledge."
+                price="$299-1,299/mo"
+                linkTo="/service-guy-ai"
+                features={[
+                  "🏆 Built on your dad's 3-generation family expertise",
+                  "💰 Replace $50K/year technician costs instantly", 
+                  "🔮 Predicts equipment failures 30 days early",
+                  "📱 Get dad-level advice texted to your phone 24/7",
+                  "🚀 Auto-orders exact parts before breakdowns",
+                  "📊 Profit optimization from real laundromat data",
+                  "🔧 Emergency diagnostics in under 60 seconds"
+                ]}
+              />
+            </div>
             
-            <ServiceCard
+            <div className="lg:col-span-3">
+              <ServiceCard
               icon={
-                <div className="relative w-16 h-16">
-                  <div className="w-16 h-16 bg-gradient-to-br from-[#A8E6CF] to-[#90E4B8] rounded-xl flex items-center justify-center shadow-lg">
-                    <svg className="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-                    </svg>
+                <div className="relative w-20 h-20">
+                  {/* Main magnifying glass with glow effect */}
+                  <div className="w-20 h-20 bg-gradient-to-br from-[#A8E6CF] via-[#7DE3B7] to-[#52D9A7] rounded-2xl flex items-center justify-center shadow-2xl ring-4 ring-[#A8E6CF]/30 hover:ring-[#A8E6CF]/50 transition-all duration-300">
+                    <div className="relative">
+                      {/* Magnifying glass lens with reflection */}
+                      <svg className="w-12 h-12 text-white drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
+                        <circle cx="9.5" cy="9.5" r="6.5" stroke="currentColor" strokeWidth="2" fill="none" opacity="0.8"/>
+                        <circle cx="9.5" cy="9.5" r="4" fill="currentColor" opacity="0.1"/>
+                        <path d="M16 16l4.35 4.35" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+                        {/* Lens reflection */}
+                        <circle cx="7.5" cy="7.5" r="1.5" fill="white" opacity="0.6"/>
+                      </svg>
+                    </div>
                   </div>
-                  {/* Footprints decoration */}
-                  <div className="absolute -bottom-2 -right-2 flex gap-1">
-                    <svg className="w-3 h-3 text-[#A8E6CF]" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M18 8c0-3.31-2.69-6-6-6S6 4.69 6 8c0 4.5 6 11 6 11s6-6.5 6-11z"/>
-                    </svg>
-                    <svg className="w-3 h-3 text-[#A8E6CF] opacity-70" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M18 8c0-3.31-2.69-6-6-6S6 4.69 6 8c0 4.5 6 11 6 11s6-6.5 6-11z"/>
-                    </svg>
+                  
+                  {/* Animated footprint trail */}
+                  <div className="absolute -bottom-3 -right-3 flex items-center gap-1">
+                    <div className="animate-pulse">
+                      <svg className="w-4 h-4 text-[#A8E6CF] drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2c-3.31 0-6 2.69-6 6 0 4.5 6 11 6 11s6-6.5 6-11c0-3.31-2.69-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                      </svg>
+                    </div>
+                    <div className="animate-pulse delay-200">
+                      <svg className="w-3 h-3 text-[#A8E6CF] opacity-75 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2c-3.31 0-6 2.69-6 6 0 4.5 6 11 6 11s6-6.5 6-11c0-3.31-2.69-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                      </svg>
+                    </div>
+                    <div className="animate-pulse delay-500">
+                      <svg className="w-2 h-2 text-[#A8E6CF] opacity-50 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2c-3.31 0-6 2.69-6 6 0 4.5 6 11 6 11s6-6.5 6-11c0-3.31-2.69-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                      </svg>
+                    </div>
+                  </div>
+                  
+                  {/* Search scanning beam effect */}
+                  <div className="absolute inset-0 rounded-2xl overflow-hidden">
+                    <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-white to-transparent opacity-30 animate-ping"></div>
                   </div>
                 </div>
               }
@@ -317,8 +336,10 @@ export default function Home() {
                 "💰 ROI calculations based on actual foot traffic data"
               ]}
             />
+            </div>
             
-            <ServiceCard
+            <div className="lg:col-span-3">
+              <ServiceCard
               icon={<Wrench className="w-12 h-12 text-[#FF6B6B]" />}
               title="Smart Parts AI System"
               description="Enterprise procurement AI that cuts parts costs by 40%. Amazon-level automation with laundromat expertise."
@@ -332,7 +353,8 @@ export default function Home() {
                 "🛡️ Automatic warranty claims",
                 "📱 Mobile app for instant ordering"
               ]}
-            />
+              />
+            </div>
           </div>
         </div>
       </section>
