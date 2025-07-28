@@ -37,6 +37,7 @@ export default function Navbar() {
     { name: "Free Trial", href: "/trial", desc: "7-day free trial - no credit card required" },
     { name: "Pricing Plans", href: "/pricing", desc: "$149/month vs $1,821 competitors" },
     { name: "Enterprise Solutions", href: "/enterprise", desc: "Multi-location management" },
+    { name: "Integrations Hub", href: "/integrations", desc: "Connect all business systems - accounting, website, CRM, social media" },
     { name: "API Integration", href: "/api-docs", desc: "Connect with existing systems" },
     { name: "Support Center", href: "/support", desc: "24/7 technical assistance" },
     { name: "About LaundryIQ", href: "/about", desc: "30 years of industry expertise" },

@@ -44,6 +44,7 @@ import POSSystem from "@/pages/POSSystem";
 import DashboardDemo from "@/components/dashboard-demo";
 import SimpleAnalytics from "@/pages/simple-analytics";
 import AdaptiveIndustryDetection from "@/pages/adaptive-industry-detection";
+import IntegrationsDashboard from "@/pages/integrations-dashboard";
 import NotFound from "@/pages/not-found";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -119,6 +120,9 @@ function Router() {
       </Route>
       <Route path="/analytics">
         {isAuthenticated ? <SimpleAnalytics /> : <MagicLogin />}
+      </Route>
+      <Route path="/integrations">
+        {isAuthenticated ? <IntegrationsDashboard /> : <MagicLogin />}
       </Route>
       <Route path="/adaptive-ai" component={AdaptiveIndustryDetection} />
       <Route path="/laundryiq-demo" component={DashboardDemo} />

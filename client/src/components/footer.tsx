@@ -21,7 +21,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-gray-300 mb-4">
-              Professional commercial financing specialists. Three generations of industry expertise helping entrepreneurs succeed with SBA loans, equipment financing, and business acquisition funding.
+              THE original and final solution for commercial laundry operations. 30 years of industry expertise delivering complete business management through AI-powered intelligence.
             </p>
             <div className="flex space-x-4">
               <a 
@@ -53,67 +53,67 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold mb-4">Funding Solutions</h4>
+            <h4 className="text-lg font-bold mb-4">Operations Suite</h4>
             <ul className="space-y-2 text-gray-300">
               <li>
-                <Link href="/startup-funding" className="hover:text-tlfg-primary transition-colors">
-                  Startup Funding - Up to $500K
+                <Link href="/immersive-dashboard" className="hover:text-tlfg-primary transition-colors">
+                  Operations Control Center
                 </Link>
               </li>
               <li>
-                <Link href="/business-financing" className="hover:text-tlfg-primary transition-colors">
-                  Business Financing - $10K-$5M
+                <Link href="/service-guy-ai" className="hover:text-tlfg-primary transition-colors">
+                  Equipment Intelligence AI
                 </Link>
               </li>
               <li>
-                <Link href="/equipment-financing" className="hover:text-tlfg-primary transition-colors">
-                  Equipment Financing
+                <Link href="/comprehensive-pos" className="hover:text-tlfg-primary transition-colors">
+                  Complete POS System
                 </Link>
               </li>
               <li>
-                <Link href="/commercial-real-estate" className="hover:text-tlfg-primary transition-colors">
-                  Commercial Real Estate
+                <Link href="/parts-catalog" className="hover:text-tlfg-primary transition-colors">
+                  Parts & Maintenance
                 </Link>
               </li>
               <li>
-                <Link href="/acquisitions" className="hover:text-tlfg-primary transition-colors">
-                  Business Acquisitions
+                <Link href="/location-analysis" className="hover:text-tlfg-primary transition-colors">
+                  Location Analytics
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-lg font-bold mb-4">Platform Solutions</h4>
+            <h4 className="text-lg font-bold mb-4">AI Intelligence</h4>
             <ul className="space-y-2 text-gray-300">
               <li>
-                <Link href="/white-label" className="hover:text-yellow-400 transition-colors font-semibold">
-                  🚀 White-Label AI Platform
+                <Link href="#intelligence" className="hover:text-tlfg-primary transition-colors">
+                  Predictive Analytics
                 </Link>
               </li>
               <li>
-                <Link href="/white-label-pricing" className="hover:text-yellow-400 transition-colors font-semibold">
-                  💰 Platform Pricing ($75K Setup)
+                <Link href="#intelligence" className="hover:text-tlfg-primary transition-colors">
+                  Revenue Optimization
                 </Link>
               </li>
               <li>
-                <Link href="/industry-demos" className="hover:text-green-400 transition-colors font-semibold">
-                  🎯 Live Industry Demos
+                <Link href="#intelligence" className="hover:text-tlfg-primary transition-colors">
+                  Real-Time Monitoring
                 </Link>
               </li>
               <li>
-                <Link href="/adaptive-ai" className="hover:text-tlfg-primary transition-colors">
-                  Auto-Detecting AI Demo
+                <Link href="/pricing" className="hover:text-tlfg-primary transition-colors">
+                  Pricing Plans
                 </Link>
               </li>
               <li>
-                <Link href="/calculator" className="hover:text-tlfg-primary transition-colors">
-                  Loan Calculator
+                <Link href="/enterprise" className="hover:text-tlfg-primary transition-colors">
+                  Enterprise Solutions
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-tlfg-primary transition-colors">
-                  About TLFG
+                  About LaundryIQ
                 </Link>
               </li>
             </ul>

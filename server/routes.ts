@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { registerIntegrationRoutes } from "./routes/integrations";
 import { setupAuth, requireAuth, optionalAuth, hashPassword, verifyPassword } from "./auth";
 import { setupStripeRoutes } from "./stripe-integration";
 import { censusAPI } from "./census-api";
@@ -153,6 +154,8 @@ const partsService = new UnifiedPartsService({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Register integration routes
+  registerIntegrationRoutes(app);
   
 
   app.use(express.json());

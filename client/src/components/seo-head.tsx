@@ -48,7 +48,7 @@ export default function SEOHead({
     updateMetaTag("og:description", customDescription || seoData.description, "property");
     updateMetaTag("og:type", "website", "property");
     updateMetaTag("og:url", customUrl || window.location.href, "property");
-    updateMetaTag("og:site_name", isCustomDomain ? "LaundryIQ" : "LaundryIQ Demo", "property");
+    updateMetaTag("og:site_name", "LaundryIQ", "property");
     updateMetaTag("og:image", customImage || socialImage, "property");
     updateMetaTag("og:image:width", "1200", "property");
     updateMetaTag("og:image:height", "630", "property");
@@ -65,7 +65,7 @@ export default function SEOHead({
     
     // Set smaller image for search results (better performance)
     updateMetaTag("image", searchResultImage);
-    updateMetaTag("twitter:site", "@TLFGSolutions", "name");
+    updateMetaTag("twitter:site", "@LaundryIQ", "name");
     
     // Industry-specific structured data
     const structuredData = {
