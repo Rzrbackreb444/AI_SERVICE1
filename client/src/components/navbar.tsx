@@ -216,8 +216,8 @@ export default function Navbar() {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-80">
-                <div className="flex flex-col space-y-6 mt-8">
+              <SheetContent side="right" className="w-80 overflow-y-auto">
+                <div className="flex flex-col space-y-6 mt-8 pb-6">
                   <div>
                     <h3 className="font-bold text-lg text-tlfg-dark mb-3">Operations</h3>
                     <div className="space-y-3">
