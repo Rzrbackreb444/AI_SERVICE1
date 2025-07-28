@@ -7,6 +7,7 @@ This is a modern web application for The Laundromat Financial Group (TLFG), a pr
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Professional messaging: Let AI tools speak for themselves - avoid mentioning decades of experience or family legacy on homepage. Keep Kremers legacy content for About page only.
 
 ## System Architecture
 

@@ -201,7 +201,7 @@ export default function Home() {
                   />
                 </div>
               </div>
-              Elite AI Revolution
+              Enterprise AI Platform
             </div>
             <h2 className="font-['Montserrat'] text-5xl lg:text-7xl font-black text-[#0A1F44] mb-6 leading-tight">
               Enterprise AI Tools
@@ -211,14 +211,14 @@ export default function Home() {
               </span>
             </h2>
             <p className="font-['Lato'] text-2xl text-[#555555] max-w-4xl mx-auto leading-relaxed">
-              Enterprise AI technology with consumer-grade simplicity. One-click deployment, instant alerts, voice commands. Complete automation that maximizes profitability.
+              Advanced AI tools with consumer-grade simplicity. One-click deployment, instant alerts, voice commands. Complete automation that maximizes profitability.
             </p>
             
-            {/* Enhanced Legacy Badge */}
+            {/* Platform Stats Badge */}
             <div className="mt-12 inline-flex items-center px-10 py-6 rounded-3xl bg-gradient-to-r from-white via-[#F5E9D3] to-white border-3 border-[#0A1F44]/30 shadow-2xl hover:shadow-3xl transition-all duration-300">
               <img 
                 src={tlfgLogo} 
-                alt="TLFG Family Legacy" 
+                alt="TLFG Platform" 
                 className="w-14 h-14 rounded-xl mr-4 shadow-lg"
               />
               <div className="text-xl font-black text-[#0A1F44]">
