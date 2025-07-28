@@ -165,74 +165,40 @@ export default function Home() {
         </div>
       </section>
       
-      {/* AI Tools Revenue Section */}
-      <section className="py-24 bg-gradient-to-br from-[#F5E9D3] via-[#E8D5B7] to-[#F5E9D3] relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-10 left-10 w-32 h-32 bg-[#0A1F44] rounded-full"></div>
-          <div className="absolute bottom-20 right-20 w-48 h-48 bg-[#00D4FF] rounded-full"></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#A8E6CF] rounded-full"></div>
-        </div>
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-20">
-            {/* Premium Logo Integration */}
-            <div className="flex justify-center mb-12">
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#00D4FF] to-[#0099CC] rounded-2xl blur-lg opacity-30 scale-110"></div>
-                <MinimalLogo size="hero" variant="primary" className="relative" />
-              </div>
-            </div>
-            <div className="inline-flex items-center px-8 py-4 rounded-2xl bg-gradient-to-r from-[#0A1F44] to-[#1A2F54] text-white text-xl font-bold mb-8 shadow-2xl hover:shadow-3xl transition-all duration-300">
-              <div className="flex items-center gap-3 mr-4">
-                <MinimalLogo size="sm" variant="white" />
-                <div className="w-8 h-8 bg-white/20 rounded-lg p-1 flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-white" />
-                </div>
-              </div>
+      {/* Enterprise AI Platform Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          {/* Clean Header */}
+          <div className="text-center mb-16">
+            <MinimalLogo size="hero" variant="primary" className="mx-auto mb-8" />
+            <h2 className="text-4xl font-black text-gray-900 mb-6 tracking-tight">
               Enterprise AI Platform
-            </div>
-            <h2 className="font-['Montserrat'] text-5xl lg:text-7xl font-black text-[#0A1F44] mb-6 leading-tight">
-              Enterprise AI Tools
-              <br />
-              <span className="text-transparent bg-gradient-to-r from-[#00D4FF] to-[#0099CC] bg-clip-text">
-                Simple as iPhone
-              </span>
             </h2>
-            <p className="font-['Lato'] text-2xl text-[#555555] max-w-4xl mx-auto leading-relaxed">
-              Advanced AI tools with consumer-grade simplicity. One-click deployment, instant alerts, voice commands. Complete automation that maximizes profitability.
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Professional equipment diagnostics and business intelligence for commercial operations.
             </p>
-            
-            {/* Platform Stats Badge */}
-            <div className="mt-12 inline-flex items-center px-10 py-6 rounded-3xl bg-gradient-to-r from-white via-[#F5E9D3] to-white border-3 border-[#0A1F44]/30 shadow-2xl hover:shadow-3xl transition-all duration-300">
-              <MinimalLogo size="md" variant="primary" className="mr-4" />
-              <div className="text-xl font-black text-[#0A1F44]">
-                Industry Leader • 65K+ Community Members • Proven Enterprise Solutions
-              </div>
+          </div>
+          {/* Enterprise Stats */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-16">
+            <div className="text-center p-6 bg-white border border-gray-200 rounded-lg">
+              <div className="text-4xl font-black text-blue-600 mb-2">92%</div>
+              <div className="text-sm font-semibold text-gray-700">Diagnostic Accuracy</div>
+              <div className="text-xs text-gray-500 mt-1">Validated results</div>
             </div>
-            
-            {/* Revenue Stats */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-16 max-w-6xl mx-auto">
-              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:transform hover:-translate-y-2">
-                <div className="text-5xl font-black text-[#00D4FF] mb-3">60 sec</div>
-                <div className="text-lg font-bold text-[#0A1F44]">Setup Time</div>
-                <div className="text-sm text-gray-600 mt-2">One-click deployment</div>
-              </div>
-              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:transform hover:-translate-y-2">
-                <div className="text-5xl font-black text-[#A8E6CF] mb-3">99.9%</div>
-                <div className="text-lg font-bold text-[#0A1F44]">Uptime SLA</div>
-                <div className="text-sm text-gray-600 mt-2">Enterprise reliability</div>
-              </div>
-              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:transform hover:-translate-y-2">
-                <div className="text-5xl font-black text-[#FF6B6B] mb-3">$50K+</div>
-                <div className="text-lg font-bold text-[#0A1F44]">Annual Savings</div>
-                <div className="text-sm text-gray-600 mt-2">Guaranteed ROI</div>
-              </div>
-              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:transform hover:-translate-y-2">
-                <div className="text-5xl font-black text-[#333333] mb-3">24/7</div>
-                <div className="text-lg font-bold text-[#0A1F44]">AI Support</div>
-                <div className="text-sm text-gray-600 mt-2">Never sleep again</div>
-              </div>
+            <div className="text-center p-6 bg-white border border-gray-200 rounded-lg">
+              <div className="text-4xl font-black text-emerald-600 mb-2">$156K</div>
+              <div className="text-sm font-semibold text-gray-700">Average Savings</div>
+              <div className="text-xs text-gray-500 mt-1">Per location annually</div>
+            </div>
+            <div className="text-center p-6 bg-white border border-gray-200 rounded-lg">
+              <div className="text-4xl font-black text-purple-600 mb-2">99.9%</div>
+              <div className="text-sm font-semibold text-gray-700">Uptime SLA</div>
+              <div className="text-xs text-gray-500 mt-1">Enterprise reliability</div>
+            </div>
+            <div className="text-center p-6 bg-white border border-gray-200 rounded-lg">
+              <div className="text-4xl font-black text-orange-600 mb-2">60s</div>
+              <div className="text-sm font-semibold text-gray-700">Setup Time</div>
+              <div className="text-xs text-gray-500 mt-1">One-click deployment</div>
             </div>
           </div>
           
