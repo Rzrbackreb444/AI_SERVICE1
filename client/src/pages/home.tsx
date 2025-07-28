@@ -285,19 +285,36 @@ export default function Home() {
             />
             
             <ServiceCard
-              icon={<MapPin className="w-12 h-12 text-[#A8E6CF]" />}
+              icon={
+                <div className="relative w-16 h-16">
+                  <div className="w-16 h-16 bg-gradient-to-br from-[#A8E6CF] to-[#90E4B8] rounded-xl flex items-center justify-center shadow-lg">
+                    <svg className="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                  </div>
+                  {/* Footprints decoration */}
+                  <div className="absolute -bottom-2 -right-2 flex gap-1">
+                    <svg className="w-3 h-3 text-[#A8E6CF]" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M18 8c0-3.31-2.69-6-6-6S6 4.69 6 8c0 4.5 6 11 6 11s6-6.5 6-11z"/>
+                    </svg>
+                    <svg className="w-3 h-3 text-[#A8E6CF] opacity-70" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M18 8c0-3.31-2.69-6-6-6S6 4.69 6 8c0 4.5 6 11 6 11s6-6.5 6-11z"/>
+                    </svg>
+                  </div>
+                </div>
+              }
               title="Location Intelligence AI"
-              description="Enterprise location analytics that identifies $500K+ profit opportunities. Used by Fortune 500 chains."
+              description="Enterprise foot traffic analytics that identifies $500K+ profit opportunities. Magnifying glass precision meets real-world footprint data."
               price="$499-4,999"
               linkTo="/location-analysis"
               features={[
-                "🎯 Upload address - get results instantly",
-                "💎 Identifies $100K-500K profit gaps",
-                "📈 Real-time demographic monitoring",
-                "🏆 99.2% accuracy in revenue predictions", 
-                "🗺️ Competition weakness heat maps",
-                "💰 ROI guarantee calculations",
-                "📊 Investment-grade site reports"
+                "🔍 Upload address - get foot traffic analysis instantly",
+                "👣 Real footprint patterns & demographic flow mapping",
+                "💎 Identifies $100K-500K profit gaps in foot traffic",
+                "📈 Real-time pedestrian & demographic monitoring",
+                "🏆 99.2% accuracy in foot traffic revenue predictions", 
+                "🗺️ Competition weakness & foot traffic heat maps",
+                "💰 ROI calculations based on actual foot traffic data"
               ]}
             />
             
