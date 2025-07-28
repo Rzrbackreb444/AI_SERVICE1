@@ -32,6 +32,7 @@ import IndustryDemos from "@/pages/industry-demos";
 import MagicLogin from "@/pages/magic-login";
 import Dashboard from "@/pages/dashboard";
 import SimpleAnalytics from "@/pages/simple-analytics";
+import AdaptiveIndustryDetection from "@/pages/adaptive-industry-detection";
 import NotFound from "@/pages/not-found";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -93,6 +94,7 @@ function Router() {
       <Route path="/analytics">
         {isAuthenticated ? <SimpleAnalytics /> : <MagicLogin />}
       </Route>
+      <Route path="/adaptive-ai" component={AdaptiveIndustryDetection} />
       
       <Route component={NotFound} />
     </Switch>
