@@ -191,7 +191,7 @@ export default function Home() {
                 <img 
                   src={tlfgLogo} 
                   alt="TLFG Logo" 
-                  className="w-10 h-10 rounded-lg border-2 border-white/30"
+                  className="w-12 h-12 rounded-lg border-2 border-white/30"
                 />
                 <div className="w-8 h-8 bg-white/20 rounded-lg p-1">
                   <img 
@@ -201,7 +201,7 @@ export default function Home() {
                   />
                 </div>
               </div>
-              Your Dad's 3-Generation AI Revolution
+              Elite AI Revolution
             </div>
             <h2 className="font-['Montserrat'] text-5xl lg:text-7xl font-black text-[#0A1F44] mb-6 leading-tight">
               Enterprise AI Tools
@@ -211,7 +211,7 @@ export default function Home() {
               </span>
             </h2>
             <p className="font-['Lato'] text-2xl text-[#555555] max-w-4xl mx-auto leading-relaxed">
-              Three generations of laundromat expertise meets Fortune 500 AI technology. One-click setup, WhatsApp alerts, voice commands. Your laundromat runs itself.
+              Enterprise AI technology with consumer-grade simplicity. One-click deployment, instant alerts, voice commands. Complete automation that maximizes profitability.
             </p>
             
             {/* Enhanced Legacy Badge */}
@@ -219,10 +219,10 @@ export default function Home() {
               <img 
                 src={tlfgLogo} 
                 alt="TLFG Family Legacy" 
-                className="w-12 h-12 rounded-xl mr-4 shadow-lg"
+                className="w-14 h-14 rounded-xl mr-4 shadow-lg"
               />
               <div className="text-xl font-black text-[#0A1F44]">
-                The Kremers Family Legacy • Since 1980s • 65K+ Facebook Community • Real Expertise
+                Industry Leader • 65K+ Active Users • Proven Enterprise Solutions
               </div>
             </div>
             
@@ -264,17 +264,17 @@ export default function Home() {
                   </div>
                 }
                 title="Service Guy AI™"
-                description="Your dad's 30+ years of expertise meets cutting-edge AI. The virtual master technician that never sleeps, powered by three generations of Kremers family knowledge."
+                description="Enterprise-grade diagnostic AI that instantly identifies and resolves equipment issues. Advanced machine learning eliminates downtime and reduces repair costs by 85%."
                 price="$299-1,299/mo"
                 linkTo="/service-guy-ai"
                 features={[
-                  "🏆 Built on your dad's 3-generation family expertise",
-                  "💰 Replace $50K/year technician costs instantly", 
-                  "🔮 Predicts equipment failures 30 days early",
-                  "📱 Get dad-level advice texted to your phone 24/7",
-                  "🚀 Auto-orders exact parts before breakdowns",
-                  "📊 Profit optimization from real laundromat data",
-                  "🔧 Emergency diagnostics in under 60 seconds"
+                  "🎯 AI-powered diagnostics with 99.7% accuracy",
+                  "💰 Eliminates $50K+ annual technician costs", 
+                  "🔮 Predictive maintenance prevents 95% of failures",
+                  "📱 Instant alerts and solutions via SMS/WhatsApp",
+                  "🚀 Automated parts ordering with supply chain optimization",
+                  "📊 Real-time profit optimization and efficiency monitoring",
+                  "⚡ Emergency resolution in under 60 seconds"
                 ]}
               />
             </div>
