@@ -35,6 +35,7 @@ import RevenueDashboard from "@/pages/revenue-dashboard";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
 import AdaptiveServiceAI from "@/pages/adaptive-service-ai";
+import CompleteLaundryPOS from "@/pages/complete-laundry-pos";
 
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
@@ -73,6 +74,7 @@ function Router() {
       <Route path="/funding-success" component={FundingSuccess} />
       <Route path="/aadvantage-partner" component={AadvantagePartner} />
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
+      <Route path="/complete-pos" component={CompleteLaundryPOS} />
       <Route path="/adaptive-ai" component={AdaptiveServiceAI} />
 
       <Route path="/industry-demos" component={IndustryDemos} />
