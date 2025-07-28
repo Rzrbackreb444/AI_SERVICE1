@@ -4,6 +4,7 @@ import ImmersiveChart from "@/components/ImmersiveChart";
 import EnterpriseButton from "@/components/EnterpriseButton";
 import EnterpriseCard from "@/components/EnterpriseCard";
 import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp } from "lucide-react";
+import BrainWasherMorph from "@/components/BrainWasherMorph";
 
 const EnterpriseHomepage: React.FC = () => {
   return (
@@ -26,8 +27,10 @@ const EnterpriseHomepage: React.FC = () => {
       {/* Hero Section - Ultra Clean */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <div className="mb-8">
+          <div className="mb-8 flex items-center justify-center gap-8">
+            <BrainWasherMorph />
             <SharpLogo size="hero" variant="primary" />
+            <BrainWasherMorph />
           </div>
           <h1 className="text-5xl font-black text-gray-900 mb-6 tracking-tight leading-tight max-w-4xl mx-auto">
             Enterprise AI Operations Platform
