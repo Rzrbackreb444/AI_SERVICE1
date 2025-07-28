@@ -17,27 +17,31 @@ export default function Navbar() {
   const { isAuthenticated, user } = useAuth();
   const { toast } = useToast();
 
-  const fundingOptions = [
-    { name: "Apply for Funding", href: "/apply-funding", desc: "Complete application with calculators for all funding types" },
-    { name: "Startup Funding", href: "/startup-funding", desc: "Up to $500K using personal credit" },
-    { name: "Business Financing", href: "/business-financing", desc: "$10K-$5M for established businesses" },
-    { name: "Equipment Financing", href: "/equipment-financing", desc: "Commercial laundry equipment loans" },
-    { name: "Commercial Real Estate", href: "/commercial-real-estate", desc: "Property purchase and refinancing" },
-    { name: "Acquisitions", href: "/acquisitions", desc: "Business purchase funding" },
+  const operationsMenu = [
+    { name: "Equipment Intelligence", href: "/service-guy-ai", desc: "AI diagnostics with 92% accuracy" },
+    { name: "Smart POS System", href: "/comprehensive-pos", desc: "Coin-op, WDF, pickup & delivery" },
+    { name: "Staff Management", href: "/staff-management", desc: "AI scheduling and performance tracking" },
+    { name: "Parts & Maintenance", href: "/parts-catalog", desc: "Automated ordering from 14+ brands" },
+    { name: "Business Dashboard", href: "/dashboard", desc: "Real-time operations monitoring" },
+    { name: "Location Analysis", href: "/location-analysis", desc: "Demographics and market intelligence" },
   ];
 
-  const partnerships = [
-    { name: "Aadvantage Laundry", href: "/aadvantage-partner", desc: "Dexter & Continental equipment" },
-    { name: "ATM Depot", href: "/atm-depot-partner", desc: "ATM placement and revenue" },
-    { name: "Service Guy AI", href: "/service-guy-ai", desc: "24/7 diagnostic technology" },
+  const intelligenceMenu = [
+    { name: "Predictive Analytics", href: "/predictive-analytics", desc: "Equipment failure prediction 2-3 weeks ahead" },
+    { name: "Revenue Optimization", href: "/revenue-optimization", desc: "AI-powered profit forecasting" },
+    { name: "Customer Intelligence", href: "/customer-intelligence", desc: "Behavioral AI and loyalty programs" },
+    { name: "Competitor Analysis", href: "/competitor-analysis", desc: "Real-time market monitoring" },
+    { name: "Utility Optimization", href: "/utility-optimization", desc: "Cost reduction through AI insights" },
+    { name: "Performance Analytics", href: "/analytics", desc: "Comprehensive business intelligence" },
   ];
 
-  const resources = [
-    { name: "Loan Calculator", href: "/calculator", desc: "Estimate payments and terms" },
-    { name: "Location Analysis", href: "/location-analysis", desc: "Starting at $299 - Professional intelligence" },
-    { name: "White-Label Platform", href: "/white-label", desc: "Modular AI tools for multiple industries" },
-    { name: "Enterprise Solutions", href: "/enterprise", desc: "SOC 2 certified enterprise platform" },
-    { name: "About TLFG", href: "/about", desc: "Three generations of expertise" },
+  const platformMenu = [
+    { name: "Free Trial", href: "/trial", desc: "7-day free trial - no credit card required" },
+    { name: "Pricing Plans", href: "/pricing", desc: "$149/month vs $1,821 competitors" },
+    { name: "Enterprise Solutions", href: "/enterprise", desc: "Multi-location management" },
+    { name: "API Integration", href: "/api-docs", desc: "Connect with existing systems" },
+    { name: "Support Center", href: "/support", desc: "24/7 technical assistance" },
+    { name: "About LaundryIQ", href: "/about", desc: "30 years of industry expertise" },
   ];
 
   const showContactModal = () => {
@@ -92,12 +96,12 @@ export default function Navbar() {
                 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary data-[state=open]:text-tlfg-primary data-[state=open]:bg-tlfg-primary/10">
-                    Funding
+                    Operations
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="w-96 p-6">
                       <div className="grid gap-4">
-                        {fundingOptions.map((item) => (
+                        {operationsMenu.map((item) => (
                           <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-100 hover:border-tlfg-primary/20">
                             <div className="font-semibold text-gray-900 mb-1">{item.name}</div>
                             <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
@@ -110,12 +114,12 @@ export default function Navbar() {
 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary data-[state=open]:text-tlfg-primary data-[state=open]:bg-tlfg-primary/10">
-                    Partners
+                    Intelligence
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="w-80 p-6">
+                    <div className="w-96 p-6">
                       <div className="grid gap-4">
-                        {partnerships.map((item) => (
+                        {intelligenceMenu.map((item) => (
                           <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-100 hover:border-tlfg-primary/20">
                             <div className="font-semibold text-gray-900 mb-1">{item.name}</div>
                             <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
@@ -128,12 +132,12 @@ export default function Navbar() {
 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-sm font-medium text-gray-700 hover:text-tlfg-primary data-[state=open]:text-tlfg-primary data-[state=open]:bg-tlfg-primary/10">
-                    Resources
+                    Platform
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="w-80 p-6">
                       <div className="grid gap-4">
-                        {resources.map((item) => (
+                        {platformMenu.map((item) => (
                           <Link key={item.name} href={item.href} className="block p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-100 hover:border-tlfg-primary/20">
                             <div className="font-semibold text-gray-900 mb-1">{item.name}</div>
                             <div className="text-sm text-gray-600 leading-relaxed">{item.desc}</div>
