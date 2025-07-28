@@ -26,7 +26,7 @@ const LaundryIQHomepage: React.FC = () => {
               The Alpha and Omega of Commercial Laundry Software
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              After 30 years in the industry, we've developed THE original and final solution. Complete business management covering operations, marketing, finance, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence. Everything else is just noise - this is THE solution at $149/month vs competitors' $1,821/month.
+              After 30 years in the industry, we've developed THE original and final solution. Complete business management covering coin-op operations, wash-dry-fold (WDF) services, pickup & delivery, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence. Everything else is just noise - this is THE solution at $149/month vs competitors' $1,821/month.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <EnterpriseButton size="lg" className="px-8 py-4">
@@ -199,8 +199,8 @@ const LaundryIQHomepage: React.FC = () => {
                     <Users className="w-8 h-8 text-emerald-600" />
                   </div>
                   <div>
-                    <h4 className="text-xl font-bold text-gray-900">Transaction & Customer Management</h4>
-                    <p className="text-sm text-gray-600">Unified POS, customer intelligence, and loyalty management system</p>
+                    <h4 className="text-xl font-bold text-gray-900">Complete Service & Staff Management</h4>
+                    <p className="text-sm text-gray-600">Coin-op POS, WDF operations, pickup & delivery, staff scheduling, customer intelligence, and loyalty programs</p>
                   </div>
                 </div>
                 <div className="space-y-3 mb-6">
@@ -217,8 +217,12 @@ const LaundryIQHomepage: React.FC = () => {
                     <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Automated</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-700">Wash & Fold Management</span>
-                    <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded">Integrated</span>
+                    <span className="text-sm text-gray-700">WDF & Pickup/Delivery</span>
+                    <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded">Full Suite</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Staff Management</span>
+                    <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">AI Scheduling</span>
                   </div>
                 </div>
                 <EnterpriseButton className="w-full" variant="secondary" size="sm">
@@ -383,7 +387,7 @@ const LaundryIQHomepage: React.FC = () => {
                   <Cpu className="w-6 h-6 text-blue-600" />
                 </div>
                 <h4 className="font-bold text-gray-900 mb-2">Operations</h4>
-                <p className="text-sm text-gray-600">Equipment diagnostics, preventative maintenance, staff scheduling, inventory management</p>
+                <p className="text-sm text-gray-600">Coin-op, WDF services, pickup & delivery, equipment diagnostics, preventative maintenance, staff scheduling</p>
               </div>
               
               <div className="bg-white rounded-xl p-6 text-center">
