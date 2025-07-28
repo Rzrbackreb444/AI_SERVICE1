@@ -37,8 +37,9 @@ export default function SEOHead({
     // Set meta keywords
     updateMetaTag("keywords", customKeywords || seoData.keywords);
     
-    // Use professional TLFG social image for all domains
-    const defaultImage = TLFG_SOCIAL_CONFIG.getImageUrl();
+    // Use optimized images: larger for social sharing, smaller SVG for search results
+    const searchResultImage = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8IS0tIFdhc2hpbmcgbWFjaGluZSBpY29uIC0tPgogIDxyZWN0IHg9IjIwIiB5PSIzMCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjMDU5NjY5IiByeD0iNCIvPgogIDxjaXJjbGUgY3g9IjQ1IiBjeT0iNTUiIHI9IjE1IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iNDUiIGN5PSI1NSIgcj0iOCIgZmlsbD0iIzFhMzY1ZCIvPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNDAiIHI9IjIiIGZpbGw9IiNmZmZmZmYiLz4KICA8Y2lyY2xlIGN4PSI1NSIgY3k9IjQwIiByPSIyIiBmaWxsPSIjZmZmZmZmIi8+CiAgCiAgPCEtLSBUZXh0IC0tPgogIDx0ZXh0IHg9IjgwIiB5PSI1MCIgZm9udC1mYW1pbHk9IkludGVyLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFhMzY1ZCI+CiAgICBUSEUgTEFVTkRST01BVAogIDwvdGV4dD4KICA8dGV4dCB4PSI4MCIgeT0iNzUiIGZvbnQtZmFtaWx5PSJJbnRlciwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxYTM2NWQiPgogICAgRklOQU5DSUFMIEdST1VQCiAgPC90ZXh0Pgo8L3N2Zz4=";
+    const socialImage = TLFG_SOCIAL_CONFIG.getImageUrl();
     const currentDomain = window.location.hostname;
     const isCustomDomain = currentDomain === 'thelaundromatfinancialgroup.com';
     
@@ -48,7 +49,7 @@ export default function SEOHead({
     updateMetaTag("og:type", "website", "property");
     updateMetaTag("og:url", customUrl || window.location.href, "property");
     updateMetaTag("og:site_name", isCustomDomain ? "The Laundromat Financial Group" : "TLFG Platform Demo", "property");
-    updateMetaTag("og:image", customImage || defaultImage, "property");
+    updateMetaTag("og:image", customImage || socialImage, "property");
     updateMetaTag("og:image:width", "1200", "property");
     updateMetaTag("og:image:height", "630", "property");
     updateMetaTag("og:image:alt", customTitle || seoData.title, "property");
@@ -60,7 +61,10 @@ export default function SEOHead({
     updateMetaTag("twitter:card", "summary_large_image", "name");
     updateMetaTag("twitter:title", customTitle || seoData.title, "name");
     updateMetaTag("twitter:description", customDescription || seoData.description, "name");
-    updateMetaTag("twitter:image", customImage || defaultImage, "name");
+    updateMetaTag("twitter:image", customImage || socialImage, "name");
+    
+    // Set smaller image for search results (better performance)
+    updateMetaTag("image", searchResultImage);
     updateMetaTag("twitter:site", "@TLFGSolutions", "name");
     
     // Industry-specific structured data

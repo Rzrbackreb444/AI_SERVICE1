@@ -105,7 +105,7 @@ export default function IndustryDemos() {
       <OptimalSocialMeta 
         title="Auto-Detecting AI Platform - Live Industry Demos"
         description="Watch AI instantly transform into the perfect expert for any industry. Live demos for automotive, restaurant, medical, and more!"
-        image={`${window.location.origin}/assets/tlfg social_1753661960023.png`}
+        image={`${window.location.origin}/assets/tlfg social_1753662514681.png`}
         url={window.location.href}
         type="website"
       />

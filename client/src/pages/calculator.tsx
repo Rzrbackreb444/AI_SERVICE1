@@ -7,7 +7,7 @@ export default function Calculator() {
       <OptimalSocialMeta 
         title="Loan Calculator - Estimate Your Laundromat Funding"
         description="Calculate loan payments and funding needs for your laundromat investment. Interactive calculator with expert recommendations and financing options."
-        image={`${window.location.origin}/assets/tlfg social_1753661960023.png`}
+        image={`${window.location.origin}/assets/tlfg social_1753662514681.png`}
         url={window.location.href}
       />
       {/* Hero Section */}

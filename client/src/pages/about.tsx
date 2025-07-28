@@ -11,7 +11,7 @@ export default function About() {
       <OptimalSocialMeta 
         title="About TLFG - Three Generations of Laundromat Expertise"
         description="Meet Nick Kremers and learn about three generations of commercial laundry expertise. Founded by a stroke survivor dedicated to helping entrepreneurs succeed."
-        image={`${window.location.origin}/assets/tlfg social_1753661960023.png`}
+        image={`${window.location.origin}/assets/tlfg social_1753662514681.png`}
         url={window.location.href}
       />
       {/* Hero Section */}

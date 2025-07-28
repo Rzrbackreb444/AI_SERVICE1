@@ -17,7 +17,7 @@ export default function WhiteLabelLanding() {
       <OptimalSocialMeta 
         title="White-Label AI Platform Licensing - Unlimited Industries"
         description="License our revolutionary auto-detecting AI platform. $75K setup + $8K/month. Proven revenue potential across unlimited industries."
-        image={`${window.location.origin}/assets/tlfg social_1753661960023.png`}
+        image={`${window.location.origin}/assets/tlfg social_1753662514681.png`}
         url={window.location.href}
         type="website"
       />

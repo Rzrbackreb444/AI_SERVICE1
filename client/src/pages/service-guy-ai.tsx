@@ -14,7 +14,7 @@ export default function ServiceGuyAI() {
       <OptimalSocialMeta 
         title="Service Guy AI - Revolutionary 24/7 Diagnostic Technology"
         description="98.7% diagnostic accuracy with 30+ years embedded expertise. Revolutionary AI system for commercial laundry equipment maintenance and repair."
-        image={`${window.location.origin}/assets/tlfg social_1753661960023.png`}
+        image={`${window.location.origin}/assets/tlfg social_1753662514681.png`}
         url={window.location.href}
       />
       {/* Hero Section */}
