@@ -39,7 +39,7 @@ export default function ServiceGuyAI() {
               <div className="grid md:grid-cols-2 gap-4 mb-8">
                 <Card className="bg-white/10 backdrop-blur-sm border-white/20">
                   <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-yellow-400 mb-1">98.7%</div>
+                    <div className="text-2xl font-bold text-yellow-400 mb-1">92%</div>
                     <div className="text-sm">Diagnostic Accuracy</div>
                   </CardContent>
                 </Card>

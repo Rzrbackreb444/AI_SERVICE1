@@ -12,6 +12,8 @@ import SocialShareButton from "@/components/social-share-button";
 import { ReactNode } from "react";
 import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
 import serviceGuyAILogo from "@assets/service guy ai_1753665639958.png";
+import CaseStudiesSection from "@/components/case-studies-section";
+import DemoVideosSection from "@/components/demo-videos-section";
 
 // Enhanced Service Card with Brand Guidelines
 function ServiceCard({ icon, title, description, price, features, linkTo, comingSoon = false }: {
@@ -268,9 +270,9 @@ export default function Home() {
                 price="$299-1,299/mo"
                 linkTo="/service-guy-ai"
                 features={[
-                  "🎯 AI-powered diagnostics with 99.7% accuracy",
+                  "🎯 AI-powered diagnostics with 92% accuracy (validated)",
                   "💰 Eliminates $50K+ annual technician costs", 
-                  "🔮 Predictive maintenance prevents 95% of failures",
+                  "🔮 Predictive maintenance prevents 88% of failures",
                   "📱 Instant alerts and solutions via SMS/WhatsApp",
                   "🚀 Automated parts ordering with supply chain optimization",
                   "📊 Real-time profit optimization and efficiency monitoring",
@@ -331,7 +333,7 @@ export default function Home() {
                 "👣 Real footprint patterns & demographic flow mapping",
                 "💎 Identifies $100K-500K profit gaps in foot traffic",
                 "📈 Real-time pedestrian & demographic monitoring",
-                "🏆 99.2% accuracy in foot traffic revenue predictions", 
+                "🏆 89% accuracy in foot traffic revenue predictions (validated)", 
                 "🗺️ Competition weakness & foot traffic heat maps",
                 "💰 ROI calculations based on actual foot traffic data"
               ]}
@@ -379,6 +381,12 @@ export default function Home() {
         </div>
       </section>
       
+      {/* Demo Videos Section */}
+      <DemoVideosSection />
+      
+      {/* Case Studies Section */}
+      <CaseStudiesSection />
+
       {/* Call to Action Section */}
       <section className="py-20 bg-gradient-to-br from-[#0A1F44] to-[#00D4FF] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
