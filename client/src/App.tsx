@@ -9,6 +9,8 @@ import SEOMetaManager from "@/components/seo-meta-manager";
 import { useAuth } from "@/hooks/useAuth";
 import SimpleHome from "@/pages/simple-home";
 import About from "@/pages/about";
+import ComprehensivePOS from "@/pages/comprehensive-pos";
+import ProfessionalDashboard from "@/pages/professional-dashboard";
 import StartupFunding from "@/pages/startup-funding";
 import BusinessFinancing from "@/pages/business-financing";
 import Acquisitions from "@/pages/acquisitions";
@@ -74,6 +76,12 @@ function Router() {
       <Route path="/white-label-pricing" component={WhiteLabelPricing} />
       <Route path="/industry-demos" component={IndustryDemos} />
       <Route path="/enterprise" component={Enterprise} />
+      <Route path="/comprehensive-pos" component={ComprehensivePOS} />
+      
+      {/* Professional Dashboard - Auth Required */}
+      <Route path="/professional-dashboard">
+        {isAuthenticated ? <ProfessionalDashboard /> : <MagicLogin />}
+      </Route>
       <Route path="/tlfg-pricing" component={AdaptiveServiceAI} />
       <Route path="/payment-success" component={SimpleHome} />
       

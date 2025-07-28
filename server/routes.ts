@@ -5,6 +5,7 @@ import { setupAuth, requireAuth, optionalAuth, hashPassword, verifyPassword } fr
 import { setupStripeRoutes } from "./stripe-integration";
 import { censusAPI } from "./census-api";
 import { UnifiedPartsService } from "./parts-integration";
+import { registerDashboardRoutes } from "./routes-dashboard";
 import express from "express";
 import Stripe from "stripe";
 import { 
@@ -990,3 +991,4 @@ function generateLeadEmail(application: any, qualification: any) {
   
   return { subject, body };
 }
+
