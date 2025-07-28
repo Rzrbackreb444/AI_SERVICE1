@@ -63,7 +63,7 @@ function ServiceCard({ icon, title, description, price, features, linkTo, coming
               className="w-full bg-gradient-to-r from-[#FF6B6B] to-[#FF5252] hover:from-[#A8E6CF] hover:to-[#90E4B8] text-white font-['Poppins'] font-black text-xl py-6 px-8 rounded-2xl transition-all duration-300 hover:transform hover:scale-105 shadow-2xl hover:shadow-3xl"
               disabled={comingSoon}
             >
-              {comingSoon ? "Notify Me" : "🚀 Launch Enterprise Tool"}
+              {comingSoon ? "Notify Me" : "🚀 Launch TLFG Tool"}
               <ArrowRight className="ml-3 w-6 h-6" />
             </Button>
           ) : (
@@ -174,17 +174,24 @@ export default function Home() {
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-20">
-            {/* Logo Integration */}
-            <div className="flex justify-center mb-8">
+            {/* Premium Logo Integration */}
+            <div className="flex justify-center mb-12">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#00D4FF] to-[#0099CC] rounded-2xl blur-lg opacity-30 scale-110"></div>
+                <img 
+                  src={tlfgLogo} 
+                  alt="TLFG - The Laundromat Financial Group - Nick Kremers' Legacy" 
+                  className="relative h-32 w-auto rounded-2xl shadow-2xl border-4 border-white/50 hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            </div>
+            <div className="inline-flex items-center px-8 py-4 rounded-2xl bg-gradient-to-r from-[#0A1F44] to-[#1A2F54] text-white text-xl font-bold mb-8 shadow-2xl hover:shadow-3xl transition-all duration-300">
               <img 
                 src={tlfgLogo} 
-                alt="TLFG - The Laundromat Financial Group" 
-                className="h-20 w-auto rounded-xl shadow-2xl"
+                alt="TLFG Logo" 
+                className="w-10 h-10 rounded-lg mr-4 border-2 border-white/30"
               />
-            </div>
-            <div className="inline-flex items-center px-6 py-3 rounded-2xl bg-gradient-to-r from-[#0A1F44] to-[#1A2F54] text-white text-lg font-bold mb-8 shadow-2xl">
-              <Bot className="w-6 h-6 mr-3" />
-              Powered by 3-Generation Legacy
+              Nick Kremers' 3-Generation AI Revolution
             </div>
             <h2 className="font-['Montserrat'] text-5xl lg:text-7xl font-black text-[#0A1F44] mb-6 leading-tight">
               Enterprise AI Tools
@@ -197,10 +204,15 @@ export default function Home() {
               Three generations of laundromat expertise meets Fortune 500 AI technology. One-click setup, WhatsApp alerts, voice commands. Your laundromat runs itself.
             </p>
             
-            {/* Legacy Badge */}
-            <div className="mt-8 inline-flex items-center px-8 py-4 rounded-2xl bg-gradient-to-r from-[#F5E9D3] to-[#E8D5B7] border-2 border-[#0A1F44]/20 shadow-xl">
-              <div className="text-lg font-bold text-[#0A1F44]">
-                Nick Kremers' Family Legacy • Est. 1980s • 65K+ Facebook Community
+            {/* Enhanced Legacy Badge */}
+            <div className="mt-12 inline-flex items-center px-10 py-6 rounded-3xl bg-gradient-to-r from-white via-[#F5E9D3] to-white border-3 border-[#0A1F44]/30 shadow-2xl hover:shadow-3xl transition-all duration-300">
+              <img 
+                src={tlfgLogo} 
+                alt="TLFG Family Legacy" 
+                className="w-12 h-12 rounded-xl mr-4 shadow-lg"
+              />
+              <div className="text-xl font-black text-[#0A1F44]">
+                The Kremers Family Legacy • Since 1980s • 65K+ Facebook Community • Real Expertise
               </div>
             </div>
             
@@ -231,19 +243,30 @@ export default function Home() {
           
           <div className="grid lg:grid-cols-3 gap-12">
             <ServiceCard
-              icon={<Bot className="w-12 h-12 text-[#00D4FF]" />}
-              title="Service Guy AI Enterprise"
-              description="Fortune 500-grade diagnostic AI that eliminates 95% of downtime. One-click deployment, zero training required."
+              icon={
+                <div className="relative">
+                  <img 
+                    src={tlfgLogo} 
+                    alt="Service Guy AI by TLFG" 
+                    className="w-16 h-16 rounded-xl shadow-lg"
+                  />
+                  <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#00D4FF] rounded-full flex items-center justify-center">
+                    <Bot className="w-3 h-3 text-white" />
+                  </div>
+                </div>
+              }
+              title="Service Guy AI™"
+              description="Nick Kremers' 30+ years of expertise powered by enterprise AI. Your virtual master technician who never sleeps, built from three generations of laundromat knowledge."
               price="$299-1,299/mo"
               linkTo="/service-guy-ai"
               features={[
-                "🎯 One-click setup - live in 60 seconds",
-                "💰 $50K+ annual cost savings guaranteed", 
-                "🔮 Predicts failures 30 days in advance",
-                "📱 WhatsApp alerts for instant response",
-                "🚀 Auto-orders parts before breakdowns",
-                "📊 Real-time profit optimization dashboard",
-                "🔧 24/7 virtual technician support"
+                "🏆 Built on Nick's 3-generation family expertise",
+                "💰 Replace $50K/year technician costs instantly", 
+                "🔮 Predicts equipment failures 30 days early",
+                "📱 Text Nick-level advice to your phone 24/7",
+                "🚀 Auto-orders exact parts before breakdowns",
+                "📊 Profit optimization from real laundromat data",
+                "🔧 Emergency diagnostics in under 60 seconds"
               ]}
             />
             
