@@ -28,7 +28,7 @@ const LaundryIQHomepage: React.FC = () => {
               The Alpha and Omega of Commercial Laundry Software
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              We analyzed EVERYTHING competitors are doing - utilized all their strengths, addressed every weakness, and filled critical gaps they're missing. The result: a complete laundry solution with POS, WDF, dropoff services, Service Guy AI diagnostics, and automated parts ordering from all suppliers - at $149/month vs competitors' $1,821/month.
+              We analyzed EVERYTHING competitors are doing - utilized all their strengths, addressed every weakness, and filled critical gaps they're missing. The result: THE complete business solution covering operations, marketing, finance, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence - not just another POS software, but THE solution at $149/month vs competitors' $1,821/month.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <EnterpriseButton size="lg" className="px-8 py-4">
@@ -304,7 +304,7 @@ const LaundryIQHomepage: React.FC = () => {
           <div className="bg-gradient-to-r from-slate-50 to-blue-50 rounded-2xl p-12 mb-20">
             <div className="text-center mb-10">
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Built from Comprehensive Competitive Research</h3>
-              <p className="text-gray-600">We studied EVERYTHING competitors are doing - utilized all strengths, addressed weaknesses, and filled gaps to develop our complete solution</p>
+              <p className="text-gray-600">THE complete business solution - not just another POS, but everything you need in one optimized platform</p>
             </div>
             
             <div className="grid md:grid-cols-3 gap-8 mb-10">
@@ -342,11 +342,11 @@ const LaundryIQHomepage: React.FC = () => {
                   Result: Alpha & Omega Solution
                 </h4>
                 <div className="space-y-3 text-sm text-gray-600">
-                  <div>• Complete POS with WDF and dropoff services</div>
-                  <div>• Service Guy AI with all parts company integration</div>
-                  <div>• Unified platform replacing 12+ separate tools</div>
-                  <div>• 91% cost savings vs competitor combinations</div>
-                  <div>• Definitive beginning-to-end business solution</div>
+                  <div>• Operations, marketing, finance, staff management</div>
+                  <div>• AI preventative maintenance and profit forecasting</div>
+                  <div>• Location analytics, demographics, competitor intelligence</div>
+                  <div>• THE solution replacing 12+ tools at 91% savings</div>
+                  <div>• Not just another POS - complete business platform</div>
                 </div>
               </div>
             </div>
@@ -371,11 +371,75 @@ const LaundryIQHomepage: React.FC = () => {
             </div>
           </div>
 
-          {/* Unified Platform Advantages */}
+          {/* THE Complete Solution - Streamlined */}
           <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-12">
             <div className="text-center mb-10">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">The All-in-One Advantage</h3>
-              <p className="text-gray-600">Why unified platforms outperform fragmented software solutions</p>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">THE Complete Business Solution</h3>
+              <p className="text-gray-600">Everything you need to run, grow, and optimize your laundromat - streamlined into one platform</p>
+            </div>
+            
+            {/* Streamlined Solution Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+              <div className="bg-white rounded-xl p-6 text-center">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Cpu className="w-6 h-6 text-blue-600" />
+                </div>
+                <h4 className="font-bold text-gray-900 mb-2">Operations</h4>
+                <p className="text-sm text-gray-600">Equipment diagnostics, preventative maintenance, staff scheduling, inventory management</p>
+              </div>
+              
+              <div className="bg-white rounded-xl p-6 text-center">
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <TrendingUp className="w-6 h-6 text-purple-600" />
+                </div>
+                <h4 className="font-bold text-gray-900 mb-2">Marketing</h4>
+                <p className="text-sm text-gray-600">Automated campaigns, customer engagement, loyalty programs, promotions management</p>
+              </div>
+              
+              <div className="bg-white rounded-xl p-6 text-center">
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <DollarSign className="w-6 h-6 text-green-600" />
+                </div>
+                <h4 className="font-bold text-gray-900 mb-2">Finance</h4>
+                <p className="text-sm text-gray-600">Profit forecasting, utility optimization, cost analysis, revenue tracking</p>
+              </div>
+              
+              <div className="bg-white rounded-xl p-6 text-center">
+                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Target className="w-6 h-6 text-orange-600" />
+                </div>
+                <h4 className="font-bold text-gray-900 mb-2">Intelligence</h4>
+                <p className="text-sm text-gray-600">Location analytics, demographics, competitor monitoring, AI recommendations</p>
+              </div>
+            </div>
+
+            {/* Simple Benefits */}
+            <div className="bg-white rounded-xl p-8">
+              <div className="grid md:grid-cols-3 gap-8 text-center">
+                <div>
+                  <div className="text-3xl font-bold text-blue-600 mb-2">ONE</div>
+                  <div className="text-sm font-semibold text-gray-700 mb-2">Platform</div>
+                  <div className="text-xs text-gray-600">Replace 12+ separate tools</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold text-green-600 mb-2">91%</div>
+                  <div className="text-sm font-semibold text-gray-700 mb-2">Savings</div>
+                  <div className="text-xs text-gray-600">vs $1,821/month competitors</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold text-purple-600 mb-2">AI</div>
+                  <div className="text-sm font-semibold text-gray-700 mb-2">Powered</div>
+                  <div className="text-xs text-gray-600">Preventative maintenance everywhere</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Simple Unified Platform Advantages */}
+          <div className="bg-gradient-to-r from-slate-50 to-gray-50 rounded-2xl p-12">
+            <div className="text-center mb-10">
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Why THE Solution vs Multiple Tools</h3>
+              <p className="text-gray-600">One optimized platform beats 12 disconnected software subscriptions</p>
             </div>
             
             <div className="grid md:grid-cols-2 gap-8 mb-10">

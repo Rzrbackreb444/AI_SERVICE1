@@ -7,6 +7,8 @@ export function useAuth() {
     queryFn: () => apiRequest("GET", "/api/auth/user"),
     retry: false,
     staleTime: 5 * 60 * 1000, // 5 minutes
+    refetchInterval: false, // Don't continuously refetch
+    refetchOnWindowFocus: false, // Don't refetch on window focus
   });
 
   return {
