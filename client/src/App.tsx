@@ -33,8 +33,7 @@ import RevenueDashboard from "@/pages/revenue-dashboard";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
 import AdaptiveServiceAI from "@/pages/adaptive-service-ai";
-import WhiteLabelLanding from "@/pages/white-label-landing";
-import WhiteLabelPricing from "@/pages/white-label-pricing";
+
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
 import MagicLogin from "@/pages/magic-login";
@@ -80,8 +79,7 @@ function Router() {
       <Route path="/aadvantage-partner" component={AadvantagePartner} />
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
       <Route path="/adaptive-ai" component={AdaptiveServiceAI} />
-      <Route path="/white-label" component={WhiteLabelLanding} />
-      <Route path="/white-label-pricing" component={WhiteLabelPricing} />
+
       <Route path="/industry-demos" component={IndustryDemos} />
       <Route path="/enterprise" component={Enterprise} />
       <Route path="/comprehensive-pos" component={ComprehensivePOS} />

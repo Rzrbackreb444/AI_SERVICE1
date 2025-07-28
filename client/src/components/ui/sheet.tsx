@@ -62,6 +62,12 @@ const SheetContent = React.forwardRef<
     <SheetPrimitive.Content
       ref={ref}
       className={cn(sheetVariants({ side }), className)}
+      onInteractOutside={(e) => {
+        // Prevent closing on scroll events
+        if (e.detail?.originalEvent?.type === 'scroll') {
+          e.preventDefault();
+        }
+      }}
       {...props}
     >
       {children}

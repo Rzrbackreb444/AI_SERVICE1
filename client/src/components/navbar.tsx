@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
-import { Menu, Waves, Facebook, User, LogOut } from "lucide-react";
+import { Menu, Waves, Facebook, User, LogOut, TrendingUp } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -180,7 +180,7 @@ export default function Navbar() {
                     Dashboard
                   </Button>
                 </Link>
-                {user?.email === 'thelaundromatfb@gmail.com' && (
+                {user && 'email' in user && user.email === 'thelaundromatfb@gmail.com' && (
                   <Link href="/analytics">
                     <Button variant="outline" size="sm" className="text-sm bg-blue-50 border-blue-200">
                       <TrendingUp className="h-4 w-4 mr-1" />
