@@ -2,9 +2,10 @@ import { Route, Switch } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ContactProvider } from "@/contexts/contact-context";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import ContactModal from "@/components/contact-modal";
+import GlobalContactModal from "@/components/global-contact-modal";
 import SEOMetaManager from "@/components/seo-meta-manager";
 import { useAuth } from "@/hooks/useAuth";
 import Home from "@/pages/home";
@@ -98,20 +99,20 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <div className="min-h-screen flex flex-col">
-          <SEOMetaManager />
-          <Navbar />
-          <main className="flex-1">
-            <Router />
-          </main>
-          <Footer />
-          <ContactModal>
-            <></>
-          </ContactModal>
-        </div>
-        <Toaster />
-      </TooltipProvider>
+      <ContactProvider>
+        <TooltipProvider>
+          <div className="min-h-screen flex flex-col">
+            <SEOMetaManager />
+            <Navbar />
+            <main className="flex-1">
+              <Router />
+            </main>
+            <Footer />
+            <GlobalContactModal />
+          </div>
+          <Toaster />
+        </TooltipProvider>
+      </ContactProvider>
     </QueryClientProvider>
   );
 }

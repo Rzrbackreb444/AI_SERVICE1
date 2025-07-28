@@ -1,26 +1,37 @@
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star, Quote, ArrowRight, CheckCircle, Bot, MapPin, Wrench } from "lucide-react";
-import ContactModal from "@/components/contact-modal";
 import OptimalSocialMeta from "@/components/optimal-social-meta";
 import SocialMedia from "@/components/social-media";
 import BrandHero from "@/components/brand-hero";
 import FounderStory from "@/components/founder-story";
 import LoanCalculator from "@/components/loan-calculator";
 import SocialShareButton from "@/components/social-share-button";
-import { SOCIAL_SHARE_CONFIGS } from "@/utils/social-share";
+import { useContact } from "@/contexts/contact-context";
 import { ReactNode } from "react";
 
 // Enhanced Service Card with Brand Guidelines
-function ServiceCard({ icon, title, description, price, features, comingSoon = false }: {
+function ServiceCard({ icon, title, description, price, features, linkTo, comingSoon = false }: {
   icon: ReactNode;
   title: string;
   description: string;
   price?: string;
   features: string[];
+  linkTo?: string;
   comingSoon?: boolean;
 }) {
+  const { openModal } = useContact();
+
+  const handleClick = () => {
+    if (linkTo) {
+      window.location.href = linkTo;
+    } else {
+      openModal("consultation");
+    }
+  };
+
   return (
     <Card className="p-6 hover:shadow-lg transition-all duration-300 hover:transform hover:-translate-y-1 h-full flex flex-col rounded-2xl bg-white border-0 shadow-[0px_4px_12px_rgba(0,0,0,0.1)]">
       <CardContent className="p-0 flex-1">
@@ -46,15 +57,14 @@ function ServiceCard({ icon, title, description, price, features, comingSoon = f
           ))}
         </ul>
         <div className="mt-6">
-          <ContactModal>
-            <Button 
-              className="w-full bg-[#FF6B6B] hover:bg-[#A8E6CF] text-white font-['Poppins'] font-bold rounded-lg transition-all duration-300 hover:transform hover:-translate-y-1"
-              disabled={comingSoon}
-            >
-              {comingSoon ? "Notify Me" : "Get Started"}
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Button>
-          </ContactModal>
+          <Button 
+            onClick={handleClick}
+            className="w-full bg-[#FF6B6B] hover:bg-[#A8E6CF] text-white font-['Poppins'] font-bold rounded-lg transition-all duration-300 hover:transform hover:-translate-y-1"
+            disabled={comingSoon}
+          >
+            {comingSoon ? "Notify Me" : "Get Started"}
+            <ArrowRight className="ml-2 w-4 h-4" />
+          </Button>
         </div>
       </CardContent>
     </Card>
@@ -90,6 +100,8 @@ function TestimonialCard({ quote, author, location, business }: {
 }
 
 export default function Home() {
+  const { openModal } = useContact();
+
   return (
     <div>
       <OptimalSocialMeta 
@@ -163,6 +175,7 @@ export default function Home() {
               title="Service Guy AI"
               description="24/7 AI diagnostics and maintenance support. Identify issues before they become problems."
               price="$199-799/mo"
+              linkTo="/service-guy-ai"
               features={[
                 "Real-time equipment monitoring",
                 "Predictive maintenance alerts",
@@ -177,6 +190,7 @@ export default function Home() {
               title="Location Analysis"
               description="AI-powered demographic and market analysis to find the perfect laundromat location."
               price="$299-2,499"
+              linkTo="/location-analysis"
               features={[
                 "Census data integration",
                 "Foot traffic analysis", 
@@ -190,6 +204,7 @@ export default function Home() {
               icon={<Wrench className="w-8 h-8 text-[#FF6B6B]" />}
               title="Parts System"
               description="Comprehensive parts ordering with real-time inventory and cost optimization."
+              linkTo="/parts-catalog"
               features={[
                 "14 major brand compatibility",
                 "8 supplier network",
@@ -233,20 +248,20 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-lg mx-auto">
-            <ContactModal defaultTab="consultation">
-              <Button className="bg-[#FF6B6B] hover:bg-[#A8E6CF] text-white font-['Poppins'] font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 hover:transform hover:-translate-y-1 w-full sm:w-auto">
-                Get Your Free Consultation
-              </Button>
-            </ContactModal>
+            <Button 
+              onClick={() => openModal("consultation")}
+              className="bg-[#FF6B6B] hover:bg-[#A8E6CF] text-white font-['Poppins'] font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 hover:transform hover:-translate-y-1 w-full sm:w-auto"
+            >
+              Get Your Free Consultation
+            </Button>
             
-            <ContactModal defaultTab="funding">
-              <Button 
-                variant="outline" 
-                className="border-2 border-white text-white hover:bg-white hover:text-[#0A1F44] font-['Poppins'] font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 w-full sm:w-auto"
-              >
-                Apply for Funding
-              </Button>
-            </ContactModal>
+            <Button 
+              onClick={() => openModal("funding")}
+              variant="outline" 
+              className="border-2 border-white text-white hover:bg-white hover:text-[#0A1F44] font-['Poppins'] font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 w-full sm:w-auto"
+            >
+              Apply for Funding
+            </Button>
           </div>
         </div>
       </section>
