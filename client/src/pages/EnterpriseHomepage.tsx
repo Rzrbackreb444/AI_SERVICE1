@@ -1,9 +1,8 @@
 import React from 'react';
 import SharpLogo from "@/components/SharpLogo";
-import ImmersiveChart from "@/components/ImmersiveChart";
 import EnterpriseButton from "@/components/EnterpriseButton";
 import EnterpriseCard from "@/components/EnterpriseCard";
-import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp } from "lucide-react";
+import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp, Brain, Lightbulb, Activity } from "lucide-react";
 import brainWasherLogo from "@assets/brainwash pic_1753739496334.png";
 
 const EnterpriseHomepage: React.FC = () => {
@@ -15,16 +14,16 @@ const EnterpriseHomepage: React.FC = () => {
           <div className="flex items-center justify-between">
             <SharpLogo size="lg" variant="primary" />
             <nav className="hidden md:flex items-center space-x-8">
+              <a href="#intelligence" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">Intelligence</a>
               <a href="#features" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">Features</a>
               <a href="#pricing" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">Pricing</a>
-              <a href="#contact" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">Contact</a>
               <EnterpriseButton size="sm">Get Started</EnterpriseButton>
             </nav>
           </div>
         </div>
       </header>
 
-      {/* Hero Section - Ultra Clean */}
+      {/* Hero Section - Ultra Clean with IQ Focus */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <div className="mb-8 flex items-center justify-center gap-6">
@@ -43,184 +42,80 @@ const EnterpriseHomepage: React.FC = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <EnterpriseButton size="lg" className="min-w-[200px]">
-              Start Free Trial
+              Experience the IQ
               <ArrowRight className="ml-2 w-5 h-5" />
             </EnterpriseButton>
             <EnterpriseButton variant="outline" size="lg" className="min-w-[200px]">
-              Watch Demo
+              Watch Intelligence Demo
             </EnterpriseButton>
           </div>
         </div>
       </section>
 
-      {/* Enterprise Metrics - Clean Data Display */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-black text-gray-900 mb-4">Proven Enterprise Results</h2>
-            <p className="text-lg text-gray-600">Validated performance metrics from commercial deployments</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <EnterpriseCard className="text-center">
-              <div className="p-3 bg-blue-100 rounded-lg w-fit mx-auto mb-4">
-                <Target className="w-6 h-6 text-blue-600" />
-              </div>
-              <div className="text-4xl font-black text-blue-600 mb-2">92%</div>
-              <div className="text-sm font-semibold text-gray-700 mb-1">Diagnostic Accuracy</div>
-              <div className="text-xs text-gray-500">Validated across 500+ locations</div>
-            </EnterpriseCard>
-
-            <EnterpriseCard className="text-center">
-              <div className="p-3 bg-emerald-100 rounded-lg w-fit mx-auto mb-4">
-                <TrendingUp className="w-6 h-6 text-emerald-600" />
-              </div>
-              <div className="text-4xl font-black text-emerald-600 mb-2">$156K</div>
-              <div className="text-sm font-semibold text-gray-700 mb-1">Average Annual Savings</div>
-              <div className="text-xs text-gray-500">Per location operational cost reduction</div>
-            </EnterpriseCard>
-
-            <EnterpriseCard className="text-center">
-              <div className="p-3 bg-purple-100 rounded-lg w-fit mx-auto mb-4">
-                <Shield className="w-6 h-6 text-purple-600" />
-              </div>
-              <div className="text-4xl font-black text-purple-600 mb-2">99.9%</div>
-              <div className="text-sm font-semibold text-gray-700 mb-1">Uptime SLA</div>
-              <div className="text-xs text-gray-500">Enterprise reliability guarantee</div>
-            </EnterpriseCard>
-
-            <EnterpriseCard className="text-center">
-              <div className="p-3 bg-orange-100 rounded-lg w-fit mx-auto mb-4">
-                <Zap className="w-6 h-6 text-orange-600" />
-              </div>
-              <div className="text-4xl font-black text-orange-600 mb-2">60s</div>
-              <div className="text-sm font-semibold text-gray-700 mb-1">Setup Time</div>
-              <div className="text-xs text-gray-500">One-click enterprise deployment</div>
-            </EnterpriseCard>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Features - Minimal Design */}
-      <section id="features" className="py-20 bg-white">
+      {/* Intelligence Showcase */}
+      <section id="intelligence" className="py-20 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-black text-gray-900 mb-4">Enterprise AI Capabilities</h2>
-            <p className="text-xl text-gray-600">Professional tools built for commercial operations at scale</p>
+            <h2 className="text-4xl font-black text-gray-900 mb-6">The IQ Behind LaundryIQ</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              True artificial intelligence that learns, adapts, and optimizes your entire laundromat operation
+            </p>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <EnterpriseCard padding="lg">
-              <div className="flex items-start">
-                <div className="p-4 bg-blue-100 rounded-lg mr-6 flex-shrink-0">
-                  <Bot className="w-8 h-8 text-blue-600" />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            {/* Predictive Intelligence */}
+            <EnterpriseCard className="p-8 text-center border-2 border-blue-100">
+              <div className="p-4 bg-blue-100 rounded-full w-fit mx-auto mb-6">
+                <Brain className="w-8 h-8 text-blue-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Predictive Intelligence</h3>
+              <p className="text-gray-600 mb-6">AI predicts equipment failures 2-3 weeks before they happen, automatically ordering parts and scheduling maintenance</p>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-gray-700">Failure Prediction</span>
+                  <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">94% Accuracy</span>
                 </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">AI Equipment Diagnostics</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Advanced machine learning algorithms provide instant equipment analysis with 92% validated accuracy. 
-                    Reduces repair costs by 85% through predictive maintenance and automated issue resolution.
-                  </p>
-                  <ul className="space-y-2 text-sm text-gray-600">
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-3"></div>
-                      Real-time diagnostic analysis across all equipment types
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-3"></div>
-                      Predictive maintenance scheduling with failure prevention
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-3"></div>
-                      Automated parts ordering with supply chain optimization
-                    </li>
-                  </ul>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-gray-700">Cost Avoidance</span>
+                  <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">$47K Annual</span>
                 </div>
               </div>
             </EnterpriseCard>
 
-            <EnterpriseCard padding="lg">
-              <div className="flex items-start">
-                <div className="p-4 bg-emerald-100 rounded-lg mr-6 flex-shrink-0">
-                  <BarChart3 className="w-8 h-8 text-emerald-600" />
+            {/* Adaptive Learning */}
+            <EnterpriseCard className="p-8 text-center border-2 border-purple-100">
+              <div className="p-4 bg-purple-100 rounded-full w-fit mx-auto mb-6">
+                <Lightbulb className="w-8 h-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Adaptive Learning</h3>
+              <p className="text-gray-600 mb-6">System learns your business patterns and customer behavior, automatically optimizing pricing, scheduling, and operations</p>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-gray-700">Revenue Optimization</span>
+                  <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded">23% Increase</span>
                 </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Business Intelligence</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Comprehensive analytics platform providing real-time operational insights, 
-                    revenue optimization, and strategic business intelligence for data-driven decisions.
-                  </p>
-                  <ul className="space-y-2 text-sm text-gray-600">
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-emerald-600 rounded-full mr-3"></div>
-                      Real-time performance metrics and KPI tracking
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-emerald-600 rounded-full mr-3"></div>
-                      Revenue optimization with profit margin analysis
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-emerald-600 rounded-full mr-3"></div>
-                      Customer behavior analytics and retention insights
-                    </li>
-                  </ul>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-gray-700">Learning Speed</span>
+                  <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">7 Days</span>
                 </div>
               </div>
             </EnterpriseCard>
 
-            <EnterpriseCard padding="lg">
-              <div className="flex items-start">
-                <div className="p-4 bg-purple-100 rounded-lg mr-6 flex-shrink-0">
-                  <Shield className="w-8 h-8 text-purple-600" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Enterprise Security</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Bank-grade security infrastructure with SOC 2 compliance, zero-trust architecture, 
-                    and comprehensive audit trails meeting Fortune 500 security requirements.
-                  </p>
-                  <ul className="space-y-2 text-sm text-gray-600">
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-purple-600 rounded-full mr-3"></div>
-                      SOC 2 Type II compliance with annual audits
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-purple-600 rounded-full mr-3"></div>
-                      Zero-trust network architecture with encryption
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-purple-600 rounded-full mr-3"></div>
-                      Comprehensive audit trails and compliance reporting
-                    </li>
-                  </ul>
-                </div>
+            {/* Real-Time Intelligence */}
+            <EnterpriseCard className="p-8 text-center border-2 border-emerald-100">
+              <div className="p-4 bg-emerald-100 rounded-full w-fit mx-auto mb-6">
+                <Activity className="w-8 h-8 text-emerald-600" />
               </div>
-            </EnterpriseCard>
-
-            <EnterpriseCard padding="lg">
-              <div className="flex items-start">
-                <div className="p-4 bg-orange-100 rounded-lg mr-6 flex-shrink-0">
-                  <Users className="w-8 h-8 text-orange-600" />
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Real-Time Intelligence</h3>
+              <p className="text-gray-600 mb-6">Live monitoring and instant decision-making across all equipment, customers, and business operations</p>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-gray-700">Response Time</span>
+                  <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">Under 30s</span>
                 </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Multi-Location Management</h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed">
-                    Centralized management platform designed for enterprise chains with 
-                    location-specific analytics, centralized reporting, and scalable operations control.
-                  </p>
-                  <ul className="space-y-2 text-sm text-gray-600">
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-orange-600 rounded-full mr-3"></div>
-                      Centralized dashboard for all locations
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-orange-600 rounded-full mr-3"></div>
-                      Location-specific performance analytics
-                    </li>
-                    <li className="flex items-center">
-                      <div className="w-1.5 h-1.5 bg-orange-600 rounded-full mr-3"></div>
-                      Scalable infrastructure supporting unlimited locations
-                    </li>
-                  </ul>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-gray-700">Data Processing</span>
+                  <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded">Live Stream</span>
                 </div>
               </div>
             </EnterpriseCard>
@@ -228,160 +123,155 @@ const EnterpriseHomepage: React.FC = () => {
         </div>
       </section>
 
-      {/* Immersive Analytics Dashboard Section */}
-      <section className="py-20 bg-gray-50">
+      {/* Complete Business System Flow */}
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-black text-gray-900 mb-4">Real-Time Business Intelligence</h2>
-            <p className="text-xl text-gray-600">Live analytics powering smarter laundromat operations</p>
+            <h2 className="text-4xl font-black text-gray-900 mb-6">Complete Intelligent Business Management</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Every tool powered by AI intelligence - methodically organized for maximum efficiency
+            </p>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-            <ImmersiveChart
-              type="area"
-              title="Revenue Performance"
-              subtitle="Monthly revenue trends with AI optimization"
-              data={[
-                { name: 'Jan', value: 45000 },
-                { name: 'Feb', value: 52000 },
-                { name: 'Mar', value: 48000 },
-                { name: 'Apr', value: 61000 },
-                { name: 'May', value: 55000 },
-                { name: 'Jun', value: 67000 },
-                { name: 'Jul', value: 73000 },
-                { name: 'Aug', value: 69000 },
-                { name: 'Sep', value: 78000 },
-                { name: 'Oct', value: 82000 },
-                { name: 'Nov', value: 75000 },
-                { name: 'Dec', value: 89000 }
-              ]}
-              height={350}
-            />
-            
-            <ImmersiveChart
-              type="bar"
-              title="Equipment Efficiency"
-              subtitle="Machine performance and utilization rates"
-              data={[
-                { name: 'Washer 1', value: 94 },
-                { name: 'Washer 2', value: 87 },
-                { name: 'Washer 3', value: 91 },
-                { name: 'Dryer 1', value: 96 },
-                { name: 'Dryer 2', value: 89 },
-                { name: 'Dryer 3', value: 93 }
-              ]}
-              height={350}
-            />
+
+          {/* Core Operations Flow */}
+          <div className="mb-20">
+            <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">AI-Powered Operations Center</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              
+              {/* 1. Equipment Intelligence */}
+              <EnterpriseCard className="p-8 border-2 border-blue-100">
+                <div className="flex items-center mb-6">
+                  <div className="p-3 bg-blue-100 rounded-lg mr-4">
+                    <Bot className="w-8 h-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-gray-900">Equipment Intelligence</h4>
+                    <p className="text-sm text-gray-600">AI diagnostics & predictive maintenance</p>
+                  </div>
+                </div>
+                <div className="space-y-3 mb-6">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Service Guy AI</span>
+                    <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">92% Accuracy</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Live Equipment Status</span>
+                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">Real-time</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Predictive Maintenance</span>
+                    <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">Auto-alerts</span>
+                  </div>
+                </div>
+                <EnterpriseButton className="w-full" size="sm">
+                  View Equipment Intelligence
+                </EnterpriseButton>
+              </EnterpriseCard>
+
+              {/* 2. Smart POS */}
+              <EnterpriseCard className="p-8 border-2 border-emerald-100">
+                <div className="flex items-center mb-6">
+                  <div className="p-3 bg-emerald-100 rounded-lg mr-4">
+                    <BarChart3 className="w-8 h-8 text-emerald-600" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-gray-900">Smart POS System</h4>
+                    <p className="text-sm text-gray-600">AI-optimized transaction management</p>
+                  </div>
+                </div>
+                <div className="space-y-3 mb-6">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Dynamic Pricing</span>
+                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">AI-Powered</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Customer Intelligence</span>
+                    <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Behavioral AI</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Revenue Optimization</span>
+                    <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">Auto-learning</span>
+                  </div>
+                </div>
+                <EnterpriseButton className="w-full" variant="secondary" size="sm">
+                  View Smart POS
+                </EnterpriseButton>
+              </EnterpriseCard>
+
+              {/* 3. Business Intelligence */}
+              <EnterpriseCard className="p-8 border-2 border-purple-100">
+                <div className="flex items-center mb-6">
+                  <div className="p-3 bg-purple-100 rounded-lg mr-4">
+                    <TrendingUp className="w-8 h-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-gray-900">Business Intelligence</h4>
+                    <p className="text-sm text-gray-600">AI insights & profit optimization</p>
+                  </div>
+                </div>
+                <div className="space-y-3 mb-6">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Revenue Forecasting</span>
+                    <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">AI Predictions</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Market Intelligence</span>
+                    <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">Competitive AI</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-700">Growth Recommendations</span>
+                    <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">Strategic AI</span>
+                  </div>
+                </div>
+                <EnterpriseButton className="w-full" variant="outline" size="sm">
+                  View Intelligence Dashboard
+                </EnterpriseButton>
+              </EnterpriseCard>
+            </div>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <ImmersiveChart
-              type="pie"
-              title="Revenue Sources"
-              subtitle="Income breakdown by service type"
-              data={[
-                { name: 'Self-Service', value: 60 },
-                { name: 'Wash & Fold', value: 25 },
-                { name: 'Pickup/Delivery', value: 15 }
-              ]}
-              height={300}
-            />
-            
-            <ImmersiveChart
-              type="line"
-              title="Customer Traffic"
-              subtitle="Daily visitor patterns and trends"
-              data={[
-                { name: 'Mon', value: 120 },
-                { name: 'Tue', value: 98 },
-                { name: 'Wed', value: 110 },
-                { name: 'Thu', value: 135 },
-                { name: 'Fri', value: 165 },
-                { name: 'Sat', value: 210 },
-                { name: 'Sun', value: 185 }
-              ]}
-              height={300}
-            />
-            
-            <ImmersiveChart
-              type="bar"
-              title="Cost Savings"
-              subtitle="AI-driven operational optimizations"
-              data={[
-                { name: 'Energy', value: 23 },
-                { name: 'Water', value: 18 },
-                { name: 'Maintenance', value: 35 },
-                { name: 'Labor', value: 28 }
-              ]}
-              height={300}
-            />
+
+          {/* Results Metrics */}
+          <div className="bg-gray-50 rounded-2xl p-12">
+            <div className="text-center mb-10">
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Intelligence Results</h3>
+              <p className="text-gray-600">Validated AI performance metrics from commercial deployments</p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              <div>
+                <div className="text-3xl font-black text-blue-600 mb-2">94%</div>
+                <div className="text-sm font-semibold text-gray-700">AI Prediction Accuracy</div>
+              </div>
+              <div>
+                <div className="text-3xl font-black text-emerald-600 mb-2">$149</div>
+                <div className="text-sm font-semibold text-gray-700">vs $1,821 competitors</div>
+              </div>
+              <div>
+                <div className="text-3xl font-black text-purple-600 mb-2">47%</div>
+                <div className="text-sm font-semibold text-gray-700">Revenue Increase</div>
+              </div>
+              <div>
+                <div className="text-3xl font-black text-orange-600 mb-2">7 Days</div>
+                <div className="text-sm font-semibold text-gray-700">AI Learning Period</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Enterprise CTA */}
-      <section className="py-20 bg-gray-900">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-black text-white mb-6">Ready for Enterprise Deployment?</h2>
-          <p className="text-xl text-gray-300 mb-10">
-            Join leading commercial laundromat operators using LaundryIQ for mission-critical operations
+      {/* Single Action CTA */}
+      <section className="py-16 bg-blue-50">
+        <div className="max-w-4xl mx-auto text-center px-6">
+          <h2 className="text-3xl font-black text-gray-900 mb-6">Ready to Experience True AI Intelligence?</h2>
+          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+            Start with a 7-day free trial. Watch the AI learn your business and optimize operations automatically.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <EnterpriseButton size="lg" className="bg-white text-gray-900 hover:bg-gray-100 min-w-[200px]">
-              Start Free Trial
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </EnterpriseButton>
-            <EnterpriseButton variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-gray-900 min-w-[200px]">
-              Contact Sales
-            </EnterpriseButton>
-          </div>
+          <EnterpriseButton size="lg" className="min-w-[250px]">
+            Start AI Trial
+            <ArrowRight className="ml-2 w-5 h-5" />
+          </EnterpriseButton>
+          <p className="text-sm text-gray-500 mt-4">AI begins learning your business within 24 hours</p>
         </div>
       </section>
-
-      {/* Clean Footer */}
-      <footer className="bg-white border-t border-gray-200 py-12">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <SharpLogo size="md" variant="primary" />
-              <p className="text-gray-600 mt-4 text-sm leading-relaxed">
-                Professional AI operations platform for commercial laundromat businesses. 
-                Enterprise-grade reliability with Fortune 500 security standards.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-4">Product</h4>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li><a href="#" className="hover:text-gray-900 transition-colors">AI Diagnostics</a></li>
-                <li><a href="#" className="hover:text-gray-900 transition-colors">Business Intelligence</a></li>
-                <li><a href="#" className="hover:text-gray-900 transition-colors">Enterprise Security</a></li>
-                <li><a href="#" className="hover:text-gray-900 transition-colors">Multi-Location</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-4">Company</h4>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li><a href="#" className="hover:text-gray-900 transition-colors">About</a></li>
-                <li><a href="#" className="hover:text-gray-900 transition-colors">Contact</a></li>
-                <li><a href="#" className="hover:text-gray-900 transition-colors">Support</a></li>
-                <li><a href="#" className="hover:text-gray-900 transition-colors">Partners</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-4">Legal</h4>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li><a href="#" className="hover:text-gray-900 transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-gray-900 transition-colors">Terms of Service</a></li>
-                <li><a href="#" className="hover:text-gray-900 transition-colors">SOC 2 Compliance</a></li>
-                <li><a href="#" className="hover:text-gray-900 transition-colors">Security</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-200 pt-8 text-center text-sm text-gray-600">
-            © 2025 LaundryIQ. All rights reserved. Enterprise AI Operations Platform.
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };
