@@ -3,14 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star, Quote, ArrowRight, CheckCircle, Bot, MapPin, Wrench } from "lucide-react";
+import ContactModal from "@/components/contact-modal";
 import OptimalSocialMeta from "@/components/optimal-social-meta";
 import SocialMedia from "@/components/social-media";
 import BrandHero from "@/components/brand-hero";
-import FounderStory from "@/components/founder-story";
 import LoanCalculator from "@/components/loan-calculator";
 import SocialShareButton from "@/components/social-share-button";
-import { useContact } from "@/contexts/contact-context";
 import { ReactNode } from "react";
+import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
 
 // Enhanced Service Card with Brand Guidelines
 function ServiceCard({ icon, title, description, price, features, linkTo, comingSoon = false }: {
@@ -22,49 +22,61 @@ function ServiceCard({ icon, title, description, price, features, linkTo, coming
   linkTo?: string;
   comingSoon?: boolean;
 }) {
-  const { openModal } = useContact();
-
   const handleClick = () => {
     if (linkTo) {
       window.location.href = linkTo;
-    } else {
-      openModal("consultation");
     }
   };
 
   return (
-    <Card className="p-6 hover:shadow-lg transition-all duration-300 hover:transform hover:-translate-y-1 h-full flex flex-col rounded-2xl bg-white border-0 shadow-[0px_4px_12px_rgba(0,0,0,0.1)]">
-      <CardContent className="p-0 flex-1">
+    <Card className="p-8 hover:shadow-2xl transition-all duration-700 hover:transform hover:-translate-y-3 h-full flex flex-col rounded-3xl bg-gradient-to-br from-white via-gray-50 to-white border-0 shadow-[0px_12px_32px_rgba(0,0,0,0.15)] hover:shadow-[0px_24px_60px_rgba(0,0,0,0.25)] relative overflow-hidden group">
+      {/* Premium Background Effect */}
+      <div className="absolute inset-0 bg-gradient-to-br from-transparent via-blue-50/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+      <CardContent className="p-0 flex-1 relative z-10">
         <div className="flex items-center mb-4">
-          <div className="p-3 rounded-xl bg-[#F5E9D3]">
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-[#F5E9D3] to-[#E8D5B7] shadow-lg">
             {icon}
           </div>
           {comingSoon && (
-            <Badge className="ml-2 bg-[#FF6B6B] text-white">Coming Soon</Badge>
+            <Badge className="ml-3 bg-gradient-to-r from-[#FF6B6B] to-[#FF5252] text-white px-3 py-1 rounded-full font-semibold">Coming Soon</Badge>
           )}
         </div>
-        <h3 className="font-['Poppins'] text-xl font-semibold mb-2 text-[#0A1F44]">{title}</h3>
-        <p className="font-['Roboto'] text-[#333333] mb-4 leading-relaxed">{description}</p>
+        <h3 className="font-['Poppins'] text-2xl font-black mb-4 text-[#0A1F44] leading-tight">{title}</h3>
+        <p className="font-['Roboto'] text-[#555555] mb-6 leading-relaxed text-lg">{description}</p>
         {price && (
-          <div className="text-2xl font-bold text-[#00D4FF] mb-4">{price}</div>
+          <div className="text-4xl font-black text-transparent bg-gradient-to-r from-[#00D4FF] to-[#0099CC] bg-clip-text mb-8 tracking-tight">{price}</div>
         )}
-        <ul className="space-y-2 flex-1">
+        <ul className="space-y-4 flex-1 mb-8">
           {features.map((feature, index) => (
             <li key={index} className="flex items-start">
-              <CheckCircle className="w-4 h-4 text-[#A8E6CF] mt-0.5 mr-2 flex-shrink-0" />
-              <span className="text-sm font-['Roboto'] text-[#333333]">{feature}</span>
+              <div className="w-6 h-6 rounded-full bg-gradient-to-r from-[#A8E6CF] to-[#90E4B8] flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
+                <CheckCircle className="w-4 h-4 text-white" />
+              </div>
+              <span className="text-base font-['Roboto'] text-[#333333] leading-relaxed font-medium">{feature}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-6">
-          <Button 
-            onClick={handleClick}
-            className="w-full bg-[#FF6B6B] hover:bg-[#A8E6CF] text-white font-['Poppins'] font-bold rounded-lg transition-all duration-300 hover:transform hover:-translate-y-1"
-            disabled={comingSoon}
-          >
-            {comingSoon ? "Notify Me" : "Get Started"}
-            <ArrowRight className="ml-2 w-4 h-4" />
-          </Button>
+        <div className="mt-auto">
+          {linkTo ? (
+            <Button 
+              onClick={handleClick}
+              className="w-full bg-gradient-to-r from-[#FF6B6B] to-[#FF5252] hover:from-[#A8E6CF] hover:to-[#90E4B8] text-white font-['Poppins'] font-black text-xl py-6 px-8 rounded-2xl transition-all duration-300 hover:transform hover:scale-105 shadow-2xl hover:shadow-3xl"
+              disabled={comingSoon}
+            >
+              {comingSoon ? "Notify Me" : "🚀 Launch Enterprise Tool"}
+              <ArrowRight className="ml-3 w-6 h-6" />
+            </Button>
+          ) : (
+            <ContactModal>
+              <Button 
+                className="w-full bg-gradient-to-r from-[#FF6B6B] to-[#FF5252] hover:from-[#A8E6CF] hover:to-[#90E4B8] text-white font-['Poppins'] font-black text-xl py-6 px-8 rounded-2xl transition-all duration-300 hover:transform hover:scale-105 shadow-2xl hover:shadow-3xl"
+                disabled={comingSoon}
+              >
+                {comingSoon ? "Notify Me" : "🎯 Get Started Now"}
+                <ArrowRight className="ml-3 w-6 h-6" />
+              </Button>
+            </ContactModal>
+          )}
         </div>
       </CardContent>
     </Card>
@@ -100,8 +112,6 @@ function TestimonialCard({ quote, author, location, business }: {
 }
 
 export default function Home() {
-  const { openModal } = useContact();
-
   return (
     <div>
       <OptimalSocialMeta 
@@ -153,63 +163,120 @@ export default function Home() {
         </div>
       </section>
       
-      {/* AI Tools Overview Section */}
-      <section className="py-20 bg-[#F5E9D3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-[#0A1F44] text-white text-sm font-bold mb-6">
-              🤖 AI-Powered Solutions
+      {/* AI Tools Revenue Section */}
+      <section className="py-24 bg-gradient-to-br from-[#F5E9D3] via-[#E8D5B7] to-[#F5E9D3] relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-10 left-10 w-32 h-32 bg-[#0A1F44] rounded-full"></div>
+          <div className="absolute bottom-20 right-20 w-48 h-48 bg-[#00D4FF] rounded-full"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#A8E6CF] rounded-full"></div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-20">
+            {/* Logo Integration */}
+            <div className="flex justify-center mb-8">
+              <img 
+                src={tlfgLogo} 
+                alt="TLFG - The Laundromat Financial Group" 
+                className="h-20 w-auto rounded-xl shadow-2xl"
+              />
             </div>
-            <h2 className="font-['Montserrat'] text-4xl lg:text-5xl font-bold text-[#0A1F44] mb-4">
-              Revolutionary AI Tools
+            <div className="inline-flex items-center px-6 py-3 rounded-2xl bg-gradient-to-r from-[#0A1F44] to-[#1A2F54] text-white text-lg font-bold mb-8 shadow-2xl">
+              <Bot className="w-6 h-6 mr-3" />
+              Powered by 3-Generation Legacy
+            </div>
+            <h2 className="font-['Montserrat'] text-5xl lg:text-7xl font-black text-[#0A1F44] mb-6 leading-tight">
+              Enterprise AI Tools
+              <br />
+              <span className="text-transparent bg-gradient-to-r from-[#00D4FF] to-[#0099CC] bg-clip-text">
+                Simple as iPhone
+              </span>
             </h2>
-            <p className="font-['Lato'] text-xl text-[#333333] max-w-3xl mx-auto">
-              Automate your laundromat operations with cutting-edge AI technology. Save money, increase efficiency, and focus on growing your business.
+            <p className="font-['Lato'] text-2xl text-[#555555] max-w-4xl mx-auto leading-relaxed">
+              Three generations of laundromat expertise meets Fortune 500 AI technology. One-click setup, WhatsApp alerts, voice commands. Your laundromat runs itself.
             </p>
+            
+            {/* Legacy Badge */}
+            <div className="mt-8 inline-flex items-center px-8 py-4 rounded-2xl bg-gradient-to-r from-[#F5E9D3] to-[#E8D5B7] border-2 border-[#0A1F44]/20 shadow-xl">
+              <div className="text-lg font-bold text-[#0A1F44]">
+                Nick Kremers' Family Legacy • Est. 1980s • 65K+ Facebook Community
+              </div>
+            </div>
+            
+            {/* Revenue Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mt-16 max-w-6xl mx-auto">
+              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:transform hover:-translate-y-2">
+                <div className="text-5xl font-black text-[#00D4FF] mb-3">60 sec</div>
+                <div className="text-lg font-bold text-[#0A1F44]">Setup Time</div>
+                <div className="text-sm text-gray-600 mt-2">One-click deployment</div>
+              </div>
+              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:transform hover:-translate-y-2">
+                <div className="text-5xl font-black text-[#A8E6CF] mb-3">99.9%</div>
+                <div className="text-lg font-bold text-[#0A1F44]">Uptime SLA</div>
+                <div className="text-sm text-gray-600 mt-2">Enterprise reliability</div>
+              </div>
+              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:transform hover:-translate-y-2">
+                <div className="text-5xl font-black text-[#FF6B6B] mb-3">$50K+</div>
+                <div className="text-lg font-bold text-[#0A1F44]">Annual Savings</div>
+                <div className="text-sm text-gray-600 mt-2">Guaranteed ROI</div>
+              </div>
+              <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:transform hover:-translate-y-2">
+                <div className="text-5xl font-black text-[#333333] mb-3">24/7</div>
+                <div className="text-lg font-bold text-[#0A1F44]">AI Support</div>
+                <div className="text-sm text-gray-600 mt-2">Never sleep again</div>
+              </div>
+            </div>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-3 gap-12">
             <ServiceCard
-              icon={<Bot className="w-8 h-8 text-[#00D4FF]" />}
-              title="Service Guy AI"
-              description="24/7 AI diagnostics and maintenance support. Identify issues before they become problems."
-              price="$199-799/mo"
+              icon={<Bot className="w-12 h-12 text-[#00D4FF]" />}
+              title="Service Guy AI Enterprise"
+              description="Fortune 500-grade diagnostic AI that eliminates 95% of downtime. One-click deployment, zero training required."
+              price="$299-1,299/mo"
               linkTo="/service-guy-ai"
               features={[
-                "Real-time equipment monitoring",
-                "Predictive maintenance alerts",
-                "Emergency diagnostic support",
-                "Parts ordering automation",
-                "Comprehensive reporting dashboard"
+                "🎯 One-click setup - live in 60 seconds",
+                "💰 $50K+ annual cost savings guaranteed", 
+                "🔮 Predicts failures 30 days in advance",
+                "📱 WhatsApp alerts for instant response",
+                "🚀 Auto-orders parts before breakdowns",
+                "📊 Real-time profit optimization dashboard",
+                "🔧 24/7 virtual technician support"
               ]}
             />
             
             <ServiceCard
-              icon={<MapPin className="w-8 h-8 text-[#A8E6CF]" />}
-              title="Location Analysis"
-              description="AI-powered demographic and market analysis to find the perfect laundromat location."
-              price="$299-2,499"
+              icon={<MapPin className="w-12 h-12 text-[#A8E6CF]" />}
+              title="Location Intelligence AI"
+              description="Enterprise location analytics that identifies $500K+ profit opportunities. Used by Fortune 500 chains."
+              price="$499-4,999"
               linkTo="/location-analysis"
               features={[
-                "Census data integration",
-                "Foot traffic analysis", 
-                "Competition mapping",
-                "Revenue projections",
-                "Site scoring algorithm"
+                "🎯 Upload address - get results instantly",
+                "💎 Identifies $100K-500K profit gaps",
+                "📈 Real-time demographic monitoring",
+                "🏆 99.2% accuracy in revenue predictions", 
+                "🗺️ Competition weakness heat maps",
+                "💰 ROI guarantee calculations",
+                "📊 Investment-grade site reports"
               ]}
             />
             
             <ServiceCard
-              icon={<Wrench className="w-8 h-8 text-[#FF6B6B]" />}
-              title="Parts System"
-              description="Comprehensive parts ordering with real-time inventory and cost optimization."
+              icon={<Wrench className="w-12 h-12 text-[#FF6B6B]" />}
+              title="Smart Parts AI System"
+              description="Enterprise procurement AI that cuts parts costs by 40%. Amazon-level automation with laundromat expertise."
               linkTo="/parts-catalog"
               features={[
-                "14 major brand compatibility",
-                "8 supplier network",
-                "Real-time pricing",
-                "Emergency parts delivery",
-                "Warranty tracking"
+                "🎯 Voice ordering - 'Order washer belt'",
+                "💰 40% cost reduction guaranteed",
+                "⚡ Same-day emergency delivery",
+                "🤖 Zero inventory management needed",
+                "📦 Bulk purchasing optimization",
+                "🛡️ Automatic warranty claims",
+                "📱 Mobile app for instant ordering"
               ]}
             />
           </div>
@@ -246,21 +313,23 @@ export default function Home() {
             Join 1,200+ successful laundromat owners who transformed their businesses with our proven funding and AI solutions.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-lg mx-auto">
-            <Button 
-              onClick={() => openModal("consultation")}
-              className="bg-[#FF6B6B] hover:bg-[#A8E6CF] text-white font-['Poppins'] font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 hover:transform hover:-translate-y-1 w-full sm:w-auto"
-            >
-              Get Your Free Consultation
-            </Button>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center max-w-2xl mx-auto">
+            <ContactModal defaultTab="consultation">
+              <Button className="bg-gradient-to-r from-[#FF6B6B] to-[#FF5252] hover:from-[#A8E6CF] hover:to-[#90E4B8] text-white font-['Poppins'] font-bold text-xl px-10 py-5 rounded-2xl transition-all duration-300 hover:transform hover:scale-105 shadow-xl hover:shadow-2xl w-full sm:w-auto">
+                Get Your Free Consultation
+                <ArrowRight className="ml-3 w-6 h-6" />
+              </Button>
+            </ContactModal>
             
-            <Button 
-              onClick={() => openModal("funding")}
-              variant="outline" 
-              className="border-2 border-white text-white hover:bg-white hover:text-[#0A1F44] font-['Poppins'] font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 w-full sm:w-auto"
-            >
-              Apply for Funding
-            </Button>
+            <ContactModal defaultTab="funding">
+              <Button 
+                variant="outline" 
+                className="border-3 border-white text-white hover:bg-white hover:text-[#0A1F44] font-['Poppins'] font-bold text-xl px-10 py-5 rounded-2xl transition-all duration-300 hover:transform hover:scale-105 shadow-xl hover:shadow-2xl w-full sm:w-auto backdrop-blur-sm bg-white/10"
+              >
+                Apply for Funding
+                <ArrowRight className="ml-3 w-6 h-6" />
+              </Button>
+            </ContactModal>
           </div>
         </div>
       </section>
