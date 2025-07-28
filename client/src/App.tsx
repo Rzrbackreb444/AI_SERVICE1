@@ -8,6 +8,7 @@ import ContactModal from "@/components/contact-modal";
 import SEOMetaManager from "@/components/seo-meta-manager";
 import { useAuth } from "@/hooks/useAuth";
 import SimpleHome from "@/pages/simple-home";
+import Home from "@/pages/home";
 import About from "@/pages/about";
 import ComprehensivePOS from "@/pages/comprehensive-pos";
 import ProfessionalDashboard from "@/pages/professional-dashboard";
@@ -37,6 +38,7 @@ import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
 import MagicLogin from "@/pages/magic-login";
 import Dashboard from "@/pages/dashboard";
+import DashboardDemo from "@/components/dashboard-demo";
 import SimpleAnalytics from "@/pages/simple-analytics";
 import AdaptiveIndustryDetection from "@/pages/adaptive-industry-detection";
 import NotFound from "@/pages/not-found";
@@ -56,7 +58,8 @@ function Router() {
   return (
     <Switch>
       {/* Public routes */}
-      <Route path="/" component={SimpleHome} />
+      <Route path="/" component={Home} />
+      <Route path="/simple" component={SimpleHome} />
       <Route path="/about" component={About} />
       <Route path="/startup-funding" component={StartupFunding} />
       <Route path="/business-financing" component={BusinessFinancing} />
@@ -113,6 +116,7 @@ function Router() {
         {isAuthenticated ? <SimpleAnalytics /> : <MagicLogin />}
       </Route>
       <Route path="/adaptive-ai" component={AdaptiveIndustryDetection} />
+      <Route path="/laundryiq-demo" component={DashboardDemo} />
       
       <Route component={NotFound} />
     </Switch>
