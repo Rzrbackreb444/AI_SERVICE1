@@ -36,7 +36,7 @@ const EnterpriseHomepage: React.FC = () => {
             <div className="text-6xl font-black text-blue-600 leading-none">LaundryIQ</div>
           </div>
           <h1 className="text-5xl font-black text-gray-900 mb-6 tracking-tight leading-tight max-w-4xl mx-auto">
-            The Only Laundry Software You'll Ever Need
+            The Alpha and Omega
           </h1>
           <p className="text-xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
             Professional equipment diagnostics and business intelligence for commercial laundromat operations. Enterprise-grade reliability with Fortune 500 security standards.
