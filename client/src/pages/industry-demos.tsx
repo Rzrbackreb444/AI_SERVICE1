@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Wrench, Car, UtensilsCrossed, Heart, Dog, Store, Wind, Factory, Zap } from "lucide-react";
 import SEOHead from "@/components/seo-head";
+import OptimalSocialMeta from "@/components/optimal-social-meta";
+import SocialShareButton from "@/components/social-share-button";
+import { SOCIAL_SHARE_CONFIGS } from "@/utils/social-share";
 import { detectIndustry } from "@shared/industry-detection";
 
 const industryExamples = [
@@ -99,6 +102,13 @@ export default function IndustryDemos() {
 
   return (
     <>
+      <OptimalSocialMeta 
+        title="Auto-Detecting AI Platform - Live Industry Demos"
+        description="Watch AI instantly transform into the perfect expert for any industry. Live demos for automotive, restaurant, medical, and more!"
+        image={`${window.location.origin}/social-images/tlfg-facebook-optimized.svg`}
+        url={window.location.href}
+        type="website"
+      />
       <SEOHead 
         customTitle="Interactive Industry Demos | Auto-Detecting AI Platform"
         customDescription="See our auto-detecting AI platform transform into the perfect expert for any industry. Live demos for automotive, restaurant, medical, pet breeding, and more."

@@ -5,6 +5,9 @@ import { Rocket, TrendingUp, Handshake, Calculator, Building, CreditCard, Users,
 import SocialMedia from "@/components/social-media";
 import ContactModal from "@/components/contact-modal";
 import FootTrafficLogo from "@/components/foot-traffic-logo";
+import OptimalSocialMeta from "@/components/optimal-social-meta";
+import SocialShareButton from "@/components/social-share-button";
+import { SOCIAL_SHARE_CONFIGS } from "@/utils/social-share";
 import laundromatHero from "@assets/Twin Cities Laundromat_1753641832379.jpg";
 import aadvantageImage from "@assets/Aadvantage Marketing Material_1753609576134.jpg";
 import laundromatInterior from "@assets/Dexter Laundromat_1753610326196.jpg";
@@ -18,6 +21,12 @@ export default function Home() {
 
   return (
     <div>
+      <OptimalSocialMeta 
+        title="Commercial Laundry Funding & AI Solutions - TLFG"
+        description="Expert funding solutions up to $500K and revolutionary Service Guy AI for the commercial laundry industry. Three generations of expertise."
+        image={`${window.location.origin}/social-images/tlfg-facebook-optimized.svg`}
+        url={window.location.href}
+      />
       {/* Hero Section - Startup Funding Focus */}
       <section className="relative bg-gradient-to-r from-tlfg-primary to-tlfg-secondary min-h-screen flex items-center">
         <div 
@@ -59,7 +68,7 @@ export default function Home() {
             </Card>
           </div>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-lg mx-auto">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-lg mx-auto mb-8">
             <ContactModal defaultTab="funding">
               <Button className="bg-yellow-400 text-tlfg-dark hover:bg-yellow-300 px-8 py-4 text-lg font-bold w-full sm:w-auto">
                 Apply for Startup Funding
@@ -70,6 +79,25 @@ export default function Home() {
                 Calculate Payments
               </Button>
             </Link>
+          </div>
+          
+          {/* Social Sharing */}
+          <div className="flex justify-center gap-3">
+            <SocialShareButton 
+              config={SOCIAL_SHARE_CONFIGS.home} 
+              platform="facebook" 
+              className="text-sm"
+            />
+            <SocialShareButton 
+              config={SOCIAL_SHARE_CONFIGS.home} 
+              platform="twitter" 
+              className="text-sm"
+            />
+            <SocialShareButton 
+              config={SOCIAL_SHARE_CONFIGS.home} 
+              platform="linkedin" 
+              className="text-sm"
+            />
           </div>
         </div>
       </section>

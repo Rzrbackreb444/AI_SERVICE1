@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Users, DollarSign, TrendingUp, CheckCircle, Zap, Crown, Rocket } from "lucide-react";
 import SEOHead from "@/components/seo-head";
+import OptimalSocialMeta from "@/components/optimal-social-meta";
+import SocialShareButton from "@/components/social-share-button";
+import { SOCIAL_SHARE_CONFIGS } from "@/utils/social-share";
 import tlgfLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
 
 export default function WhiteLabelLanding() {
@@ -11,6 +14,13 @@ export default function WhiteLabelLanding() {
 
   return (
     <>
+      <OptimalSocialMeta 
+        title="White-Label AI Platform Licensing - Unlimited Industries"
+        description="License our revolutionary auto-detecting AI platform. $75K setup + $8K/month. Proven revenue potential across unlimited industries."
+        image={`${window.location.origin}/social-images/tlfg-facebook-optimized.svg`}
+        url={window.location.href}
+        type="website"
+      />
       <SEOHead 
         customTitle="White-Label Auto-Detecting AI Platform | Unlimited Industry Licensing"
         customDescription="License our revolutionary auto-detecting AI platform that transforms into the perfect expert for ANY industry. $75K setup + $8K/month. Proven $36M+ revenue potential."

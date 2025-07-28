@@ -1,80 +1,87 @@
 import { useEffect } from "react";
 
-export interface OptimalSocialMetaProps {
-  title: string;
-  description: string;
+interface OptimalSocialMetaProps {
+  title?: string;
+  description?: string;
   image?: string;
   url?: string;
   type?: string;
 }
 
-export default function OptimalSocialMeta({ 
-  title, 
-  description, 
-  image, 
-  url, 
-  type = "website" 
+export default function OptimalSocialMeta({
+  title,
+  description,
+  image,
+  url,
+  type = "website"
 }: OptimalSocialMetaProps) {
-  
   useEffect(() => {
-    const currentDomain = window.location.hostname;
-    const isCustomDomain = currentDomain === 'thelaundromatfinancialgroup.com';
+    const hostname = window.location.hostname;
+    const isCustomDomain = hostname === 'thelaundromatfinancialgroup.com';
     
-    // Domain-specific defaults
-    const defaultImage = isCustomDomain 
-      ? 'https://thelaundromatfinancialgroup.com/assets/tlfg-social-share.jpg'
-      : `${window.location.origin}/assets/platform-demo-share.jpg`;
+    // Default values based on domain
+    const defaultTitle = isCustomDomain 
+      ? "Commercial Laundry Funding & AI Solutions - TLFG"
+      : "Revolutionary Auto-Detecting AI Platform - TLFG";
     
-    const siteName = isCustomDomain 
-      ? "The Laundromat Financial Group" 
-      : "TLFG Auto-Detecting AI Platform";
+    const defaultDescription = isCustomDomain
+      ? "Expert funding solutions up to $500K and revolutionary Service Guy AI for the commercial laundry industry. Three generations of expertise."
+      : "Watch AI instantly transform into the perfect expert for any industry. Live demos and white-label licensing available.";
     
-    const finalImage = image || defaultImage;
-    const finalUrl = url || window.location.href;
+    const defaultImage = isCustomDomain
+      ? `${window.location.origin}/social-images/tlfg-facebook-optimized.svg`
+      : `${window.location.origin}/social-images/tlfg-social-card.svg`;
     
-    // Facebook Open Graph
-    setMetaTag("og:title", title, "property");
-    setMetaTag("og:description", description, "property");
-    setMetaTag("og:image", finalImage, "property");
-    setMetaTag("og:image:width", "1200", "property");
-    setMetaTag("og:image:height", "630", "property");
-    setMetaTag("og:image:alt", title, "property");
-    setMetaTag("og:url", finalUrl, "property");
-    setMetaTag("og:type", type, "property");
-    setMetaTag("og:site_name", siteName, "property");
-    setMetaTag("og:locale", "en_US", "property");
+    const defaultUrl = window.location.href;
     
-    // Twitter Card
-    setMetaTag("twitter:card", "summary_large_image", "name");
-    setMetaTag("twitter:title", title, "name");
-    setMetaTag("twitter:description", description, "name");
-    setMetaTag("twitter:image", finalImage, "name");
-    setMetaTag("twitter:site", "@TLFGSolutions", "name");
-    setMetaTag("twitter:creator", "@TLFGSolutions", "name");
+    // Update meta tags
+    const metaTags = [
+      // Basic meta tags
+      { property: "og:title", content: title || defaultTitle },
+      { property: "og:description", content: description || defaultDescription },
+      { property: "og:image", content: image || defaultImage },
+      { property: "og:url", content: url || defaultUrl },
+      { property: "og:type", content: type },
+      { property: "og:site_name", content: isCustomDomain ? "The Laundromat Financial Group" : "TLFG Auto-Detecting AI Platform" },
+      
+      // Facebook specific
+      { property: "fb:app_id", content: "your-facebook-app-id" },
+      
+      // Twitter/X specific
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title || defaultTitle },
+      { name: "twitter:description", content: description || defaultDescription },
+      { name: "twitter:image", content: image || defaultImage },
+      
+      // LinkedIn specific
+      { property: "linkedin:owner", content: "tlfg-company-page" },
+      
+      // Additional social meta
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: title || defaultTitle },
+    ];
     
-    // LinkedIn specific
-    setMetaTag("linkedin:owner", "", "name");
+    // Remove existing meta tags and add new ones
+    metaTags.forEach(({ property, name, content }) => {
+      const selector = property ? `meta[property="${property}"]` : `meta[name="${name}"]`;
+      const existingTag = document.querySelector(selector);
+      
+      if (existingTag) {
+        existingTag.setAttribute('content', content);
+      } else {
+        const metaTag = document.createElement('meta');
+        if (property) metaTag.setAttribute('property', property);
+        if (name) metaTag.setAttribute('name', name);
+        metaTag.setAttribute('content', content);
+        document.head.appendChild(metaTag);
+      }
+    });
     
-    // Additional Facebook optimization
-    setMetaTag("fb:app_id", "YOUR_FACEBOOK_APP_ID", "property");
-    
-    // SEO basics
-    setMetaTag("description", description);
-    document.title = title;
+    // Update page title
+    document.title = title || defaultTitle;
     
   }, [title, description, image, url, type]);
 
   return null;
-}
-
-function setMetaTag(name: string, content: string, attribute: string = "name") {
-  if (!content) return;
-  
-  let tag = document.querySelector(`meta[${attribute}="${name}"]`);
-  if (!tag) {
-    tag = document.createElement("meta");
-    tag.setAttribute(attribute, name);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute("content", content);
 }

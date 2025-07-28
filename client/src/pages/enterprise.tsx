@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import SEOHead from "@/components/seo-head";
+import OptimalSocialMeta from "@/components/optimal-social-meta";
 import EnterpriseFeatures from "@/components/enterprise-features";
 import AdvancedAnalyticsDashboard from "@/components/advanced-analytics-dashboard";
 import EnterpriseSecurity from "@/components/enterprise-security";
@@ -71,13 +72,18 @@ export default function Enterprise() {
 
   return (
     <>
+      <OptimalSocialMeta 
+        title="Enterprise AI Platform | TLFG Enterprise Solutions"
+        description="Enterprise-grade AI platform with advanced security, compliance, and scalability. SOC 2 certified with 99.99% uptime SLA for Fortune 500 companies."
+        image={`${window.location.origin}/social-images/tlfg-facebook-optimized.svg`}
+        url={window.location.href}
+        type="website"
+      />
       <SEOHead 
         customTitle="Enterprise AI Platform | TLFG Enterprise Solutions"
         customDescription="Enterprise-grade AI platform with advanced security, compliance, and scalability. SOC 2 certified with 99.99% uptime SLA for Fortune 500 companies."
         customKeywords="enterprise AI platform, SOC 2 compliance, enterprise security, scalable AI solutions, Fortune 500 AI"
-        customImage={window.location.hostname === 'thelaundromatfinancialgroup.com' 
-          ? 'https://thelaundromatfinancialgroup.com/assets/enterprise-solutions-social.jpg'
-          : `${window.location.origin}/assets/enterprise-platform-share.jpg`}
+        customImage={`${window.location.origin}/social-images/tlfg-social-card.svg`}
         customUrl={window.location.href}
       />
       

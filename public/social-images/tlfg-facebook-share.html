@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TLFG Facebook Share Image Generator</title>
+    <style>
+        .facebook-card {
+            width: 1200px;
+            height: 630px;
+            position: relative;
+            background: url('/assets/AdobeStock_790549884_1753661346700.jpeg') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        
+        /* Dark overlay for better text readability */
+        .facebook-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(29, 181, 132, 0.85), rgba(15, 118, 110, 0.85));
+            z-index: 1;
+        }
+        
+        /* Logo positioned at top left */
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 200px;
+            height: auto;
+            z-index: 3;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.7));
+        }
+        
+        /* Main content */
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 40px;
+        }
+        
+        .badge {
+            background: rgba(251, 191, 36, 0.9);
+            color: #1f2937;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            border: 2px solid #fbbf24;
+        }
+        
+        .title {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+        }
+        
+        .highlight {
+            color: #fbbf24;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        
+        .features {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .feature {
+            background: rgba(255,255,255,0.15);
+            padding: 18px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+            min-width: 140px;
+        }
+        
+        .feature-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #fbbf24;
+        }
+        
+        .feature-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Watermark/branding at bottom right */
+        .branding {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.8);
+            z-index: 3;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="facebook-card">
+        <img src="/assets/tlgf logo side by side dark_1753605611641.jpg" alt="TLFG Logo" class="logo">
+        
+        <div class="content">
+            <div class="badge">Commercial Laundry Experts</div>
+            
+            <div class="title">
+                Funding Solutions<br>
+                <span class="highlight">Up to $500K</span>
+            </div>
+            
+            <div class="subtitle">
+                Three generations of commercial laundry expertise with revolutionary Service Guy AI technology
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-title">650+ Credit</div>
+                    <div class="feature-desc">Personal Based</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-title">24/7 AI</div>
+                    <div class="feature-desc">Diagnostics</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-title">Fast Approval</div>
+                    <div class="feature-desc">7-10 Days</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="branding">
+            thelaundromatfinancialgroup.com
+        </div>
+    </div>
+
+    <script>
+        // Instructions:
+        // 1. Open this file in browser at full screen
+        // 2. Take a screenshot of the card (1200x630 pixels)
+        // 3. Save as tlfg-facebook-share.jpg in public/social-images/
+        // 4. The card combines the provided laundry image with TLFG logo overlay
+        
+        console.log('Facebook Share Image Generator Ready');
+        console.log('Card dimensions: 1200x630 pixels');
+        console.log('Background: Commercial laundry image with TLFG branding overlay');
+    </script>
+</body>
+</html>

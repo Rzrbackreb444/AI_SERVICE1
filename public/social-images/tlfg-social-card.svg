@@ -1,0 +1,50 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a8a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="gridPattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGradient)"/>
+  <rect width="1200" height="630" fill="url(#gridPattern)" opacity="0.3"/>
+  
+  <!-- Badge -->
+  <rect x="450" y="120" width="300" height="50" rx="25" fill="rgba(251, 191, 36, 0.2)" stroke="#fbbf24" stroke-width="2"/>
+  <text x="600" y="150" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#fbbf24" text-anchor="middle">COMMERCIAL LAUNDRY EXPERTS</text>
+  
+  <!-- Main Title -->
+  <text x="600" y="250" font-family="Arial, sans-serif" font-size="58" font-weight="bold" fill="white" text-anchor="middle">Funding Solutions</text>
+  <text x="600" y="320" font-family="Arial, sans-serif" font-size="58" font-weight="bold" fill="#fbbf24" text-anchor="middle">Up to $500K</text>
+  
+  <!-- Subtitle -->
+  <text x="600" y="380" font-family="Arial, sans-serif" font-size="24" fill="rgba(255,255,255,0.9)" text-anchor="middle">Three generations of commercial laundry expertise</text>
+  <text x="600" y="410" font-family="Arial, sans-serif" font-size="24" fill="rgba(255,255,255,0.9)" text-anchor="middle">with revolutionary Service Guy AI technology</text>
+  
+  <!-- Features -->
+  <g transform="translate(200, 460)">
+    <rect width="180" height="80" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)"/>
+    <text x="90" y="35" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">650+ Credit</text>
+    <text x="90" y="55" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.8)" text-anchor="middle">Personal Based</text>
+  </g>
+  
+  <g transform="translate(410, 460)">
+    <rect width="180" height="80" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)"/>
+    <text x="90" y="35" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">24/7 AI</text>
+    <text x="90" y="55" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.8)" text-anchor="middle">Diagnostics</text>
+  </g>
+  
+  <g transform="translate(620, 460)">
+    <rect width="180" height="80" rx="10" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)"/>
+    <text x="90" y="35" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">Fast Approval</text>
+    <text x="90" y="55" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.8)" text-anchor="middle">7-10 Days</text>
+  </g>
+  
+  <!-- TLFG Logo placeholder -->
+  <circle cx="100" cy="100" r="40" fill="rgba(255,255,255,0.2)"/>
+  <text x="100" y="110" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">TLFG</text>
+</svg>
