@@ -28,7 +28,7 @@ const LaundryIQHomepage: React.FC = () => {
               The Alpha and Omega of Commercial Laundry Software
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Built from comprehensive research of all leading POS companies and LaundryOS platforms, taking the best from each to create the ultimate all-in-one solution. Complete POS with WDF, dropoff services, Service Guy AI diagnostics, and automated parts ordering from all suppliers - at $149/month vs competitors' $1,821/month.
+              We analyzed EVERYTHING competitors are doing - utilized all their strengths, addressed every weakness, and filled critical gaps they're missing. The result: a complete laundry solution with POS, WDF, dropoff services, Service Guy AI diagnostics, and automated parts ordering from all suppliers - at $149/month vs competitors' $1,821/month.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <EnterpriseButton size="lg" className="px-8 py-4">
@@ -304,7 +304,7 @@ const LaundryIQHomepage: React.FC = () => {
           <div className="bg-gradient-to-r from-slate-50 to-blue-50 rounded-2xl p-12 mb-20">
             <div className="text-center mb-10">
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Built from Comprehensive Competitive Research</h3>
-              <p className="text-gray-600">We analyzed every leading laundry POS platform and LaundryOS system to identify strengths, weaknesses, and gaps</p>
+              <p className="text-gray-600">We studied EVERYTHING competitors are doing - utilized all strengths, addressed weaknesses, and filled gaps to develop our complete solution</p>
             </div>
             
             <div className="grid md:grid-cols-3 gap-8 mb-10">
@@ -328,11 +328,11 @@ const LaundryIQHomepage: React.FC = () => {
                   Optimization Phase: Best-of-All Design
                 </h4>
                 <div className="space-y-3 text-sm text-gray-600">
-                  <div>• Combined best features from each competitor</div>
-                  <div>• Enhanced capabilities beyond current market</div>
-                  <div>• Unified architecture eliminating platform silos</div>
-                  <div>• AI-powered intelligence across all functions</div>
-                  <div>• Fortune 500-grade professional standards</div>
+                  <div>• Utilized ALL competitor strengths and best features</div>
+                  <div>• Addressed every weakness found in existing solutions</div>
+                  <div>• Filled critical gaps no platform currently addresses</div>
+                  <div>• Enhanced proven capabilities beyond market standards</div>
+                  <div>• Unified architecture with Fortune 500-grade quality</div>
                 </div>
               </div>
               
