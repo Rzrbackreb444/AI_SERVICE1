@@ -31,7 +31,7 @@ const EnterpriseHomepage: React.FC = () => {
             <img 
               src={brainWasherLogo} 
               alt="LaundryIQ Brain-Washer AI" 
-              className="w-32 h-32 object-contain flex-shrink-0"
+              className="w-32 h-32 object-contain flex-shrink-0 mt-3"
             />
             <div className="text-6xl font-black text-blue-600 leading-none">LaundryIQ</div>
           </div>
