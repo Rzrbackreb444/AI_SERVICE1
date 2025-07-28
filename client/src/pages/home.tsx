@@ -190,7 +190,7 @@ export default function Home() {
               icon={<Wrench className="w-8 h-8 text-[#FF6B6B]" />}
               title="Parts System"
               description="Comprehensive parts ordering with real-time inventory and cost optimization."
-              price="15-25% markup"
+              price="$25-500/part"
               features={[
                 "14 major brand compatibility",
                 "8 supplier network",
