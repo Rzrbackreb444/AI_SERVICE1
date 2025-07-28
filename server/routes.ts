@@ -7,6 +7,7 @@ import { censusAPI } from "./census-api";
 import { UnifiedPartsService } from "./parts-integration";
 import { registerDashboardRoutes } from "./routes-dashboard";
 import { registerIntelligentAIRoutes } from "./routes-intelligent-ai";
+import { registerPOSRoutes } from "./pos-routes";
 import express from "express";
 import Stripe from "stripe";
 import { 
@@ -652,7 +653,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/funding-applications", optionalAuth, async (req, res) => {
     try {
       const user = (req as any).user;
-      const applicationData = insertFundingApplicationSchema.parse(req.body);
+      const applicationData = req.body;
       
       const application = await storage.createFundingApplication({
         ...applicationData,

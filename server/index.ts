@@ -42,6 +42,10 @@ app.use((req, res, next) => {
   // Register intelligent AI routes
   const { registerIntelligentAIRoutes } = await import("./routes-intelligent-ai");
   registerIntelligentAIRoutes(app);
+  
+  // Register POS routes
+  const { registerPOSRoutes } = await import("./pos-routes");
+  registerPOSRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
