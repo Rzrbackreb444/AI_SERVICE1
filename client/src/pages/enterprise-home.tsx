@@ -22,7 +22,7 @@ import {
   Award,
   Building2
 } from "lucide-react";
-import ProfessionalEnterpriseLogo from "@/components/ProfessionalEnterpriseLogo";
+import MinimalLogo from "@/components/MinimalLogo";
 import OptimalSocialMeta from "@/components/optimal-social-meta";
 
 export default function EnterpriseHome() {
@@ -164,7 +164,7 @@ export default function EnterpriseHome() {
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <ProfessionalEnterpriseLogo size="lg" variant="primary" />
+            <MinimalLogo size="lg" variant="primary" />
             <nav className="hidden md:flex items-center space-x-8">
               <Link href="/enterprise" className="text-gray-600 hover:text-blue-600 font-medium">Enterprise</Link>
               <Link href="/pricing" className="text-gray-600 hover:text-blue-600 font-medium">Pricing</Link>
@@ -375,7 +375,7 @@ export default function EnterpriseHome() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
-              <ProfessionalEnterpriseLogo size="lg" variant="white" />
+              <MinimalLogo size="lg" variant="white" />
               <p className="text-gray-400 mt-4">
                 Professional AI operations platform for the commercial laundry industry.
               </p>

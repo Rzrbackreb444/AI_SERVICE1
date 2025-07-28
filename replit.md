@@ -11,7 +11,8 @@ LaundryIQ™ is an enterprise-grade all-in-one laundromat industry platform comb
 Preferred communication style: Simple, everyday language with professional presentation.
 Professional messaging: AI tools must demonstrate real value through authentic functionality.
 Quality Standards: Every visual element, component, and interaction must meet enterprise software standards.
-Design Philosophy: Clean, modern, professional - like IBM, Microsoft, or Google enterprise products.
+Design Philosophy: Ultra-minimal, clean, sharp lines with precision - absolutely no decorative elements or complex graphics.
+Logo Preference: Text-only, minimal typography without any icons or graphics.
 
 ## System Architecture
 
