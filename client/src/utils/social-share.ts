@@ -40,21 +40,21 @@ export const SOCIAL_SHARE_CONFIGS = {
   home: {
     title: "Commercial Laundry Funding & AI Solutions - TLFG",
     description: "Expert funding solutions up to $500K and revolutionary Service Guy AI for the commercial laundry industry. Three generations of expertise.",
-    image: "/assets/tlfg social_1753661960023.png"
+    image: "/assets/tlfg-social.png"
   },
   enterprise: {
     title: "Enterprise AI Platform | TLFG Enterprise Solutions",
     description: "Enterprise-grade AI platform with advanced security, compliance, and scalability. SOC 2 certified with 99.99% uptime SLA for Fortune 500 companies.",
-    image: "/assets/tlfg social_1753661960023.png"
+    image: "/assets/tlfg-social.png"
   },
   whiteLabel: {
     title: "White-Label AI Platform Licensing - Unlimited Industries",
     description: "License our revolutionary auto-detecting AI platform. $75K setup + $8K/month. Proven revenue potential across unlimited industries.",
-    image: "/assets/tlfg social_1753661960023.png"
+    image: "/assets/tlfg-social.png"
   },
   industryDemos: {
     title: "Auto-Detecting AI Platform - Live Industry Demos",
     description: "Watch AI instantly transform into the perfect expert for any industry. Live demos for automotive, restaurant, medical, and more!",
-    image: "/assets/tlfg social_1753661960023.png"
+    image: "/assets/tlfg-social.png"
   }
 };

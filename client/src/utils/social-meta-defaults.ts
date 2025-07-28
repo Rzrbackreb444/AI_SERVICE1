@@ -1,7 +1,7 @@
 // Universal TLFG Social Media Configuration
 export const TLFG_SOCIAL_CONFIG = {
   // Professional TLFG social image for all sharing
-  defaultImage: "/assets/tlfg social_1753661960023.png",
+  defaultImage: "/assets/tlfg-social.png",
   
   // Default social meta configuration
   siteName: "The Laundromat Financial Group",
@@ -16,7 +16,7 @@ export const TLFG_SOCIAL_CONFIG = {
   getIsCustomDomain: () => window.location.hostname === 'thelaundromatfinancialgroup.com',
   
   // Generate full image URL
-  getImageUrl: () => `${window.location.origin}/assets/tlfg social_1753661960023.png`,
+  getImageUrl: () => `${window.location.origin}/assets/tlfg-social.png`,
   
   // Get search-optimized logo (transparent background SVG)
   getSearchImageUrl: () => "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8IS0tIFdhc2hpbmcgbWFjaGluZSBpY29uIC0tPgogIDxyZWN0IHg9IjIwIiB5PSIzMCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjMDU5NjY5IiByeD0iNCIvPgogIDxjaXJjbGUgY3g9IjQ1IiBjeT0iNTUiIHI9IjE1IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iNDUiIGN5PSI1NSIgcj0iOCIgZmlsbD0iIzFhMzY1ZCIvPgogIDxjaXJjbGUgY3g9IjM1IiBjeT0iNDAiIHI9IjIiIGZpbGw9IiNmZmZmZmYiLz4KICA8Y2lyY2xlIGN4PSI1NSIgY3k9IjQwIiByPSIyIiBmaWxsPSIjZmZmZmZmIi8+CiAgCiAgPCEtLSBUZXh0IC0tPgogIDx0ZXh0IHg9IjgwIiB5PSI1MCIgZm9udC1mYW1pbHk9IkludGVyLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFhMzY1ZCI+CiAgICBUSEUgTEFVTkRST01BVAogIDwvdGV4dD4KICA8dGV4dCB4PSI4MCIgeT0iNzUiIGZvbnQtZmFtaWx5PSJJbnRlciwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxYTM2NWQiPgogICAgRklOQU5DSUFMIEdST1VQCiAgPC90ZXh0Pgo8L3N2Zz4=",
