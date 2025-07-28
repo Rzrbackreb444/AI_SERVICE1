@@ -7,6 +7,7 @@ import { CheckCircle, Clock, DollarSign, Wrench, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { Link } from "wouter";
 import OptimalSocialMeta from "@/components/optimal-social-meta";
 import serviceGuyAILogo from "@assets/service guy ai_1753665639958.png";
 
@@ -100,40 +101,44 @@ export default function SimpleHome() {
   return (
     <div className="min-h-screen bg-white">
       <OptimalSocialMeta 
-        title="Fix Your Laundromat Equipment in 30 Seconds - Service Guy AI"
-        description="Stop waiting for repair guys. Get instant AI diagnosis for any equipment problem. $49/month, 7-day free trial, money-back guarantee."
+        title="Launch Your Laundromat Empire - TLFG Funding Solutions"
+        description="Up to $500K startup funding using personal credit. No business history required. Three generations of industry expertise."
       />
       {/* HERO - Single focused message */}
       <section className="py-20 px-4 text-center">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-5xl font-bold text-gray-900 mb-6">
-            Your Laundromat Equipment Breaks.<br/>
-            <span className="text-blue-600">We Tell You Exactly What's Wrong.</span>
+            Launch Your Laundromat Empire<br/>
+            <span className="text-blue-600">With Smart Funding Solutions</span>
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            Stop guessing. Stop waiting for repair guys. Get instant AI diagnosis in 30 seconds.
+            Up to $500K funding using personal credit. No business history required. Three generations of industry expertise.
           </p>
           
-          {/* FREE TRIAL SECTION */}
+          {/* FUNDING APPLICATION SECTION */}
           <div className="bg-gray-50 rounded-2xl p-8 mb-12 max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold mb-4">Try It Free Right Now</h3>
-            <p className="text-gray-600 mb-6">Describe your equipment problem - get instant AI diagnosis</p>
+            <h3 className="text-2xl font-bold mb-4">Start Your Funding Application</h3>
+            <p className="text-gray-600 mb-6">Get pre-qualified for up to $500K in startup funding</p>
             
-            <Textarea
-              placeholder="Example: My Speed Queen washer won't fill with water, makes clicking noise when I hit start..."
-              value={problem}
-              onChange={(e) => setProblem(e.target.value)}
-              className="mb-4 h-24"
-            />
+            <div className="grid md:grid-cols-2 gap-4 mb-6">
+              <div className="text-center p-4 bg-white rounded-lg">
+                <h4 className="font-bold text-blue-600">Startup Funding</h4>
+                <p className="text-sm text-gray-600">Up to $500K</p>
+              </div>
+              <div className="text-center p-4 bg-white rounded-lg">
+                <h4 className="font-bold text-green-600">Equipment Financing</h4>
+                <p className="text-sm text-gray-600">$25K - $500K+</p>
+              </div>
+            </div>
             
-            <Button 
-              onClick={handleFreeDiagnosis}
-              size="lg" 
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg"
-              disabled={!problem.trim()}
-            >
-              Get Free Diagnosis
-            </Button>
+            <Link href="/apply-funding">
+              <Button 
+                size="lg" 
+                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg w-full"
+              >
+                Apply for Funding Now
+              </Button>
+            </Link>
           </div>
 
           {/* DEMO RESULT */}
