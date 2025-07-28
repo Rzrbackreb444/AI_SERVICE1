@@ -160,9 +160,15 @@ export default function Navbar() {
               <Facebook className="h-5 w-5" />
             </Button>
             
+            <Link href="/pricing">
+              <Button className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold text-sm px-6 py-2 shadow-lg">
+                PRICING
+              </Button>
+            </Link>
+            
             <Button 
               onClick={showContactModal}
-              className="bg-tlfg-primary hover:bg-tlfg-secondary text-white text-sm px-6 py-2 font-semibold"
+              className="bg-tlfg-primary hover:bg-tlfg-secondary text-white text-sm px-4 py-2"
             >
               Get Demo
             </Button>
@@ -269,12 +275,21 @@ export default function Navbar() {
                     </div>
                   </div>
                   
-                  <div className="pt-4 border-t border-gray-200">
+                  <div className="pt-4 border-t border-gray-200 space-y-3">
                     <Link href="/pricing" onClick={() => setIsOpen(false)}>
                       <Button className="w-full bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold py-3 text-lg">
                         PRICING
                       </Button>
                     </Link>
+                    <Button 
+                      onClick={() => {
+                        showContactModal();
+                        setIsOpen(false);
+                      }}
+                      className="w-full bg-tlfg-primary hover:bg-tlfg-secondary text-white"
+                    >
+                      Get Demo
+                    </Button>
                   </div>
                 </div>
               </SheetContent>
