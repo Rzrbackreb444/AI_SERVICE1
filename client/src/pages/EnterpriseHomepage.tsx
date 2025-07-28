@@ -33,7 +33,7 @@ const EnterpriseHomepage: React.FC = () => {
               alt="LaundryIQ Brain-Washer AI" 
               className="w-28 h-28 object-contain flex-shrink-0"
             />
-            <div className="text-6xl font-black text-blue-600 leading-none">LaundryIQ</div>
+            <div className="text-6xl font-black text-blue-800 leading-none">LaundryIQ</div>
           </div>
           <h1 className="text-5xl font-black text-gray-900 mb-6 tracking-tight leading-tight max-w-4xl mx-auto">
             The Alpha and Omega
