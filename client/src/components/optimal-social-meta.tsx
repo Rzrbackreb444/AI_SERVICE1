@@ -29,8 +29,8 @@ export default function OptimalSocialMeta({
       : "Watch AI instantly transform into the perfect expert for any industry. Live demos and white-label licensing available.";
     
     const defaultImage = isCustomDomain
-      ? `${window.location.origin}/social-images/tlfg-facebook-optimized.svg`
-      : `${window.location.origin}/social-images/tlfg-social-card.svg`;
+      ? `${window.location.origin}/assets/tlfg social_1753661960023.png`
+      : `${window.location.origin}/assets/tlfg social_1753661960023.png`;
     
     const defaultUrl = window.location.href;
     

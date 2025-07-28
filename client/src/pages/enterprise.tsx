@@ -75,7 +75,7 @@ export default function Enterprise() {
       <OptimalSocialMeta 
         title="Enterprise AI Platform | TLFG Enterprise Solutions"
         description="Enterprise-grade AI platform with advanced security, compliance, and scalability. SOC 2 certified with 99.99% uptime SLA for Fortune 500 companies."
-        image={`${window.location.origin}/social-images/tlfg-facebook-optimized.svg`}
+        image={`${window.location.origin}/assets/tlfg social_1753661960023.png`}
         url={window.location.href}
         type="website"
       />

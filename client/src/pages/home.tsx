@@ -24,7 +24,7 @@ export default function Home() {
       <OptimalSocialMeta 
         title="Commercial Laundry Funding & AI Solutions - TLFG"
         description="Expert funding solutions up to $500K and revolutionary Service Guy AI for the commercial laundry industry. Three generations of expertise."
-        image={`${window.location.origin}/social-images/tlfg-facebook-optimized.svg`}
+        image={`${window.location.origin}/assets/tlfg social_1753661960023.png`}
         url={window.location.href}
       />
       {/* Hero Section - Startup Funding Focus */}
