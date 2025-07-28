@@ -14,6 +14,7 @@ import EnterpriseHome from "@/pages/enterprise-home";
 import About from "@/pages/about";
 import ComprehensivePOS from "@/pages/comprehensive-pos";
 import ProfessionalDashboard from "@/pages/professional-dashboard";
+import ImmersiveDashboard from "@/pages/immersive-dashboard";
 import StartupFunding from "@/pages/startup-funding";
 import BusinessFinancing from "@/pages/business-financing";
 import Acquisitions from "@/pages/acquisitions";
@@ -76,6 +77,11 @@ function Router() {
       <Route path="/industry-demos" component={IndustryDemos} />
       <Route path="/enterprise" component={Enterprise} />
       <Route path="/comprehensive-pos" component={ComprehensivePOS} />
+      
+      {/* Operations Control Center - Auth Required */}
+      <Route path="/immersive-dashboard">
+        {isAuthenticated ? <ImmersiveDashboard /> : <MagicLogin />}
+      </Route>
       
       {/* Professional Dashboard - Auth Required */}
       <Route path="/professional-dashboard">

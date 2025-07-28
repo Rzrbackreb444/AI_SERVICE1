@@ -26,8 +26,32 @@ const LaundryIQHomepage: React.FC = () => {
               The Alpha and Omega of Commercial Laundry Software
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              After 30 years in the industry, we've developed THE original and final solution. Complete business management covering coin-op operations, wash-dry-fold (WDF) services, pickup & delivery, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence. Everything else is just noise - this is THE solution at $149/month vs competitors' $1,821/month.
+              After 30 years in the industry, we've developed THE original and final solution. Complete business management covering coin-op operations, wash-dry-fold (WDF) services, pickup & delivery, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence.
             </p>
+            
+            {/* Pricing Highlight */}
+            <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-2xl p-8 mb-8 max-w-4xl mx-auto">
+              <div className="text-center">
+                <h3 className="text-3xl font-bold mb-4">Everything else is just noise - this is THE solution</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                  <div>
+                    <div className="text-5xl font-black mb-2">$149</div>
+                    <div className="text-lg opacity-90">LaundryIQ Monthly</div>
+                  </div>
+                  <div className="text-2xl font-bold">
+                    vs
+                  </div>
+                  <div>
+                    <div className="text-5xl font-black mb-2 line-through opacity-75">$1,821</div>
+                    <div className="text-lg opacity-90">Competitors Combined</div>
+                  </div>
+                </div>
+                <div className="mt-4 text-xl font-semibold">
+                  Save 91% • Get 12x More Features • One Unified Platform
+                </div>
+              </div>
+            </div>
+            
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <EnterpriseButton size="lg" className="px-8 py-4">
                 Start 7-Day Free Trial

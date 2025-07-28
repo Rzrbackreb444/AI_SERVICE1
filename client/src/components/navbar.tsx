@@ -16,11 +16,11 @@ export default function Navbar() {
   const { toast } = useToast();
 
   const operationsMenu = [
+    { name: "Operations Control Center", href: "/immersive-dashboard", desc: "Real-time equipment monitoring and predictive maintenance" },
     { name: "Equipment Intelligence", href: "/service-guy-ai", desc: "AI diagnostics with 92% accuracy" },
     { name: "Smart POS System", href: "/comprehensive-pos", desc: "Coin-op, WDF, pickup & delivery" },
     { name: "Staff Management", href: "/staff-management", desc: "AI scheduling and performance tracking" },
     { name: "Parts & Maintenance", href: "/parts-catalog", desc: "Automated ordering from 14+ brands" },
-    { name: "Business Dashboard", href: "/dashboard", desc: "Real-time operations monitoring" },
     { name: "Location Analysis", href: "/location-analysis", desc: "Demographics and market intelligence" },
   ];
 
