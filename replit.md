@@ -8,6 +8,7 @@ This is a modern web application for The Laundromat Financial Group (TLFG), a pr
 
 Preferred communication style: Simple, everyday language.
 Professional messaging: Let AI tools speak for themselves - avoid mentioning decades of experience or family legacy on homepage. Keep Kremers legacy content for About page only.
+Accurate metrics: 65K+ refers to Facebook group members, not active platform users - avoid inflating numbers.
 
 ## System Architecture
 

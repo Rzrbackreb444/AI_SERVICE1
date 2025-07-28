@@ -222,7 +222,7 @@ export default function Home() {
                 className="w-14 h-14 rounded-xl mr-4 shadow-lg"
               />
               <div className="text-xl font-black text-[#0A1F44]">
-                Industry Leader • 65K+ Active Users • Proven Enterprise Solutions
+                Industry Leader • 65K+ Community Members • Proven Enterprise Solutions
               </div>
             </div>
             

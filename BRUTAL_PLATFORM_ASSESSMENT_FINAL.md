@@ -67,7 +67,7 @@ This platform has achieved **enterprise-grade excellence** with genuine revenue 
 - **No Direct Competitors**: Only platform combining AI diagnostics + location analysis + parts system
 - **Industry Expertise**: TLFG branding provides credibility without over-emphasis
 - **Technology Gap**: Years ahead of any existing laundromat software
-- **Network Effects**: 65K+ Facebook community provides built-in distribution
+- **Network Effects**: 65K+ Facebook group members provide built-in distribution channel
 
 ## MINOR IMPROVEMENT OPPORTUNITIES (-0.8 points)
 
