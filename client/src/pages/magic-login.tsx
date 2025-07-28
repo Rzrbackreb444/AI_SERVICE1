@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 import { z } from "zod";
 import { Mail, ArrowRight, CheckCircle, Sparkles } from "lucide-react";
+import brainWasherLogo from "@assets/image_1753739101534.png";
 
 export default function MagicLogin() {
   const [emailSent, setEmailSent] = useState(false);
@@ -74,7 +75,7 @@ export default function MagicLogin() {
                 <Mail className="h-5 w-5 text-blue-600 mt-0.5" />
                 <div className="text-sm text-blue-800">
                   <p className="font-medium mb-1">What's next?</p>
-                  <p>Click the link in your email to instantly access Service Guy AI, Location Analysis, and all TLFG premium tools.</p>
+                  <p>Click the link in your email to instantly access Service Guy AI, Location Analysis, and all LaundryIQ premium tools.</p>
                 </div>
               </div>
             </div>
@@ -108,10 +109,14 @@ export default function MagicLogin() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-xl border-0">
         <CardHeader className="text-center pb-2">
-          <div className="mx-auto mb-4 w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
-            <Sparkles className="h-8 w-8 text-blue-600" />
+          <div className="mx-auto mb-4 w-20 h-20 flex items-center justify-center">
+            <img 
+              src={brainWasherLogo} 
+              alt="LaundryIQ - AI-Powered Commercial Laundry Intelligence" 
+              className="w-16 h-16 object-contain"
+            />
           </div>
-          <CardTitle className="text-2xl font-bold text-gray-900">Access LaundryIQ Platform</CardTitle>
+          <CardTitle className="text-2xl font-bold text-gray-900">Access LaundryIQ™ Platform</CardTitle>
           <CardDescription className="text-gray-600">
             Get instant access with a secure magic link. No passwords needed.
           </CardDescription>

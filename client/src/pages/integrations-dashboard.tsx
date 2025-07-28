@@ -31,6 +31,7 @@ import {
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
+import BusinessSizeSelector from '@/components/business-size-selector';
 
 // Enterprise Integration Interfaces
 interface IntegrationStatus {
@@ -68,6 +69,8 @@ const LAUNDRYIQ_COLORS = {
 
 export default function IntegrationsDashboard() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [businessSize, setBusinessSize] = useState<'single' | 'chain' | 'enterprise'>('single');
+  const [showSizeSelector, setShowSizeSelector] = useState(true);
   const [syncInProgress, setSyncInProgress] = useState<Set<string>>(new Set());
   const { toast } = useToast();
 

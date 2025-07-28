@@ -6,8 +6,9 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { Loader2, Mail, LogIn } from "lucide-react";
+import { Loader2, Mail } from "lucide-react";
 import { Link } from "wouter";
+import brainWasherLogo from "@assets/image_1753739101534.png";
 
 const SignInPage = () => {
   const [email, setEmail] = useState("");
@@ -66,13 +67,19 @@ const SignInPage = () => {
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
-          <LogIn className="h-16 w-16 text-blue-400 mx-auto mb-4" />
-          <h1 className="text-3xl font-bold text-white mb-2">Welcome Back</h1>
+          <div className="mx-auto mb-4 w-20 h-20 flex items-center justify-center">
+            <img 
+              src={brainWasherLogo} 
+              alt="LaundryIQ - AI-Powered Commercial Laundry Intelligence" 
+              className="w-16 h-16 object-contain"
+            />
+          </div>
+          <h1 className="text-3xl font-bold text-white mb-2">Welcome Back to LaundryIQ™</h1>
           <p className="text-gray-300">
-            Sign in to your existing TLFG account with a secure magic link
+            Sign in to your LaundryIQ account with a secure magic link
           </p>
           <p className="text-gray-400 text-sm mt-2">
-            New user? <Link href="/register" className="text-blue-400 hover:text-blue-300 underline">Register here</Link>
+            New user? <Link href="/magic-login" className="text-blue-400 hover:text-blue-300 underline">Register here</Link>
           </p>
         </div>
 

@@ -609,12 +609,106 @@ export function registerIntegrationRoutes(app: Express) {
         }
       ];
 
-      res.json(integrations);
+      // Add scalability metadata for different business sizes
+      const integrationsWithMetadata = integrations.map(integration => ({
+        ...integration,
+        scalability: getScalabilityInfo(integration.id),
+        easeOfUse: getEaseOfUse(integration.id),
+        businessSize: getRecommendedBusinessSize(integration.id),
+        priority: getPriorityByBusinessSize(integration.id, req.query.businessSize as string || 'single')
+      }));
+
+      res.json(integrationsWithMetadata);
     } catch (error) {
       console.error('Error fetching integration status:', error);
       res.status(500).json({ error: 'Failed to fetch integration status' });
     }
   });
+
+  // Helper functions for business scalability
+  function getScalabilityInfo(integrationId: string) {
+    const scalabilityMap: Record<string, { singleLocation: string; multiLocation: string; enterprise: string }> = {
+      'quickbooks': { singleLocation: 'perfect', multiLocation: 'excellent', enterprise: 'excellent' },
+      'stripe': { singleLocation: 'perfect', multiLocation: 'excellent', enterprise: 'excellent' },
+      'wordpress': { singleLocation: 'perfect', multiLocation: 'good', enterprise: 'fair' },
+      'salesforce': { singleLocation: 'complex', multiLocation: 'excellent', enterprise: 'perfect' },
+      'netsuite': { singleLocation: 'overkill', multiLocation: 'good', enterprise: 'perfect' },
+      'when2work': { singleLocation: 'simple', multiLocation: 'perfect', enterprise: 'excellent' },
+      'hubspot': { singleLocation: 'good', multiLocation: 'excellent', enterprise: 'excellent' },
+      'google-my-business-enhanced': { singleLocation: 'perfect', multiLocation: 'excellent', enterprise: 'excellent' },
+      'facebook-business': { singleLocation: 'perfect', multiLocation: 'excellent', enterprise: 'excellent' }
+    };
+    return scalabilityMap[integrationId] || { singleLocation: 'good', multiLocation: 'good', enterprise: 'good' };
+  }
+
+  function getEaseOfUse(integrationId: string) {
+    const easeMap: Record<string, string> = {
+      'quickbooks': 'easy',
+      'stripe': 'easy', 
+      'wordpress': 'easy',
+      'salesforce': 'moderate',
+      'netsuite': 'complex',
+      'when2work': 'easy',
+      'hubspot': 'easy',
+      'microsoft-365': 'easy',
+      'google-analytics': 'easy',
+      'google-my-business-enhanced': 'easy',
+      'facebook-business': 'easy',
+      'instagram-business': 'easy'
+    };
+    return easeMap[integrationId] || 'moderate';
+  }
+
+  function getRecommendedBusinessSize(integrationId: string) {
+    const sizeMap: Record<string, string[]> = {
+      'quickbooks': ['single', 'chain', 'enterprise'],
+      'stripe': ['single', 'chain', 'enterprise'],
+      'wordpress': ['single', 'chain'],
+      'salesforce': ['chain', 'enterprise'],
+      'netsuite': ['enterprise'],
+      'when2work': ['single', 'chain', 'enterprise'],
+      'hubspot': ['single', 'chain', 'enterprise'],
+      'fishbowl-inventory': ['chain', 'enterprise'],
+      'adp-workforce': ['chain', 'enterprise'],
+      'google-my-business-enhanced': ['single', 'chain', 'enterprise'],
+      'facebook-business': ['single', 'chain', 'enterprise']
+    };
+    return sizeMap[integrationId] || ['single', 'chain', 'enterprise'];
+  }
+
+  function getPriorityByBusinessSize(integrationId: string, businessSize: string) {
+    const priorityMap: Record<string, Record<string, string>> = {
+      single: {
+        'quickbooks': 'essential',
+        'stripe': 'essential',
+        'google-my-business-enhanced': 'essential',
+        'wordpress': 'high',
+        'facebook-business': 'high',
+        'mailchimp': 'medium',
+        'salesforce': 'low',
+        'netsuite': 'not-recommended'
+      },
+      chain: {
+        'quickbooks': 'essential',
+        'stripe': 'essential',
+        'when2work': 'essential',
+        'hubspot': 'high',
+        'google-analytics': 'high',
+        'salesforce': 'high',
+        'microsoft-365': 'medium',
+        'netsuite': 'medium'
+      },
+      enterprise: {
+        'netsuite': 'essential',
+        'salesforce': 'essential',
+        'adp-workforce': 'essential',
+        'microsoft-365': 'high',
+        'tableau': 'high',
+        'quickbooks': 'medium'
+      }
+    };
+    return priorityMap[businessSize]?.[integrationId] || 'medium';
+  }
 
   // Get sync status for all integrations
   app.get('/api/integrations/sync-status', async (req, res) => {
