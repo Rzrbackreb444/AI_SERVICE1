@@ -9,8 +9,6 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
 
-
-
 export default function Navbar() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
@@ -73,7 +71,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center space-x-3">
             <img 
               src={tlfgLogo} 
-              alt="The Laundromat Financial Group - Honoring three generations of commercial laundry expertise" 
+              alt="LaundryIQ - 30 years of commercial laundry expertise" 
               className="h-12 w-auto"
             />
           </Link>
@@ -227,9 +225,9 @@ export default function Navbar() {
               <SheetContent side="right" className="w-80">
                 <div className="flex flex-col space-y-6 mt-8">
                   <div>
-                    <h3 className="font-bold text-lg text-tlfg-dark mb-3">Funding Options</h3>
+                    <h3 className="font-bold text-lg text-tlfg-dark mb-3">Operations</h3>
                     <div className="space-y-3">
-                      {fundingOptions.map((item) => (
+                      {operationsMenu.map((item) => (
                         <Link
                           key={item.name}
                           href={item.href}
@@ -244,9 +242,9 @@ export default function Navbar() {
                   </div>
                   
                   <div>
-                    <h3 className="font-bold text-lg text-tlfg-dark mb-3">Partners</h3>
+                    <h3 className="font-bold text-lg text-tlfg-dark mb-3">Intelligence</h3>
                     <div className="space-y-3">
-                      {partnerships.map((item) => (
+                      {intelligenceMenu.map((item) => (
                         <Link
                           key={item.name}
                           href={item.href}
@@ -261,9 +259,9 @@ export default function Navbar() {
                   </div>
                   
                   <div>
-                    <h3 className="font-bold text-lg text-tlfg-dark mb-3">Resources</h3>
+                    <h3 className="font-bold text-lg text-tlfg-dark mb-3">Platform</h3>
                     <div className="space-y-3">
-                      {resources.map((item) => (
+                      {platformMenu.map((item) => (
                         <Link
                           key={item.name}
                           href={item.href}
@@ -283,23 +281,12 @@ export default function Navbar() {
                         PRICING
                       </Button>
                     </Link>
-                    
-                    <Button 
-                      onClick={() => {
-                        setIsOpen(false);
-                        showContactModal();
-                      }}
-                      className="w-full mt-3 bg-tlfg-primary hover:bg-tlfg-secondary text-white font-bold py-3"
-                    >
-                      Connect with TLFG
-                    </Button>
                   </div>
                 </div>
               </SheetContent>
             </Sheet>
           </div>
         </div>
-
       </div>
     </nav>
   );
