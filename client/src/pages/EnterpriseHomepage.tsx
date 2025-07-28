@@ -1,5 +1,6 @@
 import React from 'react';
-import MinimalLogo from "@/components/MinimalLogo";
+import SharpLogo from "@/components/SharpLogo";
+import ImmersiveChart from "@/components/ImmersiveChart";
 import EnterpriseButton from "@/components/EnterpriseButton";
 import EnterpriseCard from "@/components/EnterpriseCard";
 import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp } from "lucide-react";
@@ -11,7 +12,7 @@ const EnterpriseHomepage: React.FC = () => {
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <MinimalLogo size="lg" variant="primary" />
+            <SharpLogo size="lg" variant="primary" />
             <nav className="hidden md:flex items-center space-x-8">
               <a href="#features" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">Features</a>
               <a href="#pricing" className="text-gray-600 hover:text-gray-900 font-medium transition-colors">Pricing</a>
@@ -26,7 +27,7 @@ const EnterpriseHomepage: React.FC = () => {
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <div className="mb-8">
-            <MinimalLogo size="hero" variant="primary" />
+            <SharpLogo size="hero" variant="primary" />
           </div>
           <h1 className="text-5xl font-black text-gray-900 mb-6 tracking-tight leading-tight max-w-4xl mx-auto">
             Enterprise AI Operations Platform
