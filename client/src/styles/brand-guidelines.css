@@ -1,0 +1,176 @@
+/* TLFG Professional Brand Guidelines Implementation */
+
+/* Brand Colors - Based on Brand Guidelines Document */
+:root {
+  /* Primary Brand Colors */
+  --tlfg-navy: #0A1F44; /* Deep Navy - Trust, stability, CTA buttons */
+  --tlfg-aqua: #00D4FF; /* Electric Aqua - Innovation, accents, icons */
+  --tlfg-sand: #F5E9D3; /* Warm Sand - Approachability, testimonials */
+  --tlfg-mint: #A8E6CF; /* Mint Green - Freshness, blog & calculators */
+  --tlfg-coral: #FF6B6B; /* Sunset Coral - Urgency, pop-ups, hover states */
+  --tlfg-charcoal: #333333; /* Charcoal Gray - Text, overlays, footer */
+  
+  /* HSL Versions for shadcn/ui compatibility */
+  --primary: 216 80% 16%; /* Deep Navy */
+  --primary-foreground: 0 0% 98%;
+  --secondary: 195 100% 50%; /* Electric Aqua */
+  --secondary-foreground: 0 0% 9%;
+  --accent: 140 44% 78%; /* Mint Green */
+  --accent-foreground: 0 0% 9%;
+  --destructive: 0 79% 70%; /* Sunset Coral */
+  --destructive-foreground: 0 0% 98%;
+  --muted: 40 33% 90%; /* Warm Sand */
+  --muted-foreground: 0 0% 20%; /* Charcoal Gray */
+  
+  /* Enhanced Component Settings */
+  --radius: 0.75rem; /* 12px rounded corners */
+  --shadow-soft: 0px 4px 12px rgba(0,0,0,0.1);
+  --shadow-hover: 0px 8px 24px rgba(0,0,0,0.15);
+}
+
+/* Typography System */
+.tlfg-h1 {
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: clamp(32px, 8vw, 64px);
+  font-weight: 700;
+  color: var(--tlfg-navy);
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+.tlfg-h2 {
+  font-family: 'Lato', 'Open Sans', sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--tlfg-charcoal);
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+.tlfg-body {
+  font-family: 'Roboto', 'Open Sans', sans-serif;
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 400;
+  color: var(--tlfg-charcoal);
+  line-height: 1.6;
+}
+
+.tlfg-cta {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+}
+
+/* Enhanced Button Styles */
+.tlfg-btn-primary {
+  background-color: var(--tlfg-coral);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  min-height: 48px;
+  box-shadow: var(--shadow-soft);
+}
+
+.tlfg-btn-primary:hover {
+  background-color: var(--tlfg-mint);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.tlfg-btn-secondary {
+  background-color: transparent;
+  border: 2px solid var(--tlfg-aqua);
+  color: var(--tlfg-aqua);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  min-height: 48px;
+}
+
+.tlfg-btn-secondary:hover {
+  background-color: var(--tlfg-aqua);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Enhanced Card Styles */
+.tlfg-card {
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.tlfg-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Professional Image Styling */
+.tlfg-image {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Animation Classes */
+.tlfg-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.tlfg-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .tlfg-h1 { font-size: 32px; }
+  .tlfg-h2 { font-size: 24px; }
+  .tlfg-body { font-size: 16px; }
+  
+  .tlfg-btn-primary,
+  .tlfg-btn-secondary {
+    min-height: 48px;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}
+
+/* Form Field Focus States */
+.tlfg-input:focus {
+  border-color: var(--tlfg-aqua);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  outline: none;
+}
+
+/* Professional Navigation */
+.tlfg-nav {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(10, 31, 68, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* Lead Capture Styling */
+.tlfg-popup {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  border: 1px solid var(--tlfg-sand);
+}

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Lato:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -61,11 +63,20 @@ body {
   --ring: hsl(170, 76%, 42%);
   --radius: 0.5rem;
   
-  /* TLFG Brand Colors */
-  --tlfg-primary: hsl(170, 76%, 42%);
-  --tlfg-secondary: hsl(174, 83%, 23%);
-  --tlfg-accent: hsl(123, 61%, 52%);
-  --tlfg-dark: hsl(215, 25%, 17%);
+  /* Professional TLFG Brand Colors - From Brand Guidelines */
+  --tlfg-navy: #0A1F44; /* Deep Navy - Trust, stability, CTA buttons */
+  --tlfg-aqua: #00D4FF; /* Electric Aqua - Innovation, accents, icons */
+  --tlfg-sand: #F5E9D3; /* Warm Sand - Approachability, testimonials */
+  --tlfg-mint: #A8E6CF; /* Mint Green - Freshness, blog & calculators */
+  --tlfg-coral: #FF6B6B; /* Sunset Coral - Urgency, pop-ups, hover states */
+  --tlfg-charcoal: #333333; /* Charcoal Gray - Text, overlays, footer */
+  
+  /* Override default theme with brand colors */
+  --primary: 216 80% 16%; /* Deep Navy */
+  --secondary: 195 100% 50%; /* Electric Aqua */
+  --accent: 140 44% 78%; /* Mint Green */
+  --destructive: 0 79% 70%; /* Sunset Coral */
+  --muted: 40 33% 90%; /* Warm Sand */
 }
 
 .dark {

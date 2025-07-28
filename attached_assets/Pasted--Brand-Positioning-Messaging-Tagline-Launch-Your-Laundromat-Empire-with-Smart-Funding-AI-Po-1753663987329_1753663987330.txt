@@ -1,0 +1,146 @@
+🧠 Brand Positioning & Messaging
+Tagline:
+
+“Launch Your Laundromat Empire with Smart Funding + AI Power”
+
+Core Value Props:
+
+Up to $500K in startup capital — no business credit needed
+
+AI tools that automate customer service, pricing, and maintenance
+
+Proven blueprint from 1,200+ successful laundromat owners
+
+Voice & Tone: Confident, helpful, tech-forward, and community-driven.
+
+🎨 Color Palette
+Color	Emotion/Use Case	Hex Code
+Deep Navy	Trust, stability, CTA buttons	#0A1F44
+Electric Aqua	Innovation, accents, icons	#00D4FF
+Warm Sand	Approachability, testimonials	#F5E9D3
+Mint Green	Freshness, blog & calculators	#A8E6CF
+Sunset Coral	Urgency, pop-ups, hover states	#FF6B6B
+Charcoal Gray	Text, overlays, footer	#333333
+✍️ Typography System
+Element	Font Family	Size (Desktop)	Weight	Color
+H1 Headline	Montserrat / Poppins	48–64px	Bold	Deep Navy
+H2 Subheadline	Lato / Open Sans	32px	Medium	Charcoal Gray
+Body Text	Roboto / Open Sans	16–18px	Regular	Charcoal Gray
+CTA Buttons	Poppins	18px	Bold	White
+Line height: 1.5–1.6
+
+Letter spacing: 0.5px for headers
+
+Text shadow: Subtle on hero text only
+
+🧱 Enhanced Components
+🔘 Buttons
+Rounded corners (8px)
+
+Primary: Sunset Coral → hover to Mint Green
+
+Secondary: Transparent with Aqua border
+
+📦 Cards
+Soft shadow: 0px 4px 12px rgba(0,0,0,0.1)
+
+Border radius: 12px
+
+Hover: Lift + shadow intensification
+
+🧭 Navigation
+Sticky top bar
+
+Logo left, menu center, CTA right
+
+Mobile: Hamburger with slide-in animation
+
+📊 Funding Calculator
+Inputs: Location, experience, budget
+
+Output: Estimated funding + equipment package
+
+CTA: “Get Pre-Qualified” in Coral
+
+🖼️ Imagery & Visuals
+Rounded corners (12px)
+
+Hero: Background video loop of laundromats + dashboards
+
+AI Tools: Animated mockups
+
+Testimonials: Headshots + store photos
+
+Blog: Custom icons + featured images
+
+🎥 Animations & Micro-Interactions
+Page load: Fade-in with 0.3s stagger
+
+Scroll reveal: Slide-up + fade
+
+Button hover: Color shift + icon wiggle
+
+Form fields: Border glow on focus
+
+📱 Mobile Optimization
+Collapse grid to single column
+
+Sticky bottom CTA bar
+
+Tap-friendly buttons (min 48px height)
+
+Font sizes scale down by 20%
+
+🧩 Lead Capture Strategy
+Pop-Up Offer:
+
+“Want to own a laundromat? Get our free startup checklist + funding guide.”
+
+Fields: Name, Email, Location
+
+CTA: “Send My Guide” in Coral
+
+Trigger: 10s delay or exit intent
+
+📚 Blog & SEO Content
+Articles:
+
+“Top 5 Mistakes New Laundromat Owners Make”
+
+“How AI Is Changing the Laundry Industry”
+
+“How to Choose the Right Equipment Partner”
+
+SEO Practices:
+
+Local keywords: “laundromat funding in Omaha”
+
+Meta tags + alt text
+
+Internal linking + schema markup
+
+🗣️ Testimonials
+“I opened my first store with zero business credit. Now I own three.” – Jasmine, FL “The AI tools saved me $1,200/month in staffing.” – Leo, CA
+
+Carousel format
+
+Optional video clips
+
+CTA: “See More Success Stories”
+
+🧠 Homepage Layout (Section Order)
+Hero Section (video + CTA)
+
+Founder Story
+
+AI Tools Overview
+
+Funding Calculator
+
+Testimonials
+
+Blog Highlights
+
+Lead Capture Pop-Up
+
+Footer (NAP, social links, sitemap)
