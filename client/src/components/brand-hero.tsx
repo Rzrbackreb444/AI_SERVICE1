@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, DollarSign, Brain, Users, CheckCircle } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
+import { LaundryIQLogo } from "./LaundryIQLogo";
 
 export default function BrandHero() {
   return (
@@ -17,15 +18,20 @@ export default function BrandHero() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Hero Content */}
           <div className="space-y-8">
+            {/* LaundryIQ Brand Logo */}
+            <div className="flex items-center justify-center lg:justify-start mb-6">
+              <LaundryIQLogo variant="white" className="scale-125" />
+            </div>
+            
             {/* Brand Tagline */}
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-[#FF6B6B] text-white text-sm font-bold">
-              🚀 Launch Your Laundromat Empire
+              🚀 Intelligent Operations Platform
             </div>
             
             {/* Main Headline - Using Brand Typography */}
             <h1 className="font-['Montserrat'] text-5xl lg:text-6xl font-bold leading-tight">
               Smart Funding +{" "}
-              <span className="text-[#00D4FF]">AI Power</span>
+              <span className="text-[#00D4FF]">AI Intelligence</span>
             </h1>
             
             {/* Subheadline */}
