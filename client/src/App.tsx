@@ -7,7 +7,7 @@ import Footer from "@/components/footer";
 import ContactModal from "@/components/contact-modal";
 import SEOMetaManager from "@/components/seo-meta-manager";
 import { useAuth } from "@/hooks/useAuth";
-import Home from "@/pages/home";
+import SimpleHome from "@/pages/simple-home";
 import About from "@/pages/about";
 import StartupFunding from "@/pages/startup-funding";
 import BusinessFinancing from "@/pages/business-financing";
@@ -50,7 +50,7 @@ function Router() {
   return (
     <Switch>
       {/* Public routes */}
-      <Route path="/" component={Home} />
+      <Route path="/" component={SimpleHome} />
       <Route path="/about" component={About} />
       <Route path="/startup-funding" component={StartupFunding} />
       <Route path="/business-financing" component={BusinessFinancing} />
@@ -68,7 +68,7 @@ function Router() {
       <Route path="/industry-demos" component={IndustryDemos} />
       <Route path="/enterprise" component={Enterprise} />
       <Route path="/tlfg-pricing" component={AdaptiveServiceAI} />
-      <Route path="/payment-success" component={Home} />
+      <Route path="/payment-success" component={SimpleHome} />
       
       {/* Auth routes */}
       <Route path="/login" component={MagicLogin} />

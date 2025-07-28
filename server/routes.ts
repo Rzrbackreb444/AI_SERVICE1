@@ -698,6 +698,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Setup Stripe routes
   setupStripeRoutes(app);
 
+  // Simple subscription signup - CONVERSION FOCUSED
+  app.post("/api/subscribe", async (req, res) => {
+    try {
+      const { email, plan = "pro" } = req.body;
+      
+      if (!email || !email.includes('@')) {
+        return res.status(400).json({ error: "Valid email required" });
+      }
+
+      // Store subscription (in real app, integrate with payment processor)
+      const subscription = {
+        id: Date.now().toString(),
+        email,
+        plan,
+        status: "trial",
+        trialEndsAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
+        createdAt: new Date()
+      };
+
+      // Send confirmation email (stub)
+      console.log(`New subscription: ${email} - ${plan} plan`);
+      
+      res.json({ 
+        success: true, 
+        subscriptionId: subscription.id,
+        trialEndsAt: subscription.trialEndsAt,
+        message: "7-day free trial started!"
+      });
+    } catch (error: any) {
+      console.error("Subscription error:", error);
+      res.status(500).json({ error: "Failed to start subscription" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
