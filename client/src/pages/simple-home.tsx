@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { CheckCircle, Clock, DollarSign, Wrench, Loader2 } from "lucide-react";
+import { CheckCircle, Clock, DollarSign, Wrench, Loader2, Building2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -115,30 +115,78 @@ export default function SimpleHome() {
             Up to $500K funding using personal credit. No business history required. Three generations of industry expertise.
           </p>
           
-          {/* FUNDING APPLICATION SECTION */}
-          <div className="bg-gray-50 rounded-2xl p-8 mb-12 max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold mb-4">Start Your Funding Application</h3>
-            <p className="text-gray-600 mb-6">Get pre-qualified for up to $500K in startup funding</p>
+          {/* FUNDING-FIRST ROUTING SECTION */}
+          <div className="bg-gradient-to-r from-blue-600 to-green-600 rounded-2xl p-8 mb-12 max-w-4xl mx-auto text-white">
+            <h3 className="text-3xl font-bold mb-4">🎯 Choose Your Path to Success</h3>
+            <p className="text-xl mb-8">Fast-track to your laundromat empire with the right funding solution</p>
             
-            <div className="grid md:grid-cols-2 gap-4 mb-6">
-              <div className="text-center p-4 bg-white rounded-lg">
-                <h4 className="font-bold text-blue-600">Startup Funding</h4>
-                <p className="text-sm text-gray-600">Up to $500K</p>
-              </div>
-              <div className="text-center p-4 bg-white rounded-lg">
-                <h4 className="font-bold text-green-600">Equipment Financing</h4>
-                <p className="text-sm text-gray-600">$25K - $500K+</p>
+            <div className="grid md:grid-cols-3 gap-6 mb-8">
+              <Link href="/funding-application">
+                <div className="text-center p-6 bg-white/20 backdrop-blur rounded-xl hover:bg-white/30 transition-all cursor-pointer">
+                  <DollarSign className="w-12 h-12 mx-auto mb-4 text-yellow-300" />
+                  <h4 className="font-bold text-xl mb-2">I Need Funding</h4>
+                  <p className="text-sm opacity-90">$150K-$2M+ for startup, expansion, or acquisition</p>
+                  <div className="mt-4 bg-yellow-400 text-black px-4 py-2 rounded-full font-bold">
+                    START APPLICATION →
+                  </div>
+                </div>
+              </Link>
+              
+              <Link href="/apply-funding">
+                <div className="text-center p-6 bg-white/20 backdrop-blur rounded-xl hover:bg-white/30 transition-all cursor-pointer">
+                  <Building2 className="w-12 h-12 mx-auto mb-4 text-blue-300" />
+                  <h4 className="font-bold text-xl mb-2">Compare Options</h4>
+                  <p className="text-sm opacity-90">View all funding types and requirements</p>
+                  <div className="mt-4 bg-white text-blue-600 px-4 py-2 rounded-full font-bold">
+                    VIEW OPTIONS →
+                  </div>
+                </div>
+              </Link>
+              
+              <div className="text-center p-6 bg-white/20 backdrop-blur rounded-xl hover:bg-white/30 transition-all cursor-pointer" onClick={() => setShowDemo(true)}>
+                <Wrench className="w-12 h-12 mx-auto mb-4 text-green-300" />
+                <h4 className="font-bold text-xl mb-2">I Have Equipment Issues</h4>
+                <p className="text-sm opacity-90">AI diagnostics for existing operations</p>
+                <div className="mt-4 bg-green-400 text-black px-4 py-2 rounded-full font-bold">
+                  TRY AI DEMO →
+                </div>
               </div>
             </div>
             
-            <Link href="/apply-funding">
-              <Button 
-                size="lg" 
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg w-full"
-              >
-                Apply for Funding Now
-              </Button>
-            </Link>
+            <div className="text-center">
+              <p className="text-lg font-bold mb-2">🔥 HOT: Most Facebook group members need FUNDING first</p>
+              <p className="text-sm opacity-90">Get your funding approved, then optimize operations with AI tools</p>
+            </div>
+          </div>
+
+          {/* FUNDING SUCCESS STATS */}
+          <div className="bg-white border-2 border-blue-200 rounded-2xl p-8 mb-12 max-w-3xl mx-auto">
+            <h3 className="text-2xl font-bold text-center mb-6">🎯 Funding Success by the Numbers</h3>
+            
+            <div className="grid md:grid-cols-3 gap-6 text-center">
+              <div className="p-4">
+                <div className="text-3xl font-bold text-blue-600 mb-2">$47M+</div>
+                <p className="text-gray-600">Total Funding Secured</p>
+              </div>
+              <div className="p-4">
+                <div className="text-3xl font-bold text-green-600 mb-2">156</div>
+                <p className="text-gray-600">Laundromats Funded</p>
+              </div>
+              <div className="p-4">
+                <div className="text-3xl font-bold text-purple-600 mb-2">72hr</div>
+                <p className="text-gray-600">Average Approval Time</p>
+              </div>
+            </div>
+            
+            <div className="mt-8 text-center">
+              <p className="text-lg font-semibold text-gray-700 mb-4">Ready to join these success stories?</p>
+              <Link href="/funding-application">
+                <Button className="bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-white px-8 py-4 text-lg font-bold rounded-full">
+                  <DollarSign className="mr-2 h-5 w-5" />
+                  Start My Funding Application
+                </Button>
+              </Link>
+            </div>
           </div>
 
           {/* DEMO RESULT */}
