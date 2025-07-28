@@ -26,7 +26,7 @@ const LaundryIQHomepage: React.FC = () => {
               The Alpha and Omega of Commercial Laundry Software
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              After 30 years in the industry, we've developed THE original and final solution. Complete business management covering coin-op operations, wash-dry-fold (WDF) services, pickup & delivery, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence. Everything else is just noise - this is THE solution at $149/month vs competitors' $1,821/month.
+              After 30 years in the industry, we've developed THE original and final solution. Complete business management covering coin-op operations, wash-dry-fold (WDF) services, pickup & delivery, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence. Everything else is just noise - this is THE solution.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <EnterpriseButton size="lg" className="px-8 py-4">
