@@ -222,6 +222,97 @@ const EnterpriseHomepage: React.FC = () => {
         </div>
       </section>
 
+      {/* Immersive Analytics Dashboard Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-black text-gray-900 mb-4">Real-Time Business Intelligence</h2>
+            <p className="text-xl text-gray-600">Live analytics powering smarter laundromat operations</p>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <ImmersiveChart
+              type="area"
+              title="Revenue Performance"
+              subtitle="Monthly revenue trends with AI optimization"
+              data={[
+                { name: 'Jan', value: 45000 },
+                { name: 'Feb', value: 52000 },
+                { name: 'Mar', value: 48000 },
+                { name: 'Apr', value: 61000 },
+                { name: 'May', value: 55000 },
+                { name: 'Jun', value: 67000 },
+                { name: 'Jul', value: 73000 },
+                { name: 'Aug', value: 69000 },
+                { name: 'Sep', value: 78000 },
+                { name: 'Oct', value: 82000 },
+                { name: 'Nov', value: 75000 },
+                { name: 'Dec', value: 89000 }
+              ]}
+              height={350}
+            />
+            
+            <ImmersiveChart
+              type="bar"
+              title="Equipment Efficiency"
+              subtitle="Machine performance and utilization rates"
+              data={[
+                { name: 'Washer 1', value: 94 },
+                { name: 'Washer 2', value: 87 },
+                { name: 'Washer 3', value: 91 },
+                { name: 'Dryer 1', value: 96 },
+                { name: 'Dryer 2', value: 89 },
+                { name: 'Dryer 3', value: 93 }
+              ]}
+              height={350}
+            />
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <ImmersiveChart
+              type="pie"
+              title="Revenue Sources"
+              subtitle="Income breakdown by service type"
+              data={[
+                { name: 'Self-Service', value: 60 },
+                { name: 'Wash & Fold', value: 25 },
+                { name: 'Pickup/Delivery', value: 15 }
+              ]}
+              height={300}
+            />
+            
+            <ImmersiveChart
+              type="line"
+              title="Customer Traffic"
+              subtitle="Daily visitor patterns and trends"
+              data={[
+                { name: 'Mon', value: 120 },
+                { name: 'Tue', value: 98 },
+                { name: 'Wed', value: 110 },
+                { name: 'Thu', value: 135 },
+                { name: 'Fri', value: 165 },
+                { name: 'Sat', value: 210 },
+                { name: 'Sun', value: 185 }
+              ]}
+              height={300}
+            />
+            
+            <ImmersiveChart
+              type="bar"
+              title="Cost Savings"
+              subtitle="AI-driven operational optimizations"
+              data={[
+                { name: 'Energy', value: 23 },
+                { name: 'Water', value: 18 },
+                { name: 'Maintenance', value: 35 },
+                { name: 'Labor', value: 28 }
+              ]}
+              height={300}
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Enterprise CTA */}
       <section className="py-20 bg-gray-900">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -246,7 +337,7 @@ const EnterpriseHomepage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
-              <MinimalLogo size="md" variant="primary" />
+              <SharpLogo size="md" variant="primary" />
               <p className="text-gray-600 mt-4 text-sm leading-relaxed">
                 Professional AI operations platform for commercial laundromat businesses. 
                 Enterprise-grade reliability with Fortune 500 security standards.
