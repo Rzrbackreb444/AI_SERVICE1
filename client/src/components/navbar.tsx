@@ -275,12 +275,7 @@ export default function Navbar() {
                     </div>
                   </div>
                   
-                  <div className="pt-4 border-t border-gray-200 space-y-3">
-                    <Link href="/pricing" onClick={() => setIsOpen(false)}>
-                      <Button className="w-full bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold py-3 text-lg">
-                        PRICING
-                      </Button>
-                    </Link>
+                  <div className="pt-4 border-t border-gray-200">
                     <Button 
                       onClick={() => {
                         showContactModal();
