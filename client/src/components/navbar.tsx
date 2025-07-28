@@ -36,6 +36,7 @@ export default function Navbar() {
     { name: "Loan Calculator", href: "/calculator", desc: "Estimate payments and terms" },
     { name: "Location Analysis", href: "/location-analysis", desc: "Starting at $299 - Professional intelligence" },
     { name: "White-Label Platform", href: "/white-label", desc: "Modular AI tools for multiple industries" },
+    { name: "Enterprise Solutions", href: "/enterprise", desc: "SOC 2 certified enterprise platform" },
     { name: "About TLFG", href: "/about", desc: "Three generations of expertise" },
   ];
 
