@@ -4,7 +4,7 @@ import {
   locationAnalysisOrders,
   serviceRequests,
   consultations,
-  fundingApplications,
+  fundingApplicationsNew,
   partsOrders,
   type User, 
   type InsertUser,
@@ -16,8 +16,6 @@ import {
   type InsertServiceRequest,
   type Consultation,
   type InsertConsultation,
-  type FundingApplication,
-  type InsertFundingApplication,
   type PartsOrder
 } from "@shared/schema";
 import { db } from "./db";

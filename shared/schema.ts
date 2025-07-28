@@ -63,6 +63,61 @@ export const locationAnalysisOrders = pgTable("location_analysis_orders", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+// Automated funding applications with qualification scoring
+export const fundingApplicationsNew = pgTable("funding_applications_v2", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  
+  // Personal Information
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  
+  // Business Information
+  businessName: text("business_name"),
+  businessType: text("business_type").notNull(),
+  yearsInBusiness: text("years_in_business").notNull(),
+  currentRevenue: text("current_revenue"),
+  
+  // Funding Details
+  fundingType: text("funding_type").notNull(),
+  requestedAmount: text("requested_amount").notNull(),
+  purposeOfFunds: text("purpose_of_funds").notNull(),
+  timeframe: text("timeframe"),
+  
+  // Financial Information
+  creditScore: text("credit_score").notNull(),
+  monthlyRevenue: text("monthly_revenue").notNull(),
+  monthlyExpenses: text("monthly_expenses"),
+  existingDebt: text("existing_debt"),
+  
+  // Property Information
+  propertyAddress: text("property_address"),
+  propertyStatus: text("property_status").notNull(),
+  demographicsNotes: text("demographics_notes"),
+  
+  // Additional
+  additionalInfo: text("additional_info"),
+  referralSource: text("referral_source").default("The Laundromat Facebook Group"),
+  
+  // Agreements
+  consentToContact: boolean("consent_to_contact").notNull(),
+  privacyAgreement: boolean("privacy_agreement").notNull(),
+  
+  // Automatic Qualification
+  qualificationScore: integer("qualification_score"), // 0-100 score
+  qualificationLevel: text("qualification_level"), // hot, warm, cold, unqualified
+  autoQualificationNotes: text("auto_qualification_notes"),
+  
+  // Processing Status
+  status: text("status").default("pending").notNull(), // pending, qualified, contacted, approved, rejected
+  contactedAt: timestamp("contacted_at"),
+  assignedTo: text("assigned_to"), // Email of assigned agent
+  
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 // Service requests for diagnostics and consultations
 export const serviceRequests = pgTable("service_requests", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -115,32 +170,7 @@ export const connections = pgTable("connections", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-export const fundingApplications = pgTable("funding_applications", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id),
-  name: text("name").notNull(),
-  email: text("email").notNull(),
-  phone: text("phone"),
-  fundingType: text("funding_type").notNull(), // startup, business, acquisition
-  amount: decimal("amount", { precision: 12, scale: 2 }),
-  purpose: text("purpose"),
-  creditScore: integer("credit_score"),
-  businessExperience: text("business_experience"),
-  collateral: text("collateral"),
-  downPayment: decimal("down_payment", { precision: 12, scale: 2 }),
-  status: text("status").default("pending").notNull(), // pending, reviewing, approved, denied, funded
-  approvalAmount: decimal("approval_amount", { precision: 12, scale: 2 }),
-  interestRate: decimal("interest_rate", { precision: 5, scale: 2 }),
-  termMonths: integer("term_months"),
-  lenderName: text("lender_name"),
-  notes: text("notes"),
-  documentsRequired: text("documents_required").array(),
-  documentsReceived: text("documents_received").array(),
-  approvedAt: timestamp("approved_at"),
-  fundedAt: timestamp("funded_at"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at").defaultNow().notNull(),
-});
+
 
 // Parts orders from the diagnostic system
 export const partsOrders = pgTable("parts_orders", {
@@ -167,7 +197,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   locationAnalysisOrders: many(locationAnalysisOrders),
   serviceRequests: many(serviceRequests),
   consultations: many(consultations),
-  fundingApplications: many(fundingApplications),
+  fundingApplicationsNew: many(fundingApplicationsNew),
   partsOrders: many(partsOrders),
 }));
 
@@ -193,10 +223,10 @@ export const consultationsRelations = relations(consultations, ({ one }) => ({
   }),
 }));
 
-export const fundingApplicationsRelations = relations(fundingApplications, ({ one }) => ({
+export const fundingApplicationsNewRelations = relations(fundingApplicationsNew, ({ one }) => ({
   user: one(users, {
-    fields: [fundingApplications.userId],
-    references: [users.id],
+    fields: [fundingApplicationsNew.firstName],
+    references: [users.firstName],
   }),
 }));
 
@@ -292,7 +322,7 @@ export const insertConsultationSchema = createInsertSchema(consultations).omit({
   currentSituation: z.string().optional(),
 });
 
-export const insertFundingApplicationSchema = createInsertSchema(fundingApplications).omit({
+export const insertFundingApplicationSchema = createInsertSchema(fundingApplicationsNew).omit({
   id: true,
   userId: true,
   approvalAmount: true,

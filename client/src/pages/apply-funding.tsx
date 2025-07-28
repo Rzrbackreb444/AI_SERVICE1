@@ -216,7 +216,7 @@ export default function ApplyFunding() {
                     </div>
 
                     <div className="space-y-3">
-                      <Link href="/login">
+                      <Link href="/funding-application">
                         <Button className="w-full bg-blue-600 hover:bg-blue-700">
                           <DollarSign className="mr-2 h-4 w-4" />
                           Apply for {option.title}

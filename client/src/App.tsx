@@ -22,6 +22,7 @@ import RealisticPricing from "@/pages/realistic-pricing";
 import CommercialRealEstate from "@/pages/commercial-real-estate";
 import EquipmentFinancing from "@/pages/equipment-financing";
 import ApplyFunding from "@/pages/apply-funding";
+import FundingApplication from "@/pages/funding-application";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
 import AdaptiveServiceAI from "@/pages/adaptive-service-ai";
@@ -60,6 +61,7 @@ function Router() {
       <Route path="/commercial-real-estate" component={CommercialRealEstate} />
       <Route path="/equipment-financing" component={EquipmentFinancing} />
       <Route path="/apply-funding" component={ApplyFunding} />
+      <Route path="/funding-application" component={FundingApplication} />
       <Route path="/aadvantage-partner" component={AadvantagePartner} />
       <Route path="/atm-depot-partner" component={AtmDepotPartner} />
       <Route path="/adaptive-ai" component={AdaptiveServiceAI} />
