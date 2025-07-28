@@ -111,7 +111,7 @@ export default function MagicLogin() {
           <div className="mx-auto mb-4 w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
             <Sparkles className="h-8 w-8 text-blue-600" />
           </div>
-          <CardTitle className="text-2xl font-bold text-gray-900">Access TLFG Platform</CardTitle>
+          <CardTitle className="text-2xl font-bold text-gray-900">Access LaundryIQ Platform</CardTitle>
           <CardDescription className="text-gray-600">
             Get instant access with a secure magic link. No passwords needed.
           </CardDescription>

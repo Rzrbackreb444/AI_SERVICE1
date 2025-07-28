@@ -555,7 +555,7 @@ export default function FundingApplication() {
                         Consent to Contact *
                       </Label>
                       <p className="text-sm text-gray-600">
-                        I consent to be contacted by The Laundromat Financial Group and approved lending partners regarding my funding application via phone, email, and text message.
+                        I consent to be contacted by LaundryIQ and approved lending partners regarding my funding application via phone, email, and text message.
                       </p>
                     </div>
                   </div>

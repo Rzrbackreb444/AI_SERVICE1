@@ -414,7 +414,7 @@ export default function ComprehensivePOS() {
                 <thead>
                   <tr className="border-b">
                     <th className="text-left p-3">Feature</th>
-                    <th className="text-center p-3">TLFG Platform</th>
+                    <th className="text-center p-3">LaundryIQ Platform</th>
                     <th className="text-center p-3">Cents</th>
                     <th className="text-center p-3">CleanCloud</th>
                     <th className="text-center p-3">TURNS</th>

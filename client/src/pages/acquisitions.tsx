@@ -133,7 +133,7 @@ export default function Acquisitions() {
                     Our partnership with National.biz provides access to specialized acquisition funding programs designed specifically for business purchases.
                   </p>
                   <p className="text-sm">
-                    Contact TLFG for personalized consultation and National.biz introduction.
+                    Contact LaundryIQ for personalized consultation and National.biz introduction.
                   </p>
                 </CardContent>
               </Card>

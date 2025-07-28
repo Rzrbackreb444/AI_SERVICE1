@@ -14,7 +14,7 @@ export default function FounderStory() {
             <div className="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
               <img 
                 src={nickKremersPhoto} 
-                alt="Nick Kremers - TLFG Founder and stroke survivor" 
+                alt="Nick Kremers - LaundryIQ Founder and stroke survivor" 
                 className="w-full h-auto"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A1F44]/20 to-transparent"></div>

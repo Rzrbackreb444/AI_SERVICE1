@@ -16,7 +16,7 @@ export default function Footer() {
             <div className="mb-4">
               <img 
                 src={tlfgLogo} 
-                alt="TLFG Logo" 
+                alt="LaundryIQ Logo" 
                 className="h-12 w-auto mb-4 filter invert"
               />
             </div>
@@ -29,7 +29,7 @@ export default function Footer() {
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-gray-300 hover:text-[#1877F2] transition-colors"
-                title="Follow The Laundromat Financial Group on Facebook"
+                title="Follow LaundryIQ on Facebook"
               >
                 <Facebook className="h-5 w-5" />
               </a>
@@ -120,7 +120,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold mb-4">Contact TLFG</h4>
+            <h4 className="text-lg font-bold mb-4">Contact LaundryIQ</h4>
             <div className="space-y-3 text-gray-300">
               <a 
                 href="mailto:thelaundromatfb@gmail.com"
@@ -156,7 +156,7 @@ export default function Footer() {
 
         <div className="border-t border-gray-700 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center text-gray-300">
-            <p>&copy; 2025 The Laundromat Financial Group (TLFG). All rights reserved.</p>
+            <p>&copy; 2025 LaundryIQ (TLFG). All rights reserved.</p>
             <div className="flex space-x-4 mt-4 md:mt-0">
               <span className="text-sm">Funding | Equipment | Consultation</span>
             </div>

@@ -39,7 +39,7 @@ const PricingPage = () => {
       "name": "Premium Location Intelligence Analysis",
       "provider": {
         "@type": "Organization",
-        "name": "The Laundromat Financial Group",
+        "name": "LaundryIQ",
         "url": "https://thelaundromatfinancialgroup.com"
       },
       "offers": [

@@ -14,7 +14,7 @@ export default function FundingRouter({ fundingType, className = "" }: FundingRo
   const handleStartupFunding = () => {
     const subject = encodeURIComponent("Startup Business Funding Consultation Request");
     const body = encodeURIComponent(`
-Hello TLFG Team,
+Hello LaundryIQ Team,
 
 I'm interested in startup business funding consultation. Please provide information about:
 
@@ -63,7 +63,7 @@ Best regards,
             className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white flex items-center gap-2"
           >
             <Mail className="w-4 h-4" />
-            Contact TLFG for Startup Loans
+            Contact LaundryIQ for Startup Loans
           </Button>
           <Button 
             onClick={handleGeneralFunding}
@@ -89,7 +89,7 @@ Best regards,
             className="border-green-500 text-green-600 hover:bg-green-50 flex items-center gap-2"
           >
             <Mail className="w-4 h-4" />
-            Consult with TLFG
+            Consult with LaundryIQ
           </Button>
         </>
       )}

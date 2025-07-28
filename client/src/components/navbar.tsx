@@ -170,7 +170,7 @@ export default function Navbar() {
               onClick={showContactModal}
               className="bg-tlfg-primary hover:bg-tlfg-secondary text-white text-sm px-4 py-2"
             >
-              Connect with TLFG
+              Connect with LaundryIQ
             </Button>
 
             {/* Auth buttons */}

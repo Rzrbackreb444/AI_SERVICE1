@@ -92,7 +92,7 @@ export default function Enterprise() {
         {/* Hero Section */}
         <section className="relative py-20 bg-gradient-to-r from-slate-900 to-blue-900 text-white overflow-hidden">
           <div className="container mx-auto max-w-7xl px-4 text-center">
-            <img src={tlgfLogo} alt="TLFG Logo" className="h-16 mx-auto mb-8" />
+            <img src={tlgfLogo} alt="LaundryIQ Logo" className="h-16 mx-auto mb-8" />
             <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-lg px-6 py-2 mb-6">
               <Crown className="w-4 h-4 mr-2" />
               ENTERPRISE GRADE PLATFORM

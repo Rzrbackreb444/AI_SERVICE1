@@ -9,7 +9,7 @@ interface SocialMediaProps {
 export default function SocialMedia({ className = "" }: SocialMediaProps) {
   const facebookPageUrl = "https://www.facebook.com/TheLaundromatFinancialGroup/";
   const facebookGroupUrl = "https://facebook.com/groups/thelaundromat";
-  const pageTitle = "The Laundromat Financial Group";
+  const pageTitle = "LaundryIQ";
   const pageDescription = "Commercial financing specialists for laundromat and commercial businesses. SBA loans, equipment financing, real estate loans, and working capital solutions.";
 
   const handleFacebookPageClick = () => {

@@ -100,7 +100,7 @@ export default function PaymentSuccess() {
   const handleContactSupport = () => {
     const subject = encodeURIComponent(`Payment Success Follow-up - ${paymentDetails?.type || 'General'}`);
     const body = encodeURIComponent(`
-Hello TLFG Team,
+Hello LaundryIQ Team,
 
 I've just completed a successful payment for ${paymentDetails?.type || 'a service'} (Tier: ${paymentDetails?.tier || 'N/A'}).
 

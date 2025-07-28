@@ -62,7 +62,7 @@ export default function LoanCalculator() {
       recommendations.push("Longer terms reduce monthly payments but increase total cost");
     }
 
-    return recommendations.length > 0 ? recommendations : ["Contact TLFG for personalized recommendations"];
+    return recommendations.length > 0 ? recommendations : ["Contact LaundryIQ for personalized recommendations"];
   };
 
   const showContactModal = () => {

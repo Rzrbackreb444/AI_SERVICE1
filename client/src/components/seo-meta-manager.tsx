@@ -36,7 +36,7 @@ export default function SEOMetaManager({
     updateMetaTag("og:description", customDescription || seoData.description, "property");
     updateMetaTag("og:type", "website", "property");
     updateMetaTag("og:url", window.location.href, "property");
-    updateMetaTag("og:site_name", "TLFG Solutions", "property");
+    updateMetaTag("og:site_name", "LaundryIQ", "property");
     updateMetaTag("og:image", `${window.location.origin}/api/og-image?title=${encodeURIComponent(seoData.title)}`, "property");
     
     // Set Twitter Card tags
@@ -107,7 +107,7 @@ function generateStructuredData(seoData: any, pageType: string, industry: string
     "softwareVersion": "2.0",
     "author": {
       "@type": "Organization",
-      "name": "TLFG Solutions",
+      "name": "LaundryIQ",
       "url": window.location.origin,
       "contactPoint": {
         "@type": "ContactPoint",
@@ -148,7 +148,7 @@ function generateStructuredData(seoData: any, pageType: string, industry: string
       "serviceType": "Business Loan Consultation",
       "provider": {
         "@type": "Organization",
-        "name": "TLFG Solutions",
+        "name": "LaundryIQ",
         "url": window.location.origin
       },
       "areaServed": "United States",

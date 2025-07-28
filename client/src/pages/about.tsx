@@ -32,7 +32,7 @@ export default function About() {
             <div>
               <img 
                 src={nickKremersPhoto} 
-                alt="Nick Kremers - TLFG Founder and 43-year stroke survivor" 
+                alt="Nick Kremers - LaundryIQ Founder and 43-year stroke survivor" 
                 className="rounded-xl shadow-lg w-full max-w-md mx-auto"
               />
             </div>

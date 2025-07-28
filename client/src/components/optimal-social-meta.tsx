@@ -22,8 +22,8 @@ export default function OptimalSocialMeta({
     
     // Default values based on domain
     const defaultTitle = isCustomDomain 
-      ? "Commercial Laundry Funding & AI Solutions - TLFG"
-      : "Revolutionary Auto-Detecting AI Platform - TLFG";
+      ? "Commercial Laundry Funding Commercial Laundry Funding & AI Solutions - TLFG AI Solutions - LaundryIQ"
+      : "Revolutionary Auto-Detecting AI Platform - LaundryIQ";
     
     const defaultDescription = isCustomDomain
       ? "Expert funding solutions up to $500K and revolutionary Service Guy AI for the commercial laundry industry. Three generations of expertise."
@@ -41,7 +41,7 @@ export default function OptimalSocialMeta({
       { property: "og:image", content: image || defaultImage },
       { property: "og:url", content: url || defaultUrl },
       { property: "og:type", content: type },
-      { property: "og:site_name", content: isCustomDomain ? "The Laundromat Financial Group" : "TLFG Auto-Detecting AI Platform" },
+      { property: "og:site_name", content: isCustomDomain ? "LaundryIQ" : "LaundryIQ Auto-Detecting AI Platform" },
       
       // Facebook specific
       { property: "fb:app_id", content: "your-facebook-app-id" },

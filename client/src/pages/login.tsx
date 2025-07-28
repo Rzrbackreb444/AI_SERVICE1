@@ -101,7 +101,7 @@ export default function LoginPage() {
             <img src="/logo.png" alt="TLFG" className="h-12 mx-auto mb-4" />
           </Link>
           <h1 className="text-3xl font-bold text-gray-900">TLFG</h1>
-          <p className="text-gray-600">The Laundromat Financial Group</p>
+          <p className="text-gray-600">LaundryIQ</p>
         </div>
 
         <Card>

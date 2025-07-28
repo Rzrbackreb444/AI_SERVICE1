@@ -126,7 +126,7 @@ export default function DiagnosticCockpit() {
         solution: diagnosisData.diagnosis.additionalNotes || "Professional repair recommended",
         parts: diagnosisData.diagnosis.requiredParts.map((part: string) => ({
           name: part,
-          partNumber: "Contact TLFG for part numbers",
+          partNumber: "Contact LaundryIQ for part numbers",
           price: "Quote on request"
         })),
         steps: diagnosisData.diagnosis.troubleshooting || [],
@@ -146,9 +146,9 @@ export default function DiagnosticCockpit() {
       const fallbackResult: DiagnosticResult = {
         severity: "warning",
         issue: "Connection Error - Unable to reach Service Guy AI",
-        solution: "Please check your internet connection and try again, or contact TLFG support",
+        solution: "Please check your internet connection and try again, or contact LaundryIQ support",
         parts: [],
-        steps: ["Check internet connection", "Refresh page and try again", "Contact TLFG if problem persists"],
+        steps: ["Check internet connection", "Refresh page and try again", "Contact LaundryIQ if problem persists"],
         timeEstimate: "Immediate",
         safetyWarnings: [],
         estimatedCost: "N/A"
