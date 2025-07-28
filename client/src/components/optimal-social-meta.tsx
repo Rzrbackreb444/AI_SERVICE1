@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { TLFG_SOCIAL_CONFIG } from "@/utils/social-meta-defaults";
 
 interface OptimalSocialMetaProps {
   title?: string;
@@ -28,9 +29,7 @@ export default function OptimalSocialMeta({
       ? "Expert funding solutions up to $500K and revolutionary Service Guy AI for the commercial laundry industry. Three generations of expertise."
       : "Watch AI instantly transform into the perfect expert for any industry. Live demos and white-label licensing available.";
     
-    const defaultImage = isCustomDomain
-      ? `${window.location.origin}/assets/tlfg social_1753661960023.png`
-      : `${window.location.origin}/assets/tlfg social_1753661960023.png`;
+    const defaultImage = TLFG_SOCIAL_CONFIG.getImageUrl();
     
     const defaultUrl = window.location.href;
     

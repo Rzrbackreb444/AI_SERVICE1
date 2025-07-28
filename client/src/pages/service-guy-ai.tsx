@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Clock, Camera, Wifi, AlertTriangle, TrendingUp, Wrench, DollarSign, Package } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
+import OptimalSocialMeta from "@/components/optimal-social-meta";
 import serviceGuyImage from "@assets/Service Guy AI_1753619536313.png";
 import serviceGuyHero from "@assets/AdobeStock_790549884_1753641814371.jpeg";
 import serviceGuyFeature from "@assets/image_1753619398073.png";
@@ -10,6 +11,12 @@ import serviceGuyFeature from "@assets/image_1753619398073.png";
 export default function ServiceGuyAI() {
   return (
     <div>
+      <OptimalSocialMeta 
+        title="Service Guy AI - Revolutionary 24/7 Diagnostic Technology"
+        description="98.7% diagnostic accuracy with 30+ years embedded expertise. Revolutionary AI system for commercial laundry equipment maintenance and repair."
+        image={`${window.location.origin}/assets/tlfg social_1753661960023.png`}
+        url={window.location.href}
+      />
       {/* Hero Section */}
       <section className="py-20 bg-gradient-to-br from-tlfg-dark to-gray-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -2,11 +2,18 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, Award, TrendingUp, MessageCircle, Facebook, Star } from "lucide-react";
 import SocialMedia from "@/components/social-media";
+import OptimalSocialMeta from "@/components/optimal-social-meta";
 import nickKremersPhoto from "@assets/460672100_531600456183583_4302237929172513944_n_1753613127753.jpg";
 
 export default function About() {
   return (
     <div>
+      <OptimalSocialMeta 
+        title="About TLFG - Three Generations of Laundromat Expertise"
+        description="Meet Nick Kremers and learn about three generations of commercial laundry expertise. Founded by a stroke survivor dedicated to helping entrepreneurs succeed."
+        image={`${window.location.origin}/assets/tlfg social_1753661960023.png`}
+        url={window.location.href}
+      />
       {/* Hero Section */}
       <section className="py-20 bg-gradient-to-br from-tlfg-secondary to-tlfg-dark text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

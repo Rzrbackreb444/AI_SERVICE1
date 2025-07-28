@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { generateSEOMetaData, INDUSTRY_CONFIGS } from "@shared/white-label-config";
+import { TLFG_SOCIAL_CONFIG } from "@/utils/social-meta-defaults";
 
 interface SEOHeadProps {
   industry?: string;
@@ -36,12 +37,10 @@ export default function SEOHead({
     // Set meta keywords
     updateMetaTag("keywords", customKeywords || seoData.keywords);
     
-    // Dynamic domain detection for Facebook sharing
+    // Use professional TLFG social image for all domains
+    const defaultImage = TLFG_SOCIAL_CONFIG.getImageUrl();
     const currentDomain = window.location.hostname;
     const isCustomDomain = currentDomain === 'thelaundromatfinancialgroup.com';
-    const defaultImage = isCustomDomain 
-      ? 'https://thelaundromatfinancialgroup.com/assets/social-share-custom.jpg'
-      : `${window.location.origin}/assets/social-share-replit.jpg`;
     
     // Set Open Graph tags for Facebook
     updateMetaTag("og:title", customTitle || seoData.title, "property");
