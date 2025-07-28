@@ -27,11 +27,11 @@ const EnterpriseHomepage: React.FC = () => {
       {/* Hero Section - Ultra Clean */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <div className="mb-8 flex items-center justify-center gap-4">
+          <div className="mb-8 flex items-center justify-center gap-6">
             <img 
               src={brainWasherLogo} 
               alt="LaundryIQ Brain-Washer AI" 
-              className="w-16 h-16 object-contain flex-shrink-0"
+              className="w-24 h-24 object-contain flex-shrink-0"
             />
             <div className="text-6xl font-black text-blue-600 leading-none">LaundryIQ</div>
           </div>
