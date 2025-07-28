@@ -7,12 +7,17 @@ interface SocialMediaProps {
 }
 
 export default function SocialMedia({ className = "" }: SocialMediaProps) {
-  const facebookUrl = "https://www.facebook.com/TheLaundromatFinancialGroup/";
+  const facebookPageUrl = "https://www.facebook.com/TheLaundromatFinancialGroup/";
+  const facebookGroupUrl = "https://facebook.com/groups/thelaundromat";
   const pageTitle = "The Laundromat Financial Group";
   const pageDescription = "Commercial financing specialists for laundromat and commercial businesses. SBA loans, equipment financing, real estate loans, and working capital solutions.";
 
-  const handleFacebookClick = () => {
-    window.open(facebookUrl, '_blank', 'noopener,noreferrer');
+  const handleFacebookPageClick = () => {
+    window.open(facebookPageUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleFacebookGroupClick = () => {
+    window.open(facebookGroupUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleShareClick = () => {
@@ -35,17 +40,25 @@ export default function SocialMedia({ className = "" }: SocialMediaProps) {
         <div className="text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-800 text-white rounded-full text-sm font-medium mb-4">
             <Users className="h-4 w-4" />
-            599+ Followers
+            65K+ Group Members
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3">
           <Button 
-            onClick={handleFacebookClick}
+            onClick={handleFacebookPageClick}
             className="bg-[#1877F2] hover:bg-[#166FE5] text-white flex items-center gap-2"
           >
             <Facebook className="h-4 w-4" />
-            Follow on Facebook
+            Follow Business Page
+          </Button>
+          
+          <Button 
+            onClick={handleFacebookGroupClick}
+            className="bg-[#42B883] hover:bg-[#369870] text-white flex items-center gap-2"
+          >
+            <Users className="h-4 w-4" />
+            Join "The Laundromat" Group
           </Button>
           
           <Button 

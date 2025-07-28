@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users, Award, TrendingUp, MessageCircle, Facebook, Star } from "lucide-react";
+import { Users, Award, TrendingUp, MessageCircle, Facebook, Star, Mail } from "lucide-react";
 import SocialMedia from "@/components/social-media";
 import OptimalSocialMeta from "@/components/optimal-social-meta";
 import nickKremersPhoto from "@assets/460672100_531600456183583_4302237929172513944_n_1753613127753.jpg";
@@ -41,6 +41,15 @@ export default function About() {
               <h2 className="text-4xl font-bold text-tlfg-dark mb-6">Nick Kremers</h2>
               <p className="text-xl text-gray-600 mb-6">Founder & Industry Consultant</p>
               
+              <div className="flex items-center gap-4 mb-6">
+                <div className="bg-blue-100 px-4 py-2 rounded-full">
+                  <span className="text-blue-800 font-semibold">65K+ Facebook Group Owner</span>
+                </div>
+                <div className="bg-green-100 px-4 py-2 rounded-full">
+                  <span className="text-green-800 font-semibold">Stroke Survivor</span>
+                </div>
+              </div>
+              
               <div className="prose prose-lg text-gray-700 space-y-4">
                 <p>
                   Nick Kremers is a 43-year-old stroke survivor from Fort Smith, Arkansas, who has been immersed in the laundromat and commercial laundry equipment industries his entire life.
@@ -68,9 +77,32 @@ export default function About() {
                     <li>• Understanding of laundromat operations and profitability</li>
                     <li>• Expertise in business valuation and acquisition strategies</li>
                     <li>• Comprehensive network within the commercial laundry industry</li>
+                    <li>• Owner of 65K+ member Facebook group "The Laundromat"</li>
                   </ul>
                 </CardContent>
               </Card>
+              
+              <div className="mt-6 p-6 bg-gray-50 rounded-xl">
+                <h3 className="text-lg font-bold text-tlfg-dark mb-3">Connect with Nick</h3>
+                <div className="space-y-3">
+                  <a 
+                    href="mailto:thelaundromatfb@gmail.com"
+                    className="flex items-center text-tlfg-primary hover:text-tlfg-secondary transition-colors"
+                  >
+                    <Mail className="h-4 w-4 mr-2" />
+                    thelaundromatfb@gmail.com
+                  </a>
+                  <a 
+                    href="https://facebook.com/groups/thelaundromat"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center text-green-600 hover:text-green-700 transition-colors"
+                  >
+                    <Users className="h-4 w-4 mr-2" />
+                    Join "The Laundromat" Facebook Group
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

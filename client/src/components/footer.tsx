@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Waves, Facebook, Linkedin, Twitter, Mail, MapPin, Phone } from "lucide-react";
+import { Waves, Facebook, Linkedin, Twitter, Mail, MapPin, Phone, Users } from "lucide-react";
 import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
 
 export default function Footer() {

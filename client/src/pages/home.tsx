@@ -114,8 +114,7 @@ export default function Home() {
       {/* Brand Hero Section */}
       <BrandHero />
       
-      {/* Founder Story Section */}
-      <FounderStory />
+
       
       {/* Testimonials Section */}
       <section className="py-20 bg-white">
