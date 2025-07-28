@@ -32,95 +32,201 @@ export function LaundryIQLogo({ className = '', showText = true, variant = 'defa
 
   return (
     <div className={`flex items-center ${className}`}>
-      {/* Brain morphing into washer logo */}
+      {/* Professional Brain-to-Washer Logo */}
       <svg
-        width="60"
-        height="48"
-        viewBox="0 0 120 96"
+        width="90"
+        height="50"
+        viewBox="0 0 180 100"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="mr-3"
+        className="mr-4"
       >
-        {/* Brain section (left side) morphing into washer */}
         <defs>
-          <linearGradient id="brainGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={`brainGrad-${variant}`} x1="0%" y1="0%" x2="60%" y2="0%">
             <stop offset="0%" stopColor={theme.secondary} />
-            <stop offset="60%" stopColor={theme.secondary} />
+            <stop offset="70%" stopColor={theme.primary} />
             <stop offset="100%" stopColor={theme.primary} />
           </linearGradient>
-          <linearGradient id="washerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={`washerGrad-${variant}`} x1="40%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor={theme.primary} />
-            <stop offset="40%" stopColor={theme.primary} />
             <stop offset="100%" stopColor={theme.accent} />
           </linearGradient>
+          <radialGradient id={`doorGrad-${variant}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={theme.secondary} stopOpacity="0.1" />
+            <stop offset="100%" stopColor={theme.primary} stopOpacity="0.3" />
+          </radialGradient>
+          
+          {/* Professional shadow */}
+          <filter id={`shadow-${variant}`} x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="2" dy="2" stdDeviation="2" floodOpacity="0.2"/>
+          </filter>
         </defs>
 
-        {/* Brain outline morphing into washer body */}
-        <path
-          d="M8 48 C8 20, 25 8, 45 8 C55 8, 65 12, 70 20 C75 15, 85 15, 95 20 C105 25, 110 35, 108 45 C108 55, 105 65, 95 70 C90 75, 85 75, 80 73 L80 85 C80 88, 83 91, 86 91 L102 91 C105 91, 108 88, 108 85 L108 25 C108 22, 105 19, 102 19 L86 19 C83 19, 80 22, 80 25 L80 73 C75 75, 70 75, 65 73 C55 78, 45 78, 35 73 C25 68, 15 58, 12 48 C10 48, 8 48, 8 48 Z"
-          fill="url(#brainGradient)"
-          stroke={theme.primary}
-          strokeWidth="2"
-        />
-
-        {/* Brain neural patterns transitioning to washer elements */}
-        <g opacity="0.8">
-          {/* Left brain patterns */}
-          <path d="M20 35 Q30 30, 25 45 Q35 40, 30 55" stroke={theme.primary} strokeWidth="2" fill="none" />
-          <path d="M35 25 Q45 20, 40 35 Q50 30, 45 45" stroke={theme.primary} strokeWidth="2" fill="none" />
-          <circle cx="22" cy="40" r="2" fill={theme.primary} />
-          <circle cx="38" cy="30" r="2" fill={theme.primary} />
-          <circle cx="42" cy="50" r="2" fill={theme.primary} />
+        {/* Anatomically Correct Brain */}
+        <g filter={`url(#shadow-${variant})`}>
+          {/* Main brain shape - cerebral cortex */}
+          <path
+            d="M15 50 C15 25, 25 10, 40 8 C50 6, 58 10, 65 18 C68 12, 75 10, 82 15 C88 20, 90 30, 88 40 C92 45, 90 55, 85 60 C88 70, 85 80, 78 85 C70 90, 60 88, 55 82 C50 90, 40 92, 30 88 C20 84, 15 70, 15 50 Z"
+            fill={`url(#brainGrad-${variant})`}
+            stroke={theme.primary}
+            strokeWidth="1.5"
+          />
           
-          {/* Transition patterns becoming washer elements */}
-          <path d="M55 30 L75 30" stroke={theme.secondary} strokeWidth="3" fill="none" />
-          <path d="M60 25 L70 25" stroke={theme.secondary} strokeWidth="2" fill="none" />
-          <circle cx="85" cy="27" r="3" fill={theme.secondary} />
-          <circle cx="95" cy="27" r="3" fill={theme.secondary} />
+          {/* Cerebral cortex folds (gyri and sulci) */}
+          <g opacity="0.9">
+            {/* Major sulci - realistic brain folds */}
+            <path d="M22 35 C30 28, 40 32, 50 26 C60 30, 70 25, 78 30" 
+                  stroke={theme.primary} strokeWidth="2" fill="none" />
+            <path d="M25 45 C35 38, 45 42, 55 36 C65 40, 72 35, 78 40" 
+                  stroke={theme.primary} strokeWidth="2" fill="none" />
+            <path d="M22 55 C32 48, 42 52, 52 46 C62 50, 70 45, 78 50" 
+                  stroke={theme.primary} strokeWidth="2" fill="none" />
+            <path d="M25 65 C35 58, 45 62, 55 56 C65 60, 72 55, 78 60" 
+                  stroke={theme.primary} strokeWidth="2" fill="none" />
+            
+            {/* Secondary folds */}
+            <path d="M28 40 C38 37, 48 41, 58 37 C68 41, 75 38, 80 42" 
+                  stroke={theme.primary} strokeWidth="1.2" fill="none" opacity="0.7" />
+            <path d="M28 50 C38 47, 48 51, 58 47 C68 51, 75 48, 80 52" 
+                  stroke={theme.primary} strokeWidth="1.2" fill="none" opacity="0.7" />
+            <path d="M28 60 C38 57, 48 61, 58 57 C68 61, 75 58, 80 62" 
+                  stroke={theme.primary} strokeWidth="1.2" fill="none" opacity="0.7" />
+          </g>
+          
+          {/* Neural activity nodes */}
+          <g opacity="0.8">
+            <circle cx="30" cy="35" r="1.8" fill={theme.secondary} />
+            <circle cx="42" cy="28" r="1.8" fill={theme.secondary} />
+            <circle cx="55" cy="32" r="1.8" fill={theme.secondary} />
+            <circle cx="67" cy="27" r="1.8" fill={theme.secondary} />
+            <circle cx="32" cy="48" r="1.8" fill={theme.secondary} />
+            <circle cx="44" cy="41" r="1.8" fill={theme.secondary} />
+            <circle cx="56" cy="45" r="1.8" fill={theme.secondary} />
+            <circle cx="68" cy="40" r="1.8" fill={theme.secondary} />
+            <circle cx="30" cy="60" r="1.8" fill={theme.secondary} />
+            <circle cx="42" cy="53" r="1.8" fill={theme.secondary} />
+            <circle cx="54" cy="57" r="1.8" fill={theme.secondary} />
+            <circle cx="66" cy="52" r="1.8" fill={theme.secondary} />
+          </g>
         </g>
 
-        {/* Washer door (main feature) */}
-        <circle
-          cx="94"
-          cy="55"
-          r="20"
-          fill="none"
-          stroke={theme.primary}
-          strokeWidth="3"
-        />
-        <circle
-          cx="94"
-          cy="55"
-          r="15"
-          fill="none"
-          stroke={theme.secondary}
-          strokeWidth="2"
-        />
-        <circle
-          cx="94"
-          cy="55"
-          r="8"
-          fill={theme.secondary}
-          opacity="0.3"
-        />
+        {/* Seamless Morphing Transition */}
+        <g opacity="0.85">
+          {/* Neural pathways becoming data flows */}
+          <path d="M82 30 Q95 25, 105 30" stroke={theme.secondary} strokeWidth="2.5" fill="none" strokeDasharray="6,3" />
+          <path d="M82 40 Q95 35, 105 40" stroke={theme.secondary} strokeWidth="2.5" fill="none" strokeDasharray="6,3" />
+          <path d="M82 50 Q95 45, 105 50" stroke={theme.secondary} strokeWidth="2.5" fill="none" strokeDasharray="6,3" />
+          <path d="M82 60 Q95 55, 105 60" stroke={theme.secondary} strokeWidth="2.5" fill="none" strokeDasharray="6,3" />
+          <path d="M82 70 Q95 65, 105 70" stroke={theme.secondary} strokeWidth="2.5" fill="none" strokeDasharray="6,3" />
+          
+          {/* Transformation nodes */}
+          <circle cx="88" cy="35" r="2.5" fill={theme.secondary} opacity="0.9" />
+          <circle cx="94" cy="45" r="2.5" fill={theme.accent} opacity="0.9" />
+          <circle cx="88" cy="55" r="2.5" fill={theme.secondary} opacity="0.9" />
+          <circle cx="94" cy="65" r="2.5" fill={theme.accent} opacity="0.9" />
+        </g>
 
-        {/* Washer control panel */}
-        <rect
-          x="82"
-          y="19"
-          width="24"
-          height="8"
-          rx="2"
-          fill={theme.primary}
-          stroke={theme.secondary}
-          strokeWidth="1"
-        />
+        {/* Professional Commercial Washer */}
+        <g filter={`url(#shadow-${variant})`}>
+          {/* Main washer chassis */}
+          <rect
+            x="105"
+            y="15"
+            width="65"
+            height="70"
+            rx="6"
+            fill={`url(#washerGrad-${variant})`}
+            stroke={theme.primary}
+            strokeWidth="2"
+          />
+          
+          {/* Professional control panel */}
+          <rect
+            x="108"
+            y="20"
+            width="59"
+            height="12"
+            rx="3"
+            fill={theme.primary}
+            stroke={theme.secondary}
+            strokeWidth="1"
+          />
+          
+          {/* Digital display */}
+          <rect
+            x="112"
+            y="23"
+            width="18"
+            height="6"
+            rx="1"
+            fill="#000"
+            opacity="0.8"
+          />
+          <text x="121" y="27.5" fontSize="3" fill={theme.secondary} textAnchor="middle">88:88</text>
+          
+          {/* Control buttons */}
+          <circle cx="136" cy="26" r="2.5" fill={theme.secondary} />
+          <circle cx="143" cy="26" r="2.5" fill={theme.accent} />
+          <circle cx="150" cy="26" r="2.5" fill={theme.secondary} />
+          <circle cx="157" cy="26" r="2.5" fill="#FF6B6B" />
+          
+          {/* Commercial washer door */}
+          <circle
+            cx="137"
+            cy="57"
+            r="22"
+            fill="none"
+            stroke={theme.primary}
+            strokeWidth="3"
+          />
+          <circle
+            cx="137"
+            cy="57"
+            r="18"
+            fill="none"
+            stroke={theme.secondary}
+            strokeWidth="1.5"
+          />
+          <circle
+            cx="137"
+            cy="57"
+            r="14"
+            fill={`url(#doorGrad-${variant})`}
+          />
+          
+          {/* Door handle and latch */}
+          <rect
+            x="158"
+            y="54"
+            width="4"
+            height="8"
+            rx="2"
+            fill={theme.primary}
+          />
+          <circle cx="160" cy="58" r="1" fill={theme.secondary} />
+          
+          {/* Professional base/legs */}
+          <rect x="110" y="85" width="6" height="10" rx="1" fill={theme.primary} />
+          <rect x="154" y="85" width="6" height="10" rx="1" fill={theme.primary} />
+          
+          {/* Brand badge area */}
+          <rect
+            x="145"
+            y="38"
+            width="20"
+            height="8"
+            rx="2"
+            fill={theme.secondary}
+            opacity="0.3"
+          />
+        </g>
 
-        {/* Intelligence connection lines */}
-        <g opacity="0.6">
-          <path d="M65 45 Q75 45, 74 55" stroke={theme.accent} strokeWidth="1.5" fill="none" strokeDasharray="3,2" />
-          <path d="M60 55 Q70 55, 74 55" stroke={theme.accent} strokeWidth="1.5" fill="none" strokeDasharray="3,2" />
-          <path d="M55 65 Q65 65, 74 60" stroke={theme.accent} strokeWidth="1.5" fill="none" strokeDasharray="3,2" />
+        {/* Professional Intelligence Flow */}
+        <g opacity="0.7">
+          <path d="M78 35 Q92 32, 105 35" stroke={theme.accent} strokeWidth="1.8" fill="none" strokeDasharray="4,2" />
+          <path d="M78 45 Q92 42, 105 45" stroke={theme.accent} strokeWidth="1.8" fill="none" strokeDasharray="4,2" />
+          <path d="M78 55 Q92 52, 105 55" stroke={theme.accent} strokeWidth="1.8" fill="none" strokeDasharray="4,2" />
+          <path d="M78 65 Q92 62, 105 65" stroke={theme.accent} strokeWidth="1.8" fill="none" strokeDasharray="4,2" />
         </g>
       </svg>
 
@@ -128,14 +234,22 @@ export function LaundryIQLogo({ className = '', showText = true, variant = 'defa
       {showText && (
         <div className="flex flex-col">
           <span 
-            className="text-2xl font-bold tracking-tight"
-            style={{ color: theme.text }}
+            className="text-3xl font-bold tracking-tight leading-none"
+            style={{ 
+              color: theme.text,
+              fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+              fontWeight: 700
+            }}
           >
             Laundry<span style={{ color: theme.secondary }}>IQ</span>
           </span>
           <span 
-            className="text-xs font-medium tracking-wider opacity-75"
-            style={{ color: theme.accent }}
+            className="text-xs font-semibold tracking-widest opacity-80 mt-1"
+            style={{ 
+              color: theme.accent,
+              fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+              letterSpacing: '0.15em'
+            }}
           >
             INTELLIGENT OPERATIONS
           </span>

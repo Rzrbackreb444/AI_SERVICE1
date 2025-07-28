@@ -1,14 +1,17 @@
-# TLFG - The Laundromat Financial Group
+# LaundryIQ™ - Professional AI Operations Platform
 
 ## Overview
 
-This is a modern web application for The Laundromat Financial Group (TLFG), a professional funding consultation service for the commercial laundry industry. The application provides information about various funding solutions, includes a loan calculator, and facilitates contact with potential clients through integrated forms and modals.
+LaundryIQ™ is an enterprise-grade all-in-one laundromat industry platform combining POS systems, AI-powered equipment diagnostics, automated parts ordering, wash-dry-fold management, pickup/delivery services, marketing automation, and financial tools. The platform features Fortune 500-level professional design and intelligent AI systems providing smart recommendations across ALL business operations.
 
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
-Professional messaging: Let AI tools speak for themselves - avoid mentioning decades of experience or family legacy on homepage. Keep Kremers legacy content for About page only.
-Accurate metrics: 65K+ refers to Facebook group members, not active platform users - avoid inflating numbers.
+**CRITICAL REQUIREMENT**: Every component must be Fortune 500-grade professional quality - this is the user's livelihood and requires enterprise-level standards throughout.
+
+Preferred communication style: Simple, everyday language with professional presentation.
+Professional messaging: AI tools must demonstrate real value through authentic functionality.
+Quality Standards: Every visual element, component, and interaction must meet enterprise software standards.
+Design Philosophy: Clean, modern, professional - like IBM, Microsoft, or Google enterprise products.
 
 ## System Architecture
 

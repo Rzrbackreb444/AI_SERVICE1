@@ -10,8 +10,7 @@ import BrandHero from "@/components/brand-hero";
 import LoanCalculator from "@/components/loan-calculator";
 import SocialShareButton from "@/components/social-share-button";
 import { ReactNode } from "react";
-import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
-import serviceGuyAILogo from "@assets/service guy ai_1753665639958.png";
+import ProfessionalEnterpriseLogo from "@/components/ProfessionalEnterpriseLogo";
 import CaseStudiesSection from "@/components/case-studies-section";
 import DemoVideosSection from "@/components/demo-videos-section";
 
@@ -181,26 +180,14 @@ export default function Home() {
             <div className="flex justify-center mb-12">
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-[#00D4FF] to-[#0099CC] rounded-2xl blur-lg opacity-30 scale-110"></div>
-                <img 
-                  src={tlfgLogo} 
-                  alt="TLFG - The Laundromat Financial Group - Nick Kremers' Legacy" 
-                  className="relative h-32 w-auto rounded-2xl shadow-2xl border-4 border-white/50 hover:scale-105 transition-transform duration-300"
-                />
+                <ProfessionalEnterpriseLogo size="hero" variant="primary" showText={true} className="relative" />
               </div>
             </div>
             <div className="inline-flex items-center px-8 py-4 rounded-2xl bg-gradient-to-r from-[#0A1F44] to-[#1A2F54] text-white text-xl font-bold mb-8 shadow-2xl hover:shadow-3xl transition-all duration-300">
               <div className="flex items-center gap-3 mr-4">
-                <img 
-                  src={tlfgLogo} 
-                  alt="TLFG Logo" 
-                  className="w-12 h-12 rounded-lg border-2 border-white/30"
-                />
-                <div className="w-8 h-8 bg-white/20 rounded-lg p-1">
-                  <img 
-                    src={serviceGuyAILogo} 
-                    alt="Service Guy AI" 
-                    className="w-full h-full object-contain filter brightness-0 invert"
-                  />
+                <ProfessionalEnterpriseLogo size="sm" variant="white" showText={false} />
+                <div className="w-8 h-8 bg-white/20 rounded-lg p-1 flex items-center justify-center">
+                  <Bot className="w-5 h-5 text-white" />
                 </div>
               </div>
               Enterprise AI Platform
@@ -218,11 +205,7 @@ export default function Home() {
             
             {/* Platform Stats Badge */}
             <div className="mt-12 inline-flex items-center px-10 py-6 rounded-3xl bg-gradient-to-r from-white via-[#F5E9D3] to-white border-3 border-[#0A1F44]/30 shadow-2xl hover:shadow-3xl transition-all duration-300">
-              <img 
-                src={tlfgLogo} 
-                alt="TLFG Platform" 
-                className="w-14 h-14 rounded-xl mr-4 shadow-lg"
-              />
+              <ProfessionalEnterpriseLogo size="md" variant="primary" showText={false} className="mr-4" />
               <div className="text-xl font-black text-[#0A1F44]">
                 Industry Leader • 65K+ Community Members • Proven Enterprise Solutions
               </div>
@@ -258,11 +241,7 @@ export default function Home() {
               <ServiceCard
                 icon={
                   <div className="w-20 h-20 bg-gradient-to-br from-[#00D4FF] to-[#0099CC] rounded-2xl p-3 shadow-2xl">
-                    <img 
-                      src={serviceGuyAILogo} 
-                      alt="Service Guy AI" 
-                      className="w-full h-full object-contain filter brightness-0 invert"
-                    />
+                    <Bot className="w-full h-full text-white" />
                   </div>
                 }
                 title="Service Guy AI™"
