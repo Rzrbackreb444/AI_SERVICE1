@@ -180,6 +180,14 @@ export default function Navbar() {
                     Dashboard
                   </Button>
                 </Link>
+                {user?.email === 'thelaundromatfb@gmail.com' && (
+                  <Link href="/analytics">
+                    <Button variant="outline" size="sm" className="text-sm bg-blue-50 border-blue-200">
+                      <TrendingUp className="h-4 w-4 mr-1" />
+                      Analytics
+                    </Button>
+                  </Link>
+                )}
                 <Button 
                   variant="ghost" 
                   size="sm" 

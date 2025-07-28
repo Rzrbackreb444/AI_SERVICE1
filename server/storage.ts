@@ -63,6 +63,28 @@ export interface IStorage {
   createPartsOrder(order: Omit<PartsOrder, 'id' | 'createdAt' | 'updatedAt'>): Promise<PartsOrder>;
   updatePartsOrder(id: string, updates: Partial<PartsOrder>): Promise<PartsOrder>;
   getUserPartsOrders(userId: string): Promise<PartsOrder[]>;
+  
+  // Analytics operations
+  getTotalSubscribers(): Promise<number>;
+  getActiveSubscribers(): Promise<number>;
+  getChurnedSubscribers(): Promise<number>;
+  getNewSubscribersThisMonth(): Promise<number>;
+  getAverageRevenuePerUser(): Promise<number>;
+  getMonthlyRevenue(): Promise<number>;
+  getAnnualRevenue(): Promise<number>;
+  getRevenueGrowthRate(): Promise<number>;
+  getChurnRevenueImpact(): Promise<number>;
+  getServiceGuyAIMetrics(): Promise<any>;
+  getLocationAnalysisMetrics(): Promise<any>;
+  getPartsSystemMetrics(): Promise<any>;
+  getCustomerSatisfactionScore(): Promise<number>;
+  getOpenSupportTickets(): Promise<number>;
+  getDetailedSubscriberData(): Promise<any[]>;
+  getDailyRevenueData(): Promise<any[]>;
+  getSubscriptionRevenue(): Promise<any>;
+  getOneTimeRevenue(): Promise<any>;
+  getChurnAnalysis(): Promise<any>;
+  getRevenueProjections(): Promise<any>;
 }
 
 export class DatabaseStorage implements IStorage {
