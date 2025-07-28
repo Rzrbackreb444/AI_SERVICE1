@@ -9,7 +9,7 @@ class BootstrapRevenuePlan {
   constructor() {
     this.bootstrapCosts = {
       replit: 20, // Replit Hacker plan
-      domain: 15, // Custom domain yearly / 12
+      domain: 1.25, // Custom domain $15/year ÷ 12 months
       email: 6, // Basic email service
       stripe: 0, // Pay-as-you-go fees only
       marketing: 200, // Minimal Facebook ads
