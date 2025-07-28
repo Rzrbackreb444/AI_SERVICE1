@@ -39,7 +39,7 @@ const EnterpriseHomepage: React.FC = () => {
             The Alpha and Omega
           </h1>
           <p className="text-xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-            Professional equipment diagnostics and business intelligence for commercial laundromat operations. Enterprise-grade reliability with Fortune 500 security standards.
+            The beginning and end of laundromat software. Everything else is just noise.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <EnterpriseButton size="lg" className="min-w-[200px]">
