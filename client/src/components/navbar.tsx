@@ -160,17 +160,11 @@ export default function Navbar() {
               <Facebook className="h-5 w-5" />
             </Button>
             
-            <Link href="/pricing">
-              <Button className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold text-sm px-6 py-2 shadow-lg">
-                PRICING
-              </Button>
-            </Link>
-            
             <Button 
               onClick={showContactModal}
-              className="bg-tlfg-primary hover:bg-tlfg-secondary text-white text-sm px-4 py-2"
+              className="bg-tlfg-primary hover:bg-tlfg-secondary text-white text-sm px-6 py-2 font-semibold"
             >
-              Connect with LaundryIQ
+              Get Demo
             </Button>
 
             {/* Auth buttons */}
