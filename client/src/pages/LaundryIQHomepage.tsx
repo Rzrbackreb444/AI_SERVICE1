@@ -26,7 +26,7 @@ const LaundryIQHomepage: React.FC = () => {
               The Alpha and Omega of Commercial Laundry Software
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              THE complete business solution covering operations, marketing, finance, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence - not just another POS software, but THE solution at $149/month vs competitors' $1,821/month.
+              After 30 years in the industry, we've developed THE original and final solution. Complete business management covering operations, marketing, finance, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence. Everything else is just noise - this is THE solution at $149/month vs competitors' $1,821/month.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <EnterpriseButton size="lg" className="px-8 py-4">
@@ -45,8 +45,8 @@ const LaundryIQHomepage: React.FC = () => {
       <section className="py-16 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold mb-2">Competitive Advantage</h3>
-            <p className="text-blue-100">Advanced AI-powered platform with comprehensive business intelligence</p>
+            <h3 className="text-2xl font-bold mb-2">30 Years of Industry Expertise</h3>
+            <p className="text-blue-100">The original and final word in commercial laundry software - everything else is just noise</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
