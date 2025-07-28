@@ -1,5 +1,4 @@
 import React from 'react';
-import UnifiedNavigation from "@/components/UnifiedNavigation";
 import EnterpriseButton from "@/components/EnterpriseButton";
 import EnterpriseCard from "@/components/EnterpriseCard";
 import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp, Brain, Lightbulb, Activity, CheckCircle, Star, Settings, DollarSign, Globe, Cpu, Wrench } from "lucide-react";
@@ -8,7 +7,6 @@ import brainWasherLogo from "@assets/brainwash pic_1753739496334.png";
 const LaundryIQHomepage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
-      <UnifiedNavigation />
       
       {/* Hero Section */}
       <section className="py-20 bg-gradient-to-br from-blue-50 via-white to-purple-50">
@@ -28,7 +26,7 @@ const LaundryIQHomepage: React.FC = () => {
               The Alpha and Omega of Commercial Laundry Software
             </h2>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              We analyzed EVERYTHING competitors are doing - utilized all their strengths, addressed every weakness, and filled critical gaps they're missing. The result: THE complete business solution covering operations, marketing, finance, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence - not just another POS software, but THE solution at $149/month vs competitors' $1,821/month.
+              THE complete business solution covering operations, marketing, finance, staff management, AI-powered preventative maintenance, profit forecasting, location analytics, demographics, and competitor intelligence - not just another POS software, but THE solution at $149/month vs competitors' $1,821/month.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <EnterpriseButton size="lg" className="px-8 py-4">
@@ -47,8 +45,8 @@ const LaundryIQHomepage: React.FC = () => {
       <section className="py-16 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold mb-2">Research-Driven Competitive Advantage</h3>
-            <p className="text-blue-100">Built by analyzing every leading laundry POS platform and taking the best from each</p>
+            <h3 className="text-2xl font-bold mb-2">Competitive Advantage</h3>
+            <p className="text-blue-100">Advanced AI-powered platform with comprehensive business intelligence</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
