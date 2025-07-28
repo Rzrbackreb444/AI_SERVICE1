@@ -18,7 +18,7 @@ import ServiceGuyAI from "@/pages/service-guy-ai";
 import ServiceGuyAICockpit from "@/pages/service-guy-ai-cockpit";
 import ServiceGuyDemo from "@/pages/service-guy-demo";
 import PartsCatalog from "@/pages/parts-catalog";
-import Pricing from "@/pages/pricing";
+import RealisticPricing from "@/pages/realistic-pricing";
 import CommercialRealEstate from "@/pages/commercial-real-estate";
 import EquipmentFinancing from "@/pages/equipment-financing";
 import ApplyFunding from "@/pages/apply-funding";
@@ -56,7 +56,7 @@ function Router() {
       <Route path="/business-financing" component={BusinessFinancing} />
       <Route path="/acquisitions" component={Acquisitions} />
       <Route path="/calculator" component={Calculator} />
-      <Route path="/pricing" component={Pricing} />
+      <Route path="/pricing" component={RealisticPricing} />
       <Route path="/commercial-real-estate" component={CommercialRealEstate} />
       <Route path="/equipment-financing" component={EquipmentFinancing} />
       <Route path="/apply-funding" component={ApplyFunding} />

@@ -100,9 +100,8 @@ export default function SimpleHome() {
   return (
     <div className="min-h-screen bg-white">
       <OptimalSocialMeta 
-        pageKey="home"
-        customTitle="Fix Your Laundromat Equipment in 30 Seconds - Service Guy AI"
-        customDescription="Stop waiting for repair guys. Get instant AI diagnosis for any equipment problem. $99/month, 7-day free trial, money-back guarantee."
+        title="Fix Your Laundromat Equipment in 30 Seconds - Service Guy AI"
+        description="Stop waiting for repair guys. Get instant AI diagnosis for any equipment problem. $99/month, 7-day free trial, money-back guarantee."
       />
       {/* HERO - Single focused message */}
       <section className="py-20 px-4 text-center">
