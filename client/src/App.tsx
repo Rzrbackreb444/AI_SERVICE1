@@ -31,7 +31,7 @@ import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
 import MagicLogin from "@/pages/magic-login";
 import Dashboard from "@/pages/dashboard";
-import AnalyticsDashboard from "@/pages/analytics-dashboard";
+import SimpleAnalytics from "@/pages/simple-analytics";
 import NotFound from "@/pages/not-found";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -91,7 +91,7 @@ function Router() {
         {isAuthenticated ? <Dashboard /> : <MagicLogin />}
       </Route>
       <Route path="/analytics">
-        {isAuthenticated ? <AnalyticsDashboard /> : <MagicLogin />}
+        {isAuthenticated ? <SimpleAnalytics /> : <MagicLogin />}
       </Route>
       
       <Route component={NotFound} />
