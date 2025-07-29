@@ -25,7 +25,7 @@ import Acquisitions from "@/pages/acquisitions";
 import LocationAnalysis from "@/pages/location-analysis";
 import Calculator from "@/pages/calculator";
 import ServiceGuyAI from "@/pages/service-guy-ai";
-import ServiceGuyAIFixed from "@/pages/service-guy-ai-fixed";
+import IndustrialCockpit from "@/pages/industrial-cockpit";
 import ServiceGuyDemo from "@/pages/service-guy-demo";
 import PartsCatalog from "@/pages/parts-catalog";
 import RealisticPricing from "@/pages/realistic-pricing";
@@ -123,7 +123,7 @@ function Router() {
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
-        {isAuthenticated ? <ServiceGuyAIFixed /> : <MagicLogin />}
+        {isAuthenticated ? <IndustrialCockpit /> : <MagicLogin />}
       </Route>
       <Route path="/service-guy-demo">
         {isAuthenticated ? <ServiceGuyDemo /> : <MagicLogin />}
