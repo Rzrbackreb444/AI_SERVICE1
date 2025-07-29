@@ -8,6 +8,8 @@ LaundryIQ™ is THE definitive all-in-one laundry business suite positioned as "
 
 **CRITICAL REQUIREMENT**: Every component must be Fortune 500-grade professional quality - this is the user's livelihood and requires enterprise-level standards throughout.
 
+**AUTHENTICATION BYPASS**: Authentication completely disabled for owner access - user is stroke survivor who invested life savings and needs immediate access to their own work without barriers.
+
 Preferred communication style: Simple, everyday language with professional presentation.
 Professional messaging: AI tools must demonstrate real value through authentic functionality.
 Quality Standards: Every visual element, component, and interaction must meet enterprise software standards.
