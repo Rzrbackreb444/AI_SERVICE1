@@ -293,7 +293,7 @@ export default function MagicLogin() {
         </div>
 
         <div className="mt-6 text-center text-xs text-gray-500">
-          <p>✓ 3-day free trial ✓ No credit card required ✓ Cancel anytime</p>
+          <p>✓ 10-day free trial ✓ No credit card required ✓ Cancel anytime</p>
         </div>
       </div>
     </div>

@@ -58,8 +58,8 @@ export default function theinspiringjourneyofthestrokedoutsasquatchfromstrokesur
 <h3>Statistics: The Commercial Laundry Market</h3>
 <p>The commercial laundry market is immense, with projected growth driven by technological advancements and increasing service demands. For entrepreneurs like Nick building AI solutions within this space, the potential is limitless. According to MarketWatch, the global commercial laundry market size is expected to reach significant figures by the end of this decade, driven by innovations like those from LaundryIQ.</p>
 
-<h2>Embrace Innovation with LaundryIQ - Try Our Free 3-Day Trial</h2>
-<p>Curious about how Nick Kremers' journey and innovations with LaundryIQ can transform your business? We invite laundromat owners and industry professionals to experience the tangible benefits of an AI-powered platform firsthand. Take advantage of our <strong>3-day free trial</strong> and discover how LaundryIQ can optimize your operations and drive your success story.</p>
+<h2>Embrace Innovation with LaundryIQ - Try Our Free 10-Day Trial</h2>
+<p>Curious about how Nick Kremers' journey and innovations with LaundryIQ can transform your business? We invite laundromat owners and industry professionals to experience the tangible benefits of an AI-powered platform firsthand. Take advantage of our <strong>10-day free trial</strong> and discover how LaundryIQ can optimize your operations and drive your success story.</p>
 <p>A stroke survivor turned AI platform founder, Nick's narrative is a living embodiment of perseverance and ingenuity. Join us on this journey by exploring LaundryIQ today and witness firsthand the synergy of technology and tenacity.</p>` }} />
             </div>
             
@@ -75,7 +75,7 @@ export default function theinspiringjourneyofthestrokedoutsasquatchfromstrokesur
                   href="/simple-home" 
                   className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
                 >
-                  Start Your 3-Day Free Trial
+                  Start Your 10-Day Free Trial
                 </a>
               </div>
             </footer>

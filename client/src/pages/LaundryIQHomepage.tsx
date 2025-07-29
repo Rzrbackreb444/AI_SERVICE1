@@ -23,7 +23,7 @@ const LaundryIQHomepage: React.FC = () => {
     <div className="min-h-screen bg-white">
       <SEOMetadata
         title="LaundryIQ™ - The Alpha and Omega of Commercial Laundry Software"
-        description="Revolutionary AI-powered commercial laundry management platform. Complete business solution with equipment monitoring, predictive maintenance, automated operations, and more. 30 years of industry expertise. Start 3-day free trial!"
+        description="Revolutionary AI-powered commercial laundry management platform. Complete business solution with equipment monitoring, predictive maintenance, automated operations, and more. 30 years of industry expertise. Start 10-day free trial!"
         keywords="LaundryIQ, commercial laundry software, laundromat POS, AI diagnostics, equipment monitoring, laundry business management, predictive maintenance, laundry automation, commercial washing machine software, laundromat management system"
         canonicalUrl="https://laundryiq.solutions"
         structuredData={structuredData}

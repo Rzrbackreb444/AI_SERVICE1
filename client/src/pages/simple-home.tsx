@@ -33,7 +33,7 @@ export default function SimpleHome() {
             </h1>
             
             <p className="text-xl text-gray-600 mb-8">
-              Your 7-day free trial has started. We're sending login details to your email right now.
+              Your 10-day free trial has started. We're sending login details to your email right now.
             </p>
             
             <div className="bg-blue-50 rounded-2xl p-6 mb-8">
@@ -49,7 +49,7 @@ export default function SimpleHome() {
                 </div>
                 <div className="flex items-center">
                   <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center mr-4 text-sm font-bold">3</div>
-                  <span>No billing until day 8 - cancel anytime if not satisfied</span>
+                  <span>No billing until day 11 - cancel anytime if not satisfied</span>
                 </div>
               </div>
             </div>

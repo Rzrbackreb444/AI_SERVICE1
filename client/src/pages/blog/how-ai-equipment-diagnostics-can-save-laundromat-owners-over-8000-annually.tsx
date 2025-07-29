@@ -71,7 +71,7 @@ export default function howaiequipmentdiagnosticscansavelaundromatownersoverannu
 </ol>
 
 <h2>Join the AI Revolution with LaundryIQ</h2>
-<p>As Nick Kremers turned his personal challenges into an opportunity for innovation, laundromat owners have the chance to redefine their businesses. With LaundryIQ, you can transform your operations, minimize downtime, and maximize profits. Experience firsthand the benefits of AI in commercial laundry with a free 3-day trial of LaundryIQ, and discover the future of laundromat management.</p>
+<p>As Nick Kremers turned his personal challenges into an opportunity for innovation, laundromat owners have the chance to redefine their businesses. With LaundryIQ, you can transform your operations, minimize downtime, and maximize profits. Experience firsthand the benefits of AI in commercial laundry with a free 10-day trial of LaundryIQ, and discover the future of laundromat management.</p>
 
 <p><strong>Take your laundromat to new heights:</strong> <a href="https://www.laundryiq.com/free-trial">Start your free trial today!</a></p>` }} />
             </div>

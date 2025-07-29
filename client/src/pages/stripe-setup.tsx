@@ -294,7 +294,7 @@ export default function StripeSetup() {
             <p className="text-sm font-medium text-gray-700">Important Setup Checklist:</p>
             <ul className="text-xs text-muted-foreground space-y-1">
               <li>• Price ID format: price_1234567890abcdef (from Stripe Dashboard &gt; Products)</li>
-              <li>• Ensure each price has <strong>3-day trial period</strong> enabled in Stripe</li>
+              <li>• Ensure each price has <strong>10-day trial period</strong> enabled in Stripe</li>
               <li>• Set billing cycle to <strong>monthly</strong> for all tiers</li>
               <li>• Configure automatic billing after trial ends</li>
             </ul>
@@ -363,7 +363,7 @@ export default function StripeSetup() {
                   <li>• 5 AI diagnoses per month</li>
                   <li>• Essential business metrics</li>
                   <li>• Email support</li>
-                  <li>• 3-day free trial</li>
+                  <li>• 10-day free trial</li>
                 </ul>
               </div>
             </div>

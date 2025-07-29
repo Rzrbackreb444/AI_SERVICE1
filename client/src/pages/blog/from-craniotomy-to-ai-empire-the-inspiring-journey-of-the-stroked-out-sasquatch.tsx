@@ -71,7 +71,7 @@ export default function fromcraniotomytoaiempiretheinspiringjourneyofthestrokedo
 
 <p>Nick Kremers’ story is a testament to the boundless potential of determination and innovation. For entrepreneurs and laundromat owners eager to embrace the future of the industry, LaundryIQ offers the tools and insights necessary for success. Don’t miss the opportunity to experience the transformative power of LaundryIQ.</p>
 
-<p><strong>Sign up for a free 3-day trial of LaundryIQ</strong> and see firsthand how this groundbreaking AI platform can revolutionize your business operations. Whether you're looking to increase efficiency, reduce costs, or simply stay ahead of the competition, LaundryIQ is your gateway to achieving those goals.</p>` }} />
+<p><strong>Sign up for a free 10-day trial of LaundryIQ</strong> and see firsthand how this groundbreaking AI platform can revolutionize your business operations. Whether you're looking to increase efficiency, reduce costs, or simply stay ahead of the competition, LaundryIQ is your gateway to achieving those goals.</p>` }} />
             </div>
             
             <footer className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">

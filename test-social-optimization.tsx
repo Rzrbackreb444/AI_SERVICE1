@@ -194,7 +194,7 @@ export default function SocialOptimizationTest() {
               <span className="text-green-600 font-bold">✅ YES</span>
             </div>
             <div className="flex items-center justify-between py-2">
-              <span className="font-medium text-blue-800">3-Day Trial Integration</span>
+              <span className="font-medium text-blue-800">10-Day Trial Integration</span>
               <span className="text-green-600 font-bold">✅ COMPLETE</span>
             </div>
           </div>

@@ -84,7 +84,7 @@ const ValueTierPricing: React.FC = () => {
                 
                 <Link href="/magic-login?plan=starter">
                   <Button className="w-full bg-gray-600 hover:bg-gray-700 text-sm sm:text-base py-2 sm:py-3">
-                    Start 14-Day Free Trial
+                    Start 10-Day Free Trial
                   </Button>
                 </Link>
               </div>
@@ -151,7 +151,7 @@ const ValueTierPricing: React.FC = () => {
                 
                 <Link href="/quick-wins">
                   <Button className="w-full bg-blue-600 hover:bg-blue-700 text-sm sm:text-base py-2 sm:py-3">
-                    Start Free Trial
+                    Start 10-Day Free Trial
                     <Zap className="w-3 sm:w-4 h-3 sm:h-4 ml-2" />
                   </Button>
                 </Link>
@@ -219,7 +219,7 @@ const ValueTierPricing: React.FC = () => {
                 
                 <Link href="/quick-wins">
                   <Button className="w-full bg-purple-600 hover:bg-purple-700 text-sm sm:text-base py-2 sm:py-3">
-                    Start Free Trial
+                    Start 10-Day Free Trial
                     <Crown className="w-3 sm:w-4 h-3 sm:h-4 ml-2" />
                   </Button>
                 </Link>

@@ -92,7 +92,7 @@ export default function commerciallaundrytrendsreshapingthelaundryindustryinBlog
                   href="/simple-home" 
                   className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
                 >
-                  Start Your 3-Day Free Trial
+                  Start Your 10-Day Free Trial
                 </a>
               </div>
             </footer>
