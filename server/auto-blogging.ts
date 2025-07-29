@@ -69,10 +69,135 @@ const EXTERNAL_LINK_TARGETS = [
   "https://www.census.gov/"
 ];
 
+export class AutoBlogPublisher {
+  private static blogPosts: BlogPost[] = [];
+
+  // Generate and automatically publish blog post
+  static async generateAndPublishPost(topic: any): Promise<BlogPost> {
+    try {
+      const blogPost = await AutoBloggingEngine.generateBlogPost(topic);
+      await this.publishToFileSystem(blogPost);
+      await this.updateSitemap(blogPost);
+      this.blogPosts.push(blogPost);
+      
+      console.log(`✅ Auto-published: ${blogPost.title}`);
+      return blogPost;
+    } catch (error) {
+      console.error("Auto-publishing failed:", error);
+      throw error;
+    }
+  }
+
+  // Actually write blog post to file system as HTML
+  static async publishToFileSystem(post: BlogPost): Promise<void> {
+    const htmlContent = this.generateHTMLPage(post);
+    const filePath = `client/src/pages/blog/${post.slug}.tsx`;
+    
+    await fs.mkdir(path.dirname(filePath), { recursive: true });
+    await fs.writeFile(filePath, htmlContent);
+    
+    console.log(`📝 Published to: ${filePath}`);
+  }
+
+  // Generate full HTML page for blog post
+  static generateHTMLPage(post: BlogPost): string {
+    return `import { Helmet } from 'react-helmet-async';
+
+export default function ${post.slug.replace(/-/g, '')}() {
+  return (
+    <>
+      <Helmet>
+        <title>${post.title} | LaundryIQ</title>
+        <meta name="description" content="${post.metaDescription}" />
+        <meta property="og:title" content="${post.title}" />
+        <meta property="og:description" content="${post.metaDescription}" />
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Helmet>
+      
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+        <div className="container mx-auto px-4 py-8">
+          <article className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+            <header className="mb-8">
+              <h1 className="text-4xl font-bold text-gray-900 mb-4">${post.title}</h1>
+              <div className="text-gray-600 mb-4">
+                Published on ${post.publishDate} | SEO Score: ${post.seoScore}%
+              </div>
+            </header>
+            
+            <div className="prose prose-lg max-w-none">
+              ${post.content}
+            </div>
+            
+            <footer className="mt-8 pt-6 border-t border-gray-200">
+              <p className="text-gray-600">
+                Want to revolutionize your laundromat operations? 
+                <a href="/simple-home" className="text-blue-600 hover:underline ml-1">
+                  Try LaundryIQ free for 3 days
+                </a>
+              </p>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </>
+  );
+}`;
+  }
+
+  // Update sitemap with new blog post
+  static async updateSitemap(post: BlogPost): Promise<void> {
+    const sitemapPath = 'public/sitemap.xml';
+    let sitemap = '';
+    
+    try {
+      sitemap = await fs.readFile(sitemapPath, 'utf-8');
+    } catch {
+      sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+</urlset>`;
+    }
+    
+    const newUrl = `
+  <url>
+    <loc>https://laundryiq.solutions/blog/${post.slug}</loc>
+    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>`;
+    
+    const updatedSitemap = sitemap.replace('</urlset>', newUrl + '\n</urlset>');
+    await fs.writeFile(sitemapPath, updatedSitemap);
+  }
+
+  // Schedule automatic publishing
+  static scheduleAutoPublishing(postsPerWeek: number = 3): void {
+    const interval = Math.floor((7 * 24 * 60 * 60 * 1000) / postsPerWeek); // milliseconds between posts
+    
+    setInterval(async () => {
+      const randomTopic = BLOG_TOPICS[Math.floor(Math.random() * BLOG_TOPICS.length)];
+      try {
+        await this.generateAndPublishPost(randomTopic);
+        console.log(`🤖 Auto-published scheduled post: ${randomTopic.title}`);
+      } catch (error) {
+        console.error("Scheduled publishing failed:", error);
+      }
+    }, interval);
+    
+    console.log(`📅 Auto-publishing scheduled: ${postsPerWeek} posts per week`);
+  }
+
 interface BlogPost {
   title: string;
   content: string;
   metaDescription: string;
+  keywords: string[];
+  slug: string;
+  publishDate: string;
+  status: 'draft' | 'published';
+  seoScore: number;
+  internalLinks: string[];
+  externalLinks: string[];
   keywords: string[];
   slug: string;
   publishDate: string;
