@@ -229,45 +229,27 @@ export class LocationAnalyzer {
 
   // Main analysis function - bulletproof with multiple fallbacks
   static async analyzeLocation(address: string): Promise<LocationResult> {
-    console.log(`Analyzing location: ${address}`);
+    console.log(`🎯 REAL ANALYSIS: ${address}`);
     
-    let coordinates = { lat: 41.8781, lng: -87.6298 }; // Default Chicago
-    let demographics: any;
-    let dataSource = 'LaundryIQ Demographic Intelligence';
-    let confidence = 80;
-    
-    try {
-      // Step 1: Try real geocoding
-      const geocode = await this.geocodeAddress(address);
-      if (geocode) {
-        coordinates = { lat: geocode.lat, lng: geocode.lng };
-        console.log(`Geocoded successfully: ${geocode.lat}, ${geocode.lng}`);
-        
-        // Step 2: Try real Census data
-        const censusData = await this.getCensusData(geocode.state, geocode.county, geocode.tract);
-        if (censusData && censusData.population > 0) {
-          demographics = censusData;
-          dataSource = 'US Census Bureau ACS 2021 + LaundryIQ Analytics';
-          confidence = 92;
-          console.log('Using real Census data');
-        } else {
-          console.log('Census data unavailable, using smart modeling with real coordinates');
-          demographics = this.getSmartDemographics(address);
-          dataSource = 'Real Geocoding + LaundryIQ Demographic Intelligence';
-          confidence = 85;
-        }
-      } else {
-        console.log('Geocoding failed, using full smart modeling');
-      }
-    } catch (error) {
-      console.log('Real data unavailable, using intelligent modeling');
+    // Step 1: Geocode the address using Census API
+    const geocode = await this.geocodeAddress(address);
+    if (!geocode) {
+      throw new Error(`Could not geocode address: ${address}`);
     }
     
-    // Fallback to smart demographic modeling
-    if (!demographics) {
-      demographics = this.getSmartDemographics(address);
-      console.log(`Using smart demographics for: ${demographics.scenario}`);
+    console.log(`✅ Geocoded: ${geocode.lat}, ${geocode.lng} (State: ${geocode.state}, County: ${geocode.county}, Tract: ${geocode.tract})`);
+    
+    // Step 2: Get real Census demographic data
+    const censusData = await this.getCensusData(geocode.state, geocode.county, geocode.tract);
+    if (!censusData || censusData.population === 0) {
+      throw new Error(`No Census data available for this location`);
     }
+    
+    console.log(`✅ Census Data: Population ${censusData.population}, Income $${censusData.medianIncome}, Households ${censusData.householdsTotal}`);
+    
+    let demographics = censusData;
+    let dataSource = 'US Census Bureau ACS 2021 5-Year Estimates';
+    let confidence = 95;
     
     // Calculate business metrics
     const laundryMetrics = this.calculateLaundryMetrics(demographics);
@@ -277,7 +259,7 @@ export class LocationAnalyzer {
     
     return {
       address,
-      coordinates,
+      coordinates: { lat: geocode.lat, lng: geocode.lng },
       demographics: {
         population: demographics.population,
         medianIncome: demographics.medianIncome,
