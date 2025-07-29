@@ -102,7 +102,7 @@ export default function PremiumHero() {
           </div>
           
           {/* Right Column - Visual */}
-          <div className="relative animate-slide-in-right">
+          <div className="relative">
             {/* Main Logo/Visual */}
             <div className="relative">
               <div className="w-96 h-96 mx-auto relative">

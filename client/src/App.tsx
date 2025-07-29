@@ -68,6 +68,7 @@ import NotFound from "@/pages/not-found";
 import BusinessDashboard from "@/pages/business-dashboard";
 import SubscriptionSignup from "@/pages/subscription-signup";
 import CustomerManagement from "@/pages/customer-management";
+import DALLETest from "@/pages/dalle-test";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -128,6 +129,7 @@ function Router() {
       <Route path="/premium-showcase" component={PremiumShowcase} />
       <Route path="/premium-auth" component={PremiumAuth} />
       <Route path="/premium-demo" component={PremiumVisualGenerator} />
+      <Route path="/dalle-test" component={DALLETest} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
