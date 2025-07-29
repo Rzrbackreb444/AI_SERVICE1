@@ -238,6 +238,128 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // REAL POS SYSTEM - STRIPE PAYMENT PROCESSING
+  app.post('/api/pos/create-payment', async (req, res) => {
+    try {
+      const { RealPOSEngine } = await import('./real-pos-engine');
+      const result = await RealPOSEngine.processPayment(req.body);
+      res.json(result);
+    } catch (error: any) {
+      console.error('Payment creation error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.post('/api/pos/confirm-payment', async (req, res) => {
+    try {
+      const { RealPOSEngine } = await import('./real-pos-engine');
+      const result = await RealPOSEngine.confirmPayment(req.body.paymentIntentId);
+      res.json(result);
+    } catch (error: any) {
+      console.error('Payment confirmation error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.post('/api/pos/customers', async (req, res) => {
+    try {
+      const { RealPOSEngine } = await import('./real-pos-engine');
+      const customer = await RealPOSEngine.createCustomer(req.body);
+      res.json(customer);
+    } catch (error: any) {
+      console.error('Customer creation error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get('/api/pos/customers', async (req, res) => {
+    try {
+      const { RealPOSEngine } = await import('./real-pos-engine');
+      const customers = await RealPOSEngine.getCustomers();
+      res.json(customers);
+    } catch (error: any) {
+      console.error('Get customers error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get('/api/pos/machines', async (req, res) => {
+    try {
+      const { RealPOSEngine } = await import('./real-pos-engine');
+      const machines = await RealPOSEngine.getMachineStatus();
+      res.json(machines);
+    } catch (error: any) {
+      console.error('Get machines error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get('/api/pos/dashboard', async (req, res) => {
+    try {
+      const { RealPOSEngine } = await import('./real-pos-engine');
+      const data = await RealPOSEngine.getDashboardData();
+      res.json(data);
+    } catch (error: any) {
+      console.error('Dashboard data error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get('/api/pos/transactions', async (req, res) => {
+    try {
+      const { RealPOSEngine } = await import('./real-pos-engine');
+      const transactions = await RealPOSEngine.getTransactions();
+      res.json(transactions);
+    } catch (error: any) {
+      console.error('Get transactions error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.post('/api/pos/refund', async (req, res) => {
+    try {
+      const { RealPOSEngine } = await import('./real-pos-engine');
+      const result = await RealPOSEngine.refundTransaction(req.body.transactionId, req.body.amount);
+      res.json(result);
+    } catch (error: any) {
+      console.error('Refund error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // PREDICTIVE ANALYTICS API ROUTES - DESTROYS COMPETITION
+  app.get('/api/analytics/predictive-insights/:timeframe', async (req, res) => {
+    try {
+      const userId = (req as any).session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Not authenticated" });
+      }
+
+      const { PredictiveEngine } = await import('./predictive-engine');
+      const insights = await PredictiveEngine.getPredictiveInsights(req.params.timeframe);
+      res.json(insights);
+    } catch (error) {
+      console.error('Predictive insights error:', error);
+      res.status(500).json({ error: 'Failed to get predictive insights' });
+    }
+  });
+
+  app.get('/api/analytics/revenue-predictions/:timeframe', async (req, res) => {
+    try {
+      const userId = (req as any).session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Not authenticated" });
+      }
+
+      const { PredictiveEngine } = await import('./predictive-engine');
+      const predictions = await PredictiveEngine.getRevenuePredictions(req.params.timeframe);
+      res.json(predictions);
+    } catch (error) {
+      console.error('Revenue predictions error:', error);
+      res.status(500).json({ error: 'Failed to get revenue predictions' });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

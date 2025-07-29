@@ -12,6 +12,8 @@ import EnterpriseHomepage from "@/pages/EnterpriseHomepage";
 import LaundryIQHomepage from "@/pages/LaundryIQHomepage";
 import LaundryIQDashboard from "@/pages/laundryiq-dashboard";
 import RealPOSSystem from "@/pages/real-pos-system";
+import PredictiveAnalytics from "@/pages/predictive-analytics";
+import RevenueOptimization from "@/pages/revenue-optimization";
 import EnterpriseHome from "@/pages/enterprise-home";
 import About from "@/pages/about";
 import ComprehensivePOS from "@/pages/comprehensive-pos";
@@ -134,6 +136,12 @@ function Router() {
       </Route>
       <Route path="/real-pos">
         {isAuthenticated ? <RealPOSSystem /> : <MagicLogin />}
+      </Route>
+      <Route path="/predictive-analytics">
+        {isAuthenticated ? <PredictiveAnalytics /> : <MagicLogin />}
+      </Route>
+      <Route path="/revenue-optimization">
+        {isAuthenticated ? <RevenueOptimization /> : <MagicLogin />}
       </Route>
       <Route path="/analytics">
         {isAuthenticated ? <SimpleAnalytics /> : <MagicLogin />}
