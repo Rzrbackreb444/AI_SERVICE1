@@ -140,23 +140,20 @@ export default function ImmersiveLocationScout() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-      {/* Immersive Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/50 to-white dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-        {/* Subtle texture overlay */}
-        <div className="absolute inset-0 opacity-[0.02] bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiM5QzkyQUMiIGZpbGwtb3BhY2l0eT0iMC4xIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')]" />
+      {/* Clean Hero Section */}
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
         
-        <div className="relative max-w-7xl mx-auto px-8 py-24">
+        <div className="max-w-7xl mx-auto px-8 py-20">
           <div className="text-center space-y-8">
-            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600/5 to-purple-600/5 border border-blue-200/50 dark:border-blue-800/30 rounded-full px-6 py-3">
-              <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
-              <span className="text-sm font-medium text-blue-700 dark:text-blue-300 tracking-wide">PROFESSIONAL BETA ACCESS</span>
+            <div className="inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-2">
+              <span className="text-sm font-medium text-slate-600 dark:text-slate-400 tracking-wide">PROFESSIONAL BETA ACCESS</span>
             </div>
             
-            <div className="space-y-4">
+            <div className="space-y-6">
               <h1 className="text-6xl md:text-7xl font-extralight text-slate-900 dark:text-white leading-[0.9] tracking-tight">
                 Location Scout
               </h1>
-              <div className="text-3xl md:text-4xl font-light text-blue-600 dark:text-blue-400 tracking-wide">
+              <div className="text-2xl md:text-3xl font-light text-slate-700 dark:text-slate-300 tracking-wide">
                 Discover Your Million-Dollar Location
               </div>
             </div>
@@ -166,38 +163,29 @@ export default function ImmersiveLocationScout() {
               Make confident investment decisions with enterprise-grade location analysis.
             </p>
             
-            {/* Success Metrics with Premium Feel */}
-            <div className="grid md:grid-cols-3 gap-8 mt-20">
-              <div className="group relative">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500/20 to-blue-600/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                <div className="relative bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-2xl p-10 border border-white/20 dark:border-slate-700/30 shadow-2xl">
-                  <div className="text-center space-y-4">
-                    <div className="text-5xl font-thin text-blue-600 dark:text-blue-400 tracking-tight">142</div>
-                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-[0.2em] uppercase">Locations Analyzed</div>
-                    <div className="text-xs text-slate-400 dark:text-slate-500 font-light">Since September 2024</div>
-                  </div>
+            {/* Clean Success Metrics */}
+            <div className="grid md:grid-cols-3 gap-8 mt-16">
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-8 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <div className="text-center space-y-3">
+                  <div className="text-4xl font-light text-blue-600 dark:text-blue-400 tracking-tight">142</div>
+                  <div className="text-sm font-medium text-slate-600 dark:text-slate-400 tracking-wide">LOCATIONS ANALYZED</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-500 font-light">Since September 2024</div>
                 </div>
               </div>
               
-              <div className="group relative">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500/20 to-emerald-600/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                <div className="relative bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-2xl p-10 border border-white/20 dark:border-slate-700/30 shadow-2xl">
-                  <div className="text-center space-y-4">
-                    <div className="text-5xl font-thin text-green-600 dark:text-green-400 tracking-tight">94%</div>
-                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-[0.2em] uppercase">Data Accuracy</div>
-                    <div className="text-xs text-slate-400 dark:text-slate-500 font-light">US Census Bureau verified</div>
-                  </div>
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-8 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <div className="text-center space-y-3">
+                  <div className="text-4xl font-light text-green-600 dark:text-green-400 tracking-tight">94%</div>
+                  <div className="text-sm font-medium text-slate-600 dark:text-slate-400 tracking-wide">DATA ACCURACY</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-500 font-light">US Census Bureau verified</div>
                 </div>
               </div>
               
-              <div className="group relative">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500/20 to-violet-600/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                <div className="relative bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-2xl p-10 border border-white/20 dark:border-slate-700/30 shadow-2xl">
-                  <div className="text-center space-y-4">
-                    <div className="text-5xl font-thin text-purple-600 dark:text-purple-400 tracking-tight">3.2M</div>
-                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-[0.2em] uppercase">Data Points</div>
-                    <div className="text-xs text-slate-400 dark:text-slate-500 font-light">Real demographic insights</div>
-                  </div>
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-8 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <div className="text-center space-y-3">
+                  <div className="text-4xl font-light text-purple-600 dark:text-purple-400 tracking-tight">3.2M</div>
+                  <div className="text-sm font-medium text-slate-600 dark:text-slate-400 tracking-wide">DATA POINTS</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-500 font-light">Real demographic insights</div>
                 </div>
               </div>
             </div>
