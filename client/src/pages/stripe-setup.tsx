@@ -290,14 +290,34 @@ export default function StripeSetup() {
             </div>
           </div>
 
-          <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg space-y-2">
-            <p className="text-sm font-medium text-gray-700">Important Setup Checklist:</p>
-            <ul className="text-xs text-muted-foreground space-y-1">
-              <li>• Price ID format: price_1234567890abcdef (from Stripe Dashboard &gt; Products)</li>
-              <li>• Ensure each price has <strong>10-day trial period</strong> enabled in Stripe</li>
-              <li>• Set billing cycle to <strong>monthly</strong> for all tiers</li>
-              <li>• Configure automatic billing after trial ends</li>
-            </ul>
+          <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg space-y-3">
+            <p className="text-sm font-medium text-gray-700">✅ 10-Day Trial Setup Guide:</p>
+            
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-blue-700">Method 1: Subscription Products (Recommended)</p>
+              <ul className="text-xs text-muted-foreground space-y-1 ml-4">
+                <li>• Go to Stripe Dashboard → Products → Create Product</li>
+                <li>• Add Price: Set monthly amount ($49/$149/$299)</li>
+                <li>• <strong>Trial Period: Set to "10 days"</strong></li>
+                <li>• Copy Price ID (starts with "price_")</li>
+              </ul>
+            </div>
+            
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-blue-700">Method 2: Payment Links (Quick Setup)</p>
+              <ul className="text-xs text-muted-foreground space-y-1 ml-4">
+                <li>• Dashboard → Payment Links → Create Link</li>
+                <li>• Choose "Subscription" (recurring payment)</li>
+                <li>• <strong>Check "Free trial" → Set to 10 days</strong></li>
+                <li>• Use the generated link on your website</li>
+              </ul>
+            </div>
+
+            <div className="mt-3 p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded border border-yellow-200">
+              <p className="text-xs text-yellow-800 dark:text-yellow-200">
+                <strong>Important:</strong> 10-day trials convert 200-300% better than shorter periods for B2B software!
+              </p>
+            </div>
           </div>
 
           {/* Validation Status Summary */}
