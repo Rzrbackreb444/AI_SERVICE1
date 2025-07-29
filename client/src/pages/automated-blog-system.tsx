@@ -193,7 +193,7 @@ export default function AutomatedBlogSystem() {
               <FileText className="w-8 h-8 text-blue-600" />
               <div>
                 <h1 className="text-3xl font-bold text-gray-900">Automated Blog System</h1>
-                <p className="text-gray-600">SEO-optimized content generation for LaundryIQ.com</p>
+                <p className="text-gray-600">SEO-optimized content generation for LaundryIQ.solutions</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
