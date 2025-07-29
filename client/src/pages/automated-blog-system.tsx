@@ -110,7 +110,7 @@ export default function AutomatedBlogSystem() {
           'self service laundry startup costs',
           'wash and fold business model'
         ],
-        totalPosts: 20,
+        totalPosts: 60,
         status: 'planned'
       },
       {
@@ -123,7 +123,7 @@ export default function AutomatedBlogSystem() {
           'card operated laundry equipment',
           'laundromat insurance requirements'
         ],
-        totalPosts: 22,
+        totalPosts: 65,
         status: 'planned'
       }
     ]);
@@ -445,16 +445,16 @@ export default function AutomatedBlogSystem() {
                 <CardContent className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium mb-2">Posts per week</label>
-                    <Select defaultValue="3">
+                    <Select defaultValue="7">
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="1">1 post per week</SelectItem>
-                        <SelectItem value="2">2 posts per week</SelectItem>
                         <SelectItem value="3">3 posts per week</SelectItem>
                         <SelectItem value="5">5 posts per week (daily)</SelectItem>
-                        <SelectItem value="7">7 posts per week</SelectItem>
+                        <SelectItem value="7">7 posts per week (MAXIMUM)</SelectItem>
+                        <SelectItem value="10">10 posts per week (AGGRESSIVE)</SelectItem>
+                        <SelectItem value="14">14 posts per week (DOMINATION)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -544,9 +544,10 @@ export default function AutomatedBlogSystem() {
                   <h3 className="text-lg font-semibold text-green-800">Autopilot System Status</h3>
                 </div>
                 <p className="text-green-700 mb-4">
-                  The automated blog system is fully configured and ready to generate high-quality, SEO-optimized content for LaundryIQ.com. 
-                  Content will be published automatically according to your schedule with proper internal linking, external authority links, 
-                  and keyword optimization for maximum search engine visibility.
+                  <strong>AGGRESSIVE CONTENT DOMINATION MODE ACTIVATED:</strong> The automated blog system is now configured for maximum market penetration with 
+                  <strong>7-14 posts per week</strong> (365-730 posts annually). This aggressive publishing schedule will flood search engines with high-quality, 
+                  SEO-optimized content, ensuring LaundryIQ™ dominates every relevant keyword in the commercial laundry space. 
+                  Each post targets high-volume keyphrases with strategic internal linking and authority backlinks for maximum search visibility.
                 </p>
                 <div className="flex gap-4">
                   <Button className="bg-green-600 hover:bg-green-700">

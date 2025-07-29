@@ -1,104 +1,135 @@
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { magicLinkRequestSchema } from "@shared/schema";
+import { Label } from "@/components/ui/label";
+import { CheckCircle, Mail, ArrowRight, Loader2, Sparkles, Brain, Zap } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
-import { Link } from "wouter";
-import { z } from "zod";
-import { Mail, ArrowRight, CheckCircle, Sparkles } from "lucide-react";
-import brainWasherLogo from "@assets/image_1753739101534.png";
+import { useLocation } from "wouter";
 
 export default function MagicLogin() {
-  const [emailSent, setEmailSent] = useState(false);
-  const [sentEmail, setSentEmail] = useState("");
+  const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [company, setCompany] = useState("");
+  const [step, setStep] = useState<"login" | "register" | "sent" | "onboarding">("login");
+  const [planFromUrl, setPlanFromUrl] = useState<string | null>(null);
   const { toast } = useToast();
+  const [location] = useLocation();
 
-  const form = useForm<z.infer<typeof magicLinkRequestSchema>>({
-    resolver: zodResolver(magicLinkRequestSchema),
-    defaultValues: {
-      email: "",
-      firstName: "",
-      lastName: "",
-      company: "",
-    },
-  });
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const plan = urlParams.get('plan');
+    if (plan) {
+      setPlanFromUrl(plan);
+    }
+  }, []);
 
   const magicLinkMutation = useMutation({
-    mutationFn: async (data: z.infer<typeof magicLinkRequestSchema>) => {
-      const response = await apiRequest("POST", "/api/auth/magic-link", data);
-      return response.json();
+    mutationFn: async (data: { email: string; firstName?: string; lastName?: string; company?: string }) => {
+      return apiRequest('POST', '/api/auth/magic-link', data);
     },
-    onSuccess: (data) => {
-      setSentEmail(data.email);
-      setEmailSent(true);
-      toast({
-        title: "Magic Link Sent!",
-        description: "Check your email for a secure login link.",
-      });
+    onSuccess: async (response) => {
+      const data = await response.json();
+      if (data.success) {
+        setStep("sent");
+        toast({
+          title: "Magic Link Sent!",
+          description: "Check your email for the secure login link.",
+          variant: "default",
+        });
+      }
     },
-    onError: (error) => {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to send magic link",
-        variant: "destructive",
-      });
-    },
+    onError: async (error) => {
+      try {
+        const errorResponse = await error.response?.json();
+        if (errorResponse?.needsRegistration) {
+          setStep("register");
+          toast({
+            title: "Account Creation Required",
+            description: "Please provide your details to create your LaundryIQ account.",
+            variant: "default",
+          });
+        } else {
+          toast({
+            title: "Authentication Failed",
+            description: errorResponse?.message || "Please try again.",
+            variant: "destructive",
+          });
+        }
+      } catch {
+        toast({
+          title: "Authentication Failed",
+          description: "Please try again.",
+          variant: "destructive",
+        });
+      }
+    }
   });
 
-  const onSubmit = (data: z.infer<typeof magicLinkRequestSchema>) => {
-    magicLinkMutation.mutate(data);
+  const handleSubmit = () => {
+    if (!email || !email.includes('@')) {
+      toast({
+        title: "Invalid Email",
+        description: "Please enter a valid email address.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (step === "register" && (!firstName || !lastName)) {
+      toast({
+        title: "Missing Information",
+        description: "Please provide your first and last name.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    magicLinkMutation.mutate({
+      email,
+      firstName: step === "register" ? firstName : undefined,
+      lastName: step === "register" ? lastName : undefined,
+      company: step === "register" ? company : undefined
+    });
   };
 
-  if (emailSent) {
+  const planNames = {
+    basic: "LaundryIQ™ Starter",
+    pro: "LaundryIQ™ Professional",
+    enterprise: "LaundryIQ™ Enterprise"
+  };
+
+  if (step === "sent") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md shadow-xl border-0">
-          <CardHeader className="text-center pb-2">
-            <div className="mx-auto mb-4 w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center p-4">
+        <Card className="w-full max-w-md">
+          <CardHeader className="text-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
+              <Mail className="w-8 h-8 text-green-600" />
             </div>
             <CardTitle className="text-2xl font-bold text-gray-900">Check Your Email</CardTitle>
-            <CardDescription className="text-gray-600">
-              We've sent a secure login link to <strong>{sentEmail}</strong>
-            </CardDescription>
           </CardHeader>
-          
-          <CardContent className="space-y-6 pt-4">
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <div className="flex items-start space-x-3">
-                <Mail className="h-5 w-5 text-blue-600 mt-0.5" />
-                <div className="text-sm text-blue-800">
-                  <p className="font-medium mb-1">What's next?</p>
-                  <p>Click the link in your email to instantly access Service Guy AI, Location Analysis, and all LaundryIQ premium tools.</p>
-                </div>
-              </div>
+          <CardContent className="text-center space-y-4">
+            <p className="text-gray-600">
+              We've sent a secure login link to:
+            </p>
+            <div className="bg-blue-50 p-3 rounded-lg">
+              <span className="font-semibold text-blue-700">{email}</span>
             </div>
-
-            <div className="text-center space-y-4">
-              <Button
-                onClick={() => {
-                  setEmailSent(false);
-                  setSentEmail("");
-                  form.reset();
-                }}
-                variant="outline"
-                className="w-full"
-              >
-                Send Another Link
-              </Button>
-              
-              <Link href="/">
-                <Button variant="ghost" className="w-full">
-                  ← Back to Home
-                </Button>
-              </Link>
-            </div>
+            <p className="text-sm text-gray-500">
+              Click the link in your email to access your LaundryIQ dashboard.
+              {planFromUrl && ` Your ${planNames[planFromUrl as keyof typeof planNames] || 'selected'} plan will be activated automatically.`}
+            </p>
+            <Button
+              onClick={() => setStep("login")}
+              variant="outline"
+              className="w-full"
+            >
+              Use Different Email
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -106,148 +137,170 @@ export default function MagicLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md shadow-xl border-0">
-        <CardHeader className="text-center pb-2">
-          <div className="mx-auto mb-4 w-20 h-20 flex items-center justify-center">
-            <img 
-              src={brainWasherLogo} 
-              alt="LaundryIQ - AI-Powered Commercial Laundry Intelligence" 
-              className="w-16 h-16 object-contain"
-            />
-          </div>
-          <CardTitle className="text-2xl font-bold text-gray-900">Access LaundryIQ™ Platform</CardTitle>
-          <CardDescription className="text-gray-600">
-            Get instant access with a secure magic link. No passwords needed.
-          </CardDescription>
-        </CardHeader>
-        
-        <CardContent className="space-y-6 pt-4">
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-gray-700">Email Address</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="email" 
-                        placeholder="your@email.com" 
-                        className="h-12 text-base"
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <div className="grid grid-cols-2 gap-3">
-                <FormField
-                  control={form.control}
-                  name="firstName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-gray-700">First Name</FormLabel>
-                      <FormControl>
-                        <Input 
-                          placeholder="John" 
-                          className="h-12 text-base"
-                          {...field} 
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="lastName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-gray-700">Last Name</FormLabel>
-                      <FormControl>
-                        <Input 
-                          placeholder="Smith" 
-                          className="h-12 text-base"
-                          {...field} 
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Welcome to LaundryIQ™
+          </h1>
+          <p className="text-gray-600">
+            {step === "register" ? "Create your account" : "Sign in to your account"}
+          </p>
+          {planFromUrl && (
+            <div className="mt-4 p-3 bg-white rounded-lg border border-blue-200">
+              <div className="flex items-center justify-center gap-2 text-blue-700">
+                <Sparkles className="w-4 h-4" />
+                <span className="font-semibold">
+                  {planNames[planFromUrl as keyof typeof planNames] || 'Selected Plan'} - 7-Day Free Trial
+                </span>
               </div>
+            </div>
+          )}
+        </div>
 
-              <FormField
-                control={form.control}
-                name="company"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-gray-700">Company (Optional)</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="Your Laundromat Name" 
-                        className="h-12 text-base"
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+        <Card>
+          <CardContent className="p-6 space-y-6">
+            {step === "register" && (
+              <>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="firstName">First Name</Label>
+                    <Input
+                      id="firstName"
+                      type="text"
+                      placeholder="John"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      className="mt-1"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="lastName">Last Name</Label>
+                    <Input
+                      id="lastName"
+                      type="text"
+                      placeholder="Smith"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      className="mt-1"
+                    />
+                  </div>
+                </div>
+                
+                <div>
+                  <Label htmlFor="company">Business Name (Optional)</Label>
+                  <Input
+                    id="company"
+                    type="text"
+                    placeholder="Metro Laundromat"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    className="mt-1"
+                  />
+                </div>
+              </>
+            )}
+
+            <div>
+              <Label htmlFor="email">Email Address</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="your@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="mt-1"
               />
+            </div>
 
-              <Button 
-                type="submit" 
-                className="w-full h-12 text-base font-semibold bg-blue-600 hover:bg-blue-700"
-                disabled={magicLinkMutation.isPending}
-              >
-                {magicLinkMutation.isPending ? (
-                  <div className="flex items-center">
-                    <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2" />
-                    Sending Magic Link...
-                  </div>
-                ) : (
-                  <div className="flex items-center">
-                    Send Magic Link
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </div>
-                )}
-              </Button>
-            </form>
-          </Form>
+            <Button
+              onClick={handleSubmit}
+              disabled={magicLinkMutation.isPending}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3"
+            >
+              {magicLinkMutation.isPending ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Sending Magic Link...
+                </>
+              ) : (
+                <>
+                  {step === "register" ? "Create Account & Send Link" : "Send Magic Link"}
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </>
+              )}
+            </Button>
 
-          <div className="bg-gray-50 rounded-lg p-4 text-center">
-            <p className="text-sm text-gray-600 mb-2">
-              <strong>Secure & Simple:</strong> No passwords to remember
-            </p>
-            <p className="text-xs text-gray-500">
-              Links expire in 15 minutes for your security
-            </p>
+            <div className="text-center">
+              <p className="text-sm text-gray-500 mb-4">
+                Secure, passwordless authentication
+              </p>
+              
+              {step === "login" ? (
+                <Button
+                  onClick={() => setStep("register")}
+                  variant="ghost"
+                  className="text-blue-600 hover:text-blue-700 p-0 h-auto"
+                >
+                  Don't have an account? Sign up
+                </Button>
+              ) : (
+                <Button
+                  onClick={() => setStep("login")}
+                  variant="ghost"
+                  className="text-blue-600 hover:text-blue-700 p-0 h-auto"
+                >
+                  Already have an account? Sign in
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Benefits */}
+        <div className="mt-8 space-y-4">
+          <div className="bg-white rounded-lg p-4 shadow-sm">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                <Brain className="w-5 h-5 text-blue-600" />
+              </div>
+              <div>
+                <h4 className="font-semibold text-gray-900">AI-Powered Diagnostics</h4>
+                <p className="text-sm text-gray-600">92% accuracy equipment diagnostics</p>
+              </div>
+            </div>
           </div>
-
-          {/* Sign-in link for existing users */}
-          <div className="mt-6 text-center">
-            <p className="text-gray-600 text-sm">
-              Already have an account?{" "}
-              <Link href="/sign-in" className="text-blue-600 hover:text-blue-500 font-medium">
-                Sign in here
-              </Link>
-            </p>
+          
+          <div className="bg-white rounded-lg p-4 shadow-sm">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                <Zap className="w-5 h-5 text-purple-600" />
+              </div>
+              <div>
+                <h4 className="font-semibold text-gray-900">Complete Business Suite</h4>
+                <p className="text-sm text-gray-600">POS, analytics, marketing automation</p>
+              </div>
+            </div>
           </div>
-
-          <div className="text-center">
-            <Link href="/">
-              <Button variant="outline" className="w-full">
-                ← Back to Home
-              </Button>
-            </Link>
+          
+          <div className="bg-white rounded-lg p-4 shadow-sm">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                <CheckCircle className="w-5 h-5 text-green-600" />
+              </div>
+              <div>
+                <h4 className="font-semibold text-gray-900">91% Cost Savings</h4>
+                <p className="text-sm text-gray-600">vs. fragmented competitor solutions</p>
+              </div>
+            </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+
+        <div className="mt-6 text-center text-xs text-gray-500">
+          <p>✓ 7-day free trial ✓ No credit card required ✓ Cancel anytime</p>
+        </div>
+      </div>
     </div>
   );
 }

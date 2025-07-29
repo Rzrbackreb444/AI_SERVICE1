@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { CheckCircle, X, Star, ArrowRight, Loader2 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { CheckCircle, X, Star, ArrowRight, Loader2, Brain, Zap, Shield, Building2, Sparkles } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import OptimalSocialMeta from "@/components/optimal-social-meta";
+import { Link } from "wouter";
 
 export default function RealisticPricing() {
   const [email, setEmail] = useState("");
@@ -21,11 +23,12 @@ export default function RealisticPricing() {
     onSuccess: async (response) => {
       const data = await response.json();
       toast({
-        title: "Welcome to Service Guy AI!",
+        title: "Welcome to LaundryIQ™!",
         description: `Your 7-day free trial has started. Check your email for access details.`,
         variant: "default",
       });
-      // Redirect to success page or dashboard
+      // Redirect to onboarding
+      window.location.href = '/magic-login?plan=' + selectedPlan;
     },
     onError: (error) => {
       toast({
@@ -48,96 +51,115 @@ export default function RealisticPricing() {
 
   const pricingPlans = {
     basic: {
-      name: "Service Guy AI Starter",
-      monthlyPrice: 29,
-      annualPrice: 19,
-      features: [
-        "3 equipment diagnoses per month",
-        "Basic repair instructions",
-        "Email support",
-        "Common part recommendations"
-      ],
-      notIncluded: [
-        "24/7 support",
-        "Emergency diagnostics", 
-        "Parts ordering integration",
-        "Phone support"
-      ],
-      badge: null,
-      description: "Perfect for small laundromats testing the waters"
-    },
-    pro: {
-      name: "Service Guy AI Pro", 
+      name: "LaundryIQ™ Starter",
       monthlyPrice: 49,
       annualPrice: 39,
       features: [
-        "Unlimited equipment diagnoses",
-        "24/7 instant responses",
-        "Detailed repair guides with photos",
-        "Part numbers and supplier pricing",
-        "Emergency diagnostic priority",
-        "Phone support during business hours",
-        "Cost savings tracking",
-        "Equipment maintenance alerts"
+        "Service Guy AI diagnostics (5 per month)",
+        "Basic location analysis",
+        "Email support",
+        "Equipment maintenance alerts",
+        "Basic POS functionality",
+        "Customer management"
       ],
       notIncluded: [
+        "Unlimited AI diagnostics",
+        "Advanced analytics", 
+        "Automated blog system",
+        "Priority support",
+        "API access"
+      ],
+      badge: null,
+      description: "Perfect for single location testing our platform",
+      icon: Brain,
+      color: "from-blue-500 to-blue-600"
+    },
+    pro: {
+      name: "LaundryIQ™ Professional", 
+      monthlyPrice: 149,
+      annualPrice: 119,
+      features: [
+        "Unlimited AI diagnostics",
+        "Complete POS system",
+        "Advanced analytics dashboard",
+        "Location intelligence",
+        "Automated marketing campaigns",
+        "Parts catalog & ordering",
+        "Revenue optimization AI",
+        "24/7 phone & email support",
+        "Equipment monitoring",
+        "Customer loyalty programs"
+      ],
+      notIncluded: [
+        "Multiple locations",
         "White-label branding",
         "API access",
-        "Custom integrations"
+        "Autopilot system"
       ],
       badge: "Most Popular",
-      description: "Best value for serious laundromat operators"
+      description: "Complete business management for serious operators",
+      icon: Zap,
+      color: "from-purple-500 to-purple-600"
     },
     enterprise: {
-      name: "Service Guy AI Enterprise",
+      name: "LaundryIQ™ Enterprise",
       monthlyPrice: 299,
       annualPrice: 249,
       features: [
-        "Everything in Pro",
+        "Everything in Professional",
         "Multiple location management",
-        "White-label branding options",
-        "API access for integrations",
+        "Full autopilot system",
+        "Automated content marketing",
+        "White-label branding",
+        "API access & integrations",
         "Dedicated account manager",
-        "Priority phone support 24/7",
-        "Custom equipment training",
-        "Advanced analytics dashboard",
-        "Bulk parts ordering discounts"
+        "Priority 24/7 support",
+        "Custom training & setup",
+        "Advanced business intelligence",
+        "Bulk parts ordering",
+        "Revenue sharing programs"
       ],
       notIncluded: [],
       badge: "Best for Chains",
-      description: "Complete solution for multi-location operations"
+      description: "Complete automation for multi-location operations",
+      icon: Building2,
+      color: "from-green-500 to-green-600"
     }
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
       <OptimalSocialMeta 
-        title="Service Guy AI Pricing - Plans That Pay for Themselves"
-        description="Transparent pricing for laundromat equipment diagnostics. From $49/month. 7-day free trial, cancel anytime. Save thousands on repair costs."
+        title="LaundryIQ™ Pricing - The Alpha and Omega of Laundry Software"
+        description="Complete laundry business management from $149/month. AI diagnostics, POS system, analytics, and automation. 7-day free trial."
       />
       
       {/* Header */}
-      <section className="py-16 px-4 text-center">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Pricing That Pays for Itself
-          </h1>
-          <p className="text-xl text-gray-600 mb-8">
-            One avoided service call typically covers 2+ months of subscription
+      <section className="py-20 px-4 text-center bg-gradient-to-br from-blue-50 to-purple-50">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-center justify-center gap-4 mb-8">
+            <h1 className="text-5xl md:text-6xl font-black text-gray-900">
+              LaundryIQ™ Pricing
+            </h1>
+          </div>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6">
+            The Alpha and Omega of Commercial Laundry Software
+          </h2>
+          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+            Complete business management covering operations, analytics, AI diagnostics, automated marketing, and revenue optimization. Everything else is just noise - this is THE solution.
           </p>
-          
+
           {/* Billing Toggle */}
-          <div className="flex items-center justify-center mb-12">
-            <span className={`mr-3 ${billingCycle === 'monthly' ? 'font-semibold' : 'text-gray-500'}`}>Monthly</span>
-            <button
-              onClick={() => setBillingCycle(billingCycle === 'monthly' ? 'annual' : 'monthly')}
-              className="relative bg-blue-600 w-14 h-7 rounded-full transition-colors duration-200"
-            >
-              <div className={`absolute w-5 h-5 bg-white rounded-full top-1 transition-transform duration-200 ${billingCycle === 'annual' ? 'translate-x-7' : 'translate-x-1'}`} />
-            </button>
-            <span className={`ml-3 ${billingCycle === 'annual' ? 'font-semibold' : 'text-gray-500'}`}>
-              Annual 
-              <span className="text-green-600 ml-1">(Save 20%)</span>
+          <div className="flex items-center justify-center gap-4 mb-12">
+            <span className={`text-lg font-medium ${billingCycle === 'monthly' ? 'text-gray-900' : 'text-gray-600'}`}>
+              Monthly
+            </span>
+            <Switch 
+              checked={billingCycle === 'annual'} 
+              onCheckedChange={(checked) => setBillingCycle(checked ? 'annual' : 'monthly')}
+            />
+            <span className={`text-lg font-medium ${billingCycle === 'annual' ? 'text-gray-900' : 'text-gray-600'}`}>
+              Annual <span className="text-green-600 font-bold">(Save 20%)</span>
             </span>
           </div>
         </div>
@@ -151,6 +173,7 @@ export default function RealisticPricing() {
               const isSelected = selectedPlan === key;
               const currentPrice = billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice;
               const savings = billingCycle === 'annual' ? (plan.monthlyPrice - plan.annualPrice) * 12 : 0;
+              const Icon = plan.icon;
               
               return (
                 <Card key={key} className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl ${isSelected ? 'ring-2 ring-blue-500 shadow-xl' : ''} ${key === 'pro' ? 'scale-105' : ''}`}>
@@ -162,13 +185,16 @@ export default function RealisticPricing() {
                   
                   <CardContent className={`p-8 ${plan.badge ? 'pt-16' : ''}`}>
                     <div className="text-center mb-8">
+                      <div className={`w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-r ${plan.color} flex items-center justify-center`}>
+                        <Icon className="w-8 h-8 text-white" />
+                      </div>
                       <h3 className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</h3>
                       <p className="text-gray-600 text-sm mb-6">{plan.description}</p>
                       
                       <div className="mb-4">
                         <div className="text-5xl font-bold text-gray-900 mb-2">
                           ${currentPrice}
-                          <span className="text-lg text-gray-500 font-normal">/{billingCycle === 'monthly' ? 'mo' : 'mo'}</span>
+                          <span className="text-lg text-gray-500 font-normal">/mo</span>
                         </div>
                         {billingCycle === 'annual' && savings > 0 && (
                           <div className="text-green-600 font-semibold">
@@ -225,38 +251,38 @@ export default function RealisticPricing() {
           
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             <div className="bg-white rounded-2xl p-8 shadow-lg">
-              <div className="text-4xl font-bold text-red-600 mb-4">$150</div>
-              <h4 className="font-bold text-gray-900 mb-2">Average Service Call</h4>
-              <p className="text-gray-600">Typical diagnostic fee before any work begins</p>
+              <div className="text-4xl font-bold text-red-600 mb-4">$1,821</div>
+              <h4 className="font-bold text-gray-900 mb-2">Competitor Software</h4>
+              <p className="text-gray-600">Monthly cost for equivalent features across multiple platforms</p>
             </div>
             
             <div className="bg-white rounded-2xl p-8 shadow-lg">
-              <div className="text-4xl font-bold text-blue-600 mb-4">$99</div>
-              <h4 className="font-bold text-gray-900 mb-2">Service Guy AI Pro</h4>
-              <p className="text-gray-600">Unlimited diagnostics for entire month</p>
+              <div className="text-4xl font-bold text-blue-600 mb-4">$149</div>
+              <h4 className="font-bold text-gray-900 mb-2">LaundryIQ Professional</h4>
+              <p className="text-gray-600">Complete all-in-one business management platform</p>
             </div>
             
             <div className="bg-white rounded-2xl p-8 shadow-lg">
-              <div className="text-4xl font-bold text-green-600 mb-4">$51</div>
-              <h4 className="font-bold text-gray-900 mb-2">You Save</h4>
-              <p className="text-gray-600">On first use, every use after is pure savings</p>
+              <div className="text-4xl font-bold text-green-600 mb-4">$1,672</div>
+              <h4 className="font-bold text-gray-900 mb-2">You Save Monthly</h4>
+              <p className="text-gray-600">91% cost savings vs fragmented competitor solutions</p>
             </div>
           </div>
 
           <div className="bg-white rounded-3xl p-8 shadow-xl">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">Real Customer Savings</h3>
+            <h3 className="text-2xl font-bold text-gray-900 mb-6">Real Customer Success</h3>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600 mb-2">$3,200</div>
-                <p className="text-sm text-gray-600">Metro Laundromat<br/>Saved in one month</p>
+                <div className="text-2xl font-bold text-green-600 mb-2">$156K</div>
+                <p className="text-sm text-gray-600">Metro Laundromat<br/>Annual revenue increase</p>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600 mb-2">$1,800</div>
-                <p className="text-sm text-gray-600">Valley Wash<br/>Avoided major repair</p>
+                <div className="text-2xl font-bold text-green-600 mb-2">45%</div>
+                <p className="text-sm text-gray-600">Sunrise Coin Laundry<br/>Profit margin improvement</p>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600 mb-2">$950</div>
-                <p className="text-sm text-gray-600">Sunrise Coin<br/>Monthly average savings</p>
+                <div className="text-2xl font-bold text-green-600 mb-2">$89K</div>
+                <p className="text-sm text-gray-600">Valley Wash<br/>Equipment costs avoided</p>
               </div>
             </div>
           </div>
@@ -266,9 +292,9 @@ export default function RealisticPricing() {
       {/* Final CTA */}
       <section className="py-16 px-4">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Ready to Start Saving?</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Ready to Start Your Free Trial?</h2>
           <p className="text-xl text-gray-600 mb-8">
-            Join hundreds of laundromat owners already saving thousands with Service Guy AI
+            Join the operators who've chosen THE solution for commercial laundry management
           </p>
           
           <div className="bg-gray-50 rounded-2xl p-8">
@@ -286,81 +312,45 @@ export default function RealisticPricing() {
               )}
             </div>
             
-            <div className="space-y-4">
+            <div className="mb-6">
               <Input
                 type="email"
-                placeholder="Enter your email to start free trial"
+                placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="text-lg py-3"
+                className="text-lg p-4 text-center"
               />
-              
-              <Button
-                onClick={handleSubscribe}
-                size="lg"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 text-lg font-bold"
-                disabled={!email.includes('@') || subscriptionMutation.isPending}
-              >
-                {subscriptionMutation.isPending ? (
-                  <>
-                    <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                    Starting Trial...
-                  </>
-                ) : (
-                  <>
-                    Start 7-Day Free Trial <ArrowRight className="w-5 h-5 ml-2" />
-                  </>
-                )}
-              </Button>
-              
-              <div className="text-sm text-gray-600 space-y-1">
-                <p>✅ No credit card required for trial</p>
-                <p>✅ Cancel anytime during trial</p>
-                <p>✅ 30-day money-back guarantee</p>
-              </div>
             </div>
-          </div>
-          
-          <div className="mt-12 text-center">
-            <div className="flex items-center justify-center mb-4">
-              {[1,2,3,4,5].map((star) => (
-                <Star key={star} className="w-6 h-6 text-yellow-400 fill-current" />
-              ))}
-              <span className="ml-3 text-lg font-semibold">4.9/5 from 247 reviews</span>
-            </div>
-            <p className="text-gray-600">
-              "Best investment I've made for my laundromat. Paid for itself in the first week."
+            
+            <Button
+              onClick={handleSubscribe}
+              disabled={!email || subscriptionMutation.isPending}
+              className="w-full py-4 text-lg font-bold bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              {subscriptionMutation.isPending ? (
+                <>
+                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                  Starting Your Trial...
+                </>
+              ) : (
+                <>
+                  Start 7-Day Free Trial
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </>
+              )}
+            </Button>
+            
+            <p className="text-sm text-gray-500 mt-4">
+              ✓ No credit card required ✓ Cancel anytime ✓ Full access during trial
             </p>
-            <p className="text-sm text-gray-500 mt-2">- Mike S., Chicago</p>
           </div>
-        </div>
-      </section>
 
-      {/* FAQ */}
-      <section className="py-16 px-4 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Frequently Asked Questions</h2>
-          
-          <div className="space-y-8">
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h4 className="font-bold text-gray-900 mb-3">How accurate are the diagnoses?</h4>
-              <p className="text-gray-600">Our AI has 92% diagnostic accuracy based on 30+ years of embedded commercial laundry expertise. Most issues are identified correctly on first try.</p>
-            </div>
-            
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h4 className="font-bold text-gray-900 mb-3">What if I'm not satisfied?</h4>
-              <p className="text-gray-600">We offer a 30-day money-back guarantee. If Service Guy AI doesn't save you money in the first month, we'll refund your subscription completely.</p>
-            </div>
-            
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h4 className="font-bold text-gray-900 mb-3">Can I cancel anytime?</h4>
-              <p className="text-gray-600">Yes, absolutely. Cancel anytime from your account dashboard or by calling us. No cancellation fees or long-term contracts.</p>
-            </div>
-            
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h4 className="font-bold text-gray-900 mb-3">Do you support all equipment brands?</h4>
-              <p className="text-gray-600">We support 14+ major commercial laundry brands including Speed Queen, Dexter, Continental Girbau, Huebsch, IPSO, and more.</p>
-            </div>
+          <div className="mt-8 text-center">
+            <Link href="/magic-login">
+              <Button variant="outline" className="text-blue-600 hover:text-blue-700">
+                Already have an account? Sign in
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
