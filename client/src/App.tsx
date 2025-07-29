@@ -96,6 +96,7 @@ import AuthBypass from "@/pages/auth-bypass";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import BlogIndex from "@/pages/BlogIndex";
+import GoogleSetup from "@/pages/google-setup";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -206,6 +207,7 @@ function Router() {
       <Route path="/media-kit" component={MediaKit} />
       <Route path="/blog-campaign" component={BlogCampaign} />
       <Route path="/blog" component={BlogIndex} />
+      <Route path="/google-setup" component={GoogleSetup} />
       
       <Route component={NotFound} />
     </Switch>
