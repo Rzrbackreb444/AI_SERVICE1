@@ -34,6 +34,13 @@ interface DiagnosticResult {
   partRecommendations: string[];
   preventiveMaintenance: string[];
   businessImpact: string;
+  diagnosticImage?: string;
+  machineData?: {
+    type: string;
+    brand: string;
+    model: string;
+    age: number;
+  };
 }
 
 export default function IndustrialCockpit() {
@@ -76,7 +83,7 @@ export default function IndustrialCockpit() {
       return;
     }
 
-    const symptomsArray = symptoms.split(',').map(s => s.trim()).filter(Boolean);
+    const symptomsArray = symptoms.split('\n').map(s => s.trim()).filter(Boolean);
     
     diagnoseMutation.mutate({
       machineType,
@@ -280,6 +287,26 @@ export default function IndustrialCockpit() {
 
                 {result && (
                   <div className="space-y-6">
+                    {/* Diagnostic Visualization */}
+                    {result.diagnosticImage && (
+                      <div className="bg-slate-900 rounded-lg p-6 border border-cyan-500">
+                        <h3 className="text-lg font-bold text-cyan-400 font-mono mb-4 flex items-center gap-2">
+                          <Brain className="h-5 w-5" />
+                          AI DIAGNOSTIC VISUALIZATION
+                        </h3>
+                        <div className="relative">
+                          <img 
+                            src={result.diagnosticImage} 
+                            alt="AI Generated Equipment Diagnostic"
+                            className="w-full h-64 object-cover rounded-lg border border-slate-600"
+                          />
+                          <div className="absolute top-2 right-2 bg-cyan-500 text-black px-2 py-1 rounded text-xs font-mono font-bold">
+                            AI GENERATED
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Primary Diagnosis */}
                     <div className="bg-slate-900 rounded-lg p-6 border border-slate-600">
                       <div className="flex items-start justify-between mb-4">
@@ -295,6 +322,28 @@ export default function IndustrialCockpit() {
                           <div className="flex items-center gap-2">
                             <span className="text-slate-400 font-mono">ESTIMATED REPAIR COST:</span>
                             <span className="text-yellow-400 font-bold">${result.estimatedCost}</span>
+                          </div>
+                        </div>
+                      )}
+                      
+                      {/* Machine Data */}
+                      {result.machineData && (
+                        <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
+                          <div className="flex items-center gap-2">
+                            <span className="text-slate-400 font-mono">EQUIPMENT:</span>
+                            <span className="text-white font-mono">{result.machineData.type.toUpperCase()}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-slate-400 font-mono">BRAND:</span>
+                            <span className="text-white font-mono">{result.machineData.brand.toUpperCase()}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-slate-400 font-mono">MODEL:</span>
+                            <span className="text-white font-mono">{result.machineData.model.toUpperCase()}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-slate-400 font-mono">AGE:</span>
+                            <span className="text-white font-mono">{result.machineData.age} YEARS</span>
                           </div>
                         </div>
                       )}

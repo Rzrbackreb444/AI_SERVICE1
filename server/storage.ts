@@ -28,8 +28,10 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(insertUser: InsertUser): Promise<User>;
+  updateUser(id: string, updates: Partial<User>): Promise<User>;
   updateUserStripeInfo(id: string, stripeCustomerId: string, stripeSubscriptionId?: string): Promise<User>;
   updateUserLastLogin(id: string): Promise<void>;
+  incrementLoginCount(id: string): Promise<void>;
   
   // Magic token operations
   createMagicToken(token: InsertMagicToken): Promise<MagicToken>;
@@ -89,7 +91,24 @@ export class DatabaseStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const [user] = await db
       .insert(users)
-      .values(insertUser)
+      .values({
+        ...insertUser,
+        subscriptionStatus: 'trial',
+        subscriptionTier: 'starter',
+        trialEndsAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000), // 3 days from now
+      })
+      .returning();
+    return user;
+  }
+
+  async updateUser(id: string, updates: Partial<User>): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({
+        ...updates,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, id))
       .returning();
     return user;
   }
@@ -111,7 +130,21 @@ export class DatabaseStorage implements IStorage {
   async updateUserLastLogin(id: string): Promise<void> {
     await db
       .update(users)
-      .set({ lastLogin: new Date() })
+      .set({ 
+        lastLogin: new Date(),
+        updatedAt: new Date()
+      })
+      .where(eq(users.id, id));
+  }
+
+  async incrementLoginCount(id: string): Promise<void> {
+    await db
+      .update(users)
+      .set({
+        loginCount: sql`${users.loginCount} + 1`,
+        lastLogin: new Date(),
+        updatedAt: new Date()
+      })
       .where(eq(users.id, id));
   }
 

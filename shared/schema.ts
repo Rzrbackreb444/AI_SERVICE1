@@ -19,15 +19,21 @@ export const sessions = pgTable(
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: text("email").notNull().unique(),
+  password: text("password"), // Optional - for traditional auth
   firstName: text("first_name"),
   lastName: text("last_name"),
   phone: text("phone"),
   company: text("company"),
+  businessType: text("business_type"), // laundromat, car_wash, restaurant, etc.
+  profileImageUrl: text("profile_image_url"),
   stripeCustomerId: text("stripe_customer_id").unique(),
   stripeSubscriptionId: text("stripe_subscription_id"),
-  subscriptionStatus: text("subscription_status").default("none"), // none, active, canceled, past_due
+  subscriptionStatus: text("subscription_status").default("trial"), // trial, active, canceled, past_due
+  subscriptionTier: text("subscription_tier").default("starter"), // starter, professional, enterprise
+  trialEndsAt: timestamp("trial_ends_at").default(sql`now() + interval '3 days'`),
   role: text("role").default("customer"), // customer, admin
   isVerified: boolean("is_verified").default(true),
+  loginCount: integer("login_count").default(0),
   lastLogin: timestamp("last_login"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
@@ -179,12 +185,30 @@ export const insertUserSchema = createInsertSchema(users).omit({
   stripeCustomerId: true,
   stripeSubscriptionId: true,
   lastLogin: true,
+  loginCount: true,
+  trialEndsAt: true,
 }).extend({
   email: z.string().email(),
-  firstName: z.string().optional(),
-  lastName: z.string().optional(),
+  password: z.string().min(8, "Password must be at least 8 characters").optional(),
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
   phone: z.string().optional(),
   company: z.string().optional(),
+  businessType: z.string().optional(),
+});
+
+export const loginSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(1, "Password is required"),
+});
+
+export const registerSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  company: z.string().optional(),
+  businessType: z.string().optional(),
 });
 
 export const magicLinkRequestSchema = z.object({

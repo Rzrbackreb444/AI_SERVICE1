@@ -49,6 +49,8 @@ import ComprehensiveSuite from "@/pages/comprehensive-suite";
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
 import MagicLogin from "@/pages/magic-login";
+import PremiumAuth from "@/components/premium-auth";
+import PremiumVisualGenerator from "@/components/premium-visual-generator";
 import SimpleDashboard from "@/pages/simple-dashboard";
 import POSSystem from "@/pages/POSSystem";
 import POSTerminal from "@/pages/pos-terminal";
@@ -123,7 +125,7 @@ function Router() {
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
-        {isAuthenticated ? <IndustrialCockpit /> : <MagicLogin />}
+        {isAuthenticated ? <IndustrialCockpit /> : <PremiumAuth />}
       </Route>
       <Route path="/service-guy-demo">
         {isAuthenticated ? <ServiceGuyDemo /> : <MagicLogin />}
@@ -182,6 +184,12 @@ function Router() {
       </Route>
       <Route path="/integrations">
         {isAuthenticated ? <IntegrationsDashboard /> : <MagicLogin />}
+      </Route>
+      <Route path="/premium-visuals">
+        {isAuthenticated ? <PremiumVisualGenerator /> : <PremiumAuth />}
+      </Route>
+      <Route path="/simple-dashboard">
+        {isAuthenticated ? <SimpleDashboard /> : <PremiumAuth />}
       </Route>
       <Route path="/adaptive-ai" component={AdaptiveIndustryDetection} />
       <Route path="/laundryiq-demo" component={DashboardDemo} />
