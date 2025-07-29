@@ -946,6 +946,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // The Stroked Out Sasquatch brand strategy
+  app.get("/api/sasquatch/brand-strategy", (req, res) => {
+    try {
+      const strategy = {
+        brandCombination: {
+          professional: "The One Armed Entrepreneur",
+          memorable: "The Stroked Out Sasquatch", 
+          combined: "Perfect blend of inspiration and unforgettable character"
+        },
+        
+        viralElements: [
+          "Instant recognition - nobody forgets 'Stroked Out Sasquatch'",
+          "Meme potential - Sasquatch imagery goes viral naturally", 
+          "Character branding - creates fans, not just customers",
+          "Perfect humor balance - shows authentic personality"
+        ],
+        
+        mediaAngles: [
+          "The Stroked Out Sasquatch Building AI Empire",
+          "From Craniotomy to Sasquatch: The Ultimate Comeback", 
+          "Meet the Sasquatch Revolutionizing Commercial Laundry",
+          "Building Empire with Son in His Arms - The Sasquatch Story"
+        ],
+        
+        backlinkingPower: {
+          haroHook: "Hi [Reporter], I'm the 'Stroked Out Sasquatch' - yes, that's really what they call me...",
+          guestPostAngles: [
+            "How the Stroked Out Sasquatch Built an AI Empire",
+            "From Wheelchair to Sasquatch: An Entrepreneur's Journey"
+          ],
+          podcastIntros: "Today we have the Stroked Out Sasquatch, who went from skull surgery to revolutionizing a $5 billion industry..."
+        },
+        
+        successMultiplier: {
+          memorability: "100x more memorable (impossible to forget)",
+          shareability: "10x more shareable (viral character + inspiring story)",
+          relatability: "5x more relatable (humor makes it accessible)",
+          uniqueness: "Infinitely more unique (only one Stroked Out Sasquatch in the world)"
+        },
+        
+        brandUsage: {
+          professional: "Business cards, LinkedIn, formal presentations, investor meetings",
+          social: "Viral content, memes, casual engagement, podcast intros",
+          combined: "Shows range from serious business leader to relatable character"
+        }
+      };
+      res.json(strategy);
+    } catch (error: any) {
+      console.error("Sasquatch brand strategy error:", error);
+      res.status(500).json({ error: "Strategy retrieval failed" });
+    }
+  });
+
   // Get current user - removed duplicate, using bypass version below
 
   // Magic Link Authentication (legacy support)

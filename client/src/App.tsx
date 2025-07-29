@@ -73,6 +73,7 @@ import NotFound from "@/pages/not-found";
 import BusinessDashboard from "@/pages/business-dashboard";
 import SubscriptionSignup from "@/pages/subscription-signup";
 import CustomerManagement from "@/pages/customer-management";
+import TheStrokedOutSasquatch from "@/pages/the-stroked-out-sasquatch";
 import CompetitiveAnalysis from "@/pages/competitive-analysis";
 import CACAnalysis from "@/pages/cac-analysis";
 import InsaneDemo from "@/pages/insane-demo";
@@ -193,6 +194,7 @@ function Router() {
       <Route path="/mobile-pricing" component={MobileOptimizedPricing} />
       <Route path="/automated-blog-system" component={AutomatedBlogSystem} />
       <Route path="/autopilot-dashboard" component={AutopilotDashboard} />
+      <Route path="/the-stroked-out-sasquatch" component={TheStrokedOutSasquatch} />
       
       <Route component={NotFound} />
     </Switch>
