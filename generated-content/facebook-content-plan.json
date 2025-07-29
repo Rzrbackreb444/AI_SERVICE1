@@ -1,0 +1,95 @@
+{
+  "content_schedule": [
+    {
+      "day": "Monday",
+      "content_type": "Group Engagement",
+      "post_text": "🌟 Meet The Stroked Out Sasquatch! Our founder's journey from a debilitating stroke on December 3, 2018, to a game-changing AI CEO is nothing short of inspiring. Get ready for an incredible week of stories and insights from a true laundry industry disruptor. 💪🧺",
+      "hashtags": [
+        "#StrokeSurvivor",
+        "#LaundryRevolution",
+        "#InspirationMonday"
+      ],
+      "engagement_hook": "Have you or someone you know experienced a life-changing moment? Share your story in the comments!",
+      "visual_concept": "Image collage of 'before and after' photos highlighting the transformation journey.",
+      "timing": "9:00 AM"
+    },
+    {
+      "day": "Tuesday",
+      "content_type": "Video Content",
+      "post_text": "🚀 Watch behind-the-scenes footage of LaundryIQ, the platform set to disrupt the $5B commercial laundry industry. Discover how our founder's stroke became the catalyst for innovation. 📈🎥",
+      "hashtags": [
+        "#LaundryTech",
+        "#Innovation",
+        "#TransformationTuesday"
+      ],
+      "engagement_hook": "Tag a friend who's passionate about tech innovation or laundry solutions!",
+      "visual_concept": "A 2-minute video detailing the creation and impact of LaundryIQ, featuring real user testimonials.",
+      "timing": "12:00 PM"
+    },
+    {
+      "day": "Wednesday",
+      "content_type": "Community Building",
+      "post_text": "🤝 Join our community of fighters and innovators! The StrokeLyfe nonprofit brings together stroke survivors and change-makers. Let's empower each other and build an incredible support network. 🙌",
+      "hashtags": [
+        "#StrokeCommunity",
+        "#SupportNetwork",
+        "#WellnessWednesday"
+      ],
+      "engagement_hook": "Tell us in the comments—what's one thing you've overcome this year?",
+      "visual_concept": "Graphic showcasing StrokeLyfe's mission with testimonials from the community.",
+      "timing": "3:00 PM"
+    },
+    {
+      "day": "Thursday",
+      "content_type": "Live Stream",
+      "post_text": "🎙️ LIVE: Join us as we chat with our founder about his recovery journey from wheelchair to AI CEO and the lessons learned along the way. Ask questions, and let's engage in an inspiring conversation. 🚀",
+      "hashtags": [
+        "#LiveChat",
+        "#RecoveryJourney",
+        "#FounderStory"
+      ],
+      "engagement_hook": "What questions do you have for our founder? Drop them in the comments before we go live!",
+      "visual_concept": "Live stream announcement with a countdown timer graphic.",
+      "timing": "6:00 PM"
+    },
+    {
+      "day": "Friday",
+      "content_type": "Group Engagement",
+      "post_text": "🎉 TGIF! Share your wins with the community as our founder shares the top advice that tripled his processing speed post-stroke. Your victories, big or small, matter to us! 💡",
+      "hashtags": [
+        "#SuccessStories",
+        "#FridayWins",
+        "#CommunitySupport"
+      ],
+      "engagement_hook": "What's your win this week? Let's celebrate together!",
+      "visual_concept": "Story poll asking users to choose their biggest achievement of the week.",
+      "timing": "5:00 PM"
+    },
+    {
+      "day": "Saturday",
+      "content_type": "Video Content",
+      "post_text": "🏆 From 90% recovery to thriving as an AI CEO without insurance – watch how our founder became a TikTok creator with 1000+ followers to spread stroke awareness. 🎥👨‍👦‍👦",
+      "hashtags": [
+        "#AIEntrepreneur",
+        "#StrokeAwareness",
+        "#SaturdayInspiration"
+      ],
+      "engagement_hook": "What's your favorite platform for following inspiring stories? Tell us in the comments!",
+      "visual_concept": "A montage of TikTok videos highlighting key moments and the founder's journey.",
+      "timing": "2:00 PM"
+    },
+    {
+      "day": "Sunday",
+      "content_type": "Community Building",
+      "post_text": "🙏 Reflecting on the journey: Our founder's 30+ years in commercial laundry led him to build an empire for Nicholas Jr. Share how your experiences have shaped your path. 🔄💼",
+      "hashtags": [
+        "#LegacyBuilding",
+        "#FamilyFirst",
+        "#SundayReflection"
+      ],
+      "engagement_hook": "What legacy are you building for your family? Let us know in the comments.",
+      "visual_concept": "Photo of the founder with Nicholas Jr., overlaid with a heartfelt message about legacy.",
+      "timing": "11:00 AM"
+    }
+  ]
+}

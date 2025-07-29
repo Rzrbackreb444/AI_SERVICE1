@@ -1,0 +1,186 @@
+{
+  "content_schedule": [
+    {
+      "day": "Monday",
+      "story_highlights": {
+        "title": "From Stroke to CEO",
+        "segments": [
+          {
+            "image": "personal_transformation.jpg",
+            "caption": "From wheelchair to CEO - The journey of resilience 🚀 #StrokedOutSasquatch"
+          },
+          {
+            "video": "before_after.mp4",
+            "caption": "Dec 3, 2018 was my wake-up call 🔔 #TransformationTuesday"
+          }
+        ],
+        "timing": "9 AM"
+      },
+      "reels": {
+        "caption": "Processing speeds increased 3x after a life-changing event. Tune in to see how! #StrokeSurvivor #EntrepreneurLife",
+        "visual_concept": "Montage of activities pre- and post-stroke with upbeat music",
+        "hashtags": [
+          "#Inspiration",
+          "#Resilience"
+        ],
+        "timing": "3 PM"
+      },
+      "engagement_hooks": "Have you faced a life-changing event that reshaped you for the better? Share below 👇"
+    },
+    {
+      "day": "Tuesday",
+      "carousel_post": {
+        "title": "Building LaundryIQ: A Tech Revolution",
+        "slides": [
+          {
+            "image": "concept_prototype.jpg",
+            "caption": "It all started with an idea..."
+          },
+          {
+            "image": "team_brainstorming.jpg",
+            "caption": "Our talented team in action 💡"
+          },
+          {
+            "image": "app_screenshot.jpg",
+            "caption": "Sneak peek into LaundryIQ #Innovation"
+          }
+        ],
+        "caption": "Disrupting a $5B industry with innovation and experience #TechTuesday #LaundryRevolution",
+        "hashtags": [
+          "#StartupStory",
+          "#TechInnovation"
+        ],
+        "timing": "11 AM"
+      },
+      "live_sessions": {
+        "topic": "The Entrepreneurial Mindset: Overcoming Adversity",
+        "description": "Join me as I discuss turning life's challenges into a multimillion-dollar empire 🌟",
+        "timing": "5 PM",
+        "engagement_hooks": "Come ready with questions and your entrepreneurial dreams! #LiveChat"
+      }
+    },
+    {
+      "day": "Wednesday",
+      "story_highlights": {
+        "title": "Fatherly Inspiration",
+        "segments": [
+          {
+            "image": "nicholas_jr.jpg",
+            "caption": "Building it all for Nicholas Jr. 🏗️ #FatherAndSon"
+          },
+          {
+            "image": "family_moments.jpg",
+            "caption": "Moments that matter most ❤️"
+          }
+        ],
+        "timing": "8 AM"
+      },
+      "reels": {
+        "caption": "How my love for my son fuels my daily grind. #Fatherhood #Motivation",
+        "visual_concept": "Compilation of daily routines and special moments with Nicholas Jr.",
+        "hashtags": [
+          "#FamilyFirst",
+          "#LegacyBuilding"
+        ],
+        "timing": "4 PM"
+      },
+      "engagement_hooks": "What's your biggest motivator in life? Share with us!"
+    },
+    {
+      "day": "Thursday",
+      "carousel_post": {
+        "title": "StrokeLyfe: Giving Back",
+        "slides": [
+          {
+            "image": "strokeleyfe_event.jpg",
+            "caption": "Empowering stroke survivors through community support #StrokeLyfe"
+          },
+          {
+            "image": "volunteers.jpg",
+            "caption": "Our amazing volunteers making a difference 🙌"
+          }
+        ],
+        "caption": "Creating change one step at a time with StrokeLyfe 🌍 #GiveBack #Community",
+        "hashtags": [
+          "#Nonprofit",
+          "#SupportNetwork"
+        ],
+        "timing": "10 AM"
+      },
+      "engagement_hooks": "How do you give back to your community? Let's inspire each other 🌟"
+    },
+    {
+      "day": "Friday",
+      "reels": {
+        "caption": "30+ years of commercial laundry expertise driving change within the industry. Take a peek 👀 #LaundryWeek",
+        "visual_concept": "Time-lapse of daily operations and innovative processes in the commercial laundry sphere",
+        "hashtags": [
+          "#IndustryExpert",
+          "#LaundryTech"
+        ],
+        "timing": "2 PM"
+      },
+      "live_sessions": {
+        "topic": "From Adversity to Triumph: My Success Story",
+        "description": "Answering your questions about recovery, technology, and building a brand",
+        "timing": "6 PM",
+        "engagement_hooks": "Ask anything—I'll be answering your burning questions live! #LiveSession"
+      }
+    },
+    {
+      "day": "Saturday",
+      "carousel_post": {
+        "title": "TikTok Tips for Entrepreneurs",
+        "slides": [
+          {
+            "image": "tiktok_success.jpg",
+            "caption": "How TikTok is revolutionizing entrepreneurship"
+          },
+          {
+            "image": "tiktok_growth.jpg",
+            "caption": "From zero to 1K followers - My journey 📈"
+          }
+        ],
+        "caption": "Embrace digital platforms for business growth. TikTok is more than just dances! #SocialMediaStrategy",
+        "hashtags": [
+          "#DigitalMarketing",
+          "#ContentCreation"
+        ],
+        "timing": "12 PM"
+      },
+      "story_highlights": {
+        "title": "Weekend Reflection",
+        "segments": [
+          {
+            "image": "week_summary.jpg",
+            "caption": "A week's worth of progress and gratitude 📅 #Reflection"
+          },
+          {
+            "video": "thoughts_video.mp4",
+            "caption": "Take a moment to reflect on your weekly achievements"
+          }
+        ],
+        "timing": "7 PM"
+      },
+      "engagement_hooks": "What's your biggest win from this week? Celebrate with us 🎉"
+    },
+    {
+      "day": "Sunday",
+      "reels": {
+        "caption": "Setting intentions for the week with purpose and clarity. Let's conquer the upcoming days! #SundayMindset",
+        "visual_concept": "Personal clips of goal-setting and relaxation routines",
+        "hashtags": [
+          "#Mindfulness",
+          "#IntentionalLiving"
+        ],
+        "timing": "9 AM"
+      },
+      "live_sessions": {
+        "topic": "Weekly Planning for the Ambitious Mind",
+        "description": "Join me as we organize and strategize for the upcoming week",
+        "timing": "5 PM",
+        "engagement_hooks": "Bring your planners and let's build our future, one week at a time! #ProductivitySession"
+      }
+    }
+  ]
+}

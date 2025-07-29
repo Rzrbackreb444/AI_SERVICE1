@@ -1,0 +1,60 @@
+{
+  "weeklyContent": [
+    {
+      "day": "Monday",
+      "postType": "Inspirational Post",
+      "caption": "From a wheelchair to CEO: On December 3, 2018, I survived a stroke that changed my life. Today, I lead the charge in disrupting a $5B industry with LaundryIQ. My journey is a testament to resilience and determination. #InspirationMonday #StrokeSurvivor #Entrepreneurship",
+      "engagementHook": "What’s the biggest challenge you’ve faced, and how did you overcome it?",
+      "visualConcept": "A before-and-after photo collage or animation showing the journey from the wheelchair to CEO.",
+      "timingRecommendation": "Post at 9 AM for optimal engagement as people start their work week."
+    },
+    {
+      "day": "Tuesday",
+      "postType": "Industry Insights",
+      "caption": "Did you know the commercial laundry industry is worth $5B and ripe for disruption? With 30+ years of experience, I created LaundryIQ to revolutionize the game. #IndustryInsights #Innovation",
+      "engagementHook": "What industry do you think needs a shakeup right now?",
+      "visualConcept": "Infographic highlighting key stats of the commercial laundry industry and LaundryIQ's impact.",
+      "timingRecommendation": "Share at 11 AM to catch the late-morning scroll."
+    },
+    {
+      "day": "Wednesday",
+      "postType": "Recovery Journey",
+      "caption": "After my stroke, insurance gave up on me, but I didn’t. I achieved a 90% recovery and tripled my processing speed. Use adversity as fuel for your comeback. #NeverGiveUp #RecoveryJourney",
+      "engagementHook": "Tell me about a time when you turned a setback into a success.",
+      "visualConcept": "A powerful video clip recounting the stroke, recovery milestones, and newfound speed.",
+      "timingRecommendation": "Post at 2 PM for mid-week motivation."
+    },
+    {
+      "day": "Thursday",
+      "postType": "Business Lessons",
+      "caption": "As 'The Stroked Out Sasquatch,' building an empire for Nicholas Jr. has taught me invaluable lessons in resilience and focus. Here’s what I’ve learned. #BusinessLessons #LegacyBuilding",
+      "engagementHook": "What’s the most important business lesson you’ve learned?",
+      "visualConcept": "Slide deck with key business lessons, each titled creatively to connect with the 'Sasquatch' brand.",
+      "timingRecommendation": "Share at 10 AM to capture morning engagement."
+    },
+    {
+      "day": "Friday",
+      "postType": "Inspirational Post",
+      "caption": "My journey from patient to TikTok creator (1000+ followers) and StrokeLyfe nonprofit founder shows the power of community in recovery. We rise by lifting others. #StrokeLyfe #CommunityPower",
+      "engagementHook": "How has a community helped you in your personal or professional life?",
+      "visualConcept": "A heartwarming video montage of community interactions and TikTok highlights.",
+      "timingRecommendation": "Post at 4 PM as people wind down and engage with uplifting content."
+    },
+    {
+      "day": "Saturday",
+      "postType": "Industry Insights",
+      "caption": "AI isn’t the future, it’s the present. Discover how LaundryIQ integrates AI to maximize operational efficiency in commercial laundry services. #AIRevolution #SmartBusiness",
+      "engagementHook": "How are you integrating AI into your business strategy?",
+      "visualConcept": "Short explainer video with animations showcasing AI integration in LaundryIQ.",
+      "timingRecommendation": "Share at 12 PM for weekend professionals browsing insights."
+    },
+    {
+      "day": "Sunday",
+      "postType": "Recovery Journey",
+      "caption": "Through creating LaundryIQ and StrokeLyfe, I've learned it’s not just about overcoming strokes, it’s about redefining them. #SundayThoughts #Resilience",
+      "engagementHook": "In what ways have you redefined your own challenges?",
+      "visualConcept": "A reflective image or a simple photo with an inspiring quote overlay.",
+      "timingRecommendation": "Post at 3 PM to encourage reflection as the week wraps up."
+    }
+  ]
+}
