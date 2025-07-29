@@ -30,7 +30,7 @@ const LaundryIQHomepage: React.FC = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <EnterpriseButton size="lg" className="px-8 py-4">
-                Start 7-Day Free Trial
+                Start 3-Day Free Trial
                 <ArrowRight className="ml-2 w-5 h-5" />
               </EnterpriseButton>
               <EnterpriseButton variant="outline" size="lg" className="px-8 py-4">

@@ -24,7 +24,7 @@ export default function RealisticPricing() {
       const data = await response.json();
       toast({
         title: "Welcome to LaundryIQ™!",
-        description: `Your 7-day free trial has started. Check your email for access details.`,
+        description: `Your 3-day free trial has started. Check your email for access details.`,
         variant: "default",
       });
       // Redirect to onboarding
@@ -334,7 +334,7 @@ export default function RealisticPricing() {
                 </>
               ) : (
                 <>
-                  Start 7-Day Free Trial
+                  Start 3-Day Free Trial
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </>
               )}

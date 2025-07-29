@@ -73,7 +73,7 @@ export default function SimpleHome() {
       setSubscribed(true);
       toast({
         title: "Welcome to Service Guy AI Pro!",
-        description: "Your 7-day free trial has started. Check your email for login details.",
+        description: "Your 3-day free trial has started. Check your email for login details.",
         variant: "default",
       });
     },
@@ -348,7 +348,7 @@ export default function SimpleHome() {
                 }
               }}
             >
-              Start 7-Day Free Trial
+              Start 3-Day Free Trial
             </Button>
             <p className="text-sm text-gray-600 mt-3">No credit card required. Cancel anytime.</p>
           </div>
