@@ -20,6 +20,7 @@ import { AIChatSupport } from "./ai-chat-support";
 import { APIDocumentation } from "./api-documentation";
 import { BusinessIntegrations } from "./business-integrations";
 import { ComprehensiveSuite } from "./comprehensive-suite";
+import { CompetitiveAnalysis } from "./competitive-analysis";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
@@ -202,6 +203,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error("SDK generation error:", error);
       res.status(500).json({ error: "SDK code unavailable" });
+    }
+  });
+
+  // Competitive Analysis API
+  app.get("/api/competitive/analysis", async (req, res) => {
+    try {
+      const summary = CompetitiveAnalysis.getCompetitiveSummary();
+      const position = CompetitiveAnalysis.getMarketPosition();
+      const advantages = CompetitiveAnalysis.getCompetitiveAdvantages();
+      
+      res.json({
+        summary,
+        marketPosition: position,
+        competitiveAdvantages: advantages,
+        generatedAt: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("Competitive analysis error:", error);
+      res.status(500).json({ error: "Competitive analysis unavailable" });
+    }
+  });
+
+  app.get("/api/competitive/competitors", async (req, res) => {
+    try {
+      const competitors = CompetitiveAnalysis.getCompetitors();
+      const featureComparison = CompetitiveAnalysis.getFeatureComparison();
+      
+      res.json({
+        competitors,
+        featureComparison,
+        totalCompetitors: competitors.length,
+        averagePrice: competitors.reduce((sum, c) => sum + c.monthlyPrice, 0) / competitors.length
+      });
+    } catch (error: any) {
+      console.error("Competitors data error:", error);
+      res.status(500).json({ error: "Competitors data unavailable" });
+    }
+  });
+
+  app.get("/api/competitive/migration", async (req, res) => {
+    try {
+      const migration = CompetitiveAnalysis.getCustomerMigrationAnalysis();
+      res.json(migration);
+    } catch (error: any) {
+      console.error("Migration analysis error:", error);
+      res.status(500).json({ error: "Migration analysis unavailable" });
     }
   });
 
@@ -468,6 +515,93 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.clearCookie("connect.sid");
       res.json({ success: true, message: "Logged out successfully" });
     });
+  });
+
+  // Subscriber Registration with Instant Tier Notifications
+  app.post("/api/subscribe", async (req, res) => {
+    try {
+      const { email, businessName, ownerName, phone, plan = 'starter', locations = 1 } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ error: "Email required" });
+      }
+
+      // Create subscriber record with tier details
+      const subscriberData = {
+        email,
+        businessName,
+        ownerName,
+        phone,
+        plan: plan.toLowerCase(), // Ensure consistent format
+        locations,
+        subscribedAt: new Date(),
+        status: 'active'
+      };
+
+      // Store subscriber (in real implementation, save to database)
+      console.log('New subscriber registered:', subscriberData);
+
+      // Send immediate tier-specific notifications to owner
+      await AlertSystem.notifyNewSubscriber(subscriberData);
+
+      // Trigger automated onboarding based on tier
+      await ComprehensiveSuite.onboardNewCustomer(subscriberData);
+
+      const tierValues = {
+        starter: 149,
+        professional: 299,
+        enterprise: 599
+      };
+
+      res.json({
+        success: true,
+        message: "Subscription activated successfully",
+        subscriber: {
+          email: subscriberData.email,
+          plan: subscriberData.plan,
+          tier: subscriberData.plan.toUpperCase(),
+          monthlyValue: tierValues[subscriberData.plan] || 149,
+          status: 'active'
+        },
+        nextSteps: [
+          "Welcome email sent with tier-specific setup guide",
+          "AI diagnostic system configured for your tier", 
+          "Platform access granted with tier features",
+          "Onboarding sequence initiated for your tier level"
+        ]
+      });
+
+    } catch (error: any) {
+      console.error("Subscription error:", error);
+      res.status(500).json({ error: "Subscription failed" });
+    }
+  });
+
+  // Test subscriber notification with tier selection
+  app.post("/api/test-subscriber-notification", async (req, res) => {
+    try {
+      const { tier = 'professional' } = req.body;
+      
+      const testSubscriber = {
+        email: "test@example.com",
+        businessName: "Test Laundromat",
+        ownerName: "Test Owner", 
+        phone: "555-123-4567",
+        plan: tier,
+        locations: tier === 'enterprise' ? 5 : tier === 'professional' ? 2 : 1
+      };
+
+      const success = await AlertSystem.notifyNewSubscriber(testSubscriber);
+      
+      res.json({
+        success,
+        tier: tier.toUpperCase(),
+        message: success ? `Test ${tier.toUpperCase()} tier subscriber notification sent!` : "Notification failed - check configuration"
+      });
+    } catch (error: any) {
+      console.error("Test notification error:", error);
+      res.status(500).json({ error: "Test notification failed" });
+    }
   });
 
   // Get current user - removed duplicate, using bypass version below

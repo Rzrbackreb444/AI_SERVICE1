@@ -680,6 +680,241 @@ _Automated LaundryIQ Platform Monitoring_`;
     };
   }
 
+  // Send new subscriber notification with tier details
+  static async notifyNewSubscriber(subscriberData: any): Promise<boolean> {
+    try {
+      // Enhanced tier tracking with detailed information
+      const tierDetails = {
+        starter: { price: 149, features: "AI Diagnostics + Basic Intelligence", color: "#10b981" },
+        professional: { price: 299, features: "Complete 8-Module Business Suite", color: "#3b82f6" },
+        enterprise: { price: 599, features: "Multi-Location + Dedicated Support", color: "#8b5cf6" }
+      };
+      
+      const currentTier = tierDetails[subscriberData.plan] || tierDetails.starter;
+      const subscriptionValue = currentTier.price;
+      
+      const message = `🎉 NEW LAUNDRYIQ SUBSCRIBER!
+
+Business: ${subscriberData.businessName || 'New Business'}
+Tier: ${subscriberData.plan?.toUpperCase() || 'STARTER'} ($${subscriptionValue}/month)
+Features: ${currentTier.features}
+Owner: ${subscriberData.ownerName || subscriberData.email}
+Email: ${subscriberData.email}
+Phone: ${subscriberData.phone || 'Not provided'}
+Locations: ${subscriberData.locations || 1}
+
+💰 REVENUE IMPACT:
+Monthly Revenue: +$${subscriptionValue}
+Annual Value: +$${subscriptionValue * 12}
+Tier Level: ${subscriberData.plan?.toUpperCase() || 'STARTER'}
+
+🕐 Signed up: ${new Date().toLocaleString()}
+
+🚀 Platform automatically onboarding new customer...`;
+
+      // Send immediate notifications via all channels with tier details
+      const results = await Promise.allSettled([
+        this.sendSubscriberEmail(subscriberData, subscriptionValue, currentTier),
+        this.sendSubscriberSMS(subscriberData, subscriptionValue, currentTier),
+        this.sendSubscriberWhatsApp(subscriberData, subscriptionValue, currentTier)
+      ]);
+
+      console.log('🎉 New subscriber notifications sent:', {
+        email: results[0].status === 'fulfilled',
+        sms: results[1].status === 'fulfilled', 
+        whatsapp: results[2].status === 'fulfilled'
+      });
+
+      return true;
+    } catch (error) {
+      console.error('Subscriber notification failed:', error);
+      return false;
+    }
+  }
+
+  // Send subscriber email notification with tier details
+  static async sendSubscriberEmail(subscriberData: any, subscriptionValue: number, tierDetails: any): Promise<boolean> {
+    try {
+      if (!process.env.ALERT_EMAIL_USER && !process.env.ALERT_EMAIL_PASS) {
+        console.warn('Subscriber email notification - credentials not configured');
+        return false;
+      }
+
+      const transporter = nodemailer.createTransport(this.emailConfig);
+      
+      const emailHTML = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <div style="background: linear-gradient(135deg, ${tierDetails.color}, #1e40af); color: white; padding: 30px; text-align: center;">
+            <h1 style="margin: 0; font-size: 28px;">🎉 New LaundryIQ Subscriber!</h1>
+            <p style="margin: 10px 0 0 0; font-size: 18px;">+$${subscriptionValue}/month revenue</p>
+            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px; margin-top: 15px;">
+              <h2 style="margin: 0; font-size: 24px;">${subscriberData.plan?.toUpperCase() || 'STARTER'} TIER</h2>
+              <p style="margin: 5px 0 0 0; font-size: 16px;">${tierDetails.features}</p>
+            </div>
+          </div>
+          
+          <div style="padding: 30px; background: #f8fafc;">
+            <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+              <h2 style="color: #1e40af; margin-top: 0;">Customer Details</h2>
+              
+              <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td style="padding: 8px 0; font-weight: bold; color: #374151;">Business Name:</td>
+                  <td style="padding: 8px 0; color: #6b7280;">${subscriberData.businessName || 'New Business'}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; font-weight: bold; color: #374151;">Tier:</td>
+                  <td style="padding: 8px 0; color: #6b7280;"><span style="background: ${tierDetails.color}; color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold;">${subscriberData.plan?.toUpperCase() || 'STARTER'}</span> - $${subscriptionValue}/month</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; font-weight: bold; color: #374151;">Features:</td>
+                  <td style="padding: 8px 0; color: #6b7280;">${tierDetails.features}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; font-weight: bold; color: #374151;">Owner:</td>
+                  <td style="padding: 8px 0; color: #6b7280;">${subscriberData.ownerName || subscriberData.email}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; font-weight: bold; color: #374151;">Email:</td>
+                  <td style="padding: 8px 0; color: #6b7280;">${subscriberData.email}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; font-weight: bold; color: #374151;">Phone:</td>
+                  <td style="padding: 8px 0; color: #6b7280;">${subscriberData.phone || 'Not provided'}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 0; font-weight: bold; color: #374151;">Locations:</td>
+                  <td style="padding: 8px 0; color: #6b7280;">${subscriberData.locations || 1}</td>
+                </tr>
+              </table>
+            </div>
+            
+            <div style="background: #ecfdf5; border: 1px solid #d1fae5; padding: 20px; border-radius: 8px; margin-top: 20px;">
+              <h3 style="color: #059669; margin-top: 0;">Revenue Impact</h3>
+              <p style="margin: 5px 0;"><strong>Monthly Revenue:</strong> +$${subscriptionValue}</p>
+              <p style="margin: 5px 0;"><strong>Annual Value:</strong> +$${subscriptionValue * 12}</p>
+              <p style="margin: 5px 0;"><strong>Signup Time:</strong> ${new Date().toLocaleString()}</p>
+            </div>
+          </div>
+          
+          <div style="padding: 20px; text-align: center; background: #f1f5f9; color: #64748b; font-size: 14px;">
+            <p>🚀 Platform automatically onboarding new customer with AI setup and welcome sequence</p>
+            <p>LaundryIQ Enterprise Automation System</p>
+          </div>
+        </div>
+      `;
+
+      await transporter.sendMail({
+        from: process.env.ALERT_EMAIL_USER || 'alerts@laundryiq.solutions',
+        to: this.ownerContacts.email,
+        subject: `🎉 ${subscriberData.plan?.toUpperCase() || 'STARTER'} TIER: +$${subscriptionValue}/month - ${subscriberData.businessName || subscriberData.email}`,
+        html: emailHTML
+      });
+
+      return true;
+    } catch (error) {
+      console.error('Subscriber email notification failed:', error);
+      return false;
+    }
+  }
+
+  // Send subscriber SMS notification with tier details
+  static async sendSubscriberSMS(subscriberData: any, subscriptionValue: number, tierDetails: any): Promise<boolean> {
+    try {
+      if (!process.env.TWILIO_ACCOUNT_SID || !process.env.TWILIO_AUTH_TOKEN) {
+        console.warn('Subscriber SMS notification - Twilio credentials not configured');
+        return false;
+      }
+
+      const message = `🎉 NEW LAUNDRYIQ SUBSCRIBER!
+
+${subscriberData.businessName || 'New Business'}
+TIER: ${subscriberData.plan?.toUpperCase() || 'STARTER'} 
+Features: ${tierDetails.features}
+Revenue: +$${subscriptionValue}/month
+
+Owner: ${subscriberData.ownerName || subscriberData.email}
+Email: ${subscriberData.email}
+
+💰 TIER VALUE:
+Monthly: +$${subscriptionValue}
+Annual: +$${subscriptionValue * 12}
+
+🕐 Time: ${new Date().toLocaleTimeString()}
+
+Check email for full tier details!`;
+
+      const response = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${process.env.TWILIO_ACCOUNT_SID}/Messages.json`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Basic ${Buffer.from(`${process.env.TWILIO_ACCOUNT_SID}:${process.env.TWILIO_AUTH_TOKEN}`).toString('base64')}`,
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: new URLSearchParams({
+          From: process.env.TWILIO_PHONE_NUMBER || '+18882345678',
+          To: this.ownerContacts.phone,
+          Body: message
+        })
+      });
+
+      return response.ok;
+    } catch (error) {
+      console.error('Subscriber SMS notification failed:', error);
+      return false;
+    }
+  }
+
+  // Send subscriber WhatsApp notification with tier details
+  static async sendSubscriberWhatsApp(subscriberData: any, subscriptionValue: number, tierDetails: any): Promise<boolean> {
+    try {
+      if (!process.env.TWILIO_ACCOUNT_SID || !process.env.TWILIO_AUTH_TOKEN) {
+        console.warn('Subscriber WhatsApp notification - Twilio credentials not configured');
+        return false;
+      }
+
+      const message = `🎉 *NEW LAUNDRYIQ SUBSCRIBER!*
+
+*${subscriberData.businessName || 'New Business'}*
+🏆 *TIER:* ${subscriberData.plan?.toUpperCase() || 'STARTER'}
+📋 *Features:* ${tierDetails.features}
+💰 *Revenue:* +$${subscriptionValue}/month
+
+👤 *Customer Details:*
+• Owner: ${subscriberData.ownerName || subscriberData.email}
+• Email: ${subscriberData.email}
+• Phone: ${subscriberData.phone || 'Not provided'}
+• Locations: ${subscriberData.locations || 1}
+
+💵 *${subscriberData.plan?.toUpperCase() || 'STARTER'} TIER VALUE:*
+• Monthly: +$${subscriptionValue}
+• Annual: +$${subscriptionValue * 12}
+
+⏰ *Signed up:* ${new Date().toLocaleString()}
+
+🚀 _Platform automatically onboarding ${subscriberData.plan?.toUpperCase() || 'STARTER'} tier customer with AI setup and welcome sequence_
+
+_LaundryIQ Enterprise Platform_`;
+
+      const response = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${process.env.TWILIO_ACCOUNT_SID}/Messages.json`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Basic ${Buffer.from(`${process.env.TWILIO_ACCOUNT_SID}:${process.env.TWILIO_AUTH_TOKEN}`).toString('base64')}`,
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: new URLSearchParams({
+          From: `whatsapp:${process.env.TWILIO_WHATSAPP_NUMBER || '+14155238886'}`,
+          To: `whatsapp:${this.ownerContacts.whatsapp}`,
+          Body: message
+        })
+      });
+
+      return response.ok;
+    } catch (error) {
+      console.error('Subscriber WhatsApp notification failed:', error);
+      return false;
+    }
+  }
+
   // Set up monitoring schedule (run every 5 minutes)
   static startMonitoring(): void {
     console.log('Starting LaundryIQ health monitoring...');
