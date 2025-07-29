@@ -849,6 +849,99 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Free Backlinking Strategy - Zero Upfront Cost
+  app.get("/api/backlinks/free-strategy", (req, res) => {
+    try {
+      const strategy = {
+        zeroUpfrontCost: true,
+        payWhenEarnModel: true,
+        
+        freeStrategies: [
+          {
+            method: 'HARO (Help a Reporter Out)',
+            timeInvestment: '2-3 hours/week',
+            potentialBacklinks: '5-15 monthly',
+            authorityRange: 'DA 70-95',
+            strokeAngle: 'Expert source for stroke recovery + entrepreneurship stories',
+            cost: '$0 (free tier available)'
+          },
+          {
+            method: 'Guest Posting Exchange',
+            timeInvestment: '4-6 hours/week',
+            potentialBacklinks: '8-12 monthly',
+            authorityRange: 'DA 50-80',
+            strokeAngle: 'Industry expertise from stroke recovery perspective',
+            cost: '$0 (mutual exchange)'
+          },
+          {
+            method: 'Broken Link Building',
+            timeInvestment: '3-4 hours/week',
+            potentialBacklinks: '3-8 monthly',
+            authorityRange: 'DA 60-85',
+            strokeAngle: 'Superior replacement content with industry credibility',
+            cost: '$0 (free tools available)'
+          },
+          {
+            method: 'Podcast Guesting',
+            timeInvestment: '1-2 hours/week',
+            potentialBacklinks: '2-4 monthly',
+            authorityRange: 'DA 45-80',
+            strokeAngle: 'Inspirational stroke recovery entrepreneurship story',
+            cost: '$0 (time investment only)'
+          }
+        ],
+        
+        revenueBasedScaling: [
+          {
+            revenueThreshold: '$5K MRR',
+            investment: '$500/month',
+            expectedROI: '3-5x',
+            actions: ['Hire VA for HARO scaling', 'Premium broken link tools']
+          },
+          {
+            revenueThreshold: '$15K MRR',
+            investment: '$1,500/month',
+            expectedROI: '5-8x',
+            actions: ['Content marketer', 'PR campaign', 'Conference speaking']
+          },
+          {
+            revenueThreshold: '$25K MRR',
+            investment: '$3,000/month',
+            expectedROI: '8-12x',
+            actions: ['Dedicated PR agency', 'Thought leadership campaign']
+          }
+        ],
+        
+        weeklyActionPlan: {
+          monday: 'Review HARO queries, respond to 2-3 relevant requests',
+          tuesday: 'Research guest posting opportunities, craft personalized pitches',
+          wednesday: 'Follow up on outreach, research podcast opportunities',
+          thursday: 'Send broken link outreach emails, engage in social discussions',
+          friday: 'Track progress, plan next week targets'
+        },
+        
+        freeTools: [
+          'HARO free account (helpareporter.com)',
+          'Check My Links Chrome extension',
+          'Google Alerts for brand monitoring',
+          'Gmail for outreach',
+          'LinkedIn for relationship building'
+        ],
+        
+        strokeStoryAdvantage: {
+          uniqueness: 'Impossible to replicate personal story',
+          credibility: '30+ years industry experience + innovation narrative',
+          mediaAppeal: 'Highly compelling for journalists and podcast hosts',
+          authenticity: 'Genuine expertise vs manufactured thought leadership'
+        }
+      };
+      res.json(strategy);
+    } catch (error: any) {
+      console.error("Free backlink strategy error:", error);
+      res.status(500).json({ error: "Strategy retrieval failed" });
+    }
+  });
+
   // Get current user - removed duplicate, using bypass version below
 
   // Magic Link Authentication (legacy support)
