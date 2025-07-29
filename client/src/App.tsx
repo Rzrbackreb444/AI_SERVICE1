@@ -111,15 +111,11 @@ function Router() {
       <Route path="/enterprise" component={Enterprise} />
       <Route path="/comprehensive-pos" component={ComprehensivePOS} />
       
-      {/* Operations Control Center - Auth Required */}
-      <Route path="/immersive-dashboard">
-        {isAuthenticated ? <ImmersiveDashboard /> : <MagicLogin />}
-      </Route>
+      {/* Operations Control Center - Demo Access */}
+      <Route path="/immersive-dashboard" component={ImmersiveDashboard} />
       
-      {/* Professional Dashboard - Auth Required */}
-      <Route path="/professional-dashboard">
-        {isAuthenticated ? <ProfessionalDashboard /> : <MagicLogin />}
-      </Route>
+      {/* Professional Dashboard - Demo Access */}
+      <Route path="/professional-dashboard" component={ProfessionalDashboard} />
       <Route path="/tlfg-pricing" component={AdaptiveServiceAI} />
       <Route path="/payment-success" component={SimpleHome} />
       
@@ -147,74 +143,30 @@ function Router() {
       <Route path="/immersive-scout" component={ImmersiveLocationScout} />
       <Route path="/demo" component={AuthBypass} />
       
-      {/* Protected SaaS Tools */}
-      <Route path="/service-guy-ai">
-        {isAuthenticated ? <IndustrialCockpit /> : <PremiumAuth />}
-      </Route>
-      <Route path="/service-guy-demo">
-        {isAuthenticated ? <ServiceGuyDemo /> : <MagicLogin />}
-      </Route>
-      <Route path="/parts-catalog">
-        {isAuthenticated ? <PartsCatalog /> : <MagicLogin />}
-      </Route>
-      <Route path="/location-analysis">
-        {isAuthenticated ? <LocationAnalysis /> : <MagicLogin />}
-      </Route>
-      <Route path="/dashboard">
-        {isAuthenticated ? <SimpleDashboard /> : <MagicLogin />}
-      </Route>
-      <Route path="/laundryiq-dashboard">
-        {isAuthenticated ? <LaundryIQDashboard /> : <MagicLogin />}
-      </Route>
-      <Route path="/pos">
-        {isAuthenticated ? <POSSystem /> : <MagicLogin />}
-      </Route>
-      <Route path="/real-pos">
-        {isAuthenticated ? <RealPOSSystem /> : <MagicLogin />}
-      </Route>
-      <Route path="/pos-terminal">
-        {isAuthenticated ? <POSTerminal /> : <MagicLogin />}
-      </Route>
-      <Route path="/ai-diagnostics">
-        {isAuthenticated ? <AIDiagnostics /> : <MagicLogin />}
-      </Route>
-      <Route path="/predictive-dashboard">
-        {isAuthenticated ? <PredictiveDashboard /> : <MagicLogin />}
-      </Route>
-      <Route path="/intelligence-hub">
-        {isAuthenticated ? <LaundryIntelligenceHub /> : <MagicLogin />}
-      </Route>
-      <Route path="/industry-intelligence">
-        {isAuthenticated ? <IndustryIntelligence /> : <MagicLogin />}
-      </Route>
-      <Route path="/comprehensive-suite">
-        {isAuthenticated ? <ComprehensiveSuite /> : <MagicLogin />}
-      </Route>
-      <Route path="/business-dashboard">
-        {isAuthenticated ? <BusinessDashboard /> : <MagicLogin />}
-      </Route>
-      <Route path="/customer-management">
-        {isAuthenticated ? <CustomerManagement /> : <MagicLogin />}
-      </Route>
+      {/* Demo Access - No Auth Required */}
+      <Route path="/service-guy-ai" component={IndustrialCockpit} />
+      <Route path="/service-guy-demo" component={ServiceGuyDemo} />
+      <Route path="/parts-catalog" component={PartsCatalog} />
+      <Route path="/location-analysis" component={LocationAnalysis} />
+      <Route path="/dashboard" component={SimpleDashboard} />
+      <Route path="/laundryiq-dashboard" component={LaundryIQDashboard} />
+      <Route path="/pos" component={POSSystem} />
+      <Route path="/real-pos" component={RealPOSSystem} />
+      <Route path="/pos-terminal" component={POSTerminal} />
+      <Route path="/ai-diagnostics" component={AIDiagnostics} />
+      <Route path="/predictive-dashboard" component={PredictiveDashboard} />
+      <Route path="/intelligence-hub" component={LaundryIntelligenceHub} />
+      <Route path="/industry-intelligence" component={IndustryIntelligence} />
+      <Route path="/comprehensive-suite" component={ComprehensiveSuite} />
+      <Route path="/business-dashboard" component={BusinessDashboard} />
+      <Route path="/customer-management" component={CustomerManagement} />
       <Route path="/subscribe" component={SubscriptionSignup} />
-      <Route path="/predictive-analytics">
-        {isAuthenticated ? <PredictiveAnalytics /> : <MagicLogin />}
-      </Route>
-      <Route path="/revenue-optimization">
-        {isAuthenticated ? <RevenueOptimization /> : <MagicLogin />}
-      </Route>
-      <Route path="/analytics">
-        {isAuthenticated ? <SimpleAnalytics /> : <MagicLogin />}
-      </Route>
-      <Route path="/integrations">
-        {isAuthenticated ? <IntegrationsDashboard /> : <MagicLogin />}
-      </Route>
-      <Route path="/premium-visuals">
-        {isAuthenticated ? <PremiumVisualGenerator /> : <PremiumAuth />}
-      </Route>
-      <Route path="/simple-dashboard">
-        {isAuthenticated ? <SimpleDashboard /> : <PremiumAuth />}
-      </Route>
+      <Route path="/predictive-analytics" component={PredictiveAnalytics} />
+      <Route path="/revenue-optimization" component={RevenueOptimization} />
+      <Route path="/analytics" component={SimpleAnalytics} />
+      <Route path="/integrations" component={IntegrationsDashboard} />
+      <Route path="/premium-visuals" component={PremiumVisualGenerator} />
+      <Route path="/simple-dashboard" component={SimpleDashboard} />
       <Route path="/adaptive-ai" component={AdaptiveIndustryDetection} />
       <Route path="/laundryiq-demo" component={DashboardDemo} />
       

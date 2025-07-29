@@ -10,14 +10,9 @@ import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
 
 export default function MagicLogin() {
-  const [email, setEmail] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [company, setCompany] = useState("");
-  const [step, setStep] = useState<"login" | "register" | "sent" | "onboarding">("login");
-  const [planFromUrl, setPlanFromUrl] = useState<string | null>(null);
-  const { toast } = useToast();
-  const [location] = useLocation();
+  // Bypass magic login - direct access
+  window.location.href = "/simple-dashboard";
+  return null;
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);

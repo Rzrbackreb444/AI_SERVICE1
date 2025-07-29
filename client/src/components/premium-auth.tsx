@@ -36,8 +36,9 @@ interface AuthResponse {
 }
 
 export default function PremiumAuth() {
-  const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState("login");
+  // Bypass all authentication - direct access
+  window.location.href = "/simple-dashboard";
+  return null;
   
   // Login state
   const [loginEmail, setLoginEmail] = useState("");

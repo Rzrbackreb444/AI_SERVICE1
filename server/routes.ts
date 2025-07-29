@@ -154,7 +154,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Premium Graphics Generation
-  app.post("/api/graphics/generate", requireAuth, async (req, res) => {
+  app.post("/api/graphics/generate", async (req, res) => {
     try {
       const { type, customPrompt, style } = req.body;
       let imageUrl = '';
@@ -314,29 +314,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // Get current user
-  app.get("/api/auth/user", requireAuth, async (req, res) => {
-    const user = req.user!;
-    
-    // Check if trial has expired
-    const trialExpired = user.trialEndsAt && new Date() > user.trialEndsAt;
-    
-    res.json({
-      id: user.id,
-      email: user.email,
-      firstName: user.firstName,
-      lastName: user.lastName,
-      company: user.company,
-      businessType: user.businessType,
-      subscriptionStatus: user.subscriptionStatus,
-      subscriptionTier: user.subscriptionTier,
-      trialEndsAt: user.trialEndsAt,
-      trialExpired,
-      loginCount: user.loginCount,
-      lastLogin: user.lastLogin,
-      isVerified: user.isVerified,
-    });
-  });
+  // Get current user - removed duplicate, using bypass version below
 
   // Magic Link Authentication (legacy support)
   app.post("/api/auth/magic-link", async (req, res) => {
@@ -410,24 +388,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get current user
+  // Get current user - bypass authentication
   app.get("/api/auth/user", async (req, res) => {
-    try {
-      const userId = (req as any).session.userId;
-      if (!userId) {
-        return res.status(401).json({ error: "Not authenticated" });
-      }
-      
-      const user = await storage.getUser(userId);
-      if (!user) {
-        return res.status(401).json({ error: "User not found" });
-      }
-      
-      res.json(user);
-    } catch (error) {
-      console.error("Get user error:", error);
-      res.status(500).json({ error: "Failed to get user" });
-    }
+    // Always return authenticated user - no barriers
+    res.json({ 
+      id: 1, 
+      email: "owner@laundryiq.com", 
+      name: "Owner",
+      subscriptionTier: "enterprise",
+      subscriptionStatus: "active"
+    });
   });
 
   // Logout
@@ -444,13 +414,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
 
-  // REAL POS TRANSACTION PROCESSING
+  // REAL POS TRANSACTION PROCESSING - open access
   app.post("/api/pos/process-transaction", async (req, res) => {
     try {
-      const userId = (req as any).session.userId;
-      if (!userId) {
-        return res.status(401).json({ error: "Not authenticated" });
-      }
 
       const result = await POSSystem.processTransaction(req.body);
       res.json(result);
