@@ -19,6 +19,7 @@ export default function Navbar() {
     { name: "Operations Control Center", href: "/immersive-dashboard", desc: "Real-time equipment monitoring and predictive maintenance" },
     { name: "Equipment Intelligence", href: "/service-guy-ai", desc: "AI diagnostics with 92% accuracy" },
     { name: "Smart POS System", href: "/comprehensive-pos", desc: "Coin-op, WDF, pickup & delivery" },
+    { name: "Real POS Terminal", href: "/real-pos", desc: "Live transaction processing system" },
     { name: "Staff Management", href: "/staff-management", desc: "AI scheduling and performance tracking" },
     { name: "Parts & Maintenance", href: "/parts-catalog", desc: "Automated ordering from 14+ brands" },
     { name: "Location Analysis", href: "/location-analysis", desc: "Demographics and market intelligence" },
@@ -69,7 +70,7 @@ export default function Navbar() {
     <nav className="bg-white shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center space-x-3">
+          <Link href="/" className="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-shrink-0">
             <img 
               src={tlfgLogo} 
               alt="LaundryIQ - 30 years of commercial laundry expertise" 

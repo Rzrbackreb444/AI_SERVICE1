@@ -10,6 +10,8 @@ import { useAuth } from "@/hooks/useAuth";
 import SimpleHome from "@/pages/simple-home";
 import EnterpriseHomepage from "@/pages/EnterpriseHomepage";
 import LaundryIQHomepage from "@/pages/LaundryIQHomepage";
+import LaundryIQDashboard from "@/pages/laundryiq-dashboard";
+import RealPOSSystem from "@/pages/real-pos-system";
 import EnterpriseHome from "@/pages/enterprise-home";
 import About from "@/pages/about";
 import ComprehensivePOS from "@/pages/comprehensive-pos";
@@ -124,8 +126,14 @@ function Router() {
       <Route path="/dashboard">
         {isAuthenticated ? <Dashboard /> : <MagicLogin />}
       </Route>
+      <Route path="/laundryiq-dashboard">
+        {isAuthenticated ? <LaundryIQDashboard /> : <MagicLogin />}
+      </Route>
       <Route path="/pos">
         {isAuthenticated ? <POSSystem /> : <MagicLogin />}
+      </Route>
+      <Route path="/real-pos">
+        {isAuthenticated ? <RealPOSSystem /> : <MagicLogin />}
       </Route>
       <Route path="/analytics">
         {isAuthenticated ? <SimpleAnalytics /> : <MagicLogin />}

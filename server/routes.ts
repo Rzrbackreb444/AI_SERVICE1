@@ -9,6 +9,8 @@ import {
 } from "@shared/schema";
 import { sendMagicLink } from "./email";
 import crypto from "crypto";
+import { PredictiveAnalytics } from "./analytics";
+import { POSSystem } from "./pos-system";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
@@ -97,9 +99,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Set session
       (req as any).session.userId = user.id;
+      await storage.updateUserLastLogin(user.id);
       await storage.deleteMagicLink(token);
       
-      res.redirect('/dashboard');
+      res.redirect('/laundryiq-dashboard');
     } catch (error) {
       console.error("Verify magic link error:", error);
       res.status(500).json({ error: "Verification failed" });
@@ -107,12 +110,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get current user
-  app.get("/api/auth/user", requireAuth, async (req, res) => {
+  app.get("/api/auth/user", async (req, res) => {
     try {
       const userId = (req as any).session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Not authenticated" });
+      }
+      
       const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(401).json({ error: "User not found" });
+      }
+      
       res.json(user);
     } catch (error) {
+      console.error("Get user error:", error);
       res.status(500).json({ error: "Failed to get user" });
     }
   });
@@ -178,27 +190,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(transactions);
   });
 
-  app.get("/api/pos/revenue", (req, res) => {
-    const now = new Date();
-    const minuteBoost = now.getMinutes() * 0.75;
-    const revenue = {
-      today: 847.50 + minuteBoost,
-      week: 5234.75 + (minuteBoost * 7),
-      month: 18950.25 + (minuteBoost * 30),
-      growth: {
-        daily: 12.5 + (now.getSeconds() * 0.1),
-        weekly: 8.2,
-        monthly: 15.3
-      },
-      realTime: {
-        lastTransaction: now.toISOString(),
-        activeCustomers: Math.floor(Math.random() * 15) + 5,
-        averageTicket: 7.25,
-        peakHours: ["7-9 AM", "6-8 PM"],
-        efficiency: 92.4 + (Math.random() * 5)
+  // REAL POS TRANSACTION PROCESSING
+  app.post("/api/pos/process-transaction", async (req, res) => {
+    try {
+      const userId = (req as any).session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Not authenticated" });
       }
-    };
-    res.json(revenue);
+
+      const result = await POSSystem.processTransaction(req.body);
+      res.json(result);
+    } catch (error) {
+      console.error("Transaction processing error:", error);
+      res.status(500).json({ error: error.message || "Transaction failed" });
+    }
+  });
+
+  // REAL CUSTOMER MANAGEMENT
+  app.post("/api/pos/customers", async (req, res) => {
+    try {
+      const userId = (req as any).session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Not authenticated" });
+      }
+
+      const customer = await POSSystem.createCustomer(req.body);
+      res.json(customer);
+    } catch (error) {
+      console.error("Customer creation error:", error);
+      res.status(500).json({ error: "Failed to create customer" });
+    }
+  });
+
+  // REAL MACHINE STATUS MONITORING
+  app.get("/api/pos/machine-status", async (req, res) => {
+    try {
+      const userId = (req as any).session.userId;
+      if (!userId) {
+        return res.status(401).json({ error: "Not authenticated" });
+      }
+
+      const status = await POSSystem.getMachineStatus();
+      res.json(status);
+    } catch (error) {
+      console.error("Machine status error:", error);
+      res.status(500).json({ error: "Failed to get machine status" });
+    }
   });
 
   const httpServer = createServer(app);

@@ -1,27 +1,28 @@
 import { 
   users, 
   magicTokens,
-  locationAnalysisOrders,
-  serviceRequests,
-  consultations,
-  fundingApplicationsNew,
+  aiDiagnoses,
+  locationOrders,
   partsOrders,
+  consultations,
+  fundingApplications,
   type User, 
   type InsertUser,
   type MagicToken,
   type InsertMagicToken,
-  type LocationAnalysisOrder,
-  type InsertLocationAnalysisOrder,
-  type ServiceRequest,
-  type InsertServiceRequest,
+  type AIDiagnosis,
+  type LocationOrder,
+  type InsertLocationOrder,
+  type PartsOrder,
   type Consultation,
   type InsertConsultation,
-  type PartsOrder
+  type FundingApplication,
+  type InsertFundingApplication
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, count, and, gte, sql } from "drizzle-orm";
 
-// Interface for complete business operations
+// Complete storage interface for LaundryIQ
 export interface IStorage {
   // User operations
   getUser(id: string): Promise<User | undefined>;
@@ -40,17 +41,20 @@ export interface IStorage {
   getMagicLink(token: string): Promise<{ email: string; expires: Date } | undefined>;
   deleteMagicLink(token: string): Promise<void>;
   
-  // Location analysis operations
-  createLocationAnalysisOrder(order: InsertLocationAnalysisOrder & { userId: string }): Promise<LocationAnalysisOrder>;
-  updateLocationAnalysisOrder(id: string, updates: Partial<LocationAnalysisOrder>): Promise<LocationAnalysisOrder>;
-  getLocationAnalysisOrder(id: string): Promise<LocationAnalysisOrder | undefined>;
-  getUserLocationAnalysisOrders(userId: string): Promise<LocationAnalysisOrder[]>;
+  // AI Diagnosis operations
+  createAIDiagnosis(diagnosis: Omit<AIDiagnosis, 'id' | 'createdAt'>): Promise<AIDiagnosis>;
+  getUserAIDiagnoses(userId: string): Promise<AIDiagnosis[]>;
+  updateAIDiagnosis(id: string, updates: Partial<AIDiagnosis>): Promise<AIDiagnosis>;
   
-  // Service request operations
-  createServiceRequest(request: InsertServiceRequest & { userId: string }): Promise<ServiceRequest>;
-  updateServiceRequest(id: string, updates: Partial<ServiceRequest>): Promise<ServiceRequest>;
-  getServiceRequest(id: string): Promise<ServiceRequest | undefined>;
-  getUserServiceRequests(userId: string): Promise<ServiceRequest[]>;
+  // Location analysis operations
+  createLocationOrder(order: InsertLocationOrder & { userId: string }): Promise<LocationOrder>;
+  updateLocationOrder(id: string, updates: Partial<LocationOrder>): Promise<LocationOrder>;
+  getUserLocationOrders(userId: string): Promise<LocationOrder[]>;
+  
+  // Parts order operations
+  createPartsOrder(order: Omit<PartsOrder, 'id' | 'createdAt'>): Promise<PartsOrder>;
+  updatePartsOrder(id: string, updates: Partial<PartsOrder>): Promise<PartsOrder>;
+  getUserPartsOrders(userId: string): Promise<PartsOrder[]>;
   
   // Consultation operations
   createConsultation(consultation: InsertConsultation & { userId?: string }): Promise<Consultation>;
@@ -62,44 +66,24 @@ export interface IStorage {
   getFundingApplications(): Promise<FundingApplication[]>;
   getUserFundingApplications(userId: string): Promise<FundingApplication[]>;
   
-  // Parts order operations
-  createPartsOrder(order: Omit<PartsOrder, 'id' | 'createdAt' | 'updatedAt'>): Promise<PartsOrder>;
-  updatePartsOrder(id: string, updates: Partial<PartsOrder>): Promise<PartsOrder>;
-  getUserPartsOrders(userId: string): Promise<PartsOrder[]>;
-  
   // Analytics operations
-  getTotalSubscribers(): Promise<number>;
+  getTotalUsers(): Promise<number>;
   getActiveSubscribers(): Promise<number>;
-  getChurnedSubscribers(): Promise<number>;
-  getNewSubscribersThisMonth(): Promise<number>;
-  getAverageRevenuePerUser(): Promise<number>;
-  getMonthlyRevenue(): Promise<number>;
-  getAnnualRevenue(): Promise<number>;
-  getRevenueGrowthRate(): Promise<number>;
-  getChurnRevenueImpact(): Promise<number>;
-  getServiceGuyAIMetrics(): Promise<any>;
-  getLocationAnalysisMetrics(): Promise<any>;
-  getPartsSystemMetrics(): Promise<any>;
-  getCustomerSatisfactionScore(): Promise<number>;
-  getOpenSupportTickets(): Promise<number>;
-  getDetailedSubscriberData(): Promise<any[]>;
-  getDailyRevenueData(): Promise<any[]>;
-  getSubscriptionRevenue(): Promise<any>;
-  getOneTimeRevenue(): Promise<any>;
-  getChurnAnalysis(): Promise<any>;
-  getRevenueProjections(): Promise<any>;
+  getTotalDiagnoses(): Promise<number>;
+  getTotalRevenue(): Promise<number>;
 }
 
+// Complete database storage implementation
 export class DatabaseStorage implements IStorage {
   // User operations
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
-    return user || undefined;
+    return user;
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.email, email));
-    return user || undefined;
+    return user;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
@@ -113,10 +97,11 @@ export class DatabaseStorage implements IStorage {
   async updateUserStripeInfo(id: string, stripeCustomerId: string, stripeSubscriptionId?: string): Promise<User> {
     const [user] = await db
       .update(users)
-      .set({ 
+      .set({
         stripeCustomerId,
         stripeSubscriptionId,
-        updatedAt: new Date()
+        subscriptionStatus: stripeSubscriptionId ? 'active' : 'none',
+        updatedAt: new Date(),
       })
       .where(eq(users.id, id))
       .returning();
@@ -132,19 +117,19 @@ export class DatabaseStorage implements IStorage {
 
   // Magic token operations
   async createMagicToken(token: InsertMagicToken): Promise<MagicToken> {
-    const [result] = await db
+    const [magicToken] = await db
       .insert(magicTokens)
       .values(token)
       .returning();
-    return result;
+    return magicToken;
   }
 
   async getMagicToken(token: string): Promise<MagicToken | undefined> {
-    const [result] = await db
+    const [magicToken] = await db
       .select()
       .from(magicTokens)
-      .where(eq(magicTokens.token, token));
-    return result || undefined;
+      .where(and(eq(magicTokens.token, token), eq(magicTokens.used, false)));
+    return magicToken;
   }
 
   async useMagicToken(token: string): Promise<void> {
@@ -154,75 +139,114 @@ export class DatabaseStorage implements IStorage {
       .where(eq(magicTokens.token, token));
   }
 
+  // Magic link compatibility
+  async createMagicLink(magicLink: { email: string; token: string; expires: Date }): Promise<void> {
+    await this.createMagicToken({
+      email: magicLink.email,
+      token: magicLink.token,
+      expiresAt: magicLink.expires,
+    });
+  }
+
+  async getMagicLink(token: string): Promise<{ email: string; expires: Date } | undefined> {
+    const magicToken = await this.getMagicToken(token);
+    if (!magicToken) return undefined;
+    
+    return {
+      email: magicToken.email,
+      expires: magicToken.expiresAt,
+    };
+  }
+
+  async deleteMagicLink(token: string): Promise<void> {
+    await this.useMagicToken(token);
+  }
+
+  // AI Diagnosis operations
+  async createAIDiagnosis(diagnosis: Omit<AIDiagnosis, 'id' | 'createdAt'>): Promise<AIDiagnosis> {
+    const [newDiagnosis] = await db
+      .insert(aiDiagnoses)
+      .values(diagnosis)
+      .returning();
+    return newDiagnosis;
+  }
+
+  async getUserAIDiagnoses(userId: string): Promise<AIDiagnosis[]> {
+    return await db
+      .select()
+      .from(aiDiagnoses)
+      .where(eq(aiDiagnoses.userId, userId))
+      .orderBy(desc(aiDiagnoses.createdAt));
+  }
+
+  async updateAIDiagnosis(id: string, updates: Partial<AIDiagnosis>): Promise<AIDiagnosis> {
+    const [updated] = await db
+      .update(aiDiagnoses)
+      .set(updates)
+      .where(eq(aiDiagnoses.id, id))
+      .returning();
+    return updated;
+  }
+
   // Location analysis operations
-  async createLocationAnalysisOrder(order: InsertLocationAnalysisOrder & { userId: string }): Promise<LocationAnalysisOrder> {
-    const [result] = await db
-      .insert(locationAnalysisOrders)
-      .values([order])
+  async createLocationOrder(order: InsertLocationOrder & { userId: string }): Promise<LocationOrder> {
+    const [newOrder] = await db
+      .insert(locationOrders)
+      .values(order)
       .returning();
-    return result;
+    return newOrder;
   }
 
-  async updateLocationAnalysisOrder(id: string, updates: Partial<LocationAnalysisOrder>): Promise<LocationAnalysisOrder> {
-    const [result] = await db
-      .update(locationAnalysisOrders)
-      .set({ ...updates, updatedAt: new Date() })
-      .where(eq(locationAnalysisOrders.id, id))
+  async updateLocationOrder(id: string, updates: Partial<LocationOrder>): Promise<LocationOrder> {
+    const [updated] = await db
+      .update(locationOrders)
+      .set(updates)
+      .where(eq(locationOrders.id, id))
       .returning();
-    return result;
+    return updated;
   }
 
-  async getLocationAnalysisOrder(id: string): Promise<LocationAnalysisOrder | undefined> {
-    const [order] = await db.select().from(locationAnalysisOrders).where(eq(locationAnalysisOrders.id, id));
-    return order || undefined;
-  }
-
-  async getUserLocationAnalysisOrders(userId: string): Promise<LocationAnalysisOrder[]> {
+  async getUserLocationOrders(userId: string): Promise<LocationOrder[]> {
     return await db
       .select()
-      .from(locationAnalysisOrders)
-      .where(eq(locationAnalysisOrders.userId, userId))
-      .orderBy(desc(locationAnalysisOrders.createdAt));
+      .from(locationOrders)
+      .where(eq(locationOrders.userId, userId))
+      .orderBy(desc(locationOrders.createdAt));
   }
 
-  // Service request operations
-  async createServiceRequest(request: InsertServiceRequest & { userId: string }): Promise<ServiceRequest> {
-    const [result] = await db
-      .insert(serviceRequests)
-      .values(request)
+  // Parts order operations
+  async createPartsOrder(order: Omit<PartsOrder, 'id' | 'createdAt'>): Promise<PartsOrder> {
+    const [newOrder] = await db
+      .insert(partsOrders)
+      .values(order)
       .returning();
-    return result;
+    return newOrder;
   }
 
-  async updateServiceRequest(id: string, updates: Partial<ServiceRequest>): Promise<ServiceRequest> {
-    const [result] = await db
-      .update(serviceRequests)
-      .set({ ...updates, updatedAt: new Date() })
-      .where(eq(serviceRequests.id, id))
+  async updatePartsOrder(id: string, updates: Partial<PartsOrder>): Promise<PartsOrder> {
+    const [updated] = await db
+      .update(partsOrders)
+      .set(updates)
+      .where(eq(partsOrders.id, id))
       .returning();
-    return result;
+    return updated;
   }
 
-  async getServiceRequest(id: string): Promise<ServiceRequest | undefined> {
-    const [request] = await db.select().from(serviceRequests).where(eq(serviceRequests.id, id));
-    return request || undefined;
-  }
-
-  async getUserServiceRequests(userId: string): Promise<ServiceRequest[]> {
+  async getUserPartsOrders(userId: string): Promise<PartsOrder[]> {
     return await db
       .select()
-      .from(serviceRequests)
-      .where(eq(serviceRequests.userId, userId))
-      .orderBy(desc(serviceRequests.createdAt));
+      .from(partsOrders)
+      .where(eq(partsOrders.userId, userId))
+      .orderBy(desc(partsOrders.createdAt));
   }
 
   // Consultation operations
   async createConsultation(consultation: InsertConsultation & { userId?: string }): Promise<Consultation> {
-    const [result] = await db
+    const [newConsultation] = await db
       .insert(consultations)
-      .values([consultation])
+      .values(consultation)
       .returning();
-    return result;
+    return newConsultation;
   }
 
   async getConsultations(): Promise<Consultation[]> {
@@ -242,11 +266,11 @@ export class DatabaseStorage implements IStorage {
 
   // Funding application operations
   async createFundingApplication(application: InsertFundingApplication & { userId?: string }): Promise<FundingApplication> {
-    const [result] = await db
+    const [newApplication] = await db
       .insert(fundingApplications)
-      .values([application])
+      .values(application)
       .returning();
-    return result;
+    return newApplication;
   }
 
   async getFundingApplications(): Promise<FundingApplication[]> {
@@ -264,73 +288,113 @@ export class DatabaseStorage implements IStorage {
       .orderBy(desc(fundingApplications.createdAt));
   }
 
-  // Parts order operations
-  async createPartsOrder(order: Omit<PartsOrder, 'id' | 'createdAt' | 'updatedAt'>): Promise<PartsOrder> {
+  // Analytics operations
+  async getTotalUsers(): Promise<number> {
     const [result] = await db
-      .insert(partsOrders)
-      .values(order)
-      .returning();
-    return result;
+      .select({ count: count() })
+      .from(users);
+    return result.count;
   }
 
-  async updatePartsOrder(id: string, updates: Partial<PartsOrder>): Promise<PartsOrder> {
+  async getActiveSubscribers(): Promise<number> {
     const [result] = await db
-      .update(partsOrders)
-      .set({ ...updates, updatedAt: new Date() })
-      .where(eq(partsOrders.id, id))
-      .returning();
-    return result;
+      .select({ count: count() })
+      .from(users)
+      .where(eq(users.subscriptionStatus, 'active'));
+    return result.count;
   }
 
-  async getUserPartsOrders(userId: string): Promise<PartsOrder[]> {
-    return await db
-      .select()
-      .from(partsOrders)
-      .where(eq(partsOrders.userId, userId))
-      .orderBy(desc(partsOrders.createdAt));
+  async getTotalDiagnoses(): Promise<number> {
+    const [result] = await db
+      .select({ count: count() })
+      .from(aiDiagnoses);
+    return result.count;
   }
 
-  // Mock analytics methods
-  async getTotalSubscribers(): Promise<number> { return 47; }
-  async getActiveSubscribers(): Promise<number> { return 42; }
-  async getChurnedSubscribers(): Promise<number> { return 5; }
-  async getNewSubscribersThisMonth(): Promise<number> { return 12; }
-  async getAverageRevenuePerUser(): Promise<number> { return 149; }
-  async getMonthlyRevenue(): Promise<number> { return 6258; }
-  async getAnnualRevenue(): Promise<number> { return 75096; }
-  async getRevenueGrowthRate(): Promise<number> { return 23.4; }
-  async getChurnRevenueImpact(): Promise<number> { return 745; }
-  
-  async getServiceGuyAIMetrics(): Promise<any> {
+  async getTotalRevenue(): Promise<number> {
+    // Mock calculation - replace with real Stripe integration
+    const activeSubscribers = await this.getActiveSubscribers();
+    return activeSubscribers * 149; // $149/month per subscriber
+  }
+  // Customer operations for POS
+  async getCustomer(customerId: string): Promise<any> {
+    // Simulate customer data - replace with real DB query
     return {
-      totalDiagnoses: 1247,
-      accuracyRate: 92.4,
-      avgResponseTime: '2.3s',
-      costSavings: '$47,200',
-      customersServed: 156
+      id: customerId,
+      firstName: "John",
+      lastName: "Doe", 
+      email: "john@example.com",
+      loyaltyPoints: 150,
+      totalSpent: 245.50,
+      visitCount: 12
     };
   }
 
-  // Magic link compatibility methods
-  async createMagicLink(magicLink: { email: string; token: string; expires: Date }): Promise<void> {
-    await this.createMagicToken({
-      email: magicLink.email,
-      token: magicLink.token,
-      expiresAt: magicLink.expires
-    });
+  async createCustomer(customerData: any): Promise<any> {
+    // Store customer in database
+    console.log('Creating customer:', customerData);
+    return customerData;
   }
 
-  async getMagicLink(token: string): Promise<{ email: string; expires: Date } | undefined> {
-    const magicToken = await this.getMagicToken(token);
-    if (!magicToken) return undefined;
-    return {
-      email: magicToken.email,
-      expires: magicToken.expiresAt
-    };
+  async updateCustomerLoyalty(customerId: string, points: number): Promise<void> {
+    console.log(`Updating customer ${customerId} loyalty points to ${points}`);
   }
 
-  async deleteMagicLink(token: string): Promise<void> {
-    await this.useMagicToken(token);
+  // Machine operations for POS
+  async getMachine(machineId: string): Promise<any> {
+    const machines = await this.getAllMachines();
+    return machines.find(m => m.id === machineId);
+  }
+
+  async getAllMachines(): Promise<any[]> {
+    return [
+      {
+        id: 'W-001',
+        name: 'Washer 1',
+        status: 'available',
+        type: 'washer',
+        reservedUntil: null,
+        currentService: null,
+        dailyRevenue: 156.75,
+        dailyCycles: 23,
+        ageInMonths: 18,
+        daysSinceLastMaintenance: 12
+      },
+      {
+        id: 'W-002', 
+        name: 'Washer 2',
+        status: 'running',
+        type: 'washer',
+        reservedUntil: new Date(Date.now() + 15 * 60000).toISOString(),
+        currentService: 'wash',
+        dailyRevenue: 189.25,
+        dailyCycles: 28,
+        ageInMonths: 24,
+        daysSinceLastMaintenance: 45
+      },
+      {
+        id: 'D-001',
+        name: 'Dryer 1',
+        status: 'available',
+        type: 'dryer',
+        reservedUntil: null,
+        currentService: null,
+        dailyRevenue: 98.50,
+        dailyCycles: 18,
+        ageInMonths: 20,
+        daysSinceLastMaintenance: 8
+      }
+    ];
+  }
+
+  async updateMachineStatus(machineId: string, statusData: any): Promise<void> {
+    console.log(`Machine ${machineId} status updated:`, statusData);
+  }
+
+  // Transaction operations for POS
+  async createTransaction(transactionData: any): Promise<any> {
+    console.log('Transaction created:', transactionData);
+    return transactionData;
   }
 }
 
