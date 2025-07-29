@@ -215,52 +215,52 @@ export class FreeBacklinkStrategy {
     };
   }
 
-  // Stroke Recovery Story Pitch Templates
-  static getStrokeStoryPitches() {
+  // "The One Armed Entrepreneur" Story Pitch Templates
+  static getOneArmedEntrepreneurPitches() {
     return {
       haro_response: `
 Hi [Reporter Name],
 
-I'm a stroke survivor who built an AI company in the commercial laundry industry after my recovery gave me time to rethink traditional business problems.
+I'm "The One Armed Entrepreneur" - just 2.5 years ago I was on food stamps in a wheelchair after a stroke. Today I'm building an AI company that's revolutionizing a $5 billion industry.
 
-Your query about [TOPIC] resonates because my stroke in 2018 forced me to see business challenges from a completely new perspective. During recovery, I had time to really understand what the laundromat industry needed - not just another POS system, but intelligent insights that help owners make better decisions.
+Your query about [TOPIC] resonates because my journey from food stamps to AI entrepreneur shows what's possible when adversity becomes fuel for innovation. In just 2 short years, I've rebuilt my body, rebuilt my career, and now I'm about to explode on the scene with technology that's helping laundromat owners save thousands annually.
 
 Specific insights I can provide:
-• How adversity can drive innovation in unexpected ways
-• Building technology solutions from inside traditional industries
-• The importance of authentic credibility vs. disruptive approaches
+• From food stamps to AI entrepreneur in 2.5 years - the comeback story
+• How physical rebuilding paralleled business rebuilding
+• Turning a wheelchair into a launching pad for innovation
 • Real examples: Our AI now helps laundromat owners save $2,400+ annually
 
-I have 30+ years industry experience and our platform has proven results with 92% diagnostic accuracy. Happy to share specific data, customer stories, and lessons learned from turning personal challenge into business opportunity.
+I have 30+ years industry experience and our platform has proven results with 92% diagnostic accuracy. This is the ultimate comeback story - from rock bottom to revolutionizing an entire industry.
 
 Best regards,
-[Your name]
+The One Armed Entrepreneur
 Founder, LaundryIQ
 [Contact info]
 `,
 
       guest_post_pitch: `
-Subject: Guest Post: "From Stroke Recovery to AI Innovation" - Unique Industry Story
+Subject: Guest Post: "The One Armed Entrepreneur" - From Food Stamps to AI Revolution
 
 Hi [Editor Name],
 
-I have a unique story that might resonate with your audience: how a stroke led to building the first AI-powered business intelligence platform for laundromats.
+I have a story that will blow your readers away: "The One Armed Entrepreneur" who went from food stamps in a wheelchair to building an AI company that's revolutionizing a $5 billion industry.
 
-In 2018, a stroke changed everything. During recovery, I had time to reflect on the commercial laundry industry where my family has worked for three generations. That reflection led to insights about what the industry really needed - and how AI could solve problems that had frustrated owners for decades.
+Just 2.5 years ago, I was on food stamps after a stroke left me in a wheelchair. Today, I'm building LaundryIQ - the first AI-powered business intelligence platform for commercial laundry operations, and it's already saving customers thousands annually.
 
-Article proposal: "How Stroke Recovery Led to AI Innovation in a $5 Billion Industry"
+Article proposal: "The One Armed Entrepreneur: From Food Stamps to AI Revolution in 2.5 Years"
 
 Key points:
-• Personal journey from stroke to successful tech entrepreneur
-• How adversity provided the perspective needed for real innovation
-• Specific examples of AI helping traditional businesses optimize operations
-• Lessons about building technology from inside an industry vs. trying to disrupt it
+• The incredible comeback: food stamps to AI entrepreneur in 2.5 years
+• How rebuilding my body taught me to rebuild entire industries
+• From wheelchair to revolutionizing 35,000+ laundromat operations
+• Specific examples: AI saving customers $2,400+ annually with 92% accuracy
 
-This would be valuable for your readers interested in:
-- Entrepreneurship after personal setbacks
-- AI applications in traditional industries
-- Bootstrap startup strategies
-- Technology adoption in conservative markets
+This would be HUGE for your readers interested in:
+- Ultimate comeback stories that inspire millions
+- Disability entrepreneurship and overcoming adversity
+- AI revolution in traditional industries
+- Bootstrap success stories that prove anything is possible
 
 I can provide customer case studies, specific revenue impact data, and insights from our 65K+ member laundromat community.
 

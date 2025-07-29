@@ -928,11 +928,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           'LinkedIn for relationship building'
         ],
         
-        strokeStoryAdvantage: {
-          uniqueness: 'Impossible to replicate personal story',
-          credibility: '30+ years industry experience + innovation narrative',
-          mediaAppeal: 'Highly compelling for journalists and podcast hosts',
-          authenticity: 'Genuine expertise vs manufactured thought leadership'
+        oneArmedEntrepreneurAdvantage: {
+          uniqueness: 'THE ONE ARMED ENTREPRENEUR - food stamps to AI revolution in 2.5 years',
+          credibility: 'From wheelchair to revolutionizing $5B industry',
+          mediaAppeal: 'ULTIMATE comeback story journalists dream about',
+          authenticity: 'Rebuilt body AND career - impossible to replicate narrative',
+          viralPotential: 'Story that inspires millions and goes viral naturally'
         }
       };
       res.json(strategy);
