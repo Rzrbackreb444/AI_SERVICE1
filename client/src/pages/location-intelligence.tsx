@@ -100,12 +100,12 @@ export default function LocationIntelligence() {
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Header */}
         <div className="text-center space-y-4">
-          <h1 className="text-4xl font-bold text-white">Location Intelligence</h1>
-          <p className="text-xl text-blue-200">Real Census Bureau demographic analysis powered by AI</p>
+          <h1 className="text-4xl font-bold text-white">Location Scout</h1>
+          <p className="text-xl text-blue-200">Find profitable laundromat locations with real data</p>
           <div className="flex items-center justify-center gap-4 text-sm">
-            <Badge className="bg-blue-500/20 text-blue-300">US Census Bureau Data</Badge>
-            <Badge className="bg-green-500/20 text-green-300">85% Accuracy</Badge>
-            <Badge className="bg-purple-500/20 text-purple-300">AI-Powered</Badge>
+            <Badge className="bg-blue-500/20 text-blue-300">Real Demographics</Badge>
+            <Badge className="bg-green-500/20 text-green-300">Profit Predictions</Badge>
+            <Badge className="bg-purple-500/20 text-purple-300">Market Analysis</Badge>
           </div>
         </div>
 
@@ -134,12 +134,12 @@ export default function LocationIntelligence() {
                 {isAnalyzing ? (
                   <>
                     <Zap className="h-4 w-4 mr-2 animate-spin" />
-                    Analyzing...
+                    Checking...
                   </>
                 ) : (
                   <>
                     <MapPin className="h-4 w-4 mr-2" />
-                    Analyze
+                    Check Location
                   </>
                 )}
               </Button>

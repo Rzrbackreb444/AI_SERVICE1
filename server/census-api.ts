@@ -34,10 +34,18 @@ export class CensusService {
       const response = await fetch(geocodeUrl);
       const data = await response.json() as any;
       
+      console.log('Geocoding response:', JSON.stringify(data, null, 2));
+      
       if (data.result?.addressMatches?.length > 0) {
         const match = data.result.addressMatches[0];
         const coords = match.coordinates;
         const geographies = match.geographies;
+        
+        // Check if required data exists
+        if (!coords || !geographies?.Counties?.[0] || !geographies?.States?.[0] || !geographies?.['Census Tracts']?.[0]) {
+          console.error('Missing required geography data:', geographies);
+          return null;
+        }
         
         return {
           lat: coords.y,

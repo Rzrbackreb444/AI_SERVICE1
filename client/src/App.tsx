@@ -74,6 +74,7 @@ import CompleteAuthTest from "@/pages/complete-auth-test";
 import IndustryTransformation from "@/pages/industry-transformation";
 import BootstrapStrategy from "@/pages/bootstrap-strategy";
 import LocationIntelligence from "@/pages/location-intelligence";
+import LocationScoutDemo from "@/pages/location-scout-demo";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -140,6 +141,7 @@ function Router() {
       <Route path="/industry-transformation" component={IndustryTransformation} />
       <Route path="/bootstrap-strategy" component={BootstrapStrategy} />
       <Route path="/location-intelligence" component={LocationIntelligence} />
+      <Route path="/location-scout" component={LocationScoutDemo} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
