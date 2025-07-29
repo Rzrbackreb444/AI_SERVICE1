@@ -41,29 +41,29 @@ const LaundryIQHomepage: React.FC = () => {
         </div>
       </section>
 
-      {/* Competitive Analysis Results */}
+      {/* Personal Journey & Industry Transformation */}
       <section className="py-16 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold mb-2">30 Years of Industry Expertise</h3>
-            <p className="text-blue-100">The original and final word in commercial laundry software - everything else is just noise</p>
+            <h3 className="text-2xl font-bold mb-2">From Adversity to Innovation</h3>
+            <p className="text-blue-100">After a 2018 stroke sidelined me, I found a new way to impact the industry. Built a 65K member Facebook community, immersed myself in AI, and created THE alpha and omega of laundromat POS systems.</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
-              <div className="text-2xl font-bold mb-1">91%</div>
-              <div className="text-sm opacity-90">Cost Savings vs All Competitors</div>
+              <div className="text-2xl font-bold mb-1">65K</div>
+              <div className="text-sm opacity-90">Facebook Community Members</div>
             </div>
             <div>
               <div className="text-2xl font-bold mb-1">$149</div>
-              <div className="text-sm opacity-90">vs $1,821 Combined Cost</div>
+              <div className="text-sm opacity-90">vs $1,821 Industry Cost</div>
             </div>
             <div>
-              <div className="text-2xl font-bold mb-1">12+ Tools</div>
-              <div className="text-sm opacity-90">Unified in One Platform</div>
+              <div className="text-2xl font-bold mb-1">Original</div>
+              <div className="text-sm opacity-90">AI-Powered Innovation</div>
             </div>
             <div>
               <div className="text-2xl font-bold mb-1">Alpha & Omega</div>
-              <div className="text-sm opacity-90">Complete Business Suite</div>
+              <div className="text-sm opacity-90">Complete Business Solution</div>
             </div>
           </div>
         </div>
