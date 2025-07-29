@@ -50,13 +50,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           });
         }
         
-        const hashedPassword = crypto.randomBytes(32).toString('hex');
         user = await storage.createUser({
           email: userData.email,
           firstName: userData.firstName,
           lastName: userData.lastName,
-          company: userData.company || '',
-          password: hashedPassword
+          company: userData.company || ''
         });
       }
 

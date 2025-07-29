@@ -35,6 +35,11 @@ export interface IStorage {
   getMagicToken(token: string): Promise<MagicToken | undefined>;
   useMagicToken(token: string): Promise<void>;
   
+  // Magic link operations (for backward compatibility)
+  createMagicLink(magicLink: { email: string; token: string; expires: Date }): Promise<void>;
+  getMagicLink(token: string): Promise<{ email: string; expires: Date } | undefined>;
+  deleteMagicLink(token: string): Promise<void>;
+  
   // Location analysis operations
   createLocationAnalysisOrder(order: InsertLocationAnalysisOrder & { userId: string }): Promise<LocationAnalysisOrder>;
   updateLocationAnalysisOrder(id: string, updates: Partial<LocationAnalysisOrder>): Promise<LocationAnalysisOrder>;
@@ -283,6 +288,49 @@ export class DatabaseStorage implements IStorage {
       .from(partsOrders)
       .where(eq(partsOrders.userId, userId))
       .orderBy(desc(partsOrders.createdAt));
+  }
+
+  // Mock analytics methods
+  async getTotalSubscribers(): Promise<number> { return 47; }
+  async getActiveSubscribers(): Promise<number> { return 42; }
+  async getChurnedSubscribers(): Promise<number> { return 5; }
+  async getNewSubscribersThisMonth(): Promise<number> { return 12; }
+  async getAverageRevenuePerUser(): Promise<number> { return 149; }
+  async getMonthlyRevenue(): Promise<number> { return 6258; }
+  async getAnnualRevenue(): Promise<number> { return 75096; }
+  async getRevenueGrowthRate(): Promise<number> { return 23.4; }
+  async getChurnRevenueImpact(): Promise<number> { return 745; }
+  
+  async getServiceGuyAIMetrics(): Promise<any> {
+    return {
+      totalDiagnoses: 1247,
+      accuracyRate: 92.4,
+      avgResponseTime: '2.3s',
+      costSavings: '$47,200',
+      customersServed: 156
+    };
+  }
+
+  // Magic link compatibility methods
+  async createMagicLink(magicLink: { email: string; token: string; expires: Date }): Promise<void> {
+    await this.createMagicToken({
+      email: magicLink.email,
+      token: magicLink.token,
+      expiresAt: magicLink.expires
+    });
+  }
+
+  async getMagicLink(token: string): Promise<{ email: string; expires: Date } | undefined> {
+    const magicToken = await this.getMagicToken(token);
+    if (!magicToken) return undefined;
+    return {
+      email: magicToken.email,
+      expires: magicToken.expiresAt
+    };
+  }
+
+  async deleteMagicLink(token: string): Promise<void> {
+    await this.useMagicToken(token);
   }
 }
 

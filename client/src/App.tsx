@@ -46,6 +46,10 @@ import DashboardDemo from "@/components/dashboard-demo";
 import SimpleAnalytics from "@/pages/simple-analytics";
 import AdaptiveIndustryDetection from "@/pages/adaptive-industry-detection";
 import IntegrationsDashboard from "@/pages/integrations-dashboard";
+import AdminDashboard from "@/pages/admin-dashboard";
+import InsaneAiDemo from "@/pages/insane-ai-demo";
+import AutomatedBlogSystem from "@/pages/automated-blog-system";
+import AutopilotDashboard from "@/pages/autopilot-dashboard";
 import NotFound from "@/pages/not-found";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -128,6 +132,12 @@ function Router() {
       </Route>
       <Route path="/adaptive-ai" component={AdaptiveIndustryDetection} />
       <Route path="/laundryiq-demo" component={DashboardDemo} />
+      
+      {/* Admin and Demo Routes */}
+      <Route path="/admin-dashboard" component={AdminDashboard} />
+      <Route path="/insane-ai-demo" component={InsaneAiDemo} />
+      <Route path="/automated-blog-system" component={AutomatedBlogSystem} />
+      <Route path="/autopilot-dashboard" component={AutopilotDashboard} />
       
       <Route component={NotFound} />
     </Switch>
