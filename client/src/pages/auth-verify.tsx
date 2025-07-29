@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { CheckCircle, Loader2, AlertCircle, ArrowRight } from "lucide-react";
+import { CheckCircle, AlertCircle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AuthLoader } from "@/components/LaundryIQLoader";
 
 export default function AuthVerify() {
   const [status, setStatus] = useState<"verifying" | "success" | "error">("verifying");
@@ -62,17 +63,7 @@ export default function AuthVerify() {
         <CardContent className="text-center space-y-6">
           {status === "verifying" && (
             <>
-              <div className="flex justify-center">
-                <Loader2 className="w-12 h-12 text-blue-600 animate-spin" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Verifying your email...
-                </h3>
-                <p className="text-gray-600">
-                  Please wait while we verify your magic link.
-                </p>
-              </div>
+              <AuthLoader />
             </>
           )}
 
