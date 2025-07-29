@@ -33,6 +33,49 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize comprehensive enterprise platform
   ComprehensiveSuite.initialize();
 
+  // Customer Feedback API
+  app.post("/api/feedback", async (req, res) => {
+    try {
+      const feedbackData = req.body;
+      
+      // Store feedback in database (if needed later)
+      console.log("Customer Feedback Received:", {
+        timestamp: new Date().toISOString(),
+        type: feedbackData.feedbackType,
+        category: feedbackData.category,
+        subject: feedbackData.subject,
+        rating: feedbackData.rating,
+        customer: feedbackData.email,
+        urgent: feedbackData.feedbackType === 'urgent'
+      });
+      
+      // Immediate notification for urgent issues
+      if (feedbackData.feedbackType === 'urgent') {
+        AlertSystem.sendAlert('urgent_feedback', {
+          subject: feedbackData.subject,
+          customer: feedbackData.email,
+          message: feedbackData.message
+        });
+      }
+      
+      // Send confirmation
+      await AlertSystem.sendEmail({
+        to: feedbackData.email,
+        subject: "LaundryIQ: Feedback Received - Thank You!",
+        text: `Dear ${feedbackData.name},\n\nThank you for your feedback! We've received your ${feedbackData.feedbackType} regarding "${feedbackData.subject}".\n\nOur team will review your feedback and respond within 24 hours (2 hours for urgent issues).\n\nBest regards,\nLaundryIQ Support Team\nsupport@laundryiq.solutions`
+      });
+      
+      res.status(200).json({ 
+        success: true, 
+        message: "Feedback submitted successfully",
+        reference: `FB-${Date.now()}`
+      });
+    } catch (error) {
+      console.error("Feedback submission error:", error);
+      res.status(500).json({ error: "Failed to submit feedback" });
+    }
+  });
+
   // Premium Graphics Generation API
   app.post("/api/graphics/generate", async (req, res) => {
     try {

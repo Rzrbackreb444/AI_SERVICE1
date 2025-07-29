@@ -38,6 +38,10 @@ const ValueTierPricing: React.FC = () => {
           {/* Starter Tier */}
           <Card className="border-2 border-gray-200 relative flex flex-col h-full">
             <CardHeader className="text-center p-4 sm:p-6">
+              <div className="bg-green-100 border border-green-300 rounded-lg p-2 mb-4">
+                <p className="text-sm font-bold text-green-800">🎉 10-Day FREE Trial</p>
+                <p className="text-xs text-green-700">No credit card required</p>
+              </div>
               <CardTitle className="text-lg sm:text-xl text-gray-800">Starter</CardTitle>
               <div className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
                 $49<span className="text-base sm:text-lg text-gray-500">/month</span>
@@ -82,11 +86,12 @@ const ValueTierPricing: React.FC = () => {
                   </div>
                 </div>
                 
-                <a href="https://buy.stripe.com/7sY3cu5PXgcwe2D1bF7ss00" target="_blank" rel="noopener noreferrer">
-                  <Button className="w-full bg-gray-600 hover:bg-gray-700 text-sm sm:text-base py-2 sm:py-3">
-                    Start 10-Day Free Trial
-                  </Button>
-                </a>
+                <Button 
+                  onClick={() => window.open("https://buy.stripe.com/7sY3cu5PXgcwe2D1bF7ss00", "_blank")}
+                  className="w-full bg-gray-600 hover:bg-gray-700 text-sm sm:text-base py-2 sm:py-3"
+                >
+                  Start 10-Day Free Trial
+                </Button>
               </div>
             </CardContent>
           </Card>
@@ -101,6 +106,10 @@ const ValueTierPricing: React.FC = () => {
             </div>
             
             <CardHeader className="text-center p-4 sm:p-6">
+              <div className="bg-blue-100 border border-blue-300 rounded-lg p-2 mb-4">
+                <p className="text-sm font-bold text-blue-800">🎉 10-Day FREE Trial</p>
+                <p className="text-xs text-blue-700">No credit card required</p>
+              </div>
               <CardTitle className="text-lg sm:text-xl text-blue-800">Professional</CardTitle>
               <div className="text-2xl sm:text-3xl font-bold text-blue-900 mb-2">
                 $149<span className="text-base sm:text-lg text-blue-600">/month</span>
@@ -149,12 +158,13 @@ const ValueTierPricing: React.FC = () => {
                   </div>
                 </div>
                 
-                <a href="https://buy.stripe.com/7sY3cua6d0dyaQrg6z7ss01" target="_blank" rel="noopener noreferrer">
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-sm sm:text-base py-2 sm:py-3">
-                    Start 10-Day Free Trial
-                    <Zap className="w-3 sm:w-4 h-3 sm:h-4 ml-2" />
-                  </Button>
-                </a>
+                <Button 
+                  onClick={() => window.open("https://buy.stripe.com/7sY3cua6d0dyaQrg6z7ss01", "_blank")}
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-sm sm:text-base py-2 sm:py-3"
+                >
+                  Start 10-Day Free Trial
+                  <Zap className="w-3 sm:w-4 h-3 sm:h-4 ml-2" />
+                </Button>
               </div>
             </CardContent>
           </Card>
@@ -169,6 +179,10 @@ const ValueTierPricing: React.FC = () => {
             </div>
             
             <CardHeader className="text-center p-4 sm:p-6">
+              <div className="bg-purple-100 border border-purple-300 rounded-lg p-2 mb-4">
+                <p className="text-sm font-bold text-purple-800">🎉 10-Day FREE Trial</p>
+                <p className="text-xs text-purple-700">No credit card required</p>
+              </div>
               <CardTitle className="text-lg sm:text-xl text-purple-800">Enterprise</CardTitle>
               <div className="text-2xl sm:text-3xl font-bold text-purple-900 mb-2">
                 $299<span className="text-base sm:text-lg text-purple-600">/month</span>
