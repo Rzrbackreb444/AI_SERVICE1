@@ -15,10 +15,18 @@ import { PredictiveAnalytics } from "./analytics";
 import { POSSystem } from "./pos-system";
 import { DALLEGenerator } from "./dalle-generator";
 import { LocationAnalyzer } from "./location-analyzer";
+import { AlertSystem } from "./alert-system";
+import { AIChatSupport } from "./ai-chat-support";
+import { APIDocumentation } from "./api-documentation";
+import { BusinessIntegrations } from "./business-integrations";
+import { ComprehensiveSuite } from "./comprehensive-suite";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
   setupAuth(app);
+
+  // Initialize comprehensive enterprise platform
+  ComprehensiveSuite.initialize();
 
   // Premium Graphics Generation API
   app.post("/api/graphics/generate", async (req, res) => {
@@ -68,6 +76,154 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error("Graphics generation error:", error);
       res.status(500).json({ error: "Graphics generation failed" });
+    }
+  });
+
+  // AI Chat Support System
+  app.post("/api/ai/chat", async (req, res) => {
+    try {
+      const { message, sessionId, userContext } = req.body;
+      
+      if (!message || !sessionId) {
+        return res.status(400).json({ error: "Message and session ID required" });
+      }
+
+      const response = await AIChatSupport.processMessage(sessionId, message, userContext);
+      
+      res.json({
+        response: response.response,
+        category: response.category,
+        followUp: response.followUp,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("AI Chat error:", error);
+      res.status(500).json({ error: "Chat system temporarily unavailable" });
+    }
+  });
+
+  // Platform Health & Alert System
+  app.get("/api/system/health", async (req, res) => {
+    try {
+      const systemStatus = await ComprehensiveSuite.getSystemStatus();
+      res.json(systemStatus);
+    } catch (error: any) {
+      console.error("Health check error:", error);
+      res.status(500).json({ error: "Health check failed" });
+    }
+  });
+
+  app.get("/api/system/alerts", async (req, res) => {
+    try {
+      const alerts = AlertSystem.getActiveAlerts();
+      const dashboard = AlertSystem.getHealthDashboard();
+      res.json({ alerts, dashboard });
+    } catch (error: any) {
+      console.error("Alert retrieval error:", error);
+      res.status(500).json({ error: "Alert system unavailable" });
+    }
+  });
+
+  app.post("/api/system/test-notifications", async (req, res) => {
+    try {
+      const testResults = await AlertSystem.testNotifications();
+      res.json({ 
+        success: true, 
+        results: testResults,
+        message: "Test notifications sent to your email, SMS, and WhatsApp"
+      });
+    } catch (error: any) {
+      console.error("Notification test error:", error);
+      res.status(500).json({ error: "Notification test failed" });
+    }
+  });
+
+  // Business Integrations API
+  app.get("/api/integrations", async (req, res) => {
+    try {
+      const { businessSize = 'single' } = req.query;
+      const integrations = BusinessIntegrations.getIntegrationsByBusinessSize(businessSize as any);
+      const essential = BusinessIntegrations.getEssentialIntegrations(businessSize as any);
+      
+      res.json({ 
+        integrations, 
+        essential,
+        businessSize 
+      });
+    } catch (error: any) {
+      console.error("Integrations error:", error);
+      res.status(500).json({ error: "Integration data unavailable" });
+    }
+  });
+
+  app.post("/api/integrations/connect", async (req, res) => {
+    try {
+      const { integrationId, credentials } = req.body;
+      
+      if (!integrationId || !credentials) {
+        return res.status(400).json({ error: "Integration ID and credentials required" });
+      }
+
+      const result = await BusinessIntegrations.testIntegration(integrationId, credentials);
+      
+      res.json({
+        success: result.success,
+        message: result.message,
+        integrationId,
+        connectedAt: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("Integration connection error:", error);
+      res.status(500).json({ error: "Integration connection failed" });
+    }
+  });
+
+  // API Documentation
+  app.get("/api/docs", async (req, res) => {
+    try {
+      const openApiSpec = APIDocumentation.generateOpenAPISpec();
+      res.json(openApiSpec);
+    } catch (error: any) {
+      console.error("API docs error:", error);
+      res.status(500).json({ error: "API documentation unavailable" });
+    }
+  });
+
+  app.get("/api/docs/sdk/:language", async (req, res) => {
+    try {
+      const { language } = req.params;
+      const sdkCode = APIDocumentation.generateSDKCode(language as any);
+      
+      res.json({
+        language,
+        code: sdkCode,
+        generatedAt: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("SDK generation error:", error);
+      res.status(500).json({ error: "SDK code unavailable" });
+    }
+  });
+
+  // Enterprise Metrics Dashboard
+  app.get("/api/enterprise/metrics", async (req, res) => {
+    try {
+      const metrics = await ComprehensiveSuite.getEnterpriseMetrics();
+      res.json(metrics);
+    } catch (error: any) {
+      console.error("Enterprise metrics error:", error);
+      res.status(500).json({ error: "Metrics unavailable" });
+    }
+  });
+
+  app.get("/api/enterprise/analytics", async (req, res) => {
+    try {
+      const { period = 'month' } = req.query;
+      const analytics = await ComprehensiveSuite.generateAnalytics(period as any);
+      res.json(analytics);
+    } catch (error: any) {
+      console.error("Analytics error:", error);
+      res.status(500).json({ error: "Analytics unavailable" });
     }
   });
 
