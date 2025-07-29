@@ -51,6 +51,7 @@ import IndustryDemos from "@/pages/industry-demos";
 import MagicLogin from "@/pages/magic-login";
 import PremiumAuth from "@/components/premium-auth";
 import PremiumVisualGenerator from "@/components/premium-visual-generator";
+import PremiumShowcase from "@/pages/premium-showcase";
 import SimpleDashboard from "@/pages/simple-dashboard";
 import POSSystem from "@/pages/POSSystem";
 import POSTerminal from "@/pages/pos-terminal";
@@ -122,6 +123,11 @@ function Router() {
       <Route path="/sign-in" component={MagicLogin} />
       <Route path="/auth-verify" component={AuthVerify} />
       <Route path="/auth/verify/:token" component={AuthVerify} />
+      
+      {/* Premium Experience - Direct Access */}
+      <Route path="/premium-showcase" component={PremiumShowcase} />
+      <Route path="/premium-auth" component={PremiumAuth} />
+      <Route path="/premium-demo" component={PremiumVisualGenerator} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
