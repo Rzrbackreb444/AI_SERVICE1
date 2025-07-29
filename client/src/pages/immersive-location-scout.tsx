@@ -161,19 +161,19 @@ export default function ImmersiveLocationScout() {
             
             {/* Success Metrics */}
             <div className="grid md:grid-cols-4 gap-6 mt-12">
-              <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
+              <div className="bg-slate-900/90 rounded-lg p-6 border border-slate-600">
                 <div className="text-3xl font-bold text-green-400">$2.1M</div>
                 <div className="text-sm text-slate-200">Revenue Located</div>
               </div>
-              <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
+              <div className="bg-slate-900/90 rounded-lg p-6 border border-slate-600">
                 <div className="text-3xl font-bold text-blue-400">500+</div>
                 <div className="text-sm text-slate-200">Locations Analyzed</div>
               </div>
-              <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
+              <div className="bg-slate-900/90 rounded-lg p-6 border border-slate-600">
                 <div className="text-3xl font-bold text-purple-400">87%</div>
                 <div className="text-sm text-slate-200">Success Rate</div>
               </div>
-              <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
+              <div className="bg-slate-900/90 rounded-lg p-6 border border-slate-600">
                 <div className="text-3xl font-bold text-yellow-400">292%</div>
                 <div className="text-sm text-slate-200">Avg ROI</div>
               </div>
