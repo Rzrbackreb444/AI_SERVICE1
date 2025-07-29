@@ -460,4 +460,75 @@ html {
 .interactive:active {
   transform: scale(0.95);
 }
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  /* Ensure proper text sizing on mobile */
+  body {
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Container improvements for mobile */
+  .container {
+    @apply px-3;
+  }
+
+  /* Prevent horizontal scroll */
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* Mobile-friendly button sizing */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Improve form inputs on mobile */
+  input, textarea, select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    border-radius: 8px;
+  }
+
+  /* Better spacing for mobile cards */
+  .grid {
+    @apply gap-4;
+  }
+
+  /* Mobile typography adjustments */
+  h1 {
+    @apply text-2xl;
+  }
+
+  h2 {
+    @apply text-xl;
+  }
+
+  h3 {
+    @apply text-lg;
+  }
+
+  /* Better mobile touch targets */
+  a, button, [role="button"] {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Landscape mobile optimizations */
+@media (max-width: 768px) and (orientation: landscape) {
+  .min-h-screen {
+    min-height: 100vh;
+  }
+}
 }

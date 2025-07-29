@@ -7,7 +7,7 @@ import { Menu, Waves, Facebook, User, LogOut, TrendingUp } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import tlfgLogo from "@assets/tlgf logo side by side dark_1753605611641.jpg";
+import brainWasherLogo from "@assets/brainwash pic_1753739496334.png";
 
 export default function Navbar() {
   const [location] = useLocation();
@@ -70,16 +70,17 @@ export default function Navbar() {
     <nav className="bg-white shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-shrink-0">
+          <Link href="/" className="flex items-center space-x-2 min-w-0 flex-shrink-0">
             <img 
-              src={tlfgLogo} 
-              alt="LaundryIQ - 30 years of commercial laundry expertise" 
-              className="h-12 w-auto"
+              src={brainWasherLogo} 
+              alt="LaundryIQ - AI-Powered Commercial Laundry Intelligence" 
+              className="h-8 w-8 sm:h-10 sm:w-10 object-contain flex-shrink-0"
             />
+            <span className="text-lg sm:text-xl font-bold text-gray-900 truncate">LaundryIQ™</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-1 flex-1 justify-center">
             <NavigationMenu delayDuration={100} skipDelayDuration={1200}>
               <NavigationMenuList className="space-x-1">
                 <NavigationMenuItem>
@@ -151,7 +152,8 @@ export default function Navbar() {
             </NavigationMenu>
           </div>
 
-          <div className="flex items-center space-x-3">
+          {/* Desktop Right Side */}
+          <div className="hidden lg:flex items-center space-x-2 flex-shrink-0">
             <Button 
               variant="ghost" 
               size="icon"
@@ -163,59 +165,58 @@ export default function Navbar() {
             </Button>
             
             <Link href="/pricing">
-              <Button className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold text-sm px-6 py-2 shadow-lg">
+              <Button className="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white font-bold text-sm px-4 py-2 shadow-lg">
                 PRICING
               </Button>
             </Link>
             
             <Button 
               onClick={showContactModal}
-              className="bg-tlfg-primary hover:bg-tlfg-secondary text-white text-sm px-4 py-2"
+              className="bg-tlfg-primary hover:bg-tlfg-secondary text-white text-sm px-3 py-2"
             >
-              Get Demo
+              Demo
             </Button>
 
             {/* Auth buttons */}
             {isAuthenticated ? (
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-1">
                 <Link href="/service-guy-ai">
-                  <Button variant="outline" size="sm" className="text-sm">
-                    <User className="h-4 w-4 mr-1" />
-                    Dashboard
+                  <Button variant="outline" size="sm" className="text-xs px-2 py-1">
+                    <User className="h-4 w-4" />
                   </Button>
                 </Link>
-                {user && 'email' in user && user.email === 'thelaundromatfb@gmail.com' && (
-                  <Link href="/analytics">
-                    <Button variant="outline" size="sm" className="text-sm bg-blue-50 border-blue-200">
-                      <TrendingUp className="h-4 w-4 mr-1" />
-                      Analytics
-                    </Button>
-                  </Link>
-                )}
                 <Button 
                   variant="ghost" 
                   size="sm" 
                   onClick={handleLogout}
-                  className="text-sm"
+                  className="text-xs px-2 py-1"
                 >
                   <LogOut className="h-4 w-4" />
                 </Button>
               </div>
             ) : (
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-1">
                 <Link href="/sign-in">
-                  <Button variant="outline" size="sm" className="text-sm">
-                    <User className="h-4 w-4 mr-1" />
-                    Sign In
+                  <Button variant="outline" size="sm" className="text-xs px-2 py-1">
+                    <User className="h-4 w-4" />
                   </Button>
                 </Link>
                 <Link href="/magic-login">
-                  <Button size="sm" className="text-sm bg-blue-600 hover:bg-blue-700">
-                    Get Started
+                  <Button size="sm" className="text-xs bg-blue-600 hover:bg-blue-700 px-2 py-1">
+                    Start
                   </Button>
                 </Link>
               </div>
             )}
+          </div>
+
+          {/* Mobile Right Side */}
+          <div className="flex lg:hidden items-center space-x-2">
+            <Link href="/pricing">
+              <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white text-xs px-3 py-1">
+                PRICING
+              </Button>
+            </Link>
 
             {/* Mobile menu trigger */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -224,8 +225,8 @@ export default function Navbar() {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-80 overflow-y-auto">
-                <div className="flex flex-col space-y-6 mt-8 pb-6">
+              <SheetContent side="right" className="w-[85vw] max-w-sm overflow-y-auto">
+                <div className="flex flex-col space-y-4 mt-6 pb-6 px-2">
                   <div>
                     <h3 className="font-bold text-lg text-tlfg-dark mb-3">Operations</h3>
                     <div className="space-y-3">
