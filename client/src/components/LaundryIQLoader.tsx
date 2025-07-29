@@ -1,5 +1,5 @@
 import React from 'react';
-import brainWasherLogo from "@assets/brainwash pic_1753739496334.png";
+import { Loader2, Brain } from 'lucide-react';
 
 interface LaundryIQLoaderProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -30,14 +30,8 @@ export default function LaundryIQLoader({
   return (
     <div className={`flex flex-col items-center justify-center space-y-4 ${className}`}>
       <div className={`${sizeClasses[size]} relative`}>
-        <img 
-          src={brainWasherLogo} 
-          alt="LaundryIQ Loading" 
-          className={`${sizeClasses[size]} object-contain animate-spin drop-shadow-lg`}
-          style={{
-            animationDuration: '2s',
-            filter: 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1))'
-          }}
+        <Loader2 
+          className={`${sizeClasses[size]} text-blue-600 animate-spin drop-shadow-lg`}
         />
       </div>
       
@@ -54,15 +48,10 @@ export default function LaundryIQLoader({
 export function AuthLoader() {
   return (
     <div className="flex flex-col items-center justify-center space-y-4 py-8">
-      <img 
-        src={brainWasherLogo} 
-        alt="LaundryIQ Verifying" 
-        className="w-16 h-16 object-contain animate-spin drop-shadow-lg"
-        style={{
-          animationDuration: '2s',
-          filter: 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1))'
-        }}
-      />
+      <div className="relative">
+        <Loader2 className="w-16 h-16 text-blue-600 animate-spin" />
+        <Brain className="w-6 h-6 text-purple-600 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+      </div>
       <div>
         <h3 className="text-lg font-semibold text-gray-900 mb-2">
           Verifying your email...
@@ -78,15 +67,10 @@ export function AuthLoader() {
 export function DashboardLoader() {
   return (
     <div className="flex flex-col items-center justify-center space-y-6 py-20">
-      <img 
-        src={brainWasherLogo} 
-        alt="LaundryIQ Dashboard Loading" 
-        className="w-24 h-24 object-contain animate-spin drop-shadow-xl"
-        style={{
-          animationDuration: '2.5s',
-          filter: 'drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15))'
-        }}
-      />
+      <div className="relative">
+        <Loader2 className="w-24 h-24 text-blue-600 animate-spin" />
+        <Brain className="w-8 h-8 text-purple-600 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+      </div>
       <div className="text-center">
         <h3 className="text-xl font-semibold text-gray-900 mb-2">
           Loading your LaundryIQ™ dashboard...
@@ -122,15 +106,7 @@ export function DataLoader() {
 export function SubscriptionLoader() {
   return (
     <div className="flex items-center justify-center space-x-2">
-      <img 
-        src={brainWasherLogo} 
-        alt="LaundryIQ Loading" 
-        className="w-5 h-5 object-contain animate-spin drop-shadow-sm"
-        style={{
-          animationDuration: '1.5s',
-          filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1))'
-        }}
-      />
+      <Loader2 className="w-5 h-5 text-white animate-spin" />
       <span className="text-white font-medium">Starting Trial...</span>
     </div>
   );

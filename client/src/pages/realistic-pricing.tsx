@@ -171,7 +171,7 @@ export default function RealisticPricing() {
       {/* Pricing Cards */}
       <section className="py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid sm:grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {Object.entries(pricingPlans).map(([key, plan]) => {
               const isSelected = selectedPlan === key;
               const currentPrice = billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice;
@@ -179,7 +179,7 @@ export default function RealisticPricing() {
               const Icon = plan.icon;
               
               return (
-                <Card key={key} className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl ${isSelected ? 'ring-2 ring-blue-500 shadow-xl' : ''} ${key === 'pro' ? 'lg:scale-105' : ''} mx-auto max-w-sm lg:max-w-none`}>
+                <Card key={key} className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl ${isSelected ? 'ring-2 ring-blue-500 shadow-xl' : ''} ${key === 'pro' ? 'lg:scale-105 lg:shadow-xl' : ''} w-full`}>
                   {plan.badge && (
                     <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-blue-600 to-blue-700 text-white text-center py-2 text-xs sm:text-sm font-semibold">
                       {plan.badge}
