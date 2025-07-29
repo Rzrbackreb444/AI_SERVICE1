@@ -1,22 +1,145 @@
 {
-  "day": 1,
-  "content_type": "Long-form recovery story",
-  "title": "From Wheelchair to CEO: The Stroked Out Sasquatch's Transformational Journey",
-  "description": "Join us as we dive into the incredible story of The Stroked Out Sasquatch – a stroke survivor turned AI CEO. Learn about his stroke on December 3, 2018, and his miraculous journey to recovery, including his transformation within 2.5 years from a wheelchair to revolutionizing the commercial laundry industry with LaundryIQ.",
-  "hashtags": [
-    "#RecoveryJourney",
-    "#StrokeSurvivor",
-    "#AITransformation"
-  ],
-  "engagement_hooks": "What challenges have you overcome in your life? Share in the comments!",
-  "thumbnail_concept": "A split image of the wheelchair on one side and the CEO chair on the other.",
-  "visual_concept": "Include footage from the hospital days, to rehab sessions, to AI and business shots.",
-  "timing_recommendations": "Upload at 7 PM for maximum viewership.",
-  "json_array": [
+  "content_plan": [
     {
-      "platform": "YouTube",
-      "optimization": "SEO-optimized title and description with relevant keywords like 'stroke survival' and 'AI transformation.'",
-      "video_series_idea": "Transformation Chronicles: From Adversity to Triumph"
+      "day": "Monday",
+      "content_type": "Long-form recovery story",
+      "post_title": "From Wheelchair to CEO: The Stroked Out Sasquatch's Journey",
+      "post_text": "On December 3, 2018, everything changed. Hear my story of surviving a stroke and transforming into the CEO of an AI-powered empire. #StrokeSurvivor #CEOTransformation",
+      "story_elements": [
+        "December 3, 2018 stroke survival story",
+        "2.5 years wheelchair to AI CEO transformation",
+        "90% recovery when insurance abandoned him"
+      ],
+      "hashtags": [
+        "#Inspiration",
+        "#StrokeRecovery",
+        "#CEOStory"
+      ],
+      "engagement_hooks": "What's your biggest inspiration to overcome life's challenges?",
+      "visual_concepts": [
+        "Thumbnail: Dramatic before-and-after transformation imagery"
+      ],
+      "timing_recommendations": "Post at 9 AM for maximum engagement from business learners"
+    },
+    {
+      "day": "Tuesday",
+      "content_type": "Business tutorial",
+      "post_title": "Mastering Disruption: How LaundryIQ is Revolutionizing the $5B Industry",
+      "post_text": "Learn the secrets behind LaundryIQ's success in disrupting the commercial laundry industry with AI. #AIInBusiness #IndustryDisruption",
+      "story_elements": [
+        "LaundryIQ platform disrupting $5B industry",
+        "30+ years commercial laundry expertise"
+      ],
+      "hashtags": [
+        "#BusinessInnovation",
+        "#AIDriven",
+        "#LaundryTech"
+      ],
+      "engagement_hooks": "Have you ever thought about bringing innovation to your industry? Share your ideas!",
+      "visual_concepts": [
+        "Thumbnail: Futuristic tech imagery with laundry elements"
+      ],
+      "timing_recommendations": "Post at 11 AM to engage with audiences interested in business strategies"
+    },
+    {
+      "day": "Wednesday",
+      "content_type": "Industry analysis",
+      "post_title": "Inside the Laundry Industry: Trends, Challenges, and Future Innovations",
+      "post_text": "Dive deep into the commercial laundry industry's current trends and future possibilities. #IndustryInsight #FutureOfLaundry",
+      "story_elements": [
+        "30+ years commercial laundry expertise",
+        "LaundryIQ platform impacting the industry"
+      ],
+      "hashtags": [
+        "#IndustryAnalysis",
+        "#MarketTrends",
+        "#LaundryBusiness"
+      ],
+      "engagement_hooks": "What industry do you think is next for a tech disruption?",
+      "visual_concepts": [
+        "Thumbnail: Industry statistics and futuristic imagery"
+      ],
+      "timing_recommendations": "Post at 1 PM to engage with industry professionals during lunchtime"
+    },
+    {
+      "day": "Thursday",
+      "content_type": "Day in life vlog",
+      "post_title": "A Day In The Life of The Stroked Out Sasquatch: CEO Edition",
+      "post_text": "Join me for a day in the life as I balance being a CEO, father, and TikTok creator. #CEOlife #DayInTheLife",
+      "story_elements": [
+        "Father building empire for Nicholas Jr.",
+        "TikTok creator success (1000+ followers)"
+      ],
+      "hashtags": [
+        "#EntrepreneurLife",
+        "#DailyVlog",
+        "#LifeBalance"
+      ],
+      "engagement_hooks": "What does your day look like? Share your routine!",
+      "visual_concepts": [
+        "Thumbnail: Personalized imagery showcasing a balanced life"
+      ],
+      "timing_recommendations": "Post at 4 PM when audiences are winding down and seeking lifestyle content"
+    },
+    {
+      "day": "Friday",
+      "content_type": "Long-form recovery story",
+      "post_title": "From Insurance Abandonment to Recovery: My 90% Comeback Story",
+      "post_text": "Discover how against all odds and without insurance support, I achieved a 90% recovery. #NeverGiveUp #StrokeLyfe",
+      "story_elements": [
+        "90% recovery when insurance abandoned him",
+        "StrokeLyfe nonprofit creation"
+      ],
+      "hashtags": [
+        "#Resilience",
+        "#HealthJourney",
+        "#AgainstTheOdds"
+      ],
+      "engagement_hooks": "Have you ever been abandoned in your journey? Let's talk about how you overcame it.",
+      "visual_concepts": [
+        "Thumbnail: Personal and emotive imagery"
+      ],
+      "timing_recommendations": "Post at 7 PM to reach audiences unwinding at the end of the week"
+    },
+    {
+      "day": "Saturday",
+      "content_type": "Business tutorial",
+      "post_title": "Building an Empire for Nicholas Jr.: Entrepreneurial Lessons from a Father",
+      "post_text": "This is how I'm building an empire for my son, Nicholas Jr., through innovation and resilience. #LegacyBuilding #EntrepreneurDad",
+      "story_elements": [
+        "Father building empire for Nicholas Jr.",
+        "2.5 years from wheelchair to AI CEO"
+      ],
+      "hashtags": [
+        "#FamilyBusiness",
+        "#BusinessLegacy",
+        "#BuildingForTheFuture"
+      ],
+      "engagement_hooks": "What's your legacy? Share how you're paving the way for the next generation.",
+      "visual_concepts": [
+        "Thumbnail: Father-son imagery with business elements"
+      ],
+      "timing_recommendations": "Post in the morning at 10 AM for weekend viewers seeking motivation"
+    },
+    {
+      "day": "Sunday",
+      "content_type": "Industry analysis",
+      "post_title": "The Role of AI in Transforming Traditional Industries: A Focus on LaundryIQ",
+      "post_text": "Explore how artificial intelligence is reshaping traditional industries with a focus on LaundryIQ. #AIRevolution #IndustryTransformation",
+      "story_elements": [
+        "LaundryIQ platform disrupting $5B industry",
+        "Processing speed tripled post-stroke"
+      ],
+      "hashtags": [
+        "#AIInnovation",
+        "#TechForGood",
+        "#Industry4_0"
+      ],
+      "engagement_hooks": "How do you see AI changing your industry? Let's discuss the possibilities!",
+      "visual_concepts": [
+        "Thumbnail: AI technology with industry graphics"
+      ],
+      "timing_recommendations": "Post at noon to engage with tech-savvy audiences available on weekends"
     }
   ]
 }

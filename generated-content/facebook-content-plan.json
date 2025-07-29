@@ -1,95 +1,102 @@
 {
-  "content_schedule": [
+  "weekly_content_plan": [
     {
       "day": "Monday",
-      "content_type": "Group Engagement",
-      "post_text": "🌟 Meet The Stroked Out Sasquatch! Our founder's journey from a debilitating stroke on December 3, 2018, to a game-changing AI CEO is nothing short of inspiring. Get ready for an incredible week of stories and insights from a true laundry industry disruptor. 💪🧺",
+      "content_type": "Group engagement",
+      "post_text": "Hey Laundromat Warriors and Stroke Survivors! 💪 Ever wondered how your greatest challenges can become your strongest assets? On Dec 3, 2018, I — the ‘Stroked Out Sasquatch’ — survived a life-altering stroke, and today I'm disrupting the laundry industry with LaundryIQ. 🚀 Share your comeback story and let’s inspire each other! #StrokeLyfe #LaundryLegends",
       "hashtags": [
-        "#StrokeSurvivor",
-        "#LaundryRevolution",
-        "#InspirationMonday"
+        "#StrokeLyfe",
+        "#LaundryLegends",
+        "#FromWheelchairToCEO",
+        "#CommunityStrength"
       ],
-      "engagement_hook": "Have you or someone you know experienced a life-changing moment? Share your story in the comments!",
-      "visual_concept": "Image collage of 'before and after' photos highlighting the transformation journey.",
-      "timing": "9:00 AM"
+      "engagement_hooks": "Ask them to share their own 'comeback' stories or a proud moment they overcame adversity.",
+      "visual_concepts": "Inspirational quote graphics with visuals of a superhero cape over laundry baskets.",
+      "timing_recommendations": "Publish at 9 AM, to catch the morning scrolls and set a motivational tone for the week."
     },
     {
       "day": "Tuesday",
-      "content_type": "Video Content",
-      "post_text": "🚀 Watch behind-the-scenes footage of LaundryIQ, the platform set to disrupt the $5B commercial laundry industry. Discover how our founder's stroke became the catalyst for innovation. 📈🎥",
+      "content_type": "Video content",
+      "post_text": "Transforming from a wheelchair to an AI CEO wasn’t an overnight success. Watch this quick video of my journey and how LaundryIQ is changing the laundromat industry! #TransformationTuesday #LaundryInnovation",
       "hashtags": [
-        "#LaundryTech",
-        "#Innovation",
-        "#TransformationTuesday"
+        "#TransformationTuesday",
+        "#LaundryInnovation",
+        "#AIRevolution",
+        "#StrokeSurvivor"
       ],
-      "engagement_hook": "Tag a friend who's passionate about tech innovation or laundry solutions!",
-      "visual_concept": "A 2-minute video detailing the creation and impact of LaundryIQ, featuring real user testimonials.",
-      "timing": "12:00 PM"
+      "engagement_hooks": "Encourage viewers to comment on their initial thoughts about AI in laundromats and how tech could help stroke survivors.",
+      "visual_concepts": "Video montage of before-and-after clips showing my journey with uplifting music.",
+      "timing_recommendations": "Post at 12 PM to engage lunchtime viewers."
     },
     {
       "day": "Wednesday",
-      "content_type": "Community Building",
-      "post_text": "🤝 Join our community of fighters and innovators! The StrokeLyfe nonprofit brings together stroke survivors and change-makers. Let's empower each other and build an incredible support network. 🙌",
+      "content_type": "Community building",
+      "post_text": "Stroked Out Sasquatch here 🦍✨! Let’s build more than just a community — let’s create a movement! Join our mission to support stroke survivors while learning about smart laundry solutions. Share your ideas or initiatives that need more support! #BrainRepair #LaundryTech",
       "hashtags": [
-        "#StrokeCommunity",
-        "#SupportNetwork",
-        "#WellnessWednesday"
+        "#BrainRepair",
+        "#LaundryTech",
+        "#CommunityMovement",
+        "#SupportAndInnovate"
       ],
-      "engagement_hook": "Tell us in the comments—what's one thing you've overcome this year?",
-      "visual_concept": "Graphic showcasing StrokeLyfe's mission with testimonials from the community.",
-      "timing": "3:00 PM"
+      "engagement_hooks": "Invite the community to introduce themselves and mention their personal initiatives. Feature these in upcoming posts.",
+      "visual_concepts": "Banner image displaying ‘Together We Are Stronger’ with a clean, community-focused design.",
+      "timing_recommendations": "Go live at 7 PM to catch evening dwell time when many users are relaxing online."
     },
     {
       "day": "Thursday",
-      "content_type": "Live Stream",
-      "post_text": "🎙️ LIVE: Join us as we chat with our founder about his recovery journey from wheelchair to AI CEO and the lessons learned along the way. Ask questions, and let's engage in an inspiring conversation. 🚀",
+      "content_type": "Live stream",
+      "post_text": "Join me live today as I dive into how we built LaundryIQ from scratch post-stroke and what it means for you! Plus, I’ll share tips on how to triple your processing speed after a stroke. Don’t miss out! #LaundryLive #StrokeAndStrength",
       "hashtags": [
-        "#LiveChat",
-        "#RecoveryJourney",
-        "#FounderStory"
+        "#LaundryLive",
+        "#StrokeAndStrength",
+        "#LiveInnovation",
+        "#AIInLundromats"
       ],
-      "engagement_hook": "What questions do you have for our founder? Drop them in the comments before we go live!",
-      "visual_concept": "Live stream announcement with a countdown timer graphic.",
-      "timing": "6:00 PM"
+      "engagement_hooks": "Encourage viewers to submit questions in advance or during the stream. Reward frequent commenters with shoutouts.",
+      "visual_concepts": "Countdown graphic to create anticipation for the live stream with a striking and bold design.",
+      "timing_recommendations": "Stream at 8 PM when engagement is typically high."
     },
     {
       "day": "Friday",
-      "content_type": "Group Engagement",
-      "post_text": "🎉 TGIF! Share your wins with the community as our founder shares the top advice that tripled his processing speed post-stroke. Your victories, big or small, matter to us! 💡",
+      "content_type": "Community building",
+      "post_text": "TGIF! 🎉 Who's excited for the weekend? Let’s support each other this weekend by sharing one win and one challenge from this week. We can conquer anything with the power of this community! #WeekWins #LaundryFam",
       "hashtags": [
-        "#SuccessStories",
-        "#FridayWins",
-        "#CommunitySupport"
+        "#WeekWins",
+        "#LaundryFam",
+        "#WeekendWarriors",
+        "#CommunitySuccess"
       ],
-      "engagement_hook": "What's your win this week? Let's celebrate together!",
-      "visual_concept": "Story poll asking users to choose their biggest achievement of the week.",
-      "timing": "5:00 PM"
+      "engagement_hooks": "Create an interactive thread where each comment builds off the previous one by sharing a win and a challenge.",
+      "visual_concepts": "Colorful graphic depicting a circle of hands surrounding a globe symbolizing unity and support.",
+      "timing_recommendations": "Post at 5 PM, ideal for end-of-week reflections."
     },
     {
       "day": "Saturday",
-      "content_type": "Video Content",
-      "post_text": "🏆 From 90% recovery to thriving as an AI CEO without insurance – watch how our founder became a TikTok creator with 1000+ followers to spread stroke awareness. 🎥👨‍👦‍👦",
+      "content_type": "Video content",
+      "post_text": "Ever wondered about the future of laundromats? ⚙️🌟 Check out our latest video on how LaundryIQ is revolutionizing the $5B industry with tech even a ‘Stroked Out Sasquatch’ could master! #LaundryRevolution #InnovationWatch",
       "hashtags": [
-        "#AIEntrepreneur",
-        "#StrokeAwareness",
-        "#SaturdayInspiration"
+        "#LaundryRevolution",
+        "#InnovationWatch",
+        "#FutureOfLaundry",
+        "#TechTransform"
       ],
-      "engagement_hook": "What's your favorite platform for following inspiring stories? Tell us in the comments!",
-      "visual_concept": "A montage of TikTok videos highlighting key moments and the founder's journey.",
-      "timing": "2:00 PM"
+      "engagement_hooks": "Prompt viewers to comment on the most interesting tech innovation they’ve heard about in recent times.",
+      "visual_concepts": "An engaging animated video explaining the workings of LaundryIQ compared to traditional laundromats.",
+      "timing_recommendations": "Share at 3 PM when people are likely scrolling during a leisure outing."
     },
     {
       "day": "Sunday",
-      "content_type": "Community Building",
-      "post_text": "🙏 Reflecting on the journey: Our founder's 30+ years in commercial laundry led him to build an empire for Nicholas Jr. Share how your experiences have shaped your path. 🔄💼",
+      "content_type": "Group engagement",
+      "post_text": "Happy Sunday! 🤗 Join the discussion on how family drives us towards success. How do you involve your family in your journey to recovery or innovation? Share stories about building your own legacy for future generations! #FamilyDrive #LegacyBuilding",
       "hashtags": [
+        "#FamilyDrive",
         "#LegacyBuilding",
-        "#FamilyFirst",
-        "#SundayReflection"
+        "#GenerationalImpact",
+        "#FamilyInnovation"
       ],
-      "engagement_hook": "What legacy are you building for your family? Let us know in the comments.",
-      "visual_concept": "Photo of the founder with Nicholas Jr., overlaid with a heartfelt message about legacy.",
-      "timing": "11:00 AM"
+      "engagement_hooks": "Encourage members to tag family members who have supported them and share a grateful anecdote.",
+      "visual_concepts": "Family tree graphic with spaces for community members to add their stories, fostering inclusivity.",
+      "timing_recommendations": "Share around 11 AM to capture a reflective audience participating in family day activities."
     }
   ]
 }
