@@ -345,6 +345,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // AI Diagnostic endpoints - the real value proposition
+  app.post('/api/ai/diagnose-equipment', async (req, res) => {
+    try {
+      const { machineType, symptoms, machineAge, brand, model } = req.body;
+      
+      const { LaundryAIDiagnostics } = await import('./ai-diagnostics');
+      const diagnosis = await LaundryAIDiagnostics.diagnoseEquipment(
+        machineType, symptoms, machineAge, brand, model
+      );
+      
+      console.log(`🔧 AI Diagnosis: ${diagnosis.diagnosis} (${diagnosis.confidence}% confidence)`);
+      res.json(diagnosis);
+      
+    } catch (error: any) {
+      console.error('AI Diagnosis Error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get('/api/equipment/status', async (req, res) => {
+    try {
+      const { EquipmentMonitor } = await import('./equipment-monitoring');
+      const status = await EquipmentMonitor.getMachineStatuses();
+      res.json(status);
+    } catch (error: any) {
+      console.error('Equipment Status Error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get('/api/ai/predictive-maintenance', async (req, res) => {
+    try {
+      const { EquipmentMonitor } = await import('./equipment-monitoring');
+      const predictions = await EquipmentMonitor.getPredictiveMaintenance();
+      res.json(predictions);
+    } catch (error: any) {
+      console.error('Predictive Maintenance Error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get('/api/ai/revenue-optimization', async (req, res) => {
+    try {
+      const { EquipmentMonitor } = await import('./equipment-monitoring');
+      const optimization = await EquipmentMonitor.getRevenueOptimization();
+      res.json(optimization);
+    } catch (error: any) {
+      console.error('Revenue Optimization Error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

@@ -40,6 +40,7 @@ import AadvantagePartner from "@/pages/aadvantage-partner";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
 import AdaptiveServiceAI from "@/pages/adaptive-service-ai";
 import CompleteLaundryPOS from "@/pages/complete-laundry-pos";
+import AIDiagnostics from "@/pages/ai-diagnostics";
 
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
@@ -143,6 +144,9 @@ function Router() {
       </Route>
       <Route path="/pos-terminal">
         {isAuthenticated ? <POSTerminal /> : <MagicLogin />}
+      </Route>
+      <Route path="/ai-diagnostics">
+        {isAuthenticated ? <AIDiagnostics /> : <MagicLogin />}
       </Route>
       <Route path="/business-dashboard">
         {isAuthenticated ? <BusinessDashboard /> : <MagicLogin />}
