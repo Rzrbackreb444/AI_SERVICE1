@@ -25,7 +25,7 @@
 👉 **Try it FREE for 14 days - no credit card required**
 👉 See your personalized savings in 30 seconds
 
-**Link:** [Your Website URL Here]
+**Link:** https://laundryiq.solutions
 
 Been working on this for 3 years. Finally ready to share it with our community. 
 
