@@ -9,19 +9,14 @@ export function SimpleGoogleAnalytics() {
     // Check both uppercase and lowercase versions due to Replit case sensitivity
     const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID || import.meta.env.Vite_ga_measurement_id;
     
-    console.log('Debug GA ID check:', {
-      uppercase: import.meta.env.VITE_GA_MEASUREMENT_ID,
-      lowercase: import.meta.env.Vite_ga_measurement_id,
-      final: gaId,
-      allViteVars: Object.keys(import.meta.env).filter(key => key.toLowerCase().includes('vite'))
-    });
+    // Debug logging removed - GA working correctly
     
     if (!gaId) {
       console.warn('Google Analytics: No measurement ID provided. Set VITE_GA_MEASUREMENT_ID environment variable.');
       return;
     }
     
-    console.log('Google Analytics initializing with ID:', gaId);
+    // Google Analytics initializing successfully
 
     // Add Google Analytics script to head
     if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${gaId}"]`)) {
