@@ -46,6 +46,7 @@ import IndustryDemos from "@/pages/industry-demos";
 import MagicLogin from "@/pages/magic-login";
 import Dashboard from "@/pages/dashboard";
 import POSSystem from "@/pages/POSSystem";
+import POSTerminal from "@/pages/pos-terminal";
 import DashboardDemo from "@/components/dashboard-demo";
 import SimpleAnalytics from "@/pages/simple-analytics";
 import AdaptiveIndustryDetection from "@/pages/adaptive-industry-detection";
@@ -136,6 +137,9 @@ function Router() {
       </Route>
       <Route path="/real-pos">
         {isAuthenticated ? <RealPOSSystem /> : <MagicLogin />}
+      </Route>
+      <Route path="/pos-terminal">
+        {isAuthenticated ? <POSTerminal /> : <MagicLogin />}
       </Route>
       <Route path="/predictive-analytics">
         {isAuthenticated ? <PredictiveAnalytics /> : <MagicLogin />}
