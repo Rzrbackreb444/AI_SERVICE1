@@ -74,6 +74,7 @@ import BusinessDashboard from "@/pages/business-dashboard";
 import SubscriptionSignup from "@/pages/subscription-signup";
 import CustomerManagement from "@/pages/customer-management";
 import CompetitiveAnalysis from "@/pages/competitive-analysis";
+import CACAnalysis from "@/pages/cac-analysis";
 import InsaneDemo from "@/pages/insane-demo";
 import MobileOptimizedPricing from "@/pages/mobile-optimized-pricing";
 import DALLETest from "@/pages/dalle-test";
@@ -175,6 +176,7 @@ function Router() {
       <Route path="/customer-management" component={CustomerManagement} />
       <Route path="/subscribe" component={SubscriptionSignup} />
       <Route path="/competitive-analysis" component={CompetitiveAnalysis} />
+      <Route path="/cac-analysis" component={CACAnalysis} />
       <Route path="/predictive-analytics" component={PredictiveAnalytics} />
       <Route path="/revenue-optimization" component={RevenueOptimization} />
       <Route path="/analytics" component={SimpleAnalytics} />
