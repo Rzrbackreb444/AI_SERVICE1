@@ -254,3 +254,64 @@ export type Consultation = typeof consultations.$inferSelect;
 export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
 export type FundingApplication = typeof fundingApplications.$inferSelect;
 export type InsertFundingApplication = z.infer<typeof insertFundingApplicationSchema>;
+
+// POS SYSTEM TABLES
+export const customers = pgTable("customers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  firstName: varchar("first_name").notNull(),
+  lastName: varchar("last_name").notNull(),
+  email: varchar("email").unique().notNull(),
+  phone: varchar("phone"),
+  loyaltyPoints: integer("loyalty_points").default(0),
+  totalSpent: decimal("total_spent", { precision: 10, scale: 2 }).default("0.00"),
+  visitCount: integer("visit_count").default(0),
+  lastVisit: timestamp("last_visit").defaultNow(),
+  stripeCustomerId: varchar("stripe_customer_id"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const machines = pgTable("machines", {
+  id: varchar("id").primaryKey(),
+  name: varchar("name").notNull(),
+  type: varchar("type").notNull(),
+  status: varchar("status").notNull().default("available"),
+  currentTransactionId: varchar("current_transaction_id"),
+  timeRemaining: integer("time_remaining").default(0),
+  temperature: decimal("temperature", { precision: 5, scale: 2 }).default("0.00"),
+  vibration: decimal("vibration", { precision: 5, scale: 2 }).default("0.00"),
+  efficiency: decimal("efficiency", { precision: 5, scale: 2 }).default("0.00"),
+  cyclesCompleted: integer("cycles_completed").default(0),
+  totalRevenue: decimal("total_revenue", { precision: 10, scale: 2 }).default("0.00"),
+  todayRevenue: decimal("today_revenue", { precision: 10, scale: 2 }).default("0.00"),
+  lastMaintenance: timestamp("last_maintenance"),
+  alerts: jsonb("alerts").default("[]"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const transactions = pgTable("transactions", {
+  id: varchar("id").primaryKey(),
+  timestamp: timestamp("timestamp").defaultNow(),
+  customerId: varchar("customer_id").references(() => customers.id),
+  customerName: varchar("customer_name"),
+  items: jsonb("items").notNull(),
+  subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(),
+  tax: decimal("tax", { precision: 10, scale: 2 }).notNull(),
+  total: decimal("total", { precision: 10, scale: 2 }).notNull(),
+  paymentMethod: varchar("payment_method").notNull(),
+  paymentIntentId: varchar("payment_intent_id"),
+  status: varchar("status").notNull().default("pending"),
+  machineAssignments: jsonb("machine_assignments").default("[]"),
+  receiptNumber: varchar("receipt_number").notNull(),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export type Customer = typeof customers.$inferSelect;
+export type InsertCustomer = typeof customers.$inferInsert;
+export type Machine = typeof machines.$inferSelect;
+export type InsertMachine = typeof machines.$inferInsert;
+export type Transaction = typeof transactions.$inferSelect;
+export type InsertTransaction = typeof transactions.$inferInsert;

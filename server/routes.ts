@@ -238,11 +238,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // REAL POS SYSTEM - STRIPE PAYMENT PROCESSING
+  // POS SYSTEM WITH DATABASE
   app.post('/api/pos/create-payment', async (req, res) => {
     try {
-      const { RealPOSEngine } = await import('./real-pos-engine');
-      const result = await RealPOSEngine.processPayment(req.body);
+      const { POSDatabase } = await import('./pos-database');
+      const result = await POSDatabase.processPayment(req.body);
       res.json(result);
     } catch (error: any) {
       console.error('Payment creation error:', error);
@@ -252,8 +252,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/pos/confirm-payment', async (req, res) => {
     try {
-      const { RealPOSEngine } = await import('./real-pos-engine');
-      const result = await RealPOSEngine.confirmPayment(req.body.paymentIntentId);
+      const { POSDatabase } = await import('./pos-database');
+      const result = await POSDatabase.confirmPayment(req.body.paymentIntentId);
       res.json(result);
     } catch (error: any) {
       console.error('Payment confirmation error:', error);
@@ -263,8 +263,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/pos/customers', async (req, res) => {
     try {
-      const { RealPOSEngine } = await import('./real-pos-engine');
-      const customer = await RealPOSEngine.createCustomer(req.body);
+      const { POSDatabase } = await import('./pos-database');
+      const customer = await POSDatabase.createCustomer(req.body);
       res.json(customer);
     } catch (error: any) {
       console.error('Customer creation error:', error);
@@ -274,8 +274,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/pos/customers', async (req, res) => {
     try {
-      const { RealPOSEngine } = await import('./real-pos-engine');
-      const customers = await RealPOSEngine.getCustomers();
+      const { POSDatabase } = await import('./pos-database');
+      const customers = await POSDatabase.getCustomers();
       res.json(customers);
     } catch (error: any) {
       console.error('Get customers error:', error);
@@ -285,8 +285,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/pos/machines', async (req, res) => {
     try {
-      const { RealPOSEngine } = await import('./real-pos-engine');
-      const machines = await RealPOSEngine.getMachineStatus();
+      const { POSDatabase } = await import('./pos-database');
+      const machines = await POSDatabase.getMachineStatus();
       res.json(machines);
     } catch (error: any) {
       console.error('Get machines error:', error);
@@ -296,8 +296,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/pos/dashboard', async (req, res) => {
     try {
-      const { RealPOSEngine } = await import('./real-pos-engine');
-      const data = await RealPOSEngine.getDashboardData();
+      const { POSDatabase } = await import('./pos-database');
+      const data = await POSDatabase.getDashboardData();
       res.json(data);
     } catch (error: any) {
       console.error('Dashboard data error:', error);
@@ -307,8 +307,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/pos/transactions', async (req, res) => {
     try {
-      const { RealPOSEngine } = await import('./real-pos-engine');
-      const transactions = await RealPOSEngine.getTransactions();
+      const { POSDatabase } = await import('./pos-database');
+      const transactions = await POSDatabase.getTransactions();
       res.json(transactions);
     } catch (error: any) {
       console.error('Get transactions error:', error);
@@ -318,8 +318,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/pos/refund', async (req, res) => {
     try {
-      const { RealPOSEngine } = await import('./real-pos-engine');
-      const result = await RealPOSEngine.refundTransaction(req.body.transactionId, req.body.amount);
+      const { POSDatabase } = await import('./pos-database');
+      const result = await POSDatabase.refundTransaction(req.body.transactionId, req.body.amount);
       res.json(result);
     } catch (error: any) {
       console.error('Refund error:', error);
