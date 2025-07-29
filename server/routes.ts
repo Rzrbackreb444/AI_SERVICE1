@@ -139,56 +139,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // POS System APIs - FERRARI LEVEL REAL-TIME DATA
-  app.get("/api/pos/machines", (req, res) => {
-    const now = new Date();
-    const machines = [
-      { 
-        id: "W01", name: "Washer 1", type: "washer", status: "running", 
-        timeRemaining: 23 - Math.floor(now.getSeconds() / 3), 
-        revenue: 156.75 + (now.getMinutes() * 2.25),
-        lastUpdate: now.toISOString(),
-        efficiency: 94.2,
-        cyclesCompleted: 47
-      },
-      { 
-        id: "W02", name: "Washer 2", type: "washer", status: "idle", 
-        revenue: 189.25, lastUpdate: now.toISOString(), efficiency: 91.8, cyclesCompleted: 52
-      },
-      { 
-        id: "W03", name: "Washer 3", type: "washer", status: "error", 
-        revenue: 98.50, lastUpdate: now.toISOString(), efficiency: 0, cyclesCompleted: 31,
-        errorCode: "E03", errorMessage: "Drain pump failure detected"
-      },
-      { 
-        id: "D01", name: "Dryer 1", type: "dryer", status: "running", 
-        timeRemaining: 15 - Math.floor(now.getSeconds() / 4), 
-        revenue: 124.00 + (now.getMinutes() * 1.75),
-        lastUpdate: now.toISOString(), efficiency: 96.1, cyclesCompleted: 39
-      },
-      { 
-        id: "D02", name: "Dryer 2", type: "dryer", status: "idle", 
-        revenue: 167.75, lastUpdate: now.toISOString(), efficiency: 93.5, cyclesCompleted: 45
-      },
-      { 
-        id: "D03", name: "Dryer 3", type: "dryer", status: "maintenance", 
-        revenue: 145.25, lastUpdate: now.toISOString(), efficiency: 0, cyclesCompleted: 38,
-        maintenanceNote: "Scheduled belt replacement - Service Guy AI predicted"
-      }
-    ];
-    res.json(machines);
-  });
 
-  app.get("/api/pos/transactions", (req, res) => {
-    const transactions = [
-      { id: "T001", time: "2:45 PM", machine: "Washer 1", amount: 4.50, type: "wash", payment: "card" },
-      { id: "T002", time: "2:30 PM", machine: "Dryer 2", amount: 3.25, type: "dry", payment: "coin" },
-      { id: "T003", time: "2:15 PM", machine: "Washer 2", amount: 4.50, type: "wash", payment: "mobile" },
-      { id: "T004", time: "2:00 PM", machine: "Dryer 1", amount: 3.25, type: "dry", payment: "card" },
-      { id: "T005", time: "1:45 PM", machine: "Washer 3", amount: 4.50, type: "wash", payment: "coin" }
-    ];
-    res.json(transactions);
-  });
+
+
 
   // REAL POS TRANSACTION PROCESSING
   app.post("/api/pos/process-transaction", async (req, res) => {
@@ -206,37 +159,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // REAL CUSTOMER MANAGEMENT
-  app.post("/api/pos/customers", async (req, res) => {
-    try {
-      const userId = (req as any).session.userId;
-      if (!userId) {
-        return res.status(401).json({ error: "Not authenticated" });
-      }
 
-      const customer = await POSSystem.createCustomer(req.body);
-      res.json(customer);
-    } catch (error) {
-      console.error("Customer creation error:", error);
-      res.status(500).json({ error: "Failed to create customer" });
-    }
-  });
-
-  // REAL MACHINE STATUS MONITORING
-  app.get("/api/pos/machine-status", async (req, res) => {
-    try {
-      const userId = (req as any).session.userId;
-      if (!userId) {
-        return res.status(401).json({ error: "Not authenticated" });
-      }
-
-      const status = await POSSystem.getMachineStatus();
-      res.json(status);
-    } catch (error) {
-      console.error("Machine status error:", error);
-      res.status(500).json({ error: "Failed to get machine status" });
-    }
-  });
 
   // POS SYSTEM WITH DATABASE
   app.post('/api/pos/create-payment', async (req, res) => {
