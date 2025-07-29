@@ -435,6 +435,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Comprehensive Business Suite endpoint - THE ALL-IN-ONE SYSTEM
+  app.get('/api/comprehensive-suite', async (req, res) => {
+    try {
+      const { ComprehensiveSuite } = await import('./comprehensive-suite');
+      const suite = await ComprehensiveSuite.generateFullBusinessAnalysis();
+      
+      console.log(`🏢 Comprehensive Suite: Operations, Marketing, Finance, Staff, Maintenance, Customer Intelligence, Competitive Analysis, Revenue Optimization`);
+      res.json(suite);
+      
+    } catch (error: any) {
+      console.error('Comprehensive Suite Error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

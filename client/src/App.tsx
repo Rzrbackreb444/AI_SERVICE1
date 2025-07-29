@@ -44,6 +44,7 @@ import AIDiagnostics from "@/pages/ai-diagnostics";
 import PredictiveDashboard from "@/pages/predictive-dashboard";
 import LaundryIntelligenceHub from "@/pages/laundry-intelligence-hub";
 import IndustryIntelligence from "@/pages/industry-intelligence";
+import ComprehensiveSuite from "@/pages/comprehensive-suite";
 
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
@@ -159,6 +160,9 @@ function Router() {
       </Route>
       <Route path="/industry-intelligence">
         {isAuthenticated ? <IndustryIntelligence /> : <MagicLogin />}
+      </Route>
+      <Route path="/comprehensive-suite">
+        {isAuthenticated ? <ComprehensiveSuite /> : <MagicLogin />}
       </Route>
       <Route path="/business-dashboard">
         {isAuthenticated ? <BusinessDashboard /> : <MagicLogin />}
