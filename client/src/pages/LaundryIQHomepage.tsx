@@ -1,7 +1,7 @@
 import React from 'react';
 import EnterpriseButton from "@/components/EnterpriseButton";
 import EnterpriseCard from "@/components/EnterpriseCard";
-import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp, Brain, Lightbulb, Activity, CheckCircle, Star, Settings, DollarSign, Globe, Cpu, Wrench, MapPin } from "lucide-react";
+import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp, Brain, Lightbulb, Activity, CheckCircle, Star, Settings, DollarSign, Globe, Cpu, Wrench, MapPin, Package } from "lucide-react";
 import brainWasherLogo from "@assets/brainwash pic_1753739496334.png";
 import serviceGuyAI from "@assets/service guy ai_1753751983924.png";
 import SEOMetadata, { generateWebsiteSchema, generateOrganizationSchema, generateSoftwareSchema } from "@/components/seo-metadata";
@@ -95,11 +95,42 @@ const LaundryIQHomepage: React.FC = () => {
                 variant="outline" 
                 size="lg" 
                 className="px-8 py-4 border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300"
-                onClick={() => document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => document.getElementById('complete-solution')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                Watch AI Demo
+                See What's Included
                 <Activity className="ml-2 w-5 h-5" />
               </Button>
+            </div>
+            
+            {/* Quick Access - What Users Actually Want */}
+            <div className="mt-12 bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-blue-100">
+              <h3 className="text-lg font-semibold text-gray-800 mb-4 text-center">Try LaundryIQ Now - No Signup Required</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <Link href="/wash-fold-pos">
+                  <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-blue-50">
+                    <Package className="w-4 h-4 mr-1" />
+                    POS Demo
+                  </Button>
+                </Link>
+                <Link href="/service-guy-ai">
+                  <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-purple-50">
+                    <Bot className="w-4 h-4 mr-1" />
+                    AI Demo
+                  </Button>
+                </Link>
+                <Link href="/business-intelligence">
+                  <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-green-50">
+                    <BarChart3 className="w-4 h-4 mr-1" />
+                    Analytics
+                  </Button>
+                </Link>
+                <Link href="/location-analysis">
+                  <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-orange-50">
+                    <MapPin className="w-4 h-4 mr-1" />
+                    Location Tool
+                  </Button>
+                </Link>
+              </div>
             </div>
             
             {/* Trust Indicators */}
@@ -500,48 +531,73 @@ const LaundryIQHomepage: React.FC = () => {
           </div>
 
           {/* THE Complete Solution - Streamlined */}
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-12">
+          <div id="complete-solution" className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-12">
             <div className="text-center mb-10">
               <h3 className="text-2xl font-bold text-gray-900 mb-4">THE Complete Business Solution</h3>
               <p className="text-gray-600">Everything you need to run, grow, and optimize your laundromat - streamlined into one platform</p>
             </div>
             
-            {/* Streamlined Solution Grid */}
+            {/* Clear 4-Module Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-              <div className="bg-white rounded-xl p-6 text-center">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4 p-1">
+              
+              {/* Complete POS Operations */}
+              <div className="bg-white rounded-xl p-6 text-center border-2 border-blue-100 hover:border-blue-300 transition-colors">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Package className="w-6 h-6 text-blue-600" />
+                </div>
+                <h4 className="font-bold text-gray-900 mb-2">Complete POS</h4>
+                <p className="text-sm text-gray-600 mb-3">Coin-op, wash & fold, pickup & delivery, customer management, payment processing</p>
+                <Link href="/wash-fold-pos">
+                  <Button variant="outline" size="sm" className="text-xs">
+                    View POS Demo
+                  </Button>
+                </Link>
+              </div>
+              
+              {/* AI Equipment Management */}
+              <div className="bg-white rounded-xl p-6 text-center border-2 border-purple-100 hover:border-purple-300 transition-colors">
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4 p-1">
                   <img 
                     src={serviceGuyAI} 
-                    alt="Service Guy AI Operations" 
+                    alt="Service Guy AI" 
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <h4 className="font-bold text-gray-900 mb-2">Operations</h4>
-                <p className="text-sm text-gray-600">Coin-op, WDF services, pickup & delivery, equipment diagnostics, preventative maintenance, staff scheduling</p>
+                <h4 className="font-bold text-gray-900 mb-2">AI Equipment</h4>
+                <p className="text-sm text-gray-600 mb-3">Equipment diagnostics, predictive maintenance, parts ordering, emergency support</p>
+                <Link href="/service-guy-ai">
+                  <Button variant="outline" size="sm" className="text-xs">
+                    Try AI Demo
+                  </Button>
+                </Link>
               </div>
               
-              <div className="bg-white rounded-xl p-6 text-center">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <TrendingUp className="w-6 h-6 text-purple-600" />
-                </div>
-                <h4 className="font-bold text-gray-900 mb-2">Marketing</h4>
-                <p className="text-sm text-gray-600">Automated campaigns, customer engagement, loyalty programs, promotions management</p>
-              </div>
-              
-              <div className="bg-white rounded-xl p-6 text-center">
+              {/* Business Intelligence */}
+              <div className="bg-white rounded-xl p-6 text-center border-2 border-green-100 hover:border-green-300 transition-colors">
                 <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <DollarSign className="w-6 h-6 text-green-600" />
+                  <BarChart3 className="w-6 h-6 text-green-600" />
                 </div>
-                <h4 className="font-bold text-gray-900 mb-2">Finance</h4>
-                <p className="text-sm text-gray-600">Profit forecasting, utility optimization, cost analysis, revenue tracking</p>
+                <h4 className="font-bold text-gray-900 mb-2">Business Intelligence</h4>
+                <p className="text-sm text-gray-600 mb-3">Revenue forecasting, profit optimization, customer analytics, performance tracking</p>
+                <Link href="/business-intelligence">
+                  <Button variant="outline" size="sm" className="text-xs">
+                    View Dashboard
+                  </Button>
+                </Link>
               </div>
               
-              <div className="bg-white rounded-xl p-6 text-center">
+              {/* Location & Market Analysis */}
+              <div className="bg-white rounded-xl p-6 text-center border-2 border-orange-100 hover:border-orange-300 transition-colors">
                 <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <Target className="w-6 h-6 text-orange-600" />
+                  <MapPin className="w-6 h-6 text-orange-600" />
                 </div>
-                <h4 className="font-bold text-gray-900 mb-2">Intelligence</h4>
-                <p className="text-sm text-gray-600">Location analytics, demographics, competitor monitoring, AI recommendations</p>
+                <h4 className="font-bold text-gray-900 mb-2">Location Analysis</h4>
+                <p className="text-sm text-gray-600 mb-3">Demographics, foot traffic, competitor analysis, market intelligence</p>
+                <Link href="/location-analysis">
+                  <Button variant="outline" size="sm" className="text-xs">
+                    Analyze Location
+                  </Button>
+                </Link>
               </div>
             </div>
 
