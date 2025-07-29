@@ -140,6 +140,7 @@ STORY ELEMENTS:
 - StrokeLyfe nonprofit for stroke survivor support
 - TikTok creator success with 1000+ followers
 - Commercial laundry family business background (Kremers Laundry Equipment)
+- Upcoming book: "The Affected Hand That Rocked the Cradle" - stroke recovery parenting guide
 
 PRESS RELEASE REQUIREMENTS:
 - Attention-grabbing headline

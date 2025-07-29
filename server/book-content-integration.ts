@@ -33,7 +33,8 @@ export const BOOK_STORY_ELEMENTS = {
   family: {
     son: "Nicholas Junior's arrival - new purpose, balancing fatherhood and recovery",
     wife: "Lisa's support and care, marriage dynamics during crisis",
-    mission: "Building AI empire for my son - father's ultimate motivation"
+    mission: "Building AI empire for my son - father's ultimate motivation",
+    bookTitle: "The Affected Hand That Rocked the Cradle - powerful metaphor for disabled parenting"
   },
 
   // Business Evolution

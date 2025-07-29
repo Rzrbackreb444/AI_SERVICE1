@@ -201,6 +201,14 @@ const BLOG_TOPICS = [
     priority: "high"
   },
   {
+    keyword: "affected hand stroke recovery parenting",
+    title: "The Affected Hand That Rocked the Cradle: A Father's Recovery Story",
+    targetKeywords: ["stroke parenting", "affected hand recovery", "disability fatherhood"],
+    category: "recovery",
+    searchVolume: 14200,
+    priority: "high"
+  },
+  {
     keyword: "stroke recovery mirror therapy",
     title: "Mirror Therapy: How I Thought Movement Back Into Existence",
     targetKeywords: ["mirror therapy stroke", "stroke rehabilitation techniques", "neuroplasticity"],
