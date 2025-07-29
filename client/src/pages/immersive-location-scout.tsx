@@ -142,43 +142,43 @@ export default function ImmersiveLocationScout() {
     <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
       {/* Hero Section */}
       <div className="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-700">
-        <div className="max-w-7xl mx-auto px-6 py-16">
+        <div className="max-w-7xl mx-auto px-8 py-20">
           <div className="text-center space-y-6">
-            <Badge variant="secondary" className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 px-3 py-1 text-sm font-medium">
-              Beta Access Available
+            <Badge variant="secondary" className="bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 px-4 py-2 text-sm font-medium border border-blue-200 dark:border-blue-800/50">
+              Professional Beta Access
             </Badge>
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white leading-tight">
+            <h1 className="text-5xl font-light text-gray-900 dark:text-white leading-tight tracking-tight">
               Location Scout
-              <span className="block text-2xl text-blue-600 dark:text-blue-400 mt-2 font-medium">
-                Professional Location Intelligence Platform
+              <span className="block text-2xl text-blue-600 dark:text-blue-400 mt-3 font-normal">
+                Discover Your Million-Dollar Location
               </span>
             </h1>
-            <p className="text-lg text-gray-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
-              Make data-driven location decisions with comprehensive demographic analysis powered by 
-              real US Census Bureau data and market intelligence.
+            <p className="text-xl text-gray-600 dark:text-slate-300 max-w-4xl mx-auto leading-relaxed font-light">
+              Professional demographic intelligence powered by real US Census Bureau data. 
+              Make confident investment decisions with enterprise-grade location analysis.
             </p>
             
             {/* Success Metrics */}
-            <div className="grid md:grid-cols-3 gap-6 mt-12">
-              <div className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 shadow-sm">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">142</div>
-                  <div className="text-sm font-medium text-gray-900 dark:text-white">Locations Analyzed</div>
-                  <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">Since September 2024</div>
+            <div className="grid md:grid-cols-3 gap-8 mt-16">
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-8 border border-gray-100 dark:border-slate-700/50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <div className="text-center space-y-3">
+                  <div className="text-4xl font-extralight text-blue-600 dark:text-blue-400 tracking-tight">142</div>
+                  <div className="text-sm font-medium text-gray-900 dark:text-white tracking-wide">LOCATIONS ANALYZED</div>
+                  <div className="text-xs text-gray-500 dark:text-slate-400 font-light">Since September 2024</div>
                 </div>
               </div>
-              <div className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 shadow-sm">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600 dark:text-green-400 mb-2">94%</div>
-                  <div className="text-sm font-medium text-gray-900 dark:text-white">Data Accuracy</div>
-                  <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">US Census Bureau verified</div>
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-8 border border-gray-100 dark:border-slate-700/50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <div className="text-center space-y-3">
+                  <div className="text-4xl font-extralight text-green-600 dark:text-green-400 tracking-tight">94%</div>
+                  <div className="text-sm font-medium text-gray-900 dark:text-white tracking-wide">DATA ACCURACY</div>
+                  <div className="text-xs text-gray-500 dark:text-slate-400 font-light">US Census Bureau verified</div>
                 </div>
               </div>
-              <div className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 shadow-sm">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-2">3.2M</div>
-                  <div className="text-sm font-medium text-gray-900 dark:text-white">Data Points</div>
-                  <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">Real demographic insights</div>
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-8 border border-gray-100 dark:border-slate-700/50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <div className="text-center space-y-3">
+                  <div className="text-4xl font-extralight text-purple-600 dark:text-purple-400 tracking-tight">3.2M</div>
+                  <div className="text-sm font-medium text-gray-900 dark:text-white tracking-wide">DATA POINTS</div>
+                  <div className="text-xs text-gray-500 dark:text-slate-400 font-light">Real demographic insights</div>
                 </div>
               </div>
             </div>
@@ -189,64 +189,65 @@ export default function ImmersiveLocationScout() {
       <div className="max-w-6xl mx-auto px-6 py-8 space-y-8">
         {/* Analysis Input */}
         <div className="relative">
-          <Card className="bg-white dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700/50 shadow-lg rounded-lg">
-            <CardHeader className="border-b border-slate-200 dark:border-slate-700/50 pb-6">
-              <CardTitle className="text-slate-900 dark:text-white flex items-center gap-3 text-2xl font-semibold">
-                <div className="p-2 bg-blue-500/10 rounded-lg">
-                  <Target className="h-6 w-6 text-blue-600" />
+          <Card className="bg-white dark:bg-slate-900/98 border border-gray-100 dark:border-slate-700/30 shadow-xl rounded-2xl overflow-hidden">
+            <CardHeader className="border-b border-gray-50 dark:border-slate-700/30 pb-8 bg-gray-50/30 dark:bg-slate-800/20">
+              <CardTitle className="text-slate-900 dark:text-white flex items-center gap-4 text-3xl font-light tracking-tight">
+                <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl">
+                  <Target className="h-7 w-7 text-blue-600 dark:text-blue-400" />
                 </div>
-                Location Analysis
+                Location Intelligence Analysis
               </CardTitle>
-              <p className="text-slate-600 dark:text-slate-300 text-base">
-                Enter any US address to get comprehensive demographic analysis and market insights from real Census Bureau data
+              <p className="text-slate-600 dark:text-slate-300 text-lg font-light leading-relaxed mt-3">
+                Enter any US address to receive comprehensive demographic intelligence and market analysis 
+                powered by authentic Census Bureau data
               </p>
             </CardHeader>
-            <CardContent className="space-y-6 p-6">
-              <div className="flex gap-4">
+            <CardContent className="space-y-8 p-8">
+              <div className="flex gap-6">
                 <div className="flex-1 relative">
                   <Input
-                    placeholder="Enter full address (e.g., 123 Main St, Chicago, IL 60601)"
+                    placeholder="Enter complete address (e.g., 123 Main Street, Chicago, IL 60601)"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    className="w-full h-12 text-base px-4 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full h-14 text-lg px-6 bg-white dark:bg-slate-800/50 border-gray-200 dark:border-slate-600/50 text-slate-900 dark:text-white placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 rounded-xl font-light tracking-wide"
                     onKeyPress={(e) => e.key === 'Enter' && analyzeLocation()}
                   />
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                    <MapPin className="h-5 w-5 text-slate-400" />
+                  <div className="absolute right-5 top-1/2 -translate-y-1/2">
+                    <MapPin className="h-6 w-6 text-slate-400" />
                   </div>
                 </div>
                 <Button 
                   onClick={analyzeLocation}
                   disabled={isAnalyzing}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-6 h-12 font-medium"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 h-14 font-medium text-base rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
                 >
                   {isAnalyzing ? (
                     <>
-                      <Zap className="h-4 w-4 mr-2 animate-spin" />
+                      <Zap className="h-5 w-5 mr-3 animate-spin" />
                       Analyzing...
                     </>
                   ) : (
                     <>
-                      <Target className="h-4 w-4 mr-2" />
-                      Analyze
+                      <Target className="h-5 w-5 mr-3" />
+                      Analyze Location
                     </>
                   )}
                 </Button>
               </div>
 
               {/* Demo Locations */}
-              <div className="space-y-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg p-4">
-                <p className="text-slate-600 dark:text-slate-400 text-sm font-medium">
-                  Try these demo addresses:
+              <div className="space-y-4 bg-gray-50 dark:bg-slate-800/30 rounded-xl p-6 border border-gray-100 dark:border-slate-700/30">
+                <p className="text-slate-600 dark:text-slate-400 text-sm font-medium tracking-wide">
+                  SAMPLE LOCATIONS
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {demoAddresses.map((demoAddr, index) => (
                     <Button
                       key={index}
                       variant="outline"
                       size="sm"
                       onClick={() => setAddress(demoAddr)}
-                      className="text-xs"
+                      className="text-sm font-light border-gray-200 dark:border-slate-600/50 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-300 dark:hover:border-blue-600/50 transition-colors duration-200 rounded-lg"
                     >
                       {demoAddr.split(',')[1]?.trim()}
                     </Button>
@@ -255,35 +256,47 @@ export default function ImmersiveLocationScout() {
               </div>
             
               {isAnalyzing && (
-                <div className="space-y-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800/50">
-                  <div className="flex items-center gap-3">
-                    <Zap className="h-5 w-5 text-blue-600 animate-pulse" />
+                <div className="space-y-6 bg-blue-50/50 dark:bg-blue-900/10 rounded-2xl p-8 border border-blue-100 dark:border-blue-800/30 backdrop-blur-sm">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
+                      <Zap className="h-6 w-6 text-blue-600 dark:text-blue-400 animate-pulse" />
+                    </div>
                     <div>
-                      <h4 className="font-medium text-slate-900 dark:text-white">Analyzing Location</h4>
-                      <p className="text-sm text-slate-600 dark:text-slate-400">{currentStep}</p>
+                      <h4 className="text-xl font-light text-slate-900 dark:text-white tracking-tight">Processing Location Intelligence</h4>
+                      <p className="text-slate-600 dark:text-slate-400 font-light tracking-wide">{currentStep}</p>
                     </div>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <div className="flex justify-between text-sm">
-                      <span className="text-slate-600 dark:text-slate-400">Progress</span>
-                      <span className="font-medium text-slate-900 dark:text-white">{progress}%</span>
+                      <span className="text-slate-600 dark:text-slate-400 font-medium tracking-wide">ANALYSIS PROGRESS</span>
+                      <span className="font-light text-slate-900 dark:text-white text-lg">{progress}%</span>
                     </div>
-                    <Progress value={progress} className="h-2" />
+                    <Progress value={progress} className="h-3 bg-gray-200 dark:bg-slate-700" />
                   </div>
                 </div>
               )}
             
               {error && (
-                <div className="flex items-center gap-3 text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-900/20 rounded-lg p-4 border border-red-200 dark:border-red-800/50">
-                  <AlertCircle className="h-5 w-5" />
-                  <span className="text-sm">{error}</span>
+                <div className="flex items-center gap-4 text-red-700 dark:text-red-400 bg-red-50/50 dark:bg-red-900/10 rounded-2xl p-6 border border-red-100 dark:border-red-800/30">
+                  <div className="w-10 h-10 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center">
+                    <AlertCircle className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-red-900 dark:text-red-300">Analysis Error</h4>
+                    <p className="text-sm font-light text-red-700 dark:text-red-400">{error}</p>
+                  </div>
                 </div>
               )}
 
               {showSuccess && (
-                <div className="flex items-center gap-3 text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800/50">
-                  <CheckCircle className="h-5 w-5" />
-                  <span className="text-sm">Analysis complete! Real Census data retrieved successfully.</span>
+                <div className="flex items-center gap-4 text-green-700 dark:text-green-400 bg-green-50/50 dark:bg-green-900/10 rounded-2xl p-6 border border-green-100 dark:border-green-800/30">
+                  <div className="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
+                    <CheckCircle className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-green-900 dark:text-green-300">Analysis Complete</h4>
+                    <p className="text-sm font-light text-green-700 dark:text-green-400">Professional-grade location intelligence generated using authentic Census Bureau data.</p>
+                  </div>
                 </div>
               )}
           </CardContent>
