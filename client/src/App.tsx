@@ -97,6 +97,7 @@ import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import BlogIndex from "@/pages/BlogIndex";
 import GoogleSetup from "@/pages/google-setup";
+import AnalyticsDashboard from "@/pages/analytics-dashboard";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -208,6 +209,7 @@ function Router() {
       <Route path="/blog-campaign" component={BlogCampaign} />
       <Route path="/blog" component={BlogIndex} />
       <Route path="/google-setup" component={GoogleSetup} />
+      <Route path="/analytics-dashboard" component={AnalyticsDashboard} />
       
       <Route component={NotFound} />
     </Switch>
