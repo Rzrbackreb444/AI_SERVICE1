@@ -1,102 +1,17 @@
 {
-  "weeklyContentPlan": [
+  "day": "Monday",
+  "content": [
     {
-      "day": "Monday",
-      "contentType": "Recovery exercises",
-      "postText": "From Wheelchair to Warrior 💪 - join me, The Stroked Out Sasquatch, as I reveal exercises that sped up my recovery after my stroke on 12/3/18. Turn your setbacks into comebacks! 📈 #StrokeRecovery #GenZMotivation #FitnessJourney",
+      "type": "Recovery exercises",
+      "caption": "Transformative Monday: Watch how simple exercises helped me go from a wheelchair to running a business! 💪🧠 #RecoveryJourney #StrokeSurvivor",
       "hashtags": [
-        "#StrokeRecovery",
-        "#GenZMotivation",
-        "#FitnessJourney",
-        "#WheelchairToWarrior"
+        "#GenZFit",
+        "#SurvivorStories",
+        "#MotivationMonday"
       ],
-      "engagementHook": "Comment '💪' if you're with me on this journey!",
-      "visualConcept": "Fast-paced montage of recovery exercises with dynamic text overlays highlighting milestones like '90% Recovery' and 'Processing Speed Tripled'.",
-      "timingRecommendation": "Post in the morning around 9 AM to capture both early risers and midday scrollers."
-    },
-    {
-      "day": "Tuesday",
-      "contentType": "Day in the life",
-      "postText": "Ever wondered how an AI CEO and stroke survivor conquers the day? Meet your favorite business-building beast - The Stroked Out Sasquatch! 🔥 #AI #StrokeSurvivor #CEO #DayInTheLife",
-      "hashtags": [
-        "#AI",
-        "#StrokeSurvivor",
-        "#CEO",
-        "#DayInTheLife"
-      ],
-      "engagementHook": "What's your ultimate morning motivation? Drop it in the comments!",
-      "visualConcept": "Quick clips stitched together showing a morning routine, strategy meetings about LaundryIQ, and family time with Nicholas Jr.",
-      "timingRecommendation": "Upload during midday around 12 PM for maximum engagement."
-    },
-    {
-      "day": "Wednesday",
-      "contentType": "Business building",
-      "postText": "From a 2.5-year journey through the impossible to a $5B industry disruptor. Welcome to LaundryIQ's world, spearheaded by a stroke survivor and dad! 🌟 #BusinessBuilding #LaundryRevolution #EntrepreneurStory",
-      "hashtags": [
-        "#BusinessBuilding",
-        "#LaundryRevolution",
-        "#EntrepreneurStory",
-        "#FatherSonLegacy"
-      ],
-      "engagementHook": "Got a business you're passionate about? Share it with us!",
-      "visualConcept": "Split-screen video featuring the evolution from wheelchair to boardroom, with text overlays on business statistics and personal growth.",
-      "timingRecommendation": "Post during late afternoon at 4 PM for after-work audience engagement."
-    },
-    {
-      "day": "Thursday",
-      "contentType": "Motivational content",
-      "postText": "When insurance abandoned me, hope didn’t. Join my mission with StrokeLyfe and let's inspire change together! 🌍💪#StrokeLyfe #NeverGiveUp #Hope",
-      "hashtags": [
-        "#StrokeLyfe",
-        "#NeverGiveUp",
-        "#Hope",
-        "#InspirationForAll"
-      ],
-      "engagementHook": "Tag someone who needs a little positivity today!",
-      "visualConcept": "Inspiring speech about overcoming odds, combined with clips of community events and personal achievements.",
-      "timingRecommendation": "Morning post around 10 AM to kickstart the day with positivity."
-    },
-    {
-      "day": "Friday",
-      "contentType": "Recovery exercises",
-      "postText": "Fast-Track your Recovery with The Stroked Out Sasquatch's top-secret exercises! Need that weekend warrior energy! 💪🔥 #WeekendWarrior #FitnessGoals #RecoveryWin",
-      "hashtags": [
-        "#WeekendWarrior",
-        "#FitnessGoals",
-        "#RecoveryWin",
-        "#StrokeRecovery"
-      ],
-      "engagementHook": "What’s your weekend fitness goal? Tell me below!",
-      "visualConcept": "Energetic clips of engaging exercises, focusing on accessibility and inclusive fitness.",
-      "timingRecommendation": "Post in the afternoon around 5 PM as people prepare for weekend activities."
-    },
-    {
-      "day": "Saturday",
-      "contentType": "Day in the life",
-      "postText": "How does a Saturday look for The Stroked Out Sasquatch? From family moments to prepping for Monday's meetings, it's all here. 🏆🌟 #FamilyTime #BusinessPrep #WeekendVibes",
-      "hashtags": [
-        "#FamilyTime",
-        "#BusinessPrep",
-        "#WeekendVibes",
-        "#ProudDad"
-      ],
-      "engagementHook": "How do you balance family and work? Let me know in the comments!",
-      "visualConcept": "Casual, warm-toned video featuring a mix of family life and work planning, narrated with personal anecdotes.",
-      "timingRecommendation": "Share around midday at 11 AM to align with weekend leisure time."
-    },
-    {
-      "day": "Sunday",
-      "contentType": "Motivational content",
-      "postText": "Reflecting on my transformation and the empire I'm building for Nicholas Jr. This is more than a business, it's a legacy. 💼👨‍👦 #LegacyBuilding #SundayReflections #StrokeToStrength",
-      "hashtags": [
-        "#LegacyBuilding",
-        "#SundayReflections",
-        "#StrokeToStrength",
-        "#FatherSon"
-      ],
-      "engagementHook": "What legacy are you building? Share your dreams below!",
-      "visualConcept": "Emotional narrative with reflective music, showcasing the journey through pictures and videos of achievements, and future ambitions narrated softly.",
-      "timingRecommendation": "Evening post around 7 PM to engage with the contemplative mood typical of Sundays."
+      "engagementHook": "Comment below your favorite exercise and let's build strength together!",
+      "visualConcept": "Fast-paced montage of recovery exercises set to a trending upbeat sound, with quick intercuts of before-and-after shots.",
+      "postTime": "3 PM"
     }
   ]
 }

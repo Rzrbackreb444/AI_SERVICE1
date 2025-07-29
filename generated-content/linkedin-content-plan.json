@@ -1,13 +1,102 @@
 {
-  "day": "Monday",
-  "content_type": "Inspirational Post",
-  "post_text": "On December 3, 2018, my world changed forever. I went from a promising career to being told I may never walk again. But today, as the CEO of LaundryIQ, I'm proud to say that I've defied the odds by not just walking, but running towards success. 🚀 Embrace adversity as your stepping stone. #StrokeSurvivor #EntrepreneurLife #MondayMotivation",
-  "hashtags": [
-    "#StrokeSurvivor",
-    "#EntrepreneurLife",
-    "#MondayMotivation"
-  ],
-  "engagement_hooks": "What challenge have you overcome recently? Share your story!",
-  "visual_concept": "Black and white photo of a wheelchair juxtaposed with a contemporary professional setting.",
-  "timing_recommendations": "Post in the morning, between 8-9 AM, to kickstart the week with energy."
+  "contentPlan": [
+    {
+      "day": "Monday",
+      "postType": "Inspirational",
+      "postText": "On December 3, 2018, my life changed forever. A stroke left me in a wheelchair, but it also unleashed a resilience I never knew I had. Today, I'm not only walking but leading as the 'Stroked Out Sasquatch,' turning adversity into ability. 💪 Let's kick off the week by embracing our challenges as catalysts for growth.",
+      "hashtags": [
+        "#MondayMotivation",
+        "#Resilience",
+        "#StrokeSurvivor",
+        "#InspirationalJourney"
+      ],
+      "engagementHook": "Share a moment when you turned a challenge into an opportunity.",
+      "visualConcept": "A side-by-side image of me in a wheelchair vs. as a CEO today.",
+      "timingRecommendation": "8:00 AM"
+    },
+    {
+      "day": "Tuesday",
+      "postType": "Industry Insights",
+      "postText": "Did you know the commercial laundry industry is worth $5B? 🚀 At LaundryIQ, we're using AI to revolutionize this industry. After 30+ years, I knew it was time for a change. What industries do you think are ripe for disruption?",
+      "hashtags": [
+        "#IndustryInsights",
+        "#Innovation",
+        "#AIInBusiness",
+        "#LaundryRevolution"
+      ],
+      "engagementHook": "Drop a comment with an industry you think is ready for a tech takeover.",
+      "visualConcept": "Infographic showcasing the growth and potential of the laundry industry.",
+      "timingRecommendation": "12:00 PM"
+    },
+    {
+      "day": "Wednesday",
+      "postType": "Recovery Journey",
+      "postText": "90% recovery despite being abandoned by insurance - what's the secret? Perseverance and a supportive community. The journey was tough, but it taught me the importance of self-belief and resourcefulness. #RecoveryJourney #StrokeLyfe",
+      "hashtags": [
+        "#RecoveryJourney",
+        "#NeverGiveUp",
+        "#StrokeSurvivor",
+        "#DisabilityAdvocacy"
+      ],
+      "engagementHook": "Have you ever faced significant obstacles in your recovery or career? Share your story below!",
+      "visualConcept": "A timeline visual of the recovery journey from stroke to CEO.",
+      "timingRecommendation": "5:00 PM"
+    },
+    {
+      "day": "Thursday",
+      "postType": "Business Lessons",
+      "postText": "From 0 to AI CEO in 2.5 years with tripled processing speed post-stroke. The biggest lesson? Adaptability is key. Business isn't about having a plan; it's about executing a vision. 🎯",
+      "hashtags": [
+        "#BusinessLessons",
+        "#Adaptability",
+        "#Leadership",
+        "#AI"
+      ],
+      "engagementHook": "What's the most unexpected lesson you've learned in your career?",
+      "visualConcept": "Quote graphic with the message \"Adaptability is the key to success.\"",
+      "timingRecommendation": "3:00 PM"
+    },
+    {
+      "day": "Friday",
+      "postType": "Fatherhood and Legacy",
+      "postText": "Every decision I make as an entrepreneur is with Nicholas Jr. in mind. Building an empire isn't just business; it's a legacy. It's about showing him that resilience can create wonders. 🏗️👨‍👦",
+      "hashtags": [
+        "#Entrepreneurship",
+        "#LegacyBuilding",
+        "#Fatherhood",
+        "#NextGeneration"
+      ],
+      "engagementHook": "What legacy do you want to leave behind for the next generation?",
+      "visualConcept": "Personal photo with Nicholas Jr. in the office or at a business site.",
+      "timingRecommendation": "7:00 AM"
+    },
+    {
+      "day": "Saturday",
+      "postType": "Community Empowerment",
+      "postText": "Launching StrokeLyfe to empower others has been a defining milestone. The nonprofit sector holds unique challenges, but the reward of helping others is unmatched. 🌟 #StrokeLyfe #CommunityFirst",
+      "hashtags": [
+        "#NonprofitWork",
+        "#CommunityEmpowerment",
+        "#GivingBack",
+        "#DisabilitySupport"
+      ],
+      "engagementHook": "How are you contributing to your community? Let's inspire each other with our efforts!",
+      "visualConcept": "Group photo with StrokeLyfe team at an event.",
+      "timingRecommendation": "9:00 AM"
+    },
+    {
+      "day": "Sunday",
+      "postType": "Social Media Success",
+      "postText": "From wheelchair to social media influencer! TikTok has taught me the power of storytelling and connection. With 1000+ followers, every view is another opportunity to inspire. 📱✨",
+      "hashtags": [
+        "#SocialMediaSuccess",
+        "#ContentCreation",
+        "#TikTokInfluencer",
+        "#Storytelling"
+      ],
+      "engagementHook": "What's your experience with using social media for positive impact? Share your journey.",
+      "visualConcept": "Screenshot of TikTok profile with engagement highlights.",
+      "timingRecommendation": "4:00 PM"
+    }
+  ]
 }
