@@ -124,6 +124,10 @@
 - "I Shouldn't Be Here to Tell This Story - Everything Now is Just Gravy"
 - Appeals to: Inspiration seekers, spiritual audiences, gratitude advocates
 
+#### **HOOK 8: HOLLYWOOD POTENTIAL**
+- "The Life Story That Deserves Its Own Movie"
+- Appeals to: Entertainment industry, documentary filmmakers, media producers
+
 ### **DOCUMENTARY AND BOOK POTENTIAL**
 
 #### **NETFLIX/AMAZON DOCUMENTARY INTEREST**
