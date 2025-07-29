@@ -314,21 +314,57 @@ export default function StripeSetup() {
           <CardTitle>Revenue Projections</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="text-center p-4 border rounded-lg">
-              <div className="text-lg font-bold text-blue-600 mb-2">Starter Tier</div>
-              <div className="text-2xl font-bold text-blue-600">$2,450</div>
-              <div className="text-sm text-muted-foreground">50 × $49/month</div>
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="text-center p-6 border rounded-lg bg-blue-50 dark:bg-blue-950/20">
+              <div className="text-lg font-bold text-blue-600 mb-2">Starter Tier - $49/month</div>
+              <div className="text-2xl font-bold text-blue-600 mb-4">$2,450</div>
+              <div className="text-sm text-muted-foreground mb-3">50 × $49/month</div>
+              <div className="text-left space-y-2 text-sm">
+                <p className="font-medium text-gray-700">Perfect for single location testing:</p>
+                <ul className="space-y-1 text-gray-600">
+                  <li>• Basic POS system</li>
+                  <li>• 5 AI diagnoses per month</li>
+                  <li>• Essential business metrics</li>
+                  <li>• Email support</li>
+                  <li>• 3-day free trial</li>
+                </ul>
+              </div>
             </div>
-            <div className="text-center p-4 border rounded-lg">
-              <div className="text-lg font-bold text-green-600 mb-2">Professional Tier</div>
-              <div className="text-2xl font-bold text-green-600">$7,450</div>
-              <div className="text-sm text-muted-foreground">50 × $149/month</div>
+            <div className="text-center p-6 border-2 border-green-500 rounded-lg bg-green-50 dark:bg-green-950/20 relative">
+              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                <span className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">MOST POPULAR</span>
+              </div>
+              <div className="text-lg font-bold text-green-600 mb-2">Professional Tier - $149/month</div>
+              <div className="text-2xl font-bold text-green-600 mb-4">$7,450</div>
+              <div className="text-sm text-muted-foreground mb-3">50 × $149/month</div>
+              <div className="text-left space-y-2 text-sm">
+                <p className="font-medium text-gray-700">Complete business intelligence:</p>
+                <ul className="space-y-1 text-gray-600">
+                  <li>• Full POS with loyalty programs</li>
+                  <li>• Unlimited AI diagnostics</li>
+                  <li>• Predictive maintenance alerts</li>
+                  <li>• Revenue optimization tools</li>
+                  <li>• Location analysis with Census data</li>
+                  <li>• Priority phone support</li>
+                </ul>
+              </div>
             </div>
-            <div className="text-center p-4 border rounded-lg">
-              <div className="text-lg font-bold text-purple-600 mb-2">Enterprise Tier</div>
-              <div className="text-2xl font-bold text-purple-600">$14,950</div>
-              <div className="text-sm text-muted-foreground">50 × $299/month</div>
+            <div className="text-center p-6 border rounded-lg bg-purple-50 dark:bg-purple-950/20">
+              <div className="text-lg font-bold text-purple-600 mb-2">Enterprise Tier - $299/month</div>
+              <div className="text-2xl font-bold text-purple-600 mb-4">$14,950</div>
+              <div className="text-sm text-muted-foreground mb-3">50 × $299/month</div>
+              <div className="text-left space-y-2 text-sm">
+                <p className="font-medium text-gray-700">Multi-location management:</p>
+                <ul className="space-y-1 text-gray-600">
+                  <li>• Everything in Professional</li>
+                  <li>• Multi-location dashboard</li>
+                  <li>• Advanced analytics &amp; reporting</li>
+                  <li>• API access &amp; integrations</li>
+                  <li>• Custom branding options</li>
+                  <li>• Dedicated account manager</li>
+                  <li>• White-label opportunities</li>
+                </ul>
+              </div>
             </div>
           </div>
           <p className="text-sm text-muted-foreground mt-4 text-center">
