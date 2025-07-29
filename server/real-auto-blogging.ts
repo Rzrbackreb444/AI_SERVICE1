@@ -189,6 +189,134 @@ const BLOG_TOPICS = [
     category: "inspiration",
     searchVolume: 4800,
     priority: "medium"
+  },
+
+  // Recovery Book Content Series
+  {
+    keyword: "hemorrhagic stroke recovery story",
+    title: "The Pop in My Head: Surviving a Massive Hemorrhagic Stroke at 36",
+    targetKeywords: ["hemorrhagic stroke", "stroke survival", "craniotomy recovery"],
+    category: "recovery",
+    searchVolume: 18400,
+    priority: "high"
+  },
+  {
+    keyword: "stroke recovery mirror therapy",
+    title: "Mirror Therapy: How I Thought Movement Back Into Existence",
+    targetKeywords: ["mirror therapy stroke", "stroke rehabilitation techniques", "neuroplasticity"],
+    category: "recovery",
+    searchVolume: 9200,
+    priority: "high"
+  },
+  {
+    keyword: "AFO brace stroke recovery",
+    title: "AFO Braces: A Blessing and a Curse in Stroke Recovery",
+    targetKeywords: ["AFO brace", "drop foot recovery", "ankle foot orthosis"],
+    category: "recovery",
+    searchVolume: 7800,
+    priority: "medium"
+  },
+  {
+    keyword: "bioness stroke therapy device",
+    title: "Bioness and Robotic Walkers: Technology That Changed My Recovery",
+    targetKeywords: ["bioness device", "robotic walker therapy", "stroke technology"],
+    category: "recovery",
+    searchVolume: 5600,
+    priority: "medium"
+  },
+  {
+    keyword: "TikTok stroke recovery motivation",
+    title: "From Wheelchair to TikTok Creator: How Social Media Saved My Recovery",
+    targetKeywords: ["TikTok recovery", "stroke motivation", "social media therapy"],
+    category: "inspiration",
+    searchVolume: 12300,
+    priority: "high"
+  },
+  {
+    keyword: "stroke recovery exercises at home",
+    title: "The Complete Stroke Recovery Exercise Guide: From Bed to Walking",
+    targetKeywords: ["stroke exercises", "home stroke recovery", "rehabilitation exercises"],
+    category: "recovery",
+    searchVolume: 24500,
+    priority: "high"
+  },
+  {
+    keyword: "hemiplegia hand recovery techniques",
+    title: "Reclaiming My Hand: From Flinch to Function After Stroke",
+    targetKeywords: ["hemiplegia recovery", "hand therapy stroke", "arm recovery"],
+    category: "recovery",
+    searchVolume: 8900,
+    priority: "high"
+  },
+  {
+    keyword: "insurance abandonment stroke recovery",
+    title: "When Insurance Gives Up: How I Continued Recovery on My Own",
+    targetKeywords: ["insurance coverage stroke", "self-directed rehabilitation", "medical advocacy"],
+    category: "recovery",
+    searchVolume: 6700,
+    priority: "medium"
+  },
+
+  // Entrepreneurship After Stroke Series
+  {
+    keyword: "stroke survivor entrepreneur guide",
+    title: "From Hospital Bed to CEO: The Ultimate Stroke Survivor Business Guide",
+    targetKeywords: ["stroke survivor business", "disability entrepreneurship", "post-stroke career"],
+    category: "business",
+    searchVolume: 5400,
+    priority: "high"
+  },
+  {
+    keyword: "StrokeLyfe nonprofit organization",
+    title: "Creating StrokeLyfe: Building a Nonprofit While Recovering from Stroke",
+    targetKeywords: ["stroke nonprofit", "survivor support organization", "disability advocacy"],
+    category: "inspiration",
+    searchVolume: 3200,
+    priority: "medium"
+  },
+
+  // Medical Authority Series
+  {
+    keyword: "craniotomy recovery timeline expectations",
+    title: "50 Staples and a Second Chance: What to Expect After Craniotomy",
+    targetKeywords: ["craniotomy recovery", "brain surgery timeline", "skull surgery healing"],
+    category: "recovery",
+    searchVolume: 11200,
+    priority: "high"
+  },
+  {
+    keyword: "ICU hallucinations morphine stroke",
+    title: "The Terrifying Reality of ICU Hallucinations After Stroke",
+    targetKeywords: ["ICU hallucinations", "morphine side effects", "stroke complications"],
+    category: "recovery",
+    searchVolume: 4800,
+    priority: "medium"
+  },
+  {
+    keyword: "negative pressure therapy stroke",
+    title: "Negative Pressure Therapy: The Secret to Reactivating Dead Muscles",
+    targetKeywords: ["negative pressure therapy", "muscle reactivation", "stroke therapy techniques"],
+    category: "recovery",
+    searchVolume: 3600,
+    priority: "medium"
+  },
+
+  // Industry Integration Series
+  {
+    keyword: "commercial laundry stroke survivor CEO",
+    title: "From Kremers Laundry to LaundryIQ: How Stroke Sparked Innovation",
+    targetKeywords: ["commercial laundry innovation", "stroke entrepreneur", "industry transformation"],
+    category: "business",
+    searchVolume: 2100,
+    priority: "medium"
+  },
+  {
+    keyword: "AI laundromat platform stroke survivor",
+    title: "The Stroked Out Sasquatch Revolution: How Brain Injury Sparked AI Innovation",
+    targetKeywords: ["AI innovation stroke", "neuroplasticity business", "cognitive enhancement"],
+    category: "technology",
+    searchVolume: 1800,
+    priority: "medium"
   }
 ];
 
@@ -211,7 +339,7 @@ Requirements:
 - End with strong call-to-action for LaundryIQ 3-day free trial
 - Use engaging, authentic tone that reflects the founder's personality
 
-Context: The founder survived craniotomy at 36, spent 2.5 years in wheelchair, achieved 90% recovery through self-education when insurance gave up, processing speed tripled post-stroke, built AI platform for $5B laundromat industry.
+Context: The founder (Nick Kremers, "The Stroked Out Sasquatch") survived massive hemorrhagic stroke with craniotomy at 36, 50 staples, left-side paralysis. Spent 2.5 years in wheelchair, experienced ICU hallucinations, insurance abandonment. Achieved 90% recovery through self-directed rehabilitation including mirror therapy, negative pressure techniques, AFO braces, Bioness devices, TikTok motivation. Processing speed tripled post-stroke due to neuroplasticity. Built LaundryIQ AI platform for $5B commercial laundry industry while recovering. Created StrokeLyfe nonprofit. Story includes early football career, weight fluctuations (175-325 lbs), commercial laundry family business background, father's mission for son Nicholas Jr.
 
 Format as JSON:
 {
@@ -391,6 +519,75 @@ export default function ${post.slug.replace(/-/g, '').replace(/\d+/g, '')}Blog()
     console.log(`🎉 CONTENT EMPIRE COMPLETE!`);
     console.log(`📊 Published: ${publishedCount}/${BLOG_TOPICS.length} posts`);
     console.log(`🎯 Total search volume captured: ${BLOG_TOPICS.reduce((sum, topic) => sum + topic.searchVolume, 0).toLocaleString()} monthly searches`);
+    
+    // Generate media outreach list
+    await this.generateMediaOutreachCampaign();
+  }
+
+  // Generate comprehensive media outreach campaign
+  static async generateMediaOutreachCampaign(): Promise<void> {
+    console.log(`📰 Generating media outreach campaign...`);
+    
+    const mediaTargets = [
+      { outlet: "Entrepreneur Magazine", angle: "Bootstrap AI success story", email: "submissions@entrepreneur.com" },
+      { outlet: "Inc.com", angle: "Stroke survivor builds $5B industry platform", email: "editor@inc.com" },
+      { outlet: "Fast Company", angle: "How brain injury sparked AI innovation", email: "pitches@fastcompany.com" },
+      { outlet: "Forbes", angle: "The Stroked Out Sasquatch phenomenon", email: "tips@forbes.com" },
+      { outlet: "TechCrunch", angle: "LaundryIQ AI platform disrupts commercial laundry", email: "tips@techcrunch.com" },
+      { outlet: "American Coin-Op", angle: "Industry veteran creates revolutionary platform", email: "editor@americancoinop.com" },
+      { outlet: "Laundry Today", angle: "30-year industry expert's stroke recovery innovation", email: "editor@laundrytoday.com" },
+      { outlet: "Stroke Connection Magazine", angle: "90% recovery when insurance gave up", email: "strokeconnection@stroke.org" },
+      { outlet: "Ability Magazine", angle: "Disability entrepreneur success story", email: "editor@abilitymagazine.com" },
+      { outlet: "Tim Ferriss Show", angle: "Knowledge and pocket change methodology", email: "tim@fourhourworkweek.com" },
+      { outlet: "How I Built This", angle: "Building AI empire from wheelchair", email: "hibt@npr.org" },
+      { outlet: "Smart Passive Income", angle: "Bootstrap stroke survivor creates AI platform", email: "team@smartpassiveincome.com" }
+    ];
+
+    for (const target of mediaTargets) {
+      const pitchEmail = await this.generateMediaPitch(target);
+      console.log(`📧 Generated pitch for ${target.outlet}: ${target.angle}`);
+    }
+  }
+
+  static async generateMediaPitch(target: any): Promise<string> {
+    const prompt = `Write a compelling media pitch email for ${target.outlet} with the angle: "${target.angle}"
+
+Key story elements to highlight:
+- Nick Kremers survived massive hemorrhagic stroke December 3, 2018 at age 36
+- Craniotomy with 50 staples, 2.5 years in wheelchair, left-side paralysis
+- Insurance abandonment led to 90% self-directed recovery
+- Processing speed TRIPLED post-stroke due to neuroplasticity 
+- Built LaundryIQ AI platform for $5B commercial laundry industry
+- "The Stroked Out Sasquatch" brand with viral potential
+- Created StrokeLyfe nonprofit for stroke survivors
+- 30+ years commercial laundry industry experience
+- Father building empire for son Nicholas Jr.
+- TikTok creator success story (1000+ followers)
+
+Email should be:
+- Professional but compelling subject line
+- Hook in first paragraph
+- Unique angle for ${target.outlet} audience
+- Specific story details and stats
+- Clear value proposition for their readers
+- Media kit and interview availability
+- 150-200 words maximum
+
+Format as JSON with subject and body.`;
+
+    try {
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o",
+        messages: [{ role: "user", content: prompt }],
+        response_format: { type: "json_object" },
+        max_tokens: 1000
+      });
+
+      return response.choices[0].message.content!;
+    } catch (error) {
+      console.error(`Failed to generate pitch for ${target.outlet}:`, error);
+      return "";
+    }
   }
 
   // Schedule automated publishing over time

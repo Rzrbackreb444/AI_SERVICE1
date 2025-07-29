@@ -82,6 +82,30 @@ export default function BlogCampaign() {
     }
   };
 
+  const launchNuclearStrategy = async () => {
+    setIsGenerating(true);
+    setCampaignStarted(true);
+    
+    try {
+      await apiRequest("POST", "/api/nuclear-content", {});
+      
+      toast({
+        title: "NUCLEAR STRATEGY LAUNCHED!",
+        description: "Generating viral content for all platforms + media outreach. Check console.",
+      });
+      
+    } catch (error) {
+      toast({
+        title: "Launch Failed",
+        description: "Nuclear strategy failed to launch.",
+        variant: "destructive",
+      });
+      setCampaignStarted(false);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-blue-900">
       <div className="container mx-auto px-4 py-8">
@@ -153,14 +177,13 @@ export default function BlogCampaign() {
                   </Button>
                   
                   <Button 
-                    onClick={() => startBlogCampaign('scheduled')}
+                    onClick={() => launchNuclearStrategy()}
                     disabled={isGenerating || campaignStarted}
-                    variant={campaignType === 'scheduled' ? 'default' : 'outline'}
-                    className="h-20 flex-col"
+                    className="h-20 flex-col bg-gradient-to-br from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white border-0"
                   >
-                    <TrendingUp className="h-5 w-5 mb-1" />
-                    <div className="text-xs font-medium">Scheduled</div>
-                    <div className="text-xs text-gray-500">3 posts/day</div>
+                    <Zap className="h-5 w-5 mb-1" />
+                    <div className="text-xs font-medium">NUCLEAR</div>
+                    <div className="text-xs">All platforms</div>
                   </Button>
                 </div>
                 

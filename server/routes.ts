@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { RealAutoBlogger } from "./real-auto-blogging";
+import { NuclearContentStrategy } from "./nuclear-content-strategy";
 import { setupAuth, requireAuth, hashPassword, verifyPassword, createUserSession } from "./auth";
 import express from "express";
 import { 
@@ -1476,6 +1477,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Campaign start error:", error);
       res.status(500).json({ error: "Failed to start blog campaign" });
+    }
+  });
+
+  app.post("/api/nuclear-content", async (req, res) => {
+    try {
+      NuclearContentStrategy.executeNuclearStrategy().catch(console.error);
+      res.json({ 
+        success: true, 
+        message: "Nuclear content strategy launched - generating viral content for 6 platforms + media outreach" 
+      });
+    } catch (error) {
+      console.error("Nuclear strategy error:", error);
+      res.status(500).json({ error: "Failed to launch nuclear strategy" });
     }
   });
 
