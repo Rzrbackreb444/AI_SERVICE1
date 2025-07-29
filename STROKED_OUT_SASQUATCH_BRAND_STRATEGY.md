@@ -82,6 +82,26 @@
 **Podcast Intros:**
 "Today we have an incredible guest - the Stroked Out Sasquatch, who went from skull surgery to revolutionizing a $5 billion industry..."
 
+### VIDEO CONTENT STRATEGY
+
+**Documentary-Style Content:**
+- "Nick's Journey: Life After a Stroke" - Personal recovery story
+- Behind-the-scenes building LaundryIQ with son
+- Father-son moments showcasing the inseparable bond
+- AI empire building process with authentic footage
+
+**Media Kit Assets:**
+- Professional headshots with Sasquatch branding
+- Father-son photos in business settings
+- Video testimonials about the journey
+- Before/after transformation content
+
+**Viral Video Angles:**
+- "Building AI Empire with Son in My Arms"
+- "From Wheelchair to Sasquatch Strength"
+- "The Day That Changed Everything (Son's Birth)"
+- "Skull Surgery to $5B Industry Revolution"
+
 ### SUCCESS MULTIPLIER EFFECT
 
 The Sasquatch brand takes an already legendary story and makes it:
