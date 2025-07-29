@@ -23,6 +23,7 @@
 
 **Want to see YOUR potential savings?** 
 👉 **Try it FREE for 14 days - no credit card required**
+🚨 **BETA LAUNCH: Only 500 spots available this month**
 👉 See your personalized savings in 30 seconds
 
 **Link:** https://laundryiq.solutions
@@ -30,6 +31,8 @@
 Been working on this for 3 years. Finally ready to share it with our community. 
 
 **Who's ready to stop overpaying for outdated software?** 👇
+
+*P.S. - I'll be in the comments answering questions and helping with any technical setup. This is the same community that helped me build this - now it's time to give back.*
 
 ---
 

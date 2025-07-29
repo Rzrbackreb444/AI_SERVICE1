@@ -29,6 +29,17 @@ export default function AIDiagnostics() {
     machineAge: '',
     symptoms: ''
   });
+
+  // Pre-populate with demo data for instant testing
+  const loadDemoData = () => {
+    setFormData({
+      machineType: 'washer',
+      brand: 'Speed Queen',
+      model: 'SC60',
+      machineAge: '3',
+      symptoms: 'loud grinding noise during spin cycle, water not draining completely'
+    });
+  };
   
   const { toast } = useToast();
 
@@ -179,6 +190,22 @@ export default function AIDiagnostics() {
             <CardDescription>
               Describe the problem and get expert-level analysis instantly
             </CardDescription>
+            <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-green-700">Try Demo Diagnosis</p>
+                  <p className="text-xs text-green-600">Pre-loaded washer problem example</p>
+                </div>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={loadDemoData}
+                  className="bg-green-100 hover:bg-green-200 border-green-300"
+                >
+                  🚀 Load Demo
+                </Button>
+              </div>
+            </div>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">

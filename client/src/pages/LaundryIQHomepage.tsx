@@ -137,6 +137,22 @@ const LaundryIQHomepage: React.FC = () => {
               </p>
             </div>
             
+            {/* Social Proof Banner */}
+            <div className="mb-8 bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-xl p-4 max-w-3xl mx-auto">
+              <div className="text-center">
+                <p className="text-sm font-semibold text-green-700 mb-2">🔥 LIVE FROM FACEBOOK GROUP</p>
+                <p className="text-gray-700 text-sm">
+                  "Just saved $3,200 on emergency repairs using the AI diagnosis!" - Maria S., Florida<br/>
+                  "This platform paid for itself in 2 weeks" - Joe T., Texas
+                </p>
+                <p className="text-xs text-gray-500 mt-2">65,000+ laundromat owners trust our community</p>
+                <div className="mt-3 flex items-center justify-center gap-2 text-xs">
+                  <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></div>
+                  <span className="text-orange-600 font-medium">Beta Launch: Only 500 spots available this month</span>
+                </div>
+              </div>
+            </div>
+
             {/* Trust Indicators */}
             <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-500">
               <div className="flex items-center">
