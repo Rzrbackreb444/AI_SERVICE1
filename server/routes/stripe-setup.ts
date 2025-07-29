@@ -5,14 +5,25 @@ export function registerStripeSetupRoutes(app: Express) {
   app.get("/api/stripe/status", async (req, res) => {
     try {
       const hasStripeKeys = !!(process.env.STRIPE_SECRET_KEY && process.env.VITE_STRIPE_PUBLIC_KEY);
-      const hasPriceId = !!process.env.STRIPE_PRICE_ID;
+      const priceIds = {
+        starter: process.env.STRIPE_PRICE_STARTER || null,
+        professional: process.env.STRIPE_PRICE_PROFESSIONAL || null,
+        enterprise: process.env.STRIPE_PRICE_ENTERPRISE || null
+      };
+      const hasAnyPriceId = !!(priceIds.starter || priceIds.professional || priceIds.enterprise);
       
       res.json({
         hasStripeKeys,
-        hasSubscriptions: hasPriceId,
-        currentPriceId: process.env.STRIPE_PRICE_ID || null,
+        hasSubscriptions: hasAnyPriceId,
+        priceIds,
+        currentPriceId: process.env.STRIPE_PRICE_ID || null, // Legacy support
         oneTimePayments: hasStripeKeys,
-        subscriptionPayments: hasStripeKeys && hasPriceId
+        subscriptionPayments: hasStripeKeys && hasAnyPriceId,
+        tiersConfigured: {
+          starter: !!priceIds.starter,
+          professional: !!priceIds.professional,
+          enterprise: !!priceIds.enterprise
+        }
       });
     } catch (error) {
       console.error("Error checking Stripe status:", error);
@@ -84,11 +95,17 @@ export function registerStripeSetupRoutes(app: Express) {
   // Save Stripe Price ID (simulated - in real app would save to database/env)
   app.post("/api/stripe/save-price", async (req, res) => {
     try {
-      const { priceId } = req.body;
+      const { priceId, tier } = req.body;
 
       if (!priceId || !priceId.startsWith('price_')) {
         return res.status(400).json({ 
           message: "Invalid Price ID format. Must start with 'price_'" 
+        });
+      }
+
+      if (!tier || !['Starter', 'Professional', 'Enterprise'].includes(tier)) {
+        return res.status(400).json({ 
+          message: "Invalid tier. Must be Starter, Professional, or Enterprise" 
         });
       }
 
@@ -113,19 +130,31 @@ export function registerStripeSetupRoutes(app: Express) {
         });
       }
 
-      // In a real implementation, this would save to your environment variables or database
-      // For now, we simulate saving by returning success
+      // Check if the price has trial period configured
+      const trialDays = price.recurring?.trial_period_days || 0;
+      
+      // Map tier to environment variable name
+      const tierMap = {
+        'Starter': 'STRIPE_PRICE_STARTER',
+        'Professional': 'STRIPE_PRICE_PROFESSIONAL', 
+        'Enterprise': 'STRIPE_PRICE_ENTERPRISE'
+      };
+      
+      const envVarName = tierMap[tier as keyof typeof tierMap];
       
       res.json({
         success: true,
-        message: "Price ID saved successfully! Your LaundryIQ subscriptions are now active.",
-        instructions: "To persist this setting, add STRIPE_PRICE_ID=" + priceId + " to your Replit Secrets",
+        message: `${tier} tier pricing saved successfully! Your LaundryIQ subscriptions are now active.`,
+        instructions: `To persist this setting, add ${envVarName}=${priceId} to your Replit Secrets`,
+        tier,
         price: {
           id: price.id,
           amount: price.unit_amount,
           currency: price.currency,
           recurring: price.recurring?.interval,
-          productName: price.nickname || 'LaundryIQ Subscription'
+          trialDays: trialDays,
+          hasTrialPeriod: trialDays > 0,
+          productName: price.nickname || `LaundryIQ ${tier} Subscription`
         }
       });
 

@@ -290,19 +290,56 @@ export default function StripeSetup() {
             </div>
           </div>
 
-          <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-            <p className="text-xs text-muted-foreground">
-              Price ID format: price_1234567890abcdef (from your Stripe Dashboard &gt; Products)
-            </p>
+          <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg space-y-2">
+            <p className="text-sm font-medium text-gray-700">Important Setup Checklist:</p>
+            <ul className="text-xs text-muted-foreground space-y-1">
+              <li>• Price ID format: price_1234567890abcdef (from Stripe Dashboard &gt; Products)</li>
+              <li>• Ensure each price has <strong>3-day trial period</strong> enabled in Stripe</li>
+              <li>• Set billing cycle to <strong>monthly</strong> for all tiers</li>
+              <li>• Configure automatic billing after trial ends</li>
+            </ul>
           </div>
 
-          {(stripeStatus as StripeStatus)?.currentPriceId && (
+          {/* Validation Status Summary */}
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="p-3 border rounded-lg bg-gray-50 dark:bg-gray-900/20">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                <span className="text-sm font-medium">Starter Tier</span>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {starterPriceId ? `ID: ${starterPriceId.substring(0, 15)}...` : 'Not configured'}
+              </p>
+            </div>
+            <div className="p-3 border rounded-lg bg-gray-50 dark:bg-gray-900/20">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span className="text-sm font-medium">Professional Tier</span>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {professionalPriceId ? `ID: ${professionalPriceId.substring(0, 15)}...` : 'Not configured'}
+              </p>
+            </div>
+            <div className="p-3 border rounded-lg bg-gray-50 dark:bg-gray-900/20">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                <span className="text-sm font-medium">Enterprise Tier</span>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {enterprisePriceId ? `ID: ${enterprisePriceId.substring(0, 15)}...` : 'Not configured'}
+              </p>
+            </div>
+          </div>
+
+          {(stripeStatus as StripeStatus)?.hasStripeKeys && (
             <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
               <div className="flex items-center gap-2 text-green-700 dark:text-green-300">
                 <CheckCircle className="h-4 w-4" />
-                <span className="font-medium">Active Price ID:</span>
-                <code className="text-sm">{(stripeStatus as StripeStatus).currentPriceId}</code>
+                <span className="font-medium">Stripe Keys Configured</span>
               </div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Ready to process payments and subscriptions
+              </p>
             </div>
           )}
         </CardContent>
@@ -370,6 +407,81 @@ export default function StripeSetup() {
           <p className="text-sm text-muted-foreground mt-4 text-center">
             Monthly recurring revenue projections at 50 subscribers per tier
           </p>
+        </CardContent>
+      </Card>
+
+      {/* Environment Variables Setup */}
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <CreditCard className="w-5 h-5" />
+            Replit Secrets Configuration
+          </CardTitle>
+          <p className="text-sm text-muted-foreground">
+            Add these environment variables to your Replit Secrets to activate all subscription tiers
+          </p>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 font-mono text-sm">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-blue-600">STRIPE_PRICE_STARTER</span>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => copyToClipboard(`STRIPE_PRICE_STARTER=${starterPriceId || 'your_starter_price_id'}`)}
+                  disabled={!starterPriceId}
+                >
+                  <Copy className="w-3 h-3" />
+                </Button>
+              </div>
+              <div className="text-gray-600">=</div>
+              <div className="text-gray-800 dark:text-gray-200">{starterPriceId || 'your_starter_price_id'}</div>
+            </div>
+            
+            <Separator className="my-3" />
+            
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-green-600">STRIPE_PRICE_PROFESSIONAL</span>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => copyToClipboard(`STRIPE_PRICE_PROFESSIONAL=${professionalPriceId || 'your_professional_price_id'}`)}
+                  disabled={!professionalPriceId}
+                >
+                  <Copy className="w-3 h-3" />
+                </Button>
+              </div>
+              <div className="text-gray-600">=</div>
+              <div className="text-gray-800 dark:text-gray-200">{professionalPriceId || 'your_professional_price_id'}</div>
+            </div>
+            
+            <Separator className="my-3" />
+            
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-purple-600">STRIPE_PRICE_ENTERPRISE</span>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  onClick={() => copyToClipboard(`STRIPE_PRICE_ENTERPRISE=${enterprisePriceId || 'your_enterprise_price_id'}`)}
+                  disabled={!enterprisePriceId}
+                >
+                  <Copy className="w-3 h-3" />
+                </Button>
+              </div>
+              <div className="text-gray-600">=</div>
+              <div className="text-gray-800 dark:text-gray-200">{enterprisePriceId || 'your_enterprise_price_id'}</div>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-2 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+            <AlertCircle className="w-4 h-4 text-amber-600" />
+            <p className="text-xs text-amber-700 dark:text-amber-300">
+              After adding these to Replit Secrets, restart your app to activate all subscription tiers
+            </p>
+          </div>
         </CardContent>
       </Card>
     </div>
