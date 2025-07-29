@@ -11,7 +11,9 @@ import { apiRequest } from "@/lib/queryClient";
 import { ExternalLink, Copy, CheckCircle, AlertCircle, CreditCard } from "lucide-react";
 
 export default function StripeSetup() {
-  const [priceId, setPriceId] = useState("");
+  const [starterPriceId, setStarterPriceId] = useState("");
+  const [professionalPriceId, setProfessionalPriceId] = useState("");
+  const [enterprisePriceId, setEnterprisePriceId] = useState("");
   const [isValidating, setIsValidating] = useState(false);
   const { toast } = useToast();
 
@@ -28,13 +30,13 @@ export default function StripeSetup() {
   }
 
   const validatePriceMutation = useMutation({
-    mutationFn: async (priceId: string) => {
-      return await apiRequest("POST", "/api/stripe/validate-price", { priceId });
+    mutationFn: async (data: { priceId: string; tier: string }) => {
+      return await apiRequest("POST", "/api/stripe/validate-price", data);
     },
-    onSuccess: () => {
+    onSuccess: (data, variables) => {
       toast({
         title: "Price ID Validated",
-        description: "Your Stripe subscription pricing is now active!",
+        description: `${variables.tier} tier pricing validated successfully!`,
       });
     },
     onError: (error: any) => {
@@ -47,13 +49,13 @@ export default function StripeSetup() {
   });
 
   const savePriceMutation = useMutation({
-    mutationFn: async (priceId: string) => {
-      return await apiRequest("POST", "/api/stripe/save-price", { priceId });
+    mutationFn: async (data: { priceId: string; tier: string }) => {
+      return await apiRequest("POST", "/api/stripe/save-price", data);
     },
-    onSuccess: () => {
+    onSuccess: (data, variables) => {
       toast({
         title: "Price ID Saved",
-        description: "Your subscription pricing is now configured and active!",
+        description: `${variables.tier} tier pricing is now configured and active!`,
       });
       // Refresh the status
       window.location.reload();
@@ -75,7 +77,7 @@ export default function StripeSetup() {
     });
   };
 
-  const handleValidatePrice = () => {
+  const handleValidatePrice = (priceId: string, tier: string) => {
     if (!priceId.startsWith('price_')) {
       toast({
         title: "Invalid Format",
@@ -84,10 +86,10 @@ export default function StripeSetup() {
       });
       return;
     }
-    validatePriceMutation.mutate(priceId);
+    validatePriceMutation.mutate({ priceId, tier });
   };
 
-  const handleSavePrice = () => {
+  const handleSavePrice = (priceId: string, tier: string) => {
     if (!priceId.startsWith('price_')) {
       toast({
         title: "Invalid Format",
@@ -96,7 +98,7 @@ export default function StripeSetup() {
       });
       return;
     }
-    savePriceMutation.mutate(priceId);
+    savePriceMutation.mutate({ priceId, tier });
   };
 
   return (
@@ -170,8 +172,8 @@ export default function StripeSetup() {
               <div className="flex items-start gap-3">
                 <div className="w-6 h-6 rounded-full bg-blue-500 text-white text-sm flex items-center justify-center flex-shrink-0">2</div>
                 <div>
-                  <p className="font-medium">Set Pricing</p>
-                  <p className="text-sm text-muted-foreground">LaundryIQ Professional: $149/month</p>
+                  <p className="font-medium">Set Pricing Tiers</p>
+                  <p className="text-sm text-muted-foreground">Starter: $49/month, Professional: $149/month, Enterprise: $299/month</p>
                 </div>
               </div>
               
@@ -190,38 +192,107 @@ export default function StripeSetup() {
       {/* Price ID Configuration */}
       <Card className="mt-6">
         <CardHeader>
-          <CardTitle>Configure Subscription Pricing</CardTitle>
+          <CardTitle>Configure Subscription Pricing Tiers</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Enter your Stripe Price ID to enable $149/month LaundryIQ subscriptions
+            Enter your Stripe Price IDs for each LaundryIQ subscription tier
           </p>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-6">
+          
+          {/* Starter Tier */}
           <div className="space-y-2">
-            <Label htmlFor="priceId">Stripe Price ID</Label>
+            <Label htmlFor="starterPriceId">Starter Tier - $49/month</Label>
             <div className="flex gap-2">
               <Input
-                id="priceId"
-                placeholder="price_1234567890abcdef"
-                value={priceId}
-                onChange={(e) => setPriceId(e.target.value)}
+                id="starterPriceId"
+                placeholder="price_starter_1234567890abcdef"
+                value={starterPriceId}
+                onChange={(e) => setStarterPriceId(e.target.value)}
                 className="font-mono"
               />
               <Button 
-                onClick={handleValidatePrice}
-                disabled={!priceId || validatePriceMutation.isPending}
+                onClick={() => handleValidatePrice(starterPriceId, "Starter")}
+                disabled={!starterPriceId || validatePriceMutation.isPending}
                 variant="outline"
+                size="sm"
               >
-                {validatePriceMutation.isPending ? "Validating..." : "Validate"}
+                Validate
               </Button>
               <Button 
-                onClick={handleSavePrice}
-                disabled={!priceId || savePriceMutation.isPending}
+                onClick={() => handleSavePrice(starterPriceId, "Starter")}
+                disabled={!starterPriceId || savePriceMutation.isPending}
+                size="sm"
               >
-                {savePriceMutation.isPending ? "Saving..." : "Save Price ID"}
+                Save
               </Button>
             </div>
+          </div>
+
+          <Separator />
+
+          {/* Professional Tier */}
+          <div className="space-y-2">
+            <Label htmlFor="professionalPriceId">Professional Tier - $149/month</Label>
+            <div className="flex gap-2">
+              <Input
+                id="professionalPriceId"
+                placeholder="price_professional_1234567890abcdef"
+                value={professionalPriceId}
+                onChange={(e) => setProfessionalPriceId(e.target.value)}
+                className="font-mono"
+              />
+              <Button 
+                onClick={() => handleValidatePrice(professionalPriceId, "Professional")}
+                disabled={!professionalPriceId || validatePriceMutation.isPending}
+                variant="outline"
+                size="sm"
+              >
+                Validate
+              </Button>
+              <Button 
+                onClick={() => handleSavePrice(professionalPriceId, "Professional")}
+                disabled={!professionalPriceId || savePriceMutation.isPending}
+                size="sm"
+              >
+                Save
+              </Button>
+            </div>
+          </div>
+
+          <Separator />
+
+          {/* Enterprise Tier */}
+          <div className="space-y-2">
+            <Label htmlFor="enterprisePriceId">Enterprise Tier - $299/month</Label>
+            <div className="flex gap-2">
+              <Input
+                id="enterprisePriceId"
+                placeholder="price_enterprise_1234567890abcdef"
+                value={enterprisePriceId}
+                onChange={(e) => setEnterprisePriceId(e.target.value)}
+                className="font-mono"
+              />
+              <Button 
+                onClick={() => handleValidatePrice(enterprisePriceId, "Enterprise")}
+                disabled={!enterprisePriceId || validatePriceMutation.isPending}
+                variant="outline"
+                size="sm"
+              >
+                Validate
+              </Button>
+              <Button 
+                onClick={() => handleSavePrice(enterprisePriceId, "Enterprise")}
+                disabled={!enterprisePriceId || savePriceMutation.isPending}
+                size="sm"
+              >
+                Save
+              </Button>
+            </div>
+          </div>
+
+          <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
             <p className="text-xs text-muted-foreground">
-              Price ID format: price_1234567890abcdef (from your Stripe Dashboard)
+              Price ID format: price_1234567890abcdef (from your Stripe Dashboard > Products)
             </p>
           </div>
 
@@ -245,20 +316,23 @@ export default function StripeSetup() {
         <CardContent>
           <div className="grid gap-4 md:grid-cols-3">
             <div className="text-center p-4 border rounded-lg">
-              <div className="text-2xl font-bold text-blue-600">$745</div>
-              <div className="text-sm text-muted-foreground">5 subscribers</div>
+              <div className="text-lg font-bold text-blue-600 mb-2">Starter Tier</div>
+              <div className="text-2xl font-bold text-blue-600">$2,450</div>
+              <div className="text-sm text-muted-foreground">50 × $49/month</div>
             </div>
             <div className="text-center p-4 border rounded-lg">
+              <div className="text-lg font-bold text-green-600 mb-2">Professional Tier</div>
               <div className="text-2xl font-bold text-green-600">$7,450</div>
-              <div className="text-sm text-muted-foreground">50 subscribers</div>
+              <div className="text-sm text-muted-foreground">50 × $149/month</div>
             </div>
             <div className="text-center p-4 border rounded-lg">
-              <div className="text-2xl font-bold text-purple-600">$14,900</div>
-              <div className="text-sm text-muted-foreground">100 subscribers</div>
+              <div className="text-lg font-bold text-purple-600 mb-2">Enterprise Tier</div>
+              <div className="text-2xl font-bold text-purple-600">$14,950</div>
+              <div className="text-sm text-muted-foreground">50 × $299/month</div>
             </div>
           </div>
           <p className="text-sm text-muted-foreground mt-4 text-center">
-            Monthly recurring revenue at $149/month per LaundryIQ subscription
+            Monthly recurring revenue projections at 50 subscribers per tier
           </p>
         </CardContent>
       </Card>
