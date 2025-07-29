@@ -154,7 +154,7 @@ export default function ImmersiveLocationScout() {
                 Find Million-Dollar Laundromat Locations
               </span>
             </h1>
-            <p className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-slate-100 max-w-3xl mx-auto leading-relaxed">
               Real Census Bureau data + AI intelligence = Find profitable locations before your competitors do.
               Used by 500+ successful laundromat owners nationwide.
             </p>
@@ -163,19 +163,19 @@ export default function ImmersiveLocationScout() {
             <div className="grid md:grid-cols-4 gap-6 mt-12">
               <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
                 <div className="text-3xl font-bold text-green-400">$2.1M</div>
-                <div className="text-sm text-slate-400">Revenue Located</div>
+                <div className="text-sm text-slate-200">Revenue Located</div>
               </div>
               <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
                 <div className="text-3xl font-bold text-blue-400">500+</div>
-                <div className="text-sm text-slate-400">Locations Analyzed</div>
+                <div className="text-sm text-slate-200">Locations Analyzed</div>
               </div>
               <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
                 <div className="text-3xl font-bold text-purple-400">87%</div>
-                <div className="text-sm text-slate-400">Success Rate</div>
+                <div className="text-sm text-slate-200">Success Rate</div>
               </div>
               <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
                 <div className="text-3xl font-bold text-yellow-400">292%</div>
-                <div className="text-sm text-slate-400">Avg ROI</div>
+                <div className="text-sm text-slate-200">Avg ROI</div>
               </div>
             </div>
           </div>
@@ -190,7 +190,7 @@ export default function ImmersiveLocationScout() {
               <Target className="h-8 w-8 text-blue-400" />
               Analyze Any Location - Instant Results
             </CardTitle>
-            <p className="text-slate-400">
+            <p className="text-slate-200">
               Enter any address in the US to get comprehensive demographic analysis and profit projections
             </p>
           </CardHeader>
@@ -386,25 +386,25 @@ export default function ImmersiveLocationScout() {
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <div className="text-slate-400">Total Households</div>
+                      <div className="text-slate-200">Total Households</div>
                       <div className="text-white font-semibold text-lg">
                         {analysis.demographics.totalHouseholds.toLocaleString()}
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-400">Median Age</div>
+                      <div className="text-slate-200">Median Age</div>
                       <div className="text-white font-semibold text-lg">
                         {analysis.demographics.medianAge} years
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-400">Poverty Rate</div>
+                      <div className="text-slate-200">Poverty Rate</div>
                       <div className="text-white font-semibold text-lg">
                         {analysis.demographics.povertyRate}%
                       </div>
                     </div>
                     <div>
-                      <div className="text-slate-400">Competitors</div>
+                      <div className="text-slate-200">Competitors</div>
                       <div className="text-white font-semibold text-lg">
                         {analysis.laundryMetrics.estimatedCompetitors} nearby
                       </div>
@@ -425,7 +425,7 @@ export default function ImmersiveLocationScout() {
                     {analysis.recommendations.map((rec, index) => (
                       <div key={index} className="flex items-start gap-3">
                         <div className="w-2 h-2 bg-green-400 rounded-full mt-2 flex-shrink-0" />
-                        <p className="text-slate-300 text-sm">{rec}</p>
+                        <p className="text-slate-100 text-sm">{rec}</p>
                       </div>
                     ))}
                   </div>
@@ -437,7 +437,7 @@ export default function ImmersiveLocationScout() {
                           {analysis.confidence}% Confidence
                         </Badge>
                       </div>
-                      <div className="text-slate-400 text-xs">
+                      <div className="text-slate-200 text-xs">
                         Updated: {new Date().toLocaleDateString()}
                       </div>
                     </div>
@@ -453,14 +453,14 @@ export default function ImmersiveLocationScout() {
                   <Star className="h-8 w-8 text-yellow-400" />
                   Real Success Stories
                 </CardTitle>
-                <p className="text-slate-400">LaundryIQ Location Scout members achieving incredible results</p>
+                <p className="text-slate-200">LaundryIQ Location Scout members achieving incredible results</p>
               </CardHeader>
               <CardContent>
                 <div className="grid md:grid-cols-3 gap-6">
                   {successStories.map((story, index) => (
                     <div key={index} className="bg-slate-800/50 rounded-lg p-6 text-center">
                       <div className="text-lg font-semibold text-white">{story.owner}</div>
-                      <div className="text-sm text-slate-400 mb-3">{story.location}</div>
+                      <div className="text-sm text-slate-200 mb-3">{story.location}</div>
                       <div className="text-2xl font-bold text-green-400">{story.revenue}</div>
                       <Badge className="bg-green-500/20 text-green-300 mt-2">
                         {story.roi} ROI
