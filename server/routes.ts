@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { RealAutoBlogger } from "./real-auto-blogging";
 import { setupAuth, requireAuth, hashPassword, verifyPassword, createUserSession } from "./auth";
 import express from "express";
 import { 
@@ -1427,6 +1428,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
         error: "Failed to analyze location", 
         details: error.message 
       });
+    }
+  });
+
+  // Auto-blogging routes
+  app.post("/api/generate-blog-post", async (req, res) => {
+    try {
+      const topic = req.body.topic;
+      const blogPost = await RealAutoBlogger.generateAndPublishBlogPost(topic);
+      res.json({ 
+        success: true, 
+        blogPost,
+        url: `/blog/${blogPost.slug}`
+      });
+    } catch (error) {
+      console.error("Blog generation error:", error);
+      res.status(500).json({ error: "Failed to generate blog post" });
+    }
+  });
+
+  app.post("/api/start-blog-campaign", async (req, res) => {
+    try {
+      // Start campaign in background
+      RealAutoBlogger.startBlogCampaign().catch(console.error);
+      res.json({ 
+        success: true, 
+        message: "Blog campaign started - check console for progress" 
+      });
+    } catch (error) {
+      console.error("Campaign start error:", error);
+      res.status(500).json({ error: "Failed to start blog campaign" });
     }
   });
 
