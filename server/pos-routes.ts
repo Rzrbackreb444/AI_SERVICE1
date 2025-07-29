@@ -13,12 +13,51 @@ export function registerPOSRoutes(app: Express) {
     try {
       const { items, customerName, total } = req.body;
 
+      // Store transaction in database
+      const { db } = await import('./db');
+      const { transactions, customers } = await import('../shared/schema');
+      const { eq } = await import('drizzle-orm');
+
+      // Create or get customer
+      let customer = null;
+      if (customerName && customerName.trim()) {
+        const [firstName, ...lastNameParts] = customerName.trim().split(' ');
+        const lastName = lastNameParts.join(' ') || '';
+
+        const existingCustomers = await db.select().from(customers).where(eq(customers.firstName, firstName));
+        
+        if (existingCustomers.length > 0) {
+          customer = existingCustomers[0];
+          // Update customer stats
+          await db.update(customers)
+            .set({
+              totalSpent: (parseFloat(customer.totalSpent) + (total / 100)).toString(),
+              visitCount: customer.visitCount + 1,
+              lastVisit: new Date().toISOString()
+            })
+            .where(eq(customers.id, customer.id));
+        } else {
+          // Create new customer
+          const [newCustomer] = await db.insert(customers).values({
+            firstName,
+            lastName,
+            email: `${firstName.toLowerCase()}@walkincustomer.com`,
+            totalSpent: (total / 100).toString(),
+            visitCount: 1,
+            loyaltyPoints: Math.floor(total / 100), // 1 point per dollar
+            lastVisit: new Date().toISOString()
+          }).returning();
+          customer = newCustomer;
+        }
+      }
+
       // Create payment intent with Stripe
       const paymentIntent = await stripe.paymentIntents.create({
         amount: total, // Already in cents
         currency: "usd",
         metadata: {
           customer_name: customerName || "Walk-in Customer",
+          customer_id: customer?.id || "walk-in",
           items: JSON.stringify(items.map((item: any) => ({
             name: item.name,
             quantity: item.quantity,
@@ -28,14 +67,35 @@ export function registerPOSRoutes(app: Express) {
         description: `Laundromat POS - ${customerName || "Walk-in Customer"}`
       });
 
+      // Store transaction in database
+      await db.insert(transactions).values({
+        customerId: customer?.id || null,
+        customerName: customerName || "Walk-in Customer",
+        items: JSON.stringify(items),
+        subtotal: Math.round((total / 1.08)).toString(), // Remove tax to get subtotal
+        tax: Math.round(total - (total / 1.08)).toString(),
+        total: (total / 100).toString(),
+        paymentMethod: "card",
+        paymentIntentId: paymentIntent.id,
+        status: "pending",
+        receiptNumber: `R-${Date.now()}`,
+        machineAssignments: items.filter((item: any) => item.name.includes('Wash') || item.name.includes('Dry')).map(() => `M-${Math.floor(Math.random() * 10) + 1}`)
+      });
+
       // Log transaction for analytics
       console.log(`💰 POS Transaction: $${(total / 100).toFixed(2)} - ${customerName || "Walk-in Customer"}`);
 
       res.json({ 
+        success: true,
         paymentIntent: {
           id: paymentIntent.id,
           client_secret: paymentIntent.client_secret
-        }
+        },
+        customer: customer ? {
+          id: customer.id,
+          name: `${customer.firstName} ${customer.lastName}`.trim(),
+          loyaltyPoints: customer.loyaltyPoints
+        } : null
       });
     } catch (error: any) {
       console.error("POS Payment Error:", error);

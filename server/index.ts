@@ -39,10 +39,6 @@ app.use((req, res, next) => {
 (async () => {
   const server = await registerRoutes(app);
   
-  // Register intelligent AI routes
-  const { registerIntelligentAIRoutes } = await import("./routes-intelligent-ai");
-  registerIntelligentAIRoutes(app);
-  
   // Register POS routes
   const { registerPOSRoutes } = await import("./pos-routes");
   registerPOSRoutes(app);

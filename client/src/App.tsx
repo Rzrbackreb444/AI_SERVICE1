@@ -57,6 +57,9 @@ import AutomatedBlogSystem from "@/pages/automated-blog-system";
 import AutopilotDashboard from "@/pages/autopilot-dashboard";
 import AuthVerify from "@/pages/auth-verify";
 import NotFound from "@/pages/not-found";
+import BusinessDashboard from "@/pages/business-dashboard";
+import SubscriptionSignup from "@/pages/subscription-signup";
+import CustomerManagement from "@/pages/customer-management";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -141,6 +144,13 @@ function Router() {
       <Route path="/pos-terminal">
         {isAuthenticated ? <POSTerminal /> : <MagicLogin />}
       </Route>
+      <Route path="/business-dashboard">
+        {isAuthenticated ? <BusinessDashboard /> : <MagicLogin />}
+      </Route>
+      <Route path="/customer-management">
+        {isAuthenticated ? <CustomerManagement /> : <MagicLogin />}
+      </Route>
+      <Route path="/subscribe" component={SubscriptionSignup} />
       <Route path="/predictive-analytics">
         {isAuthenticated ? <PredictiveAnalytics /> : <MagicLogin />}
       </Route>

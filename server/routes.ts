@@ -219,8 +219,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/pos/dashboard', async (req, res) => {
     try {
-      const { POSDatabase } = await import('./pos-database');
-      const data = await POSDatabase.getDashboardData();
+      const { BusinessEngine } = await import('./business-engine');
+      const data = await BusinessEngine.getBusinessMetrics();
       res.json(data);
     } catch (error: any) {
       console.error('Dashboard data error:', error);
@@ -280,6 +280,68 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Revenue predictions error:', error);
       res.status(500).json({ error: 'Failed to get revenue predictions' });
+    }
+  });
+
+  // Get all customers endpoint
+  app.get('/api/customers', async (req, res) => {
+    try {
+      const allCustomers = await db.select().from(customers).orderBy(sql`${customers.createdAt} DESC`);
+      res.json(allCustomers);
+    } catch (error: any) {
+      console.error('Customers error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Create LaundryIQ subscription - this is our revenue generator
+  app.post('/api/create-subscription', async (req, res) => {
+    try {
+      const { email, businessName } = req.body;
+      
+      // Create Stripe customer
+      const stripe = await import('stripe');
+      const stripeClient = new stripe.default(process.env.STRIPE_SECRET_KEY!, {
+        apiVersion: '2023-10-16'
+      });
+
+      const customer = await stripeClient.customers.create({
+        email,
+        name: businessName,
+        description: `LaundryIQ Subscription - ${businessName}`
+      });
+
+      // Create subscription for $149/month
+      const subscription = await stripeClient.subscriptions.create({
+        customer: customer.id,
+        items: [{
+          price_data: {
+            currency: 'usd',
+            product_data: {
+              name: 'LaundryIQ Business Platform',
+              description: 'Complete business management platform for laundromats'
+            },
+            unit_amount: 14900, // $149.00
+            recurring: {
+              interval: 'month'
+            }
+          }
+        }],
+        payment_behavior: 'default_incomplete',
+        expand: ['latest_invoice.payment_intent']
+      });
+
+      console.log(`💰 New LaundryIQ Subscription: $149/month - ${businessName} (${email})`);
+
+      res.json({
+        subscriptionId: subscription.id,
+        clientSecret: (subscription.latest_invoice as any)?.payment_intent?.client_secret,
+        customerId: customer.id
+      });
+
+    } catch (error: any) {
+      console.error('Subscription creation error:', error);
+      res.status(500).json({ error: error.message });
     }
   });
 
