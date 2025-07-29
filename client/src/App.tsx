@@ -1,7 +1,10 @@
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
+import { SimpleGoogleAnalytics, SimpleSearchConsole } from "@/components/SimpleGoogleIntegration";
+import { useEffect } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { HelmetProvider } from 'react-helmet-async';
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import ContactModal from "@/components/contact-modal";
@@ -209,25 +212,33 @@ function Router() {
   );
 }
 
+// Simple page tracking is now handled within SimpleGoogleAnalytics
+
 function App() {
   return (
     <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <div className="min-h-screen flex flex-col">
-            <SEOMetaManager />
-            <Navbar />
-            <main className="flex-1">
-              <Router />
-            </main>
-            <Footer />
-            <ContactModal>
-              <></>
-            </ContactModal>
-          </div>
-          <Toaster />
-        </TooltipProvider>
-      </QueryClientProvider>
+      <HelmetProvider>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <div className="min-h-screen flex flex-col">
+              {/* Google Analytics & Search Console - Simple Implementation */}
+              <SimpleGoogleAnalytics />
+              <SimpleSearchConsole />
+              
+              <SEOMetaManager />
+              <Navbar />
+              <main className="flex-1">
+                <Router />
+              </main>
+              <Footer />
+              <ContactModal>
+                <></>
+              </ContactModal>
+            </div>
+            <Toaster />
+          </TooltipProvider>
+        </QueryClientProvider>
+      </HelmetProvider>
     </ErrorBoundary>
   );
 }

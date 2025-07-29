@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://laundryiq.solutions/sitemap.xml
+
+# LaundryIQ Blog Content
+Allow: /blog/
+Allow: /pricing
+Allow: /service-guy-ai
+Allow: /location-scout
+Allow: /magic-login
+
+# Disallow sensitive areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /analytics/
+Disallow: /dashboard/
+
+# Allow all images and assets
+Allow: /images/
+Allow: /assets/
+Allow: /*.css
+Allow: /*.js
+Allow: /*.png
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.gif
+Allow: /*.svg
+Allow: /*.webp

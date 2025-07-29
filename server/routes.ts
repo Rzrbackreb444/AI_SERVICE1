@@ -23,6 +23,7 @@ import { APIDocumentation } from "./api-documentation";
 import { BusinessIntegrations } from "./business-integrations";
 import { ComprehensiveSuite } from "./comprehensive-suite";
 import { CompetitiveAnalysis } from "./competitive-analysis";
+import { registerSitemapRoutes } from "./routes/sitemap";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
@@ -1492,6 +1493,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Failed to launch nuclear strategy" });
     }
   });
+
+  // Register Google Search Console & Analytics routes
+  registerSitemapRoutes(app);
 
   const httpServer = createServer(app);
   return httpServer;
