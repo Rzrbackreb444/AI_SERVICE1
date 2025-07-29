@@ -106,32 +106,30 @@ export default function PremiumHero() {
             {/* Main Logo/Visual */}
             <div className="relative">
               <div className="w-96 h-96 mx-auto relative">
-                {/* Glow Effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full opacity-20 blur-3xl animate-glow"></div>
-                
-                {/* Main Image */}
+                {/* Clean Static Logo */}
                 <div className="relative z-10 w-full h-full flex items-center justify-center">
                   <img 
                     src={brainWasherLogo} 
                     alt="LaundryIQ Brain-Washer AI" 
-                    className="w-80 h-80 object-contain animate-float drop-shadow-2xl"
+                    className="w-80 h-80 object-contain"
+                    style={{ backgroundColor: 'transparent' }}
                   />
                 </div>
                 
-                {/* Floating Elements */}
-                <div className="absolute top-12 right-12 bg-white rounded-2xl p-4 shadow-xl animate-float" style={{ animationDelay: '0.5s' }}>
+                {/* Static Info Cards */}
+                <div className="absolute top-12 right-12 bg-white rounded-2xl p-4 shadow-xl">
                   <div className="text-sm font-semibold text-gray-900">AI Diagnostics</div>
                   <div className="text-xs text-gray-600">92% Accuracy</div>
                   <div className="w-12 h-2 bg-gradient-to-r from-green-400 to-green-500 rounded-full mt-2"></div>
                 </div>
                 
-                <div className="absolute bottom-12 left-12 bg-white rounded-2xl p-4 shadow-xl animate-float" style={{ animationDelay: '1.5s' }}>
+                <div className="absolute bottom-12 left-12 bg-white rounded-2xl p-4 shadow-xl">
                   <div className="text-sm font-semibold text-gray-900">Cost Savings</div>
                   <div className="text-xs text-green-600 font-bold">$1,672/month</div>
                   <div className="text-xs text-gray-600">vs competitors</div>
                 </div>
                 
-                <div className="absolute top-1/2 -right-8 bg-white rounded-2xl p-4 shadow-xl animate-float" style={{ animationDelay: '2s' }}>
+                <div className="absolute top-1/2 -right-8 bg-white rounded-2xl p-4 shadow-xl">
                   <div className="text-sm font-semibold text-gray-900">Revenue Boost</div>
                   <div className="text-xs text-blue-600 font-bold">+47%</div>
                   <div className="w-8 h-8 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full mt-2 flex items-center justify-center">
