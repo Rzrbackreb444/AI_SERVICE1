@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Clock, Camera, Wifi, AlertTriangle, TrendingUp, Wrench, DollarSign, Package } from "lucide-react";
 import ContactModal from "@/components/contact-modal";
 import OptimalSocialMeta from "@/components/optimal-social-meta";
-import serviceGuyImage from "@assets/Service Guy AI_1753619536313.png";
+import serviceGuyImage from "@assets/service guy ai_1753751983924.png";
 import serviceGuyHero from "@assets/AdobeStock_790549884_1753641814371.jpeg";
 import serviceGuyFeature from "@assets/image_1753619398073.png";
 

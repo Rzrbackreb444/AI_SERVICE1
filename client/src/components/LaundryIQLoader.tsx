@@ -33,12 +33,12 @@ export default function LaundryIQLoader({
         <img 
           src={brainWasherLogo} 
           alt="LaundryIQ Loading" 
-          className={`${sizeClasses[size]} object-contain animate-spin`}
+          className={`${sizeClasses[size]} object-contain animate-spin drop-shadow-lg`}
           style={{
-            animationDuration: '2s'
+            animationDuration: '2s',
+            filter: 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1))'
           }}
         />
-        <div className="absolute inset-0 rounded-full border-2 border-blue-200 border-t-blue-600 animate-spin"></div>
       </div>
       
       {message && (
@@ -53,21 +53,49 @@ export default function LaundryIQLoader({
 // Specific loading states for common use cases
 export function AuthLoader() {
   return (
-    <LaundryIQLoader 
-      size="lg" 
-      message="Verifying your magic link..." 
-      className="py-12"
-    />
+    <div className="flex flex-col items-center justify-center space-y-4 py-8">
+      <img 
+        src={brainWasherLogo} 
+        alt="LaundryIQ Verifying" 
+        className="w-16 h-16 object-contain animate-spin drop-shadow-lg"
+        style={{
+          animationDuration: '2s',
+          filter: 'drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1))'
+        }}
+      />
+      <div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">
+          Verifying your email...
+        </h3>
+        <p className="text-gray-600">
+          Please wait while we verify your magic link.
+        </p>
+      </div>
+    </div>
   );
 }
 
 export function DashboardLoader() {
   return (
-    <LaundryIQLoader 
-      size="xl" 
-      message="Loading your LaundryIQ™ dashboard..." 
-      className="py-20"
-    />
+    <div className="flex flex-col items-center justify-center space-y-6 py-20">
+      <img 
+        src={brainWasherLogo} 
+        alt="LaundryIQ Dashboard Loading" 
+        className="w-24 h-24 object-contain animate-spin drop-shadow-xl"
+        style={{
+          animationDuration: '2.5s',
+          filter: 'drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15))'
+        }}
+      />
+      <div className="text-center">
+        <h3 className="text-xl font-semibold text-gray-900 mb-2">
+          Loading your LaundryIQ™ dashboard...
+        </h3>
+        <p className="text-gray-600">
+          Preparing your intelligent business management suite
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -93,10 +121,17 @@ export function DataLoader() {
 
 export function SubscriptionLoader() {
   return (
-    <LaundryIQLoader 
-      size="lg" 
-      message="Setting up your 3-day free trial..." 
-      className="py-12"
-    />
+    <div className="flex items-center justify-center space-x-2">
+      <img 
+        src={brainWasherLogo} 
+        alt="LaundryIQ Loading" 
+        className="w-5 h-5 object-contain animate-spin drop-shadow-sm"
+        style={{
+          animationDuration: '1.5s',
+          filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1))'
+        }}
+      />
+      <span className="text-white font-medium">Starting Trial...</span>
+    </div>
   );
 }

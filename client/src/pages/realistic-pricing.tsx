@@ -138,30 +138,30 @@ export default function RealisticPricing() {
       />
       
       {/* Header */}
-      <section className="py-20 px-4 text-center bg-gradient-to-br from-blue-50 to-purple-50">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <h1 className="text-5xl md:text-6xl font-black text-gray-900">
+      <section className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 text-center bg-gradient-to-br from-blue-50 to-purple-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-center gap-2 sm:gap-4 mb-6 sm:mb-8">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-900">
               LaundryIQ™ Pricing
             </h1>
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-6">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-4 sm:mb-6 px-2">
             The Alpha and Omega of Commercial Laundry Software
           </h2>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed px-4">
             Complete business management covering operations, analytics, AI diagnostics, automated marketing, and revenue optimization. Everything else is just noise - this is THE solution.
           </p>
 
           {/* Billing Toggle */}
-          <div className="flex items-center justify-center gap-4 mb-12">
-            <span className={`text-lg font-medium ${billingCycle === 'monthly' ? 'text-gray-900' : 'text-gray-600'}`}>
+          <div className="flex items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-12 px-4">
+            <span className={`text-base sm:text-lg font-medium ${billingCycle === 'monthly' ? 'text-gray-900' : 'text-gray-600'}`}>
               Monthly
             </span>
             <Switch 
               checked={billingCycle === 'annual'} 
               onCheckedChange={(checked) => setBillingCycle(checked ? 'annual' : 'monthly')}
             />
-            <span className={`text-lg font-medium ${billingCycle === 'annual' ? 'text-gray-900' : 'text-gray-600'}`}>
+            <span className={`text-base sm:text-lg font-medium ${billingCycle === 'annual' ? 'text-gray-900' : 'text-gray-600'}`}>
               Annual <span className="text-green-600 font-bold">(Save 20%)</span>
             </span>
           </div>
@@ -169,9 +169,9 @@ export default function RealisticPricing() {
       </section>
 
       {/* Pricing Cards */}
-      <section className="py-8 px-4">
+      <section className="py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
             {Object.entries(pricingPlans).map(([key, plan]) => {
               const isSelected = selectedPlan === key;
               const currentPrice = billingCycle === 'monthly' ? plan.monthlyPrice : plan.annualPrice;
@@ -179,14 +179,14 @@ export default function RealisticPricing() {
               const Icon = plan.icon;
               
               return (
-                <Card key={key} className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl ${isSelected ? 'ring-2 ring-blue-500 shadow-xl' : ''} ${key === 'pro' ? 'scale-105' : ''}`}>
+                <Card key={key} className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl ${isSelected ? 'ring-2 ring-blue-500 shadow-xl' : ''} ${key === 'pro' ? 'lg:scale-105' : ''} mx-auto max-w-sm lg:max-w-none`}>
                   {plan.badge && (
-                    <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-blue-600 to-blue-700 text-white text-center py-2 text-sm font-semibold">
+                    <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-blue-600 to-blue-700 text-white text-center py-2 text-xs sm:text-sm font-semibold">
                       {plan.badge}
                     </div>
                   )}
                   
-                  <CardContent className={`p-8 ${plan.badge ? 'pt-16' : ''}`}>
+                  <CardContent className={`p-4 sm:p-6 lg:p-8 ${plan.badge ? 'pt-12 sm:pt-16' : ''}`}>
                     <div className="text-center mb-8">
                       <div className={`w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-r ${plan.color} flex items-center justify-center`}>
                         <Icon className="w-8 h-8 text-white" />
@@ -231,7 +231,7 @@ export default function RealisticPricing() {
 
                     <Button
                       onClick={() => setSelectedPlan(key as any)}
-                      className={`w-full py-3 text-lg font-semibold transition-all duration-200 ${
+                      className={`w-full py-2 sm:py-3 text-sm sm:text-base lg:text-lg font-semibold transition-all duration-200 ${
                         isSelected 
                           ? 'bg-blue-600 hover:bg-blue-700 text-white' 
                           : 'bg-gray-100 hover:bg-gray-200 text-gray-900'
@@ -328,17 +328,15 @@ export default function RealisticPricing() {
             <Button
               onClick={handleSubscribe}
               disabled={!email || subscriptionMutation.isPending}
-              className="w-full py-4 text-lg font-bold bg-blue-600 hover:bg-blue-700 text-white"
+              className="w-full py-3 sm:py-4 text-base sm:text-lg font-bold bg-blue-600 hover:bg-blue-700 text-white"
             >
               {subscriptionMutation.isPending ? (
-                <>
-                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                  Starting Your Trial...
-                </>
+                <SubscriptionLoader />
               ) : (
                 <>
-                  Start 3-Day Free Trial
-                  <ArrowRight className="w-5 h-5 ml-2" />
+                  <span className="hidden sm:inline">Start 3-Day Free Trial</span>
+                  <span className="sm:hidden">Start Free Trial</span>
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
                 </>
               )}
             </Button>

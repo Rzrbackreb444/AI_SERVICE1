@@ -1,11 +1,14 @@
 import React from 'react';
 import EnterpriseButton from "@/components/EnterpriseButton";
 import EnterpriseCard from "@/components/EnterpriseCard";
-import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp, Brain, Lightbulb, Activity, CheckCircle, Star, Settings, DollarSign, Globe, Cpu, Wrench } from "lucide-react";
+import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp, Brain, Lightbulb, Activity, CheckCircle, Star, Settings, DollarSign, Globe, Cpu, Wrench, MapPin } from "lucide-react";
 import brainWasherLogo from "@assets/brainwash pic_1753739496334.png";
+import serviceGuyAI from "@assets/service guy ai_1753751983924.png";
 import SEOMetadata, { generateWebsiteSchema, generateOrganizationSchema, generateSoftwareSchema } from "@/components/seo-metadata";
 import SocialSharing, { LaundryIQSocialConfig } from "@/components/social-sharing";
 import OptimizedSearchImage, { SocialImageConfigs } from "@/components/optimized-search-image";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 
 const LaundryIQHomepage: React.FC = () => {
   const structuredData = {
@@ -95,6 +98,7 @@ const LaundryIQHomepage: React.FC = () => {
                   variant="outline" 
                   size="lg" 
                   className="px-8 py-4 premium-hover"
+                  onClick={() => document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   Watch AI Demo
                   <Activity className="ml-2 w-5 h-5" />
@@ -511,8 +515,12 @@ const LaundryIQHomepage: React.FC = () => {
             {/* Streamlined Solution Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
               <div className="bg-white rounded-xl p-6 text-center">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <Cpu className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4 p-1">
+                  <img 
+                    src={serviceGuyAI} 
+                    alt="Service Guy AI Operations" 
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <h4 className="font-bold text-gray-900 mb-2">Operations</h4>
                 <p className="text-sm text-gray-600">Coin-op, WDF services, pickup & delivery, equipment diagnostics, preventative maintenance, staff scheduling</p>
@@ -669,6 +677,109 @@ const LaundryIQHomepage: React.FC = () => {
             <EnterpriseButton variant="outline" size="lg" className="px-8 py-4">
               Schedule Demo
             </EnterpriseButton>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Demo Section */}
+      <section id="demo-section" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+              Watch LaundryIQ™ AI in Action
+            </h2>
+            <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+              See how our AI system diagnoses equipment problems, predicts maintenance needs, and optimizes your entire operation in real-time.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            {/* Service Guy AI Demo */}
+            <div className="bg-white rounded-xl shadow-xl p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center p-1">
+                  <img 
+                    src={serviceGuyAI} 
+                    alt="Service Guy AI" 
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900">Service Guy AI</h3>
+                  <p className="text-sm text-gray-600">92% diagnostic accuracy</p>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="text-sm font-semibold text-gray-700 mb-2">Problem Detected:</div>
+                  <div className="text-gray-900">"Washer #3 making loud noise during spin cycle"</div>
+                </div>
+                
+                <div className="bg-blue-50 rounded-lg p-4">
+                  <div className="text-sm font-semibold text-blue-700 mb-2">AI Analysis:</div>
+                  <div className="text-blue-900 text-sm">
+                    • Drum bearing failure detected<br/>
+                    • Estimated repair cost: $180-220<br/>
+                    • Recommended parts: SKU #WB-4401<br/>
+                    • Priority: High (prevents further damage)
+                  </div>
+                </div>
+                
+                <Link href="/service-guy-ai">
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                    Try Service Guy AI Demo
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            {/* Location Analysis Demo */}
+            <div className="bg-white rounded-xl shadow-xl p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                  <MapPin className="w-6 h-6 text-green-600" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900">Location Analysis</h3>
+                  <p className="text-sm text-gray-600">89% accuracy predictions</p>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="text-sm font-semibold text-gray-700 mb-2">Location Input:</div>
+                  <div className="text-gray-900">"123 Main St, Downtown Area"</div>
+                </div>
+                
+                <div className="bg-green-50 rounded-lg p-4">
+                  <div className="text-sm font-semibold text-green-700 mb-2">AI Predictions:</div>
+                  <div className="text-green-900 text-sm">
+                    • Foot traffic: 2,400/week<br/>
+                    • Demographics: 65% renters<br/>
+                    • Revenue potential: $14K/month<br/>
+                    • Competition: 2 locations within 1 mile
+                  </div>
+                </div>
+                
+                <Link href="/location-analysis">
+                  <Button className="w-full bg-green-600 hover:bg-green-700">
+                    Try Location Analysis Demo
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <Link href="/realistic-pricing">
+              <Button size="lg" className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white">
+                Start Your 3-Day Free Trial
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
