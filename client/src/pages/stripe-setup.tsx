@@ -46,6 +46,27 @@ export default function StripeSetup() {
     },
   });
 
+  const savePriceMutation = useMutation({
+    mutationFn: async (priceId: string) => {
+      return await apiRequest("POST", "/api/stripe/save-price", { priceId });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Price ID Saved",
+        description: "Your subscription pricing is now configured and active!",
+      });
+      // Refresh the status
+      window.location.reload();
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Save Failed",
+        description: error.message || "Failed to save Price ID",
+        variant: "destructive",
+      });
+    },
+  });
+
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
     toast({
@@ -64,6 +85,18 @@ export default function StripeSetup() {
       return;
     }
     validatePriceMutation.mutate(priceId);
+  };
+
+  const handleSavePrice = () => {
+    if (!priceId.startsWith('price_')) {
+      toast({
+        title: "Invalid Format",
+        description: "Price ID must start with 'price_'",
+        variant: "destructive",
+      });
+      return;
+    }
+    savePriceMutation.mutate(priceId);
   };
 
   return (
@@ -176,8 +209,15 @@ export default function StripeSetup() {
               <Button 
                 onClick={handleValidatePrice}
                 disabled={!priceId || validatePriceMutation.isPending}
+                variant="outline"
               >
                 {validatePriceMutation.isPending ? "Validating..." : "Validate"}
+              </Button>
+              <Button 
+                onClick={handleSavePrice}
+                disabled={!priceId || savePriceMutation.isPending}
+              >
+                {savePriceMutation.isPending ? "Saving..." : "Save Price ID"}
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
