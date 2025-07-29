@@ -416,6 +416,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Industry intelligence endpoint
+  app.get('/api/ai/industry-intelligence', async (req, res) => {
+    try {
+      const { IndustryIntelligence } = await import('./industry-intelligence');
+      const intelligence = await IndustryIntelligence.generateComprehensiveIntelligence();
+      
+      if (!intelligence) {
+        return res.status(500).json({ error: 'Failed to generate industry intelligence' });
+      }
+      
+      console.log(`🧠 Industry Intelligence: ${intelligence.totalRecommendations} insights, $${intelligence.totalPotentialIncrease} potential increase`);
+      res.json(intelligence);
+      
+    } catch (error: any) {
+      console.error('Industry Intelligence Error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
