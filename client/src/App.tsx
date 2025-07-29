@@ -75,6 +75,8 @@ import IndustryTransformation from "@/pages/industry-transformation";
 import BootstrapStrategy from "@/pages/bootstrap-strategy";
 import LocationIntelligence from "@/pages/location-intelligence";
 import LocationScoutDemo from "@/pages/location-scout-demo";
+import ImmersiveLocationScout from "@/pages/immersive-location-scout";
+import AuthBypass from "@/pages/auth-bypass";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -84,7 +86,7 @@ function Router() {
   return (
     <Switch>
       {/* Public routes */}
-      <Route path="/" component={LaundryIQHomepage} />
+      <Route path="/" component={AuthBypass} />
       <Route path="/funding" component={EnterpriseHomepage} />
       <Route path="/simple" component={SimpleHome} />
       <Route path="/enterprise-home" component={EnterpriseHome} />
@@ -142,6 +144,8 @@ function Router() {
       <Route path="/bootstrap-strategy" component={BootstrapStrategy} />
       <Route path="/location-intelligence" component={LocationIntelligence} />
       <Route path="/location-scout" component={LocationScoutDemo} />
+      <Route path="/immersive-scout" component={ImmersiveLocationScout} />
+      <Route path="/demo" component={AuthBypass} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">

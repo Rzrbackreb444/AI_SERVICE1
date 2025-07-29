@@ -28,8 +28,10 @@ export class CensusService {
   // Geocode address to get census tract
   static async geocodeAddress(address: string): Promise<GeocodeResult | null> {
     try {
-      // Use Census Geocoding API
-      const geocodeUrl = `https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=${encodeURIComponent(address)}&benchmark=2020&format=json`;
+      // Use Census Geocoding API with geographies parameter
+      const geocodeUrl = `https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=${encodeURIComponent(address)}&benchmark=Public_AR_Current&vintage=Current_Current&format=json`;
+      
+      console.log(`Geocoding URL: ${geocodeUrl}`);
       
       const response = await fetch(geocodeUrl);
       const data = await response.json() as any;
@@ -41,21 +43,46 @@ export class CensusService {
         const coords = match.coordinates;
         const geographies = match.geographies;
         
+        console.log('Match found:', match);
+        console.log('Geographies:', geographies);
+        
         // Check if required data exists
-        if (!coords || !geographies?.Counties?.[0] || !geographies?.States?.[0] || !geographies?.['Census Tracts']?.[0]) {
-          console.error('Missing required geography data:', geographies);
+        if (!coords) {
+          console.error('No coordinates found');
+          return null;
+        }
+
+        if (!geographies) {
+          console.error('No geographies found');
+          return null;
+        }
+        
+        // Extract geographic identifiers - check multiple possible keys
+        const county = geographies['Counties']?.[0]?.COUNTY || 
+                      geographies['2020 Counties']?.[0]?.COUNTY ||
+                      geographies['County Subdivisions']?.[0]?.COUNTY;
+        
+        const state = geographies['States']?.[0]?.STATE || 
+                     geographies['2020 States']?.[0]?.STATE;
+        
+        const tract = geographies['Census Tracts']?.[0]?.TRACT || 
+                     geographies['2020 Census Tracts']?.[0]?.TRACT;
+        
+        if (!county || !state || !tract) {
+          console.error('Missing required geography data:', { county, state, tract });
           return null;
         }
         
         return {
-          lat: coords.y,
-          lng: coords.x,
-          county: geographies['Counties'][0].COUNTY,
-          state: geographies['States'][0].STATE,
-          tract: geographies['Census Tracts'][0].TRACT
+          lat: parseFloat(coords.y),
+          lng: parseFloat(coords.x),
+          county: county,
+          state: state,
+          tract: tract
         };
       }
       
+      console.log('No address matches found');
       return null;
     } catch (error) {
       console.error('Geocoding error:', error);

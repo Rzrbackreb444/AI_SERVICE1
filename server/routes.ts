@@ -14,7 +14,7 @@ import crypto from "crypto";
 import { PredictiveAnalytics } from "./analytics";
 import { POSSystem } from "./pos-system";
 import { DALLEGenerator } from "./dalle-generator";
-import { CensusService } from "./census-api";
+import { LocationAnalyzer } from "./location-analyzer";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
@@ -762,7 +762,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log(`Analyzing location: ${address}`);
       
-      const analysis = await CensusService.analyzeLocation(address);
+      const analysis = await LocationAnalyzer.analyzeLocation(address);
       
       res.json({
         success: true,
