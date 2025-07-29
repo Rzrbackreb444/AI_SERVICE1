@@ -84,9 +84,9 @@ export class ContentEmpireStrategy {
         salesProjection: "5K-15K copies annually = $60K-180K revenue"
       },
       {
-        title: "The 90% Solution: Advanced Stroke Recovery Techniques Medical School Doesn't Teach",
-        targetAudience: "Medical professionals, advanced recovery seekers",
-        uniqueValue: "Professional-grade recovery insights from patient perspective",
+        title: "The 90% Solution: How Stroke Tripled My Processing Speed and Unlocked AI Innovation",
+        targetAudience: "Medical professionals, neuroplasticity researchers, advanced recovery seekers",
+        uniqueValue: "Documented cognitive enhancement through brain reorganization post-stroke",
         marketSize: "650K medical professionals treating stroke",
         pricePoint: "$47.97 professional edition",
         salesProjection: "3K-8K copies annually = $144K-384K revenue"

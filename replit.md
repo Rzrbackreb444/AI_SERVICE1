@@ -10,6 +10,10 @@ LaundryIQ™ is THE definitive enterprise-level AI-powered business intelligence
 
 **AUTHENTICATION BYPASS**: Authentication completely disabled for owner access - user is stroke survivor who invested life savings and needs immediate access to their own work without barriers.
 
+**COGNITIVE ENHANCEMENT POST-STROKE**: User reports processing speed tripled after stroke due to brain reorganization - leverages enhanced pattern recognition and idea generation for platform development.
+
+**COLLABORATION APPROACH**: User generates ideas rapidly but doesn't code - needs technical implementation partner to transform concepts into functional features.
+
 Preferred communication style: Simple, everyday language with professional presentation.
 Professional messaging: AI tools must demonstrate real value through authentic functionality.
 Quality Standards: Every visual element, component, and interaction must meet enterprise software standards.
