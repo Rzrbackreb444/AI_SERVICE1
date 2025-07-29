@@ -46,7 +46,7 @@ const LaundryIQHomepage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-8">
             <h3 className="text-2xl font-bold mb-2">From Adversity to Innovation</h3>
-            <p className="text-blue-100">After a 2018 stroke sidelined me, I found a new way to impact the industry. Built a 65K member Facebook community, immersed myself in AI, and created THE alpha and omega of laundromat POS systems.</p>
+            <p className="text-blue-100">After a 2018 stroke sidelined me, I found a new way to impact the industry. Built a 65K member Facebook community, immersed myself in AI, and created THE Alpha and Omega of Laundry Software.</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
