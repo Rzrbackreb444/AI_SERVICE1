@@ -9,6 +9,8 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import OptimalSocialMeta from "@/components/optimal-social-meta";
 import { Link } from "wouter";
+import SEOMetadata, { generateSoftwareSchema } from "@/components/seo-metadata";
+import SocialSharing, { LaundryIQSocialConfig } from "@/components/social-sharing";
 
 export default function RealisticPricing() {
   const [email, setEmail] = useState("");

@@ -9,7 +9,7 @@ export async function sendMagicLink(email: string, token: string) {
     }
   });
 
-  const magicLinkUrl = `${process.env.BASE_URL || 'https://laundryiq.solutions'}/auth/verify?token=${token}`;
+  const magicLinkUrl = `${process.env.BASE_URL || 'https://laundryiq.solutions'}/auth-verify?token=${token}`;
 
   const mailOptions = {
     from: '"LaundryIQ™" <thelaundromatfb@gmail.com>',

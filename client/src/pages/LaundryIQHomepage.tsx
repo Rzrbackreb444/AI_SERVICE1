@@ -3,10 +3,29 @@ import EnterpriseButton from "@/components/EnterpriseButton";
 import EnterpriseCard from "@/components/EnterpriseCard";
 import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp, Brain, Lightbulb, Activity, CheckCircle, Star, Settings, DollarSign, Globe, Cpu, Wrench } from "lucide-react";
 import brainWasherLogo from "@assets/brainwash pic_1753739496334.png";
+import SEOMetadata, { generateWebsiteSchema, generateOrganizationSchema, generateSoftwareSchema } from "@/components/seo-metadata";
+import SocialSharing, { LaundryIQSocialConfig } from "@/components/social-sharing";
+import OptimizedSearchImage, { SocialImageConfigs } from "@/components/optimized-search-image";
 
 const LaundryIQHomepage: React.FC = () => {
+  const structuredData = {
+    ...generateWebsiteSchema(),
+    mainEntity: [
+      generateOrganizationSchema(),
+      generateSoftwareSchema()
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-white">
+      <SEOMetadata
+        title="LaundryIQ™ - The Alpha and Omega of Commercial Laundry Software"
+        description="Revolutionary AI-powered commercial laundry management platform. Complete business solution with equipment monitoring, predictive maintenance, automated operations, and more. 30 years of industry expertise. Start 3-day free trial!"
+        keywords="LaundryIQ, commercial laundry software, laundromat POS, AI diagnostics, equipment monitoring, laundry business management, predictive maintenance, laundry automation, commercial washing machine software, laundromat management system"
+        canonicalUrl="https://laundryiq.solutions"
+        structuredData={structuredData}
+        ogImage="https://laundryiq.solutions/og-laundryiq-homepage.jpg"
+      />
       
       {/* Hero Section */}
       <section className="py-20 bg-gradient-to-br from-blue-50 via-white to-purple-50">
@@ -36,6 +55,14 @@ const LaundryIQHomepage: React.FC = () => {
               <EnterpriseButton variant="outline" size="lg" className="px-8 py-4">
                 Watch AI Demo
               </EnterpriseButton>
+            </div>
+            
+            {/* Social Sharing */}
+            <div className="flex justify-center mt-8">
+              <SocialSharing
+                {...LaundryIQSocialConfig.homepage}
+                url="https://laundryiq.solutions"
+              />
             </div>
           </div>
         </div>

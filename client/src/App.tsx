@@ -50,6 +50,7 @@ import AdminDashboard from "@/pages/admin-dashboard";
 import InsaneAiDemo from "@/pages/insane-ai-demo";
 import AutomatedBlogSystem from "@/pages/automated-blog-system";
 import AutopilotDashboard from "@/pages/autopilot-dashboard";
+import AuthVerify from "@/pages/auth-verify";
 import NotFound from "@/pages/not-found";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -104,6 +105,8 @@ function Router() {
       <Route path="/login" component={MagicLogin} />
       <Route path="/magic-login" component={MagicLogin} />
       <Route path="/sign-in" component={MagicLogin} />
+      <Route path="/auth-verify" component={AuthVerify} />
+      <Route path="/auth/verify/:token" component={AuthVerify} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
