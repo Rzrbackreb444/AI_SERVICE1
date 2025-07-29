@@ -110,6 +110,10 @@
 - "The Stroked Out Sasquatch: First Major AI Platform Built by Stroke Survivor"
 - Appeals to: Disability community, tech innovation, representation advocates
 
+#### **HOOK 5: TECH BOOTSTRAP ANGLE**
+- "The No Code Nebula: How I Typed My Way to the Top"
+- Appeals to: Tech community, self-taught developers, bootstrap entrepreneurs
+
 ### **DOCUMENTARY AND BOOK POTENTIAL**
 
 #### **NETFLIX/AMAZON DOCUMENTARY INTEREST**
