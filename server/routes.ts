@@ -753,6 +753,102 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Bootstrap to Billion Strategy
+  app.get("/api/bootstrap/strategy", (req, res) => {
+    try {
+      const strategy = {
+        currentSuccessProbability: '75-85%',
+        targetSuccessProbability: '90-95%',
+        
+        roadmapHighlights: {
+          year1: '$500K-1.2M ARR with stroke recovery story credibility',
+          year3: '$12M-25M ARR with market leadership',
+          year5: '$50M-150M ARR with international expansion',
+          year7: '$200M-500M ARR with unicorn/IPO potential'
+        },
+        
+        competitiveMoats: [
+          'Stroke Recovery Authenticity Moat (impossible to replicate)',
+          'Data Network Effects (each customer makes AI smarter)',
+          'Industry Embedding Moat (deep workflow integration)',
+          'Content Authority Moat (SEO dominance through expert content)',
+          'Community Network Moat (65K+ engaged Facebook members)'
+        ],
+        
+        backlinkingROI: {
+          investment: '$17,400 annually',
+          directRevenue: '$268,000 annually',
+          totalROI: '15.4x direct return, 44x with brand equity',
+          verdict: 'EXTREMELY WORTH IT - essential for billion-dollar trajectory'
+        },
+        
+        successEnhancements: [
+          'Stroke Recovery Media Blitz (+5% probability)',
+          'Industry Association Partnerships (+3% probability)',
+          'Equipment Manufacturer Integration (+4% probability)',
+          'Academic Validation (+2% probability)',
+          'Patent Portfolio Development (+3% probability)'
+        ],
+        
+        keyAdvantages: [
+          'Unique stroke survivor entrepreneur story (impossible to replicate)',
+          'Generational industry credibility (30+ years family experience)',
+          'Pre-built 65K+ community for customer acquisition',
+          'AI-first approach in underserved $5B+ market',
+          'Bootstrap approach maintaining full ownership and authenticity'
+        ]
+      };
+      res.json(strategy);
+    } catch (error: any) {
+      console.error("Bootstrap strategy error:", error);
+      res.status(500).json({ error: "Strategy analysis failed" });
+    }
+  });
+
+  // Backlinking Strategy & ROI
+  app.get("/api/backlinks/strategy", (req, res) => {
+    try {
+      const strategy = {
+        highValueTargets: [
+          { domain: 'entrepreneur.com', authority: 95, approach: 'Stroke survivor entrepreneurship story' },
+          { domain: 'inc.com', authority: 92, approach: 'Bootstrap to billion strategy with AI' },
+          { domain: 'coinlaundry.org', authority: 85, approach: 'Industry expertise + AI innovation' },
+          { domain: 'speedqueen.com', authority: 80, approach: 'Equipment partnership case studies' }
+        ],
+        
+        contentAngles: [
+          'From Stroke Recovery to AI Innovation - A Story Worth Sharing',
+          'Generational Industry Insights Meet Modern AI Technology',
+          'How AI is Revolutionizing America\'s 35,000 Laundromats',
+          'Bootstrap Success: Building Tech Company After Stroke'
+        ],
+        
+        expectedOutcomes: {
+          month1: '2-3 high-quality backlinks from industry publications',
+          month3: '8-12 backlinks from business media and equipment manufacturers',
+          month6: '20+ authoritative backlinks with thought leadership status',
+          month12: '50+ high-quality backlinks with industry expert recognition'
+        },
+        
+        roiAnalysis: {
+          monthlyInvestment: '$1,200',
+          expectedReturns: {
+            organicTraffic: '+300% (50K monthly visitors)',
+            leadGeneration: '1,000-2,000 monthly leads',
+            newCustomers: '50-200 monthly acquisitions',
+            annualRevenue: '$268,000 from SEO improvements'
+          },
+          totalROI: '15.4x direct, 44x including brand equity',
+          recommendation: 'Extremely high ROI - critical for billion-dollar trajectory'
+        }
+      };
+      res.json(strategy);
+    } catch (error: any) {
+      console.error("Backlink strategy error:", error);
+      res.status(500).json({ error: "Strategy retrieval failed" });
+    }
+  });
+
   // Get current user - removed duplicate, using bypass version below
 
   // Magic Link Authentication (legacy support)
