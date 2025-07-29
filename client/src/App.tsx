@@ -71,6 +71,8 @@ import CustomerManagement from "@/pages/customer-management";
 import DALLETest from "@/pages/dalle-test";
 import DirectPremium from "@/pages/direct-premium";
 import CompleteAuthTest from "@/pages/complete-auth-test";
+import IndustryTransformation from "@/pages/industry-transformation";
+import BootstrapStrategy from "@/pages/bootstrap-strategy";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -134,6 +136,8 @@ function Router() {
       <Route path="/dalle-test" component={DALLETest} />
       <Route path="/direct-premium" component={DirectPremium} />
       <Route path="/complete-test" component={CompleteAuthTest} />
+      <Route path="/industry-transformation" component={IndustryTransformation} />
+      <Route path="/bootstrap-strategy" component={BootstrapStrategy} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
