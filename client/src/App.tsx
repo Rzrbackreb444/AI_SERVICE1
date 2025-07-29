@@ -41,6 +41,8 @@ import AtmDepotPartner from "@/pages/atm-depot-partner";
 import AdaptiveServiceAI from "@/pages/adaptive-service-ai";
 import CompleteLaundryPOS from "@/pages/complete-laundry-pos";
 import AIDiagnostics from "@/pages/ai-diagnostics";
+import PredictiveDashboard from "@/pages/predictive-dashboard";
+import LaundryIntelligenceHub from "@/pages/laundry-intelligence-hub";
 
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
@@ -147,6 +149,12 @@ function Router() {
       </Route>
       <Route path="/ai-diagnostics">
         {isAuthenticated ? <AIDiagnostics /> : <MagicLogin />}
+      </Route>
+      <Route path="/predictive-dashboard">
+        {isAuthenticated ? <PredictiveDashboard /> : <MagicLogin />}
+      </Route>
+      <Route path="/intelligence-hub">
+        {isAuthenticated ? <LaundryIntelligenceHub /> : <MagicLogin />}
       </Route>
       <Route path="/business-dashboard">
         {isAuthenticated ? <BusinessDashboard /> : <MagicLogin />}

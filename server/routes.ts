@@ -397,6 +397,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Comprehensive business insights endpoint
+  app.get('/api/ai/business-insights', async (req, res) => {
+    try {
+      const { PredictiveMaintenance } = await import('./predictive-maintenance');
+      const insights = await PredictiveMaintenance.generateBusinessInsights();
+      
+      if (!insights) {
+        return res.status(500).json({ error: 'Failed to generate business insights' });
+      }
+      
+      console.log(`📊 Business Insights: ${insights.maintenanceAlerts.length} alerts, ${insights.roiProjection.roi.toFixed(0)}% ROI`);
+      res.json(insights);
+      
+    } catch (error: any) {
+      console.error('Business Insights Error:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
