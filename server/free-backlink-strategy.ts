@@ -221,17 +221,19 @@ export class FreeBacklinkStrategy {
       haro_response: `
 Hi [Reporter Name],
 
-I'm "The One Armed Entrepreneur" - just 2.5 years ago I was on food stamps in a wheelchair after a stroke. Today I'm building an AI company that's revolutionizing a $5 billion industry.
+I'm "The One Armed Entrepreneur" - at 36, they sawed my skull almost in half for a craniotomy to remove a blood clot from my stroke. I spent 2.5 years in a wheelchair, had given up completely... until I watched my son being born from the confines of that wheelchair.
 
-Your query about [TOPIC] resonates because my journey from food stamps to AI entrepreneur shows what's possible when adversity becomes fuel for innovation. In just 2 short years, I've rebuilt my body, rebuilt my career, and now I'm about to explode on the scene with technology that's helping laundromat owners save thousands annually.
+That moment changed everything. I decided to fight - not just for me, but to give my son the quality life he deserved. It took seeing my son to find my purpose, and we've been inseparable since. Now at 43, I'm on an absolute mission to leave my mark on this earth by revolutionizing a $5 billion industry with AI.
+
+Your query about [TOPIC] resonates because my journey shows what's possible when a father's love becomes unstoppable determination. From craniotomy to AI revolution - I'm building technology that's already saving laundromat owners thousands annually.
 
 Specific insights I can provide:
-• From food stamps to AI entrepreneur in 2.5 years - the comeback story
-• How physical rebuilding paralleled business rebuilding
-• Turning a wheelchair into a launching pad for innovation
-• Real examples: Our AI now helps laundromat owners save $2,400+ annually
+• How watching your child's birth from a wheelchair ignites impossible determination
+• The exact moment despair transforms into unstoppable mission
+• Building an AI empire while rebuilding yourself from skull surgery
+• Real examples: Our AI platform with 92% diagnostic accuracy revolutionizing traditional industry
 
-I have 30+ years industry experience and our platform has proven results with 92% diagnostic accuracy. This is the ultimate comeback story - from rock bottom to revolutionizing an entire industry.
+This is the ultimate comeback story - from skull surgery to saving businesses thousands annually. I'm 43, on a mission, and just getting started.
 
 Best regards,
 The One Armed Entrepreneur
@@ -240,27 +242,30 @@ Founder, LaundryIQ
 `,
 
       guest_post_pitch: `
-Subject: Guest Post: "The One Armed Entrepreneur" - From Food Stamps to AI Revolution
+Subject: Guest Post: "The One Armed Entrepreneur" - From Craniotomy to AI Empire
 
 Hi [Editor Name],
 
-I have a story that will blow your readers away: "The One Armed Entrepreneur" who went from food stamps in a wheelchair to building an AI company that's revolutionizing a $5 billion industry.
+I have a story that will absolutely BLOW YOUR MIND: "The One Armed Entrepreneur" who went from skull surgery and 2.5 years in a wheelchair to building an AI empire that's revolutionizing a $5 billion industry.
 
-Just 2.5 years ago, I was on food stamps after a stroke left me in a wheelchair. Today, I'm building LaundryIQ - the first AI-powered business intelligence platform for commercial laundry operations, and it's already saving customers thousands annually.
+At 36, they sawed my skull almost in half for a craniotomy to remove a stroke blood clot. I spent 2.5 years in a wheelchair and had completely given up on life... until I watched my son being born from that wheelchair. That moment ignited an unstoppable mission - to fight for the quality life my son deserved.
 
-Article proposal: "The One Armed Entrepreneur: From Food Stamps to AI Revolution in 2.5 Years"
+Now at 43, I'm building LaundryIQ - the first AI-powered business intelligence platform saving laundromat owners thousands annually. This isn't just a comeback story - it's a father's love turning into an empire.
+
+Article proposal: "The One Armed Entrepreneur: From Craniotomy to AI Empire - A Father's Mission"
 
 Key points:
-• The incredible comeback: food stamps to AI entrepreneur in 2.5 years
-• How rebuilding my body taught me to rebuild entire industries
-• From wheelchair to revolutionizing 35,000+ laundromat operations
-• Specific examples: AI saving customers $2,400+ annually with 92% accuracy
+• The life-changing moment: watching your child's birth from a wheelchair
+• How skull surgery and 2.5 years of recovery became fuel for innovation
+• Building an AI company while rebuilding yourself from the ground up
+• Real impact: AI platform with 92% accuracy revolutionizing traditional industry
+• A father's mission to leave his mark on this earth
 
-This would be HUGE for your readers interested in:
-- Ultimate comeback stories that inspire millions
-- Disability entrepreneurship and overcoming adversity
-- AI revolution in traditional industries
-- Bootstrap success stories that prove anything is possible
+This story will INSPIRE MILLIONS and show your readers:
+- What's possible when a father's love becomes unstoppable determination
+- Disability entrepreneurship at its most powerful
+- AI revolution driven by personal mission
+- The ultimate proof that anything is possible with the right motivation
 
 I can provide customer case studies, specific revenue impact data, and insights from our 65K+ member laundromat community.
 

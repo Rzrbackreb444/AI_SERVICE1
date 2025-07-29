@@ -929,11 +929,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ],
         
         oneArmedEntrepreneurAdvantage: {
-          uniqueness: 'THE ONE ARMED ENTREPRENEUR - food stamps to AI revolution in 2.5 years',
-          credibility: 'From wheelchair to revolutionizing $5B industry',
-          mediaAppeal: 'ULTIMATE comeback story journalists dream about',
-          authenticity: 'Rebuilt body AND career - impossible to replicate narrative',
-          viralPotential: 'Story that inspires millions and goes viral naturally'
+          uniqueness: 'THE ONE ARMED ENTREPRENEUR - craniotomy to AI empire at 43',
+          lifechanging: 'Watching son born from wheelchair ignited unstoppable mission',
+          credibility: 'Skull surgery survivor revolutionizing $5B industry',
+          mediaAppeal: 'LEGENDARY story that journalists will fight to feature',
+          authenticity: 'Fathers love + impossible determination = unstoppable narrative',
+          viralPotential: 'Story that inspires millions and becomes cultural phenomenon',
+          mission: 'Age 43, absolute mission to leave mark on this earth'
         }
       };
       res.json(strategy);
