@@ -30,13 +30,29 @@ export const users = pgTable("users", {
   stripeSubscriptionId: text("stripe_subscription_id"),
   subscriptionStatus: text("subscription_status").default("trial"), // trial, active, canceled, past_due
   subscriptionTier: text("subscription_tier").default("starter"), // starter, professional, enterprise
-  trialEndsAt: timestamp("trial_ends_at").default(sql`now() + interval '3 days'`),
+  trialEndsAt: timestamp("trial_ends_at").default(sql`now() + interval '10 days'`),
   role: text("role").default("customer"), // customer, admin
   isVerified: boolean("is_verified").default(true),
   loginCount: integer("login_count").default(0),
   lastLogin: timestamp("last_login"),
+  ipAddress: text("ip_address"), // Track IP for abuse prevention
+  userAgent: text("user_agent"), // Track device for abuse prevention
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// Trial abuse tracking
+export const trialAttempts = pgTable("trial_attempts", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: text("email").notNull(),
+  ipAddress: text("ip_address").notNull(),
+  userAgent: text("user_agent"),
+  phone: text("phone"),
+  blocked: boolean("blocked").default(false),
+  blockReason: text("block_reason"),
+  attemptCount: integer("attempt_count").default(1),
+  lastAttempt: timestamp("last_attempt").defaultNow().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
 // Magic link tokens for secure authentication
@@ -177,6 +193,22 @@ export const fundingApplicationsRelations = relations(fundingApplications, ({ on
   }),
 }));
 
+// Type definitions
+export type User = typeof users.$inferSelect;
+export type InsertUser = typeof users.$inferInsert;
+export type MagicToken = typeof magicTokens.$inferSelect;
+export type InsertMagicToken = typeof magicTokens.$inferInsert;
+export type TrialAttempt = typeof trialAttempts.$inferSelect;
+export type InsertTrialAttempt = typeof trialAttempts.$inferInsert;
+export type AIDiagnosis = typeof aiDiagnoses.$inferSelect;
+export type LocationOrder = typeof locationOrders.$inferSelect;
+export type InsertLocationOrder = typeof locationOrders.$inferInsert;
+export type PartsOrder = typeof partsOrders.$inferSelect;
+export type Consultation = typeof consultations.$inferSelect;
+export type InsertConsultation = typeof consultations.$inferInsert;
+export type FundingApplication = typeof fundingApplications.$inferSelect;
+export type InsertFundingApplication = typeof fundingApplications.$inferInsert;
+
 // Zod schemas for validation
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -265,19 +297,18 @@ export const insertFundingApplicationSchema = createInsertSchema(fundingApplicat
   collateral: z.string().optional(),
 });
 
-// Type exports
-export type User = typeof users.$inferSelect;
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type MagicToken = typeof magicTokens.$inferSelect;
-export type InsertMagicToken = typeof magicTokens.$inferInsert;
-export type AIDiagnosis = typeof aiDiagnoses.$inferSelect;
-export type LocationOrder = typeof locationOrders.$inferSelect;
-export type InsertLocationOrder = z.infer<typeof insertLocationOrderSchema>;
-export type PartsOrder = typeof partsOrders.$inferSelect;
-export type Consultation = typeof consultations.$inferSelect;
-export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
-export type FundingApplication = typeof fundingApplications.$inferSelect;
-export type InsertFundingApplication = z.infer<typeof insertFundingApplicationSchema>;
+export const insertTrialAttemptSchema = createInsertSchema(trialAttempts).omit({
+  id: true,
+  createdAt: true,
+  blocked: true,
+  blockReason: true,
+  attemptCount: true,
+  lastAttempt: true,
+});
+
+export type InsertTrialAttemptType = z.infer<typeof insertTrialAttemptSchema>;
+
+export type InsertFundingApplicationType = z.infer<typeof insertFundingApplicationSchema>;
 
 // POS SYSTEM TABLES
 export const customers = pgTable("customers", {
