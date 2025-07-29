@@ -62,19 +62,22 @@ const LaundryIQHomepage: React.FC = () => {
               covering every aspect of commercial laundry operations.
             </p>
             
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 py-8 max-w-2xl mx-auto">
-              <div className="text-center animate-scale-in stagger-item">
-                <div className="text-2xl sm:text-3xl font-bold text-gray-900">92%</div>
-                <p className="text-sm text-gray-600 font-medium">AI Accuracy</p>
+            {/* How You Actually Save Money */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 max-w-4xl mx-auto">
+              <div className="text-center bg-white/60 backdrop-blur-sm rounded-xl p-6 border border-green-100 animate-scale-in stagger-item">
+                <div className="text-2xl sm:text-3xl font-bold text-green-600">$300-800</div>
+                <p className="text-sm text-gray-600 font-medium">Avoided per service call</p>
+                <p className="text-xs text-gray-500 mt-2">AI catches problems before expensive breakdowns</p>
               </div>
-              <div className="text-center animate-scale-in stagger-item">
-                <div className="text-2xl sm:text-3xl font-bold text-green-600">$1,672</div>
-                <p className="text-sm text-gray-600 font-medium">Monthly Savings</p>
+              <div className="text-center bg-white/60 backdrop-blur-sm rounded-xl p-6 border border-blue-100 animate-scale-in stagger-item">
+                <div className="text-2xl sm:text-3xl font-bold text-blue-600">$1,821</div>
+                <p className="text-sm text-gray-600 font-medium">What competitors charge</p>
+                <p className="text-xs text-gray-500 mt-2">Multiple fragmented tools vs our complete solution</p>
               </div>
-              <div className="text-center animate-scale-in stagger-item">
-                <div className="text-2xl sm:text-3xl font-bold text-blue-600">65K+</div>
-                <p className="text-sm text-gray-600 font-medium">Community</p>
+              <div className="text-center bg-white/60 backdrop-blur-sm rounded-xl p-6 border border-purple-100 animate-scale-in stagger-item">
+                <div className="text-2xl sm:text-3xl font-bold text-purple-600">65K+</div>
+                <p className="text-sm text-gray-600 font-medium">Community Members</p>
+                <p className="text-xs text-gray-500 mt-2">Laundromat owners who trust our expertise</p>
               </div>
             </div>
             
@@ -757,7 +760,7 @@ const LaundryIQHomepage: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900">Service Guy AI</h3>
-                  <p className="text-sm text-gray-600">92% diagnostic accuracy</p>
+                  <p className="text-sm text-gray-600">Catches problems before expensive breakdowns</p>
                 </div>
               </div>
               
@@ -794,7 +797,7 @@ const LaundryIQHomepage: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900">Location Analysis</h3>
-                  <p className="text-sm text-gray-600">89% accuracy predictions</p>
+                  <p className="text-sm text-gray-600">Real Census data for smart decisions</p>
                 </div>
               </div>
               
