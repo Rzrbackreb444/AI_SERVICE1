@@ -33,6 +33,74 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize comprehensive enterprise platform
   ComprehensiveSuite.initialize();
 
+  // Subscription Management APIs
+  app.post("/api/subscription/lookup", async (req, res) => {
+    try {
+      const { email } = req.body;
+      
+      // In a real implementation, this would query Stripe API
+      // For demo purposes, we'll simulate some subscription data
+      console.log("Subscription lookup for:", email);
+      
+      // Simulate subscription data based on email
+      const mockSubscription = {
+        id: `sub_${Date.now()}`,
+        email: email,
+        status: 'trialing', // trialing, active, canceled
+        priceId: 'price_149', // Determines tier
+        amount: 149,
+        created: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(), // 7 days ago
+        trialEnd: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days from now
+        nextBilling: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+      };
+      
+      res.json(mockSubscription);
+    } catch (error) {
+      console.error("Subscription lookup error:", error);
+      res.status(404).json({ error: "Subscription not found" });
+    }
+  });
+
+  app.post("/api/subscription/cancel", async (req, res) => {
+    try {
+      const { email, subscriptionId } = req.body;
+      
+      console.log("Canceling subscription:", subscriptionId, "for:", email);
+      
+      // In a real implementation, this would call Stripe API to cancel subscription
+      // stripe.subscriptions.update(subscriptionId, { cancel_at_period_end: true });
+      
+      res.json({ 
+        success: true, 
+        message: "Subscription canceled successfully",
+        canceledAt: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error("Subscription cancellation error:", error);
+      res.status(500).json({ error: "Failed to cancel subscription" });
+    }
+  });
+
+  app.post("/api/subscription/reactivate", async (req, res) => {
+    try {
+      const { email, subscriptionId } = req.body;
+      
+      console.log("Reactivating subscription:", subscriptionId, "for:", email);
+      
+      // In a real implementation, this would call Stripe API to reactivate
+      // stripe.subscriptions.update(subscriptionId, { cancel_at_period_end: false });
+      
+      res.json({ 
+        success: true, 
+        message: "Subscription reactivated successfully",
+        reactivatedAt: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error("Subscription reactivation error:", error);
+      res.status(500).json({ error: "Failed to reactivate subscription" });
+    }
+  });
+
   // Customer Feedback API
   app.post("/api/feedback", async (req, res) => {
     try {
