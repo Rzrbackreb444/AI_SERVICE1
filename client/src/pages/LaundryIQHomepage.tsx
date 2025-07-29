@@ -1,7 +1,7 @@
 import React from 'react';
 import EnterpriseButton from "@/components/EnterpriseButton";
 import EnterpriseCard from "@/components/EnterpriseCard";
-import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp, Brain, Lightbulb, Activity, CheckCircle, Star, Settings, DollarSign, Globe, Cpu, Wrench, MapPin, Package } from "lucide-react";
+import { ArrowRight, BarChart3, Shield, Zap, Users, Bot, Target, TrendingUp, Brain, Lightbulb, Activity, CheckCircle, Star, Settings, DollarSign, Globe, Cpu, Wrench, MapPin, Package, Clock } from "lucide-react";
 import brainWasherLogo from "@assets/brainwash pic_1753739496334.png";
 import serviceGuyAI from "@assets/service guy ai_1753751983924.png";
 import SEOMetadata, { generateWebsiteSchema, generateOrganizationSchema, generateSoftwareSchema } from "@/components/seo-metadata";
@@ -78,18 +78,19 @@ const LaundryIQHomepage: React.FC = () => {
               </div>
             </div>
             
-            {/* CTA Buttons */}
+            {/* CTA Buttons - Value First */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-              <Button 
-                size="lg" 
-                className="px-8 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 hover:from-blue-700 hover:via-purple-700 hover:to-blue-800 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 group text-white"
-                onClick={() => window.location.href = '/magic-login?plan=professional'}
-              >
-                <Zap className="w-5 h-5 mr-2 group-hover:animate-pulse" />
-                <span className="hidden sm:inline">Start 3-Day Free Trial</span>
-                <span className="sm:hidden">Start Free Trial</span>
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
+              <Link href="/instant-value">
+                <Button 
+                  size="lg" 
+                  className="px-8 py-4 bg-gradient-to-r from-green-600 via-emerald-600 to-green-700 hover:from-green-700 hover:via-emerald-700 hover:to-green-800 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 group text-white"
+                >
+                  <DollarSign className="w-5 h-5 mr-2 group-hover:animate-pulse" />
+                  <span className="hidden sm:inline">See Your Savings in 30 Seconds</span>
+                  <span className="sm:hidden">Calculate Savings</span>
+                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
               
               <Button 
                 variant="outline" 
@@ -97,40 +98,40 @@ const LaundryIQHomepage: React.FC = () => {
                 className="px-8 py-4 border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300"
                 onClick={() => document.getElementById('complete-solution')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                See What's Included
+                Watch Live Demo
                 <Activity className="ml-2 w-5 h-5" />
               </Button>
             </div>
             
-            {/* Quick Access - What Users Actually Want */}
+            {/* Quick Access - Progressive Value Path */}
             <div className="mt-12 bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-blue-100">
-              <h3 className="text-lg font-semibold text-gray-800 mb-4 text-center">Try LaundryIQ Now - No Signup Required</h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <Link href="/wash-fold-pos">
-                  <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-blue-50">
-                    <Package className="w-4 h-4 mr-1" />
-                    POS Demo
+              <h3 className="text-lg font-semibold text-gray-800 mb-4 text-center">Experience LaundryIQ's Value - No Signup Required</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Link href="/quick-wins">
+                  <Button variant="outline" className="w-full bg-gradient-to-r from-green-50 to-emerald-50 hover:from-green-100 hover:to-emerald-100 border-green-200">
+                    <Clock className="w-4 h-4 mr-2" />
+                    15-Minute Value Challenge
+                    <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </Link>
-                <Link href="/service-guy-ai">
-                  <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-purple-50">
-                    <Bot className="w-4 h-4 mr-1" />
-                    AI Demo
-                  </Button>
-                </Link>
-                <Link href="/business-intelligence">
-                  <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-green-50">
-                    <BarChart3 className="w-4 h-4 mr-1" />
-                    Analytics
-                  </Button>
-                </Link>
-                <Link href="/location-analysis">
-                  <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-orange-50">
-                    <MapPin className="w-4 h-4 mr-1" />
-                    Location Tool
-                  </Button>
-                </Link>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link href="/service-guy-ai">
+                    <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-purple-50">
+                      <Bot className="w-4 h-4 mr-1" />
+                      AI Demo
+                    </Button>
+                  </Link>
+                  <Link href="/wash-fold-pos">
+                    <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-blue-50">
+                      <Package className="w-4 h-4 mr-1" />
+                      POS Demo
+                    </Button>
+                  </Link>
+                </div>
               </div>
+              <p className="text-center text-xs text-gray-500 mt-3">
+                See how you can save $2,000+ monthly in under 15 minutes
+              </p>
             </div>
             
             {/* Trust Indicators */}

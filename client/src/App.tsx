@@ -45,6 +45,8 @@ import PredictiveDashboard from "@/pages/predictive-dashboard";
 import LaundryIntelligenceHub from "@/pages/laundry-intelligence-hub";
 import IndustryIntelligence from "@/pages/industry-intelligence";
 import ComprehensiveSuite from "@/pages/comprehensive-suite";
+import InstantValue from "@/pages/InstantValue";
+import QuickWins from "@/pages/QuickWins";
 
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
@@ -89,6 +91,8 @@ function Router() {
     <Switch>
       {/* Public routes */}
       <Route path="/" component={LaundryIQHomepage} />
+      <Route path="/instant-value" component={InstantValue} />
+      <Route path="/quick-wins" component={QuickWins} />
       <Route path="/funding" component={EnterpriseHomepage} />
       <Route path="/simple" component={SimpleHome} />
       <Route path="/enterprise-home" component={EnterpriseHome} />
