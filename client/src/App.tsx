@@ -88,7 +88,7 @@ function Router() {
   return (
     <Switch>
       {/* Public routes */}
-      <Route path="/" component={AuthBypass} />
+      <Route path="/" component={LaundryIQHomepage} />
       <Route path="/funding" component={EnterpriseHomepage} />
       <Route path="/simple" component={SimpleHome} />
       <Route path="/enterprise-home" component={EnterpriseHome} />
