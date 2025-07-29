@@ -92,6 +92,7 @@ import ImmersiveLocationScout from "@/pages/immersive-location-scout";
 import AuthBypass from "@/pages/auth-bypass";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import BlogIndex from "@/pages/BlogIndex";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -201,6 +202,7 @@ function Router() {
       <Route path="/automated-outreach" component={AutomatedOutreach} />
       <Route path="/media-kit" component={MediaKit} />
       <Route path="/blog-campaign" component={BlogCampaign} />
+      <Route path="/blog" component={BlogIndex} />
       
       <Route component={NotFound} />
     </Switch>
