@@ -38,7 +38,7 @@ export class DALLEGenerator {
         n: 1,
       });
 
-      return response.data[0].url || '';
+      return response.data?.[0]?.url || '';
     } catch (error) {
       console.error('DALL-E equipment diagram generation failed:', error);
       return '';
@@ -57,7 +57,7 @@ export class DALLEGenerator {
         n: 1,
       });
 
-      return response.data[0].url || '';
+      return response.data?.[0]?.url || '';
     } catch (error) {
       console.error('DALL-E cockpit generation failed:', error);
       return '';
@@ -83,20 +83,27 @@ export class DALLEGenerator {
     }
   }
 
-  static async generateDiagnosticVisualization(symptoms: string[]): Promise<string> {
-    const symptomText = symptoms.join(', ');
-    const prompt = `Technical diagnostic visualization showing commercial laundry equipment with highlighted problem areas for: ${symptomText}, cutaway view with glowing indicators`;
+  static async generateDiagnosticVisualization(symptoms: string[], machineType: string = 'washer'): Promise<string> {
+    const symptomsText = symptoms.join(", ");
+    const equipmentMap = {
+      washer: "commercial washing machine",
+      dryer: "commercial dryer", 
+      extractor: "commercial water extractor"
+    };
+    const equipment = equipmentMap[machineType as keyof typeof equipmentMap] || "commercial laundry equipment";
+    
+    const prompt = `Professional ${equipment} diagnostic cutaway diagram showing internal components with highlighted problem areas indicating: ${symptomsText}. Technical industrial style with red warning indicators, blue mechanical components, detailed cross-section view, professional service manual illustration`;
 
     try {
       const response = await openai.images.generate({
         model: "dall-e-3",
         prompt: this.getIndustrialPrompt(prompt, 'diagnostic'),
-        size: "1024x1024",
+        size: "1792x1024",
         quality: "hd",
         n: 1,
       });
 
-      return response.data[0].url || '';
+      return response.data?.[0]?.url || '';
     } catch (error) {
       console.error('DALL-E diagnostic visualization failed:', error);
       return '';

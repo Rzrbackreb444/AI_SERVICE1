@@ -69,6 +69,8 @@ import BusinessDashboard from "@/pages/business-dashboard";
 import SubscriptionSignup from "@/pages/subscription-signup";
 import CustomerManagement from "@/pages/customer-management";
 import DALLETest from "@/pages/dalle-test";
+import DirectPremium from "@/pages/direct-premium";
+import CompleteAuthTest from "@/pages/complete-auth-test";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -130,6 +132,8 @@ function Router() {
       <Route path="/premium-auth" component={PremiumAuth} />
       <Route path="/premium-demo" component={PremiumVisualGenerator} />
       <Route path="/dalle-test" component={DALLETest} />
+      <Route path="/direct-premium" component={DirectPremium} />
+      <Route path="/complete-test" component={CompleteAuthTest} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">

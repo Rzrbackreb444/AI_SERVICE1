@@ -19,13 +19,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
   setupAuth(app);
 
+  // Premium Graphics Generation API
+  app.post("/api/graphics/generate", async (req, res) => {
+    try {
+      const { type, style = 'professional', equipmentType = 'washer', customPrompt } = req.body;
+      
+      let imageUrl = '';
+      
+      switch (type) {
+        case 'equipment-diagram':
+          imageUrl = await DALLEGenerator.generateEquipmentDiagram(equipmentType);
+          break;
+        case 'industrial-cockpit':
+          imageUrl = await DALLEGenerator.generateIndustrialCockpit();
+          break;
+        case 'business-dashboard':
+          imageUrl = await DALLEGenerator.generateBusinessDashboard();
+          break;
+        case 'hero-background':
+          imageUrl = await DALLEGenerator.generateHeroBackground();
+          break;
+        case 'custom':
+          if (!customPrompt) {
+            return res.status(400).json({ error: "Custom prompt required for custom graphics" });
+          }
+          imageUrl = await DALLEGenerator.generateCustomGraphic({
+            prompt: customPrompt,
+            style,
+            size: "1792x1024",
+            quality: "hd"
+          });
+          break;
+        default:
+          return res.status(400).json({ error: "Invalid image type" });
+      }
+      
+      if (!imageUrl) {
+        return res.status(500).json({ error: "Failed to generate image" });
+      }
+      
+      res.json({ 
+        imageUrl,
+        type,
+        style,
+        generatedAt: new Date().toISOString()
+      });
+    } catch (error: any) {
+      console.error("Graphics generation error:", error);
+      res.status(500).json({ error: "Graphics generation failed" });
+    }
+  });
+
   // AI Equipment Diagnostics with Visual Generation
   app.post("/api/ai/diagnose-equipment", async (req, res) => {
     try {
       const { machineType, symptoms, machineAge, brand, model } = req.body;
       
-      // Generate diagnostic visualization
-      const diagnosticImage = await DALLEGenerator.generateDiagnosticVisualization(symptoms);
+      // Generate diagnostic visualization using DALL-E 3
+      const diagnosticImage = await DALLEGenerator.generateDiagnosticVisualization(symptoms, machineType);
       
       // AI-powered diagnosis logic
       const hasNoiseSymptoms = symptoms.some((s: string) => s.toLowerCase().includes('noise') || s.toLowerCase().includes('sound'));
