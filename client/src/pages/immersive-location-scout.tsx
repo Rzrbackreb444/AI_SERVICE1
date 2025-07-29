@@ -184,7 +184,7 @@ export default function ImmersiveLocationScout() {
 
       <div className="max-w-6xl mx-auto px-8 py-12 space-y-8">
         {/* Analysis Input - Enhanced */}
-        <Card className="bg-slate-800/50 border-slate-700 shadow-2xl">
+        <Card className="bg-blue-900/30 border-blue-600/50 shadow-2xl">
           <CardHeader>
             <CardTitle className="text-white flex items-center gap-3 text-2xl">
               <Target className="h-8 w-8 text-blue-400" />
@@ -241,7 +241,7 @@ export default function ImmersiveLocationScout() {
             </div>
             
             {isAnalyzing && (
-              <div className="space-y-4 bg-slate-900/50 rounded-lg p-6">
+              <div className="space-y-4 bg-cyan-900/40 rounded-lg p-6 border border-cyan-600/30">
                 <Progress value={progress} className="h-3" />
                 <div className="flex items-center gap-3">
                   <Zap className="h-5 w-5 text-blue-400 animate-pulse" />
@@ -270,7 +270,7 @@ export default function ImmersiveLocationScout() {
         {analysis && (
           <div className="space-y-8">
             {/* Overview Dashboard */}
-            <Card className="bg-gradient-to-r from-slate-800/50 to-blue-900/30 border-slate-700 shadow-2xl">
+            <Card className="bg-gradient-to-r from-purple-900/40 to-blue-900/40 border-purple-600/50 shadow-2xl">
               <CardHeader>
                 <CardTitle className="text-white flex items-center gap-3 text-2xl">
                   <BarChart3 className="h-8 w-8 text-green-400" />
@@ -376,10 +376,10 @@ export default function ImmersiveLocationScout() {
 
             {/* Market Analysis */}
             <div className="grid md:grid-cols-2 gap-6">
-              <Card className="bg-slate-800/50 border-slate-700">
+              <Card className="bg-emerald-900/40 border-emerald-600/50">
                 <CardHeader>
                   <CardTitle className="text-white flex items-center gap-2">
-                    <Users className="h-6 w-6 text-blue-400" />
+                    <Users className="h-6 w-6 text-emerald-400" />
                     Market Demographics
                   </CardTitle>
                 </CardHeader>
@@ -413,10 +413,10 @@ export default function ImmersiveLocationScout() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-slate-800/50 border-slate-700">
+              <Card className="bg-orange-900/40 border-orange-600/50">
                 <CardHeader>
                   <CardTitle className="text-white flex items-center gap-2">
-                    <CheckCircle className="h-6 w-6 text-green-400" />
+                    <CheckCircle className="h-6 w-6 text-orange-400" />
                     Expert Recommendations
                   </CardTitle>
                 </CardHeader>
@@ -458,7 +458,7 @@ export default function ImmersiveLocationScout() {
               <CardContent>
                 <div className="grid md:grid-cols-3 gap-6">
                   {successStories.map((story, index) => (
-                    <div key={index} className="bg-slate-800/50 rounded-lg p-6 text-center">
+                    <div key={index} className="bg-teal-900/40 border border-teal-600/50 rounded-lg p-6 text-center">
                       <div className="text-lg font-semibold text-white">{story.owner}</div>
                       <div className="text-sm text-slate-200 mb-3">{story.location}</div>
                       <div className="text-2xl font-bold text-green-400">{story.revenue}</div>
