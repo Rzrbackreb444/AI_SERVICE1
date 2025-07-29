@@ -125,8 +125,9 @@
 - Appeals to: Inspiration seekers, spiritual audiences, gratitude advocates
 
 #### **HOOK 8: HOLLYWOOD POTENTIAL**
-- "The Life Story That Deserves Its Own Movie"
+- "The Life Story That Deserves Its Own Movie - And That's Just the Tip of the Iceberg"
 - Appeals to: Entertainment industry, documentary filmmakers, media producers
+- Subtext: Multiple untold layers with "twists, turns, ups, downs" creating serialized content potential
 
 ### **DOCUMENTARY AND BOOK POTENTIAL**
 
