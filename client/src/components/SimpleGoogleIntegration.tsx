@@ -6,7 +6,8 @@ export function SimpleGoogleAnalytics() {
   const [location] = useLocation();
   
   useEffect(() => {
-    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+    // Check both uppercase and lowercase versions due to Replit case sensitivity
+    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID || import.meta.env.Vite_ga_measurement_id;
     
     if (!gaId) {
       console.warn('Google Analytics: No measurement ID provided. Set VITE_GA_MEASUREMENT_ID environment variable.');
@@ -34,7 +35,7 @@ export function SimpleGoogleAnalytics() {
   // Track page changes
   useEffect(() => {
     if (typeof window !== 'undefined' && window.gtag) {
-      const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+      const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID || import.meta.env.Vite_ga_measurement_id;
       if (gaId) {
         window.gtag('config', gaId, {
           page_path: location
@@ -49,7 +50,8 @@ export function SimpleGoogleAnalytics() {
 // Simple Search Console verification
 export function SimpleSearchConsole() {
   useEffect(() => {
-    const verificationCode = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION;
+    // Check both uppercase and lowercase versions due to Replit case sensitivity
+    const verificationCode = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION || import.meta.env.Vite_google_site_verification;
     
     if (!verificationCode) {
       console.warn('Google Search Console: No verification code provided. Set VITE_GOOGLE_SITE_VERIFICATION environment variable.');
