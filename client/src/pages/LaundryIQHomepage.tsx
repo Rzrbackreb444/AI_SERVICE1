@@ -40,123 +40,117 @@ const LaundryIQHomepage: React.FC = () => {
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Column - Content */}
-            <div className="space-y-8 animate-slide-in-up">
-              {/* Badge */}
-              <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full text-sm font-semibold text-blue-800 border border-blue-200 animate-scale-in">
-                <Brain className="w-4 h-4 mr-2" />
-                The Alpha and Omega of Laundry Software
+          <div className="text-center">
+            {/* Badge */}
+            <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full text-sm font-semibold text-blue-800 border border-blue-200 animate-scale-in mb-8">
+              <Brain className="w-4 h-4 mr-2" />
+              The Alpha and Omega of Laundry Software
+            </div>
+            
+            {/* Main Headline */}
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-tight mb-6">
+              <span className="block text-gray-900 mb-2">LaundryIQ™</span>
+              <span className="block gradient-text bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent">
+                AI-Powered
+              </span>
+              <span className="block text-gray-900">Business Suite</span>
+            </h1>
+            
+            <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 mb-8 leading-relaxed max-w-4xl mx-auto">
+              After 30 years in the industry, we've developed THE original and final solution. 
+              <span className="font-semibold text-blue-600"> Complete business management</span> 
+              covering every aspect of commercial laundry operations.
+            </p>
+            
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-6 py-8 max-w-2xl mx-auto">
+              <div className="text-center animate-scale-in stagger-item">
+                <div className="text-2xl sm:text-3xl font-bold text-gray-900">92%</div>
+                <p className="text-sm text-gray-600 font-medium">AI Accuracy</p>
               </div>
-              
-              {/* Main Headline */}
-              <div>
-                <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-                  <span className="block text-gray-900 mb-2">LaundryIQ™</span>
-                  <span className="block gradient-text bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent">
-                    AI-Powered
-                  </span>
-                  <span className="block text-gray-900">Business Suite</span>
-                </h1>
-                
-                <p className="text-xl lg:text-2xl text-gray-600 mt-6 leading-relaxed">
-                  After 30 years in the industry, we've developed THE original and final solution. 
-                  <span className="font-semibold text-blue-600"> Complete business management</span> 
-                  covering every aspect of commercial laundry operations.
-                </p>
+              <div className="text-center animate-scale-in stagger-item">
+                <div className="text-2xl sm:text-3xl font-bold text-green-600">$1,672</div>
+                <p className="text-sm text-gray-600 font-medium">Monthly Savings</p>
               </div>
-              
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-6 py-8">
-                <div className="text-center animate-scale-in stagger-item">
-                  <div className="text-3xl font-bold text-gray-900">92%</div>
-                  <p className="text-sm text-gray-600 font-medium">AI Accuracy</p>
-                </div>
-                <div className="text-center animate-scale-in stagger-item">
-                  <div className="text-3xl font-bold text-green-600">$1,672</div>
-                  <p className="text-sm text-gray-600 font-medium">Monthly Savings</p>
-                </div>
-                <div className="text-center animate-scale-in stagger-item">
-                  <div className="text-3xl font-bold text-blue-600">65K+</div>
-                  <p className="text-sm text-gray-600 font-medium">Community</p>
-                </div>
-              </div>
-              
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 animate-slide-in-up stagger-item">
-                <EnterpriseButton 
-                  size="lg" 
-                  className="px-8 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 hover:from-blue-700 hover:via-purple-700 hover:to-blue-800 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 group"
-                  onClick={() => window.location.href = '/magic-login?plan=professional'}
-                >
-                  <Zap className="w-5 h-5 mr-2 group-hover:animate-pulse" />
-                  Start 3-Day Free Trial
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                </EnterpriseButton>
-                
-                <EnterpriseButton 
-                  variant="outline" 
-                  size="lg" 
-                  className="px-8 py-4 premium-hover"
-                  onClick={() => document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  Watch AI Demo
-                  <Activity className="ml-2 w-5 h-5" />
-                </EnterpriseButton>
-              </div>
-              
-              {/* Trust Indicators */}
-              <div className="flex items-center space-x-6 text-sm text-gray-500 animate-slide-in-up stagger-item">
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
-                  No credit card required
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></div>
-                  Cancel anytime
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-purple-500 rounded-full mr-2 animate-pulse"></div>
-                  24/7 Support
-                </div>
+              <div className="text-center animate-scale-in stagger-item">
+                <div className="text-2xl sm:text-3xl font-bold text-blue-600">65K+</div>
+                <p className="text-sm text-gray-600 font-medium">Community</p>
               </div>
             </div>
             
-            {/* Right Column - Visual */}
-            <div className="relative animate-slide-in-right">
-              <div className="relative">
-                <div className="w-96 h-96 mx-auto relative">
-                  {/* Glow Effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full opacity-20 blur-3xl animate-glow"></div>
-                  
-                  {/* Main Image */}
-                  <div className="relative z-10 w-full h-full flex items-center justify-center">
-                    <img 
-                      src={brainWasherLogo} 
-                      alt="LaundryIQ Brain-Washer AI" 
-                      className="w-80 h-80 object-contain animate-float drop-shadow-2xl"
-                    />
-                  </div>
-                  
-                  {/* Floating Elements */}
-                  <div className="absolute top-12 right-12 bg-white rounded-2xl p-4 shadow-xl animate-float premium-card" style={{ animationDelay: '0.5s' }}>
-                    <div className="text-sm font-semibold text-gray-900">AI Diagnostics</div>
-                    <div className="text-xs text-gray-600">92% Accuracy</div>
-                    <div className="w-12 h-2 bg-gradient-to-r from-green-400 to-green-500 rounded-full mt-2"></div>
-                  </div>
-                  
-                  <div className="absolute bottom-12 left-12 bg-white rounded-2xl p-4 shadow-xl animate-float premium-card" style={{ animationDelay: '1.5s' }}>
-                    <div className="text-sm font-semibold text-gray-900">Cost Savings</div>
-                    <div className="text-xs text-green-600 font-bold">$1,672/month</div>
-                    <div className="text-xs text-gray-600">vs competitors</div>
-                  </div>
-                  
-                  <div className="absolute top-1/2 -right-8 bg-white rounded-2xl p-4 shadow-xl animate-float premium-card" style={{ animationDelay: '2s' }}>
-                    <div className="text-sm font-semibold text-gray-900">Revenue Boost</div>
-                    <div className="text-xs text-blue-600 font-bold">+47%</div>
-                    <div className="w-8 h-8 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full mt-2 flex items-center justify-center">
-                      <ArrowRight className="w-4 h-4 text-white" />
-                    </div>
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+              <Button 
+                size="lg" 
+                className="px-8 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 hover:from-blue-700 hover:via-purple-700 hover:to-blue-800 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 group text-white"
+                onClick={() => window.location.href = '/magic-login?plan=professional'}
+              >
+                <Zap className="w-5 h-5 mr-2 group-hover:animate-pulse" />
+                <span className="hidden sm:inline">Start 3-Day Free Trial</span>
+                <span className="sm:hidden">Start Free Trial</span>
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="px-8 py-4 border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300"
+                onClick={() => document.getElementById('demo-section')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Watch AI Demo
+                <Activity className="ml-2 w-5 h-5" />
+              </Button>
+            </div>
+            
+            {/* Trust Indicators */}
+            <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-500">
+              <div className="flex items-center">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
+                No credit card required
+              </div>
+              <div className="flex items-center">
+                <div className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></div>
+                Cancel anytime
+              </div>
+              <div className="flex items-center">
+                <div className="w-2 h-2 bg-purple-500 rounded-full mr-2 animate-pulse"></div>
+                24/7 Support
+              </div>
+            </div>
+            
+            {/* Hero Visual */}
+            <div className="relative mt-16 animate-slide-in-up">
+              <div className="w-80 h-80 sm:w-96 sm:h-96 mx-auto relative">
+                {/* Glow Effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full opacity-20 blur-3xl animate-glow"></div>
+                
+                {/* Main Image */}
+                <div className="relative z-10 w-full h-full flex items-center justify-center">
+                  <img 
+                    src={brainWasherLogo} 
+                    alt="LaundryIQ Brain-Washer AI" 
+                    className="w-64 h-64 sm:w-80 sm:h-80 object-contain animate-float drop-shadow-2xl"
+                  />
+                </div>
+                
+                {/* Floating Elements */}
+                <div className="absolute top-8 right-8 sm:top-12 sm:right-12 bg-white rounded-2xl p-3 sm:p-4 shadow-xl animate-float premium-card" style={{ animationDelay: '0.5s' }}>
+                  <div className="text-xs sm:text-sm font-semibold text-gray-900">AI Diagnostics</div>
+                  <div className="text-xs text-gray-600">92% Accuracy</div>
+                  <div className="w-8 sm:w-12 h-2 bg-gradient-to-r from-green-400 to-green-500 rounded-full mt-2"></div>
+                </div>
+                
+                <div className="absolute bottom-8 left-8 sm:bottom-12 sm:left-12 bg-white rounded-2xl p-3 sm:p-4 shadow-xl animate-float premium-card" style={{ animationDelay: '1.5s' }}>
+                  <div className="text-xs sm:text-sm font-semibold text-gray-900">Cost Savings</div>
+                  <div className="text-xs text-green-600 font-bold">$1,672/month</div>
+                  <div className="text-xs text-gray-600">vs competitors</div>
+                </div>
+                
+                <div className="absolute top-1/2 -right-4 sm:-right-8 bg-white rounded-2xl p-3 sm:p-4 shadow-xl animate-float premium-card" style={{ animationDelay: '2s' }}>
+                  <div className="text-xs sm:text-sm font-semibold text-gray-900">Revenue Boost</div>
+                  <div className="text-xs text-blue-600 font-bold">+47%</div>
+                  <div className="w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full mt-2 flex items-center justify-center">
+                    <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                   </div>
                 </div>
               </div>
