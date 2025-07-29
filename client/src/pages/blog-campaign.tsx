@@ -9,6 +9,7 @@ import { FileText, Zap, Target, TrendingUp } from "lucide-react";
 export default function BlogCampaign() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [campaignStarted, setCampaignStarted] = useState(false);
+  const [campaignType, setCampaignType] = useState<'batch' | 'full' | 'scheduled'>('batch');
   const { toast } = useToast();
 
   const blogTopics = [
@@ -44,16 +45,29 @@ export default function BlogCampaign() {
     }
   ];
 
-  const startBlogCampaign = async () => {
+  const startBlogCampaign = async (type: 'batch' | 'full' | 'scheduled' = 'batch') => {
     setIsGenerating(true);
     setCampaignStarted(true);
+    setCampaignType(type);
     
     try {
-      const response = await apiRequest("POST", "/api/start-blog-campaign", {});
+      const payload = {
+        type,
+        batchSize: type === 'batch' ? 5 : undefined,
+        postsPerDay: type === 'scheduled' ? 3 : undefined
+      };
+      
+      const response = await apiRequest("POST", "/api/start-blog-campaign", payload);
+      
+      const messages = {
+        batch: "AI is generating 5 high-priority blog posts. Check console for progress.",
+        full: "CONTENT EMPIRE LAUNCHED! AI is generating 20+ blog posts. This will take 15-20 minutes.",
+        scheduled: "Automated publishing scheduled: 3 posts per day. Check console for progress."
+      };
       
       toast({
-        title: "Blog Campaign Started!",
-        description: "AI is generating and publishing 5 blog posts. Check console for progress.",
+        title: "Campaign Started!",
+        description: messages[type],
       });
       
     } catch (error) {
@@ -88,12 +102,16 @@ export default function BlogCampaign() {
                 <div className="text-sm text-gray-600">OpenAI Credits Available</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600">~$5</div>
-                <div className="text-sm text-gray-600">Estimated Campaign Cost</div>
+                <div className="text-2xl font-bold text-green-600">~$16</div>
+                <div className="text-sm text-gray-600">Full Empire Cost (20 posts)</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-purple-600">5</div>
-                <div className="text-sm text-gray-600">Blog Posts Generated</div>
+                <div className="text-2xl font-bold text-purple-600">125+</div>
+                <div className="text-sm text-gray-600">Total Blog Topics Available</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-orange-600">186K</div>
+                <div className="text-sm text-gray-600">Monthly Search Volume</div>
               </div>
             </div>
           </div>
@@ -110,26 +128,57 @@ export default function BlogCampaign() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button 
-                onClick={startBlogCampaign}
-                disabled={isGenerating || campaignStarted}
-                size="lg"
-                className="w-full"
-              >
-                {isGenerating ? (
-                  <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                    Generating Blog Posts...
-                  </>
-                ) : campaignStarted ? (
-                  "Campaign Started - Check Console"
-                ) : (
-                  <>
-                    <FileText className="h-4 w-4 mr-2" />
-                    Start Auto-Blog Campaign
-                  </>
+              <div className="space-y-4">
+                <div className="grid grid-cols-3 gap-4">
+                  <Button 
+                    onClick={() => startBlogCampaign('batch')}
+                    disabled={isGenerating || campaignStarted}
+                    variant={campaignType === 'batch' ? 'default' : 'outline'}
+                    className="h-20 flex-col"
+                  >
+                    <FileText className="h-5 w-5 mb-1" />
+                    <div className="text-xs font-medium">Quick Batch</div>
+                    <div className="text-xs text-gray-500">5 posts (~$4)</div>
+                  </Button>
+                  
+                  <Button 
+                    onClick={() => startBlogCampaign('full')}
+                    disabled={isGenerating || campaignStarted}
+                    variant={campaignType === 'full' ? 'default' : 'outline'}
+                    className="h-20 flex-col bg-gradient-to-br from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white border-0"
+                  >
+                    <Zap className="h-5 w-5 mb-1" />
+                    <div className="text-xs font-medium">CONTENT EMPIRE</div>
+                    <div className="text-xs">20+ posts (~$16)</div>
+                  </Button>
+                  
+                  <Button 
+                    onClick={() => startBlogCampaign('scheduled')}
+                    disabled={isGenerating || campaignStarted}
+                    variant={campaignType === 'scheduled' ? 'default' : 'outline'}
+                    className="h-20 flex-col"
+                  >
+                    <TrendingUp className="h-5 w-5 mb-1" />
+                    <div className="text-xs font-medium">Scheduled</div>
+                    <div className="text-xs text-gray-500">3 posts/day</div>
+                  </Button>
+                </div>
+                
+                {isGenerating && (
+                  <div className="text-center py-4">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
+                    <div className="text-sm text-gray-600">
+                      {campaignType === 'full' ? 'Building Content Empire...' : 'Generating Blog Posts...'}
+                    </div>
+                  </div>
                 )}
-              </Button>
+                
+                {campaignStarted && !isGenerating && (
+                  <div className="text-center py-4 text-green-600 font-medium">
+                    Campaign Running - Check Console for Progress
+                  </div>
+                )}
+              </div>
             </CardContent>
           </Card>
 

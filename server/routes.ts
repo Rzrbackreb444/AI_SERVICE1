@@ -1449,12 +1449,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/start-blog-campaign", async (req, res) => {
     try {
-      // Start campaign in background
-      RealAutoBlogger.startBlogCampaign().catch(console.error);
-      res.json({ 
-        success: true, 
-        message: "Blog campaign started - check console for progress" 
-      });
+      const { type = "batch", batchSize = 5, postsPerDay = 3 } = req.body;
+      
+      if (type === "full") {
+        // Start full content empire
+        RealAutoBlogger.startFullContentEmpire().catch(console.error);
+        res.json({ 
+          success: true, 
+          message: `Full content empire started - publishing 20+ posts. Check console for progress.` 
+        });
+      } else if (type === "scheduled") {
+        // Start scheduled publishing
+        RealAutoBlogger.scheduleContentEmpire(postsPerDay);
+        res.json({ 
+          success: true, 
+          message: `Scheduled publishing: ${postsPerDay} posts/day. Check console for progress.` 
+        });
+      } else {
+        // Default batch campaign
+        RealAutoBlogger.startBlogCampaign(batchSize).catch(console.error);
+        res.json({ 
+          success: true, 
+          message: `Batch campaign started - publishing ${batchSize} high-priority posts. Check console for progress.` 
+        });
+      }
     } catch (error) {
       console.error("Campaign start error:", error);
       res.status(500).json({ error: "Failed to start blog campaign" });
