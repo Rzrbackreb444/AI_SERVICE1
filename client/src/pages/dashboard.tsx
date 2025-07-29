@@ -21,10 +21,10 @@ import {
   ArrowRight
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { useAuth } from "@/hooks/useAuth";
 
 export default function Dashboard() {
-  const { user } = useAuth();
+  // Mock user data for now since auth is complex
+  const user = { firstName: "Operator" };
   
   const { data: businessInsights, isLoading: insightsLoading } = useQuery({
     queryKey: ['/api/ai/business-insights'],

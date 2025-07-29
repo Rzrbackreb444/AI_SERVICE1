@@ -25,7 +25,7 @@ import Acquisitions from "@/pages/acquisitions";
 import LocationAnalysis from "@/pages/location-analysis";
 import Calculator from "@/pages/calculator";
 import ServiceGuyAI from "@/pages/service-guy-ai";
-import ServiceGuyAICockpit from "@/pages/service-guy-ai-cockpit";
+import ServiceGuyAIFixed from "@/pages/service-guy-ai-fixed";
 import ServiceGuyDemo from "@/pages/service-guy-demo";
 import PartsCatalog from "@/pages/parts-catalog";
 import RealisticPricing from "@/pages/realistic-pricing";
@@ -49,7 +49,7 @@ import ComprehensiveSuite from "@/pages/comprehensive-suite";
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
 import MagicLogin from "@/pages/magic-login";
-import Dashboard from "@/pages/dashboard";
+import SimpleDashboard from "@/pages/simple-dashboard";
 import POSSystem from "@/pages/POSSystem";
 import POSTerminal from "@/pages/pos-terminal";
 import DashboardDemo from "@/components/dashboard-demo";
@@ -123,7 +123,7 @@ function Router() {
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
-        {isAuthenticated ? <ServiceGuyAICockpit /> : <MagicLogin />}
+        {isAuthenticated ? <ServiceGuyAIFixed /> : <MagicLogin />}
       </Route>
       <Route path="/service-guy-demo">
         {isAuthenticated ? <ServiceGuyDemo /> : <MagicLogin />}
@@ -135,7 +135,7 @@ function Router() {
         {isAuthenticated ? <LocationAnalysis /> : <MagicLogin />}
       </Route>
       <Route path="/dashboard">
-        {isAuthenticated ? <Dashboard /> : <MagicLogin />}
+        {isAuthenticated ? <SimpleDashboard /> : <MagicLogin />}
       </Route>
       <Route path="/laundryiq-dashboard">
         {isAuthenticated ? <LaundryIQDashboard /> : <MagicLogin />}
