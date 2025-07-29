@@ -75,6 +75,7 @@ import SubscriptionSignup from "@/pages/subscription-signup";
 import CustomerManagement from "@/pages/customer-management";
 import TheStrokedOutSasquatch from "@/pages/the-stroked-out-sasquatch";
 import AutomatedOutreach from "@/pages/automated-outreach";
+import MediaKit from "@/pages/media-kit";
 import CompetitiveAnalysis from "@/pages/competitive-analysis";
 import CACAnalysis from "@/pages/cac-analysis";
 import InsaneDemo from "@/pages/insane-demo";
@@ -197,6 +198,7 @@ function Router() {
       <Route path="/autopilot-dashboard" component={AutopilotDashboard} />
       <Route path="/the-stroked-out-sasquatch" component={TheStrokedOutSasquatch} />
       <Route path="/automated-outreach" component={AutomatedOutreach} />
+      <Route path="/media-kit" component={MediaKit} />
       
       <Route component={NotFound} />
     </Switch>
