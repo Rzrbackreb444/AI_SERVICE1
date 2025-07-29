@@ -1,96 +1,13 @@
 {
-  "weekViralContent": [
-    {
-      "day": "Monday",
-      "contentType": "Inspirational Post",
-      "postText": "On December 3, 2018, I had a stroke that left me wheelchair-bound. 2.5 years later, I'm not just walking; I'm the CEO of my own AI company. If you're facing a setback, remember: resilience is your secret weapon. 💪 #TheStrokedOutSasquatch #Inspiration #MondayMotivation",
-      "hashtags": [
-        "#Entrepreneurship",
-        "#Resilience",
-        "#BusinessGrowth",
-        "#StrokeSurvivor"
-      ],
-      "engagementHook": "Share your story of overcoming a setback. Let's inspire each other!",
-      "visualConcept": "Image of wheelchair next to AI tech or first steps photo",
-      "timing": "8:00 AM - Start the week with motivation."
-    },
-    {
-      "day": "Tuesday",
-      "contentType": "Industry Insights",
-      "postText": "The LaundryIQ platform is transforming a $5B industry. With 30+ years in commercial laundry, there's a need for innovative solutions. AI is the future, and we're leading the charge. 🔍 #LaundryIQ #Innovation #IndustryInsights",
-      "hashtags": [
-        "#AI",
-        "#TechInnovations",
-        "#LaundryIndustry"
-      ],
-      "engagementHook": "What industries do you think are ripe for disruption? Share your thoughts!",
-      "visualConcept": "Infographic comparing traditional vs. AI-driven laundry processes",
-      "timing": "12:00 PM - Engage your network with lunchtime insights."
-    },
-    {
-      "day": "Wednesday",
-      "contentType": "Recovery Journey",
-      "postText": "90% recovery from a stroke without insurance support proves one thing: determination matters. Whether personal or professional, never underestimate your inner strength. 🤝 #StrokeRecovery #NeverGiveUp",
-      "hashtags": [
-        "#DisabilityAdvocacy",
-        "#PersonalGrowth",
-        "#InnerStrength"
-      ],
-      "engagementHook": "What's a challenge you’ve overcome? Share to help others on their journey.",
-      "visualConcept": "Before-and-after images or a personal video recounting the journey",
-      "timing": "3:00 PM - Share meaningful content as the day winds down."
-    },
-    {
-      "day": "Thursday",
-      "contentType": "Business Lessons",
-      "postText": "Building an empire for Nicholas Jr. has taught me: every step in business is a step toward legacy. Plan for the future, today. 🌱 #BusinessLegacy #FuturePlanning",
-      "hashtags": [
-        "#EntrepreneurLife",
-        "#LegacyBuilding",
-        "#FamilyBusiness"
-      ],
-      "engagementHook": "What are you doing today to secure your business's future? Let's discuss.",
-      "visualConcept": "Image of father and son or business planning tools",
-      "timing": "4:00 PM - Spark end-of-day conversations."
-    },
-    {
-      "day": "Friday",
-      "contentType": "Inspirational Post",
-      "postText": "They called me 'The Stroked Out Sasquatch.' I call myself a survivor. TikTok, LinkedIn, LaundryIQ—these platforms have become my canvas. Create your narrative, no matter what. 📈 #SurvivorStrong #CreativeEntrepreneur",
-      "hashtags": [
-        "#Storytelling",
-        "#CreativeGrowth",
-        "#SocialMediaSuccess"
-      ],
-      "engagementHook": "Share how you turned a challenge into your strength!",
-      "visualConcept": "Collage of TikTok success moments and milestones",
-      "timing": "10:00 AM - Inspire others before the weekend rush."
-    },
-    {
-      "day": "Saturday",
-      "contentType": "Industry Insights",
-      "postText": "AI tripled my processing speed post-stroke, showing just how impactful technology can be—even on personal capacities. Tech isn't just external innovation; it's an internal revolution. 🧠 #AIRevolution #TechTransformation",
-      "hashtags": [
-        "#TechForGood",
-        "#Innovation",
-        "#AIImpact"
-      ],
-      "engagementHook": "In what ways has tech impacted your life/business? Share your story.",
-      "visualConcept": "Diagram or animated graphic illustrating enhanced brain processing",
-      "timing": "11:00 AM - Late morning for weekend engagement."
-    },
-    {
-      "day": "Sunday",
-      "contentType": "Recovery Journey",
-      "postText": "Creating StrokeLyfe, my nonprofit, allowed me to give back and help others on similar journeys. Entrepreneurship isn't just about profits—it's about purpose. ❤️ #GiveBack #SocialImpact",
-      "hashtags": [
-        "#NonprofitWork",
-        "#PurposeDriven",
-        "#DisabilityAwareness"
-      ],
-      "engagementHook": "How does your business or work contribute to a greater cause? Let's share and inspire.",
-      "visualConcept": "Captivating photo of a community event or StrokeLyfe initiative",
-      "timing": "1:00 PM - Connect over shared values on a relaxed Sunday."
-    }
-  ]
+  "day": "Monday",
+  "content_type": "Inspirational Post",
+  "post_text": "On December 3, 2018, my world changed forever. I went from a promising career to being told I may never walk again. But today, as the CEO of LaundryIQ, I'm proud to say that I've defied the odds by not just walking, but running towards success. 🚀 Embrace adversity as your stepping stone. #StrokeSurvivor #EntrepreneurLife #MondayMotivation",
+  "hashtags": [
+    "#StrokeSurvivor",
+    "#EntrepreneurLife",
+    "#MondayMotivation"
+  ],
+  "engagement_hooks": "What challenge have you overcome recently? Share your story!",
+  "visual_concept": "Black and white photo of a wheelchair juxtaposed with a contemporary professional setting.",
+  "timing_recommendations": "Post in the morning, between 8-9 AM, to kickstart the week with energy."
 }

@@ -1,205 +1,207 @@
 {
-  "day_1": [
+  "weekly_content_plan": [
     {
-      "time": "9:00 AM",
-      "type": "Thread",
-      "content": "🧵 1/8: On December 3, 2018, life took an unexpected turn when I suffered a stroke. What followed was a reinvention of self—from wheelchair-bound to AI CEO. Here's my journey to building #LaundryIQ and transforming the laundry industry! #StrokeSurvivor #TechCEO",
-      "hashtags": "#StrokeSurvivor #TechCEO #AI #TechCommunity",
-      "engagement_hook": "Stay tuned to find out how AI became my saving grace. 👇",
-      "visual_concept": "A timeline graphic showing key milestones from 2018 to present.",
-      "timing_recommendation": "Morning"
+      "day": "Monday",
+      "posts": [
+        {
+          "time": "9:00 AM",
+          "type": "Thread Story",
+          "text": "🧵 [THREAD] December 3, 2018 changed my life forever. A stroke sent me from the boardroom to a wheelchair. But this isn’t a tale of defeat—it's about resilience and rebuilding. Let me take you on a journey from struggle to CEO of AI solutions. #TheStrokedOutSasquatch",
+          "hashtags": "#StrokeSurvivor #AI #Inspiration",
+          "engagement_hook": "RT if you believe in second chances!",
+          "visual_concept": "A series of before-and-after images showing progress over time."
+        },
+        {
+          "time": "1:00 PM",
+          "type": "Recovery Tips",
+          "text": "Did you know that engaging in daily mental exercises can significantly speed up stroke recovery? 🚀 Here are 5 easy ways to boost your brain health post-stroke. #RecoveryTips",
+          "hashtags": "#StrokeRecovery #BrainHealth",
+          "engagement_hook": "Share your favorite brain exercise in the comments!",
+          "visual_concept": "Visuals of brain exercises, like puzzles or brain training apps."
+        },
+        {
+          "time": "5:00 PM",
+          "type": "Industry Commentary",
+          "text": "The commercial laundry industry is ripe for disruption. 🌪️ With LaundryIQ, we're challenging a $5B industry with smart AI technology. Here’s how we’re doing it. #Innovation",
+          "hashtags": "#LaundryTech #BusinessGrowth",
+          "engagement_hook": "Comment if you're ready for smarter laundry solutions!",
+          "visual_concept": "Infographic detailing LaundryIQ’s unique features and benefits."
+        }
+      ]
     },
     {
-      "time": "1:00 PM",
-      "type": "Recovery Tips",
-      "content": "💡 Tip of the day: Small, consistent recovery habits can lead to big changes. 🔄 My mantra: Progress, not perfection. Celebrate each victory, no matter how small. #StrokeLyfe #Recovery",
-      "hashtags": "#StrokeLyfe #Recovery #ProgressNotPerfection",
-      "engagement_hook": "What's one small victory you celebrated today?",
-      "visual_concept": "An inspirational quote overlaying a serene nature image.",
-      "timing_recommendation": "Afternoon"
+      "day": "Tuesday",
+      "posts": [
+        {
+          "time": "8:30 AM",
+          "type": "AI Insights",
+          "text": "Post-stroke, my processing speed tripled. 🧠 Here’s how AI helped me supercharge my brain and how it can propel your business to new heights. #AIRevolution",
+          "hashtags": "#ArtificialIntelligence #TechAdvancements",
+          "engagement_hook": "Tag a friend who needs an AI power-up!",
+          "visual_concept": "Animated gif showing a brain evolving with AI connections forming."
+        },
+        {
+          "time": "12:30 PM",
+          "type": "Entrepreneurial Advice",
+          "text": "Insurance companies may have given up, but 90% recovery happens with grit and determination. Entrepreneurs, never let rejection define your path! 🚀 #InspireChange",
+          "hashtags": "#EntrepreneurMindset #NeverGiveUp",
+          "engagement_hook": "Tell us your entrepreneurial victory in the face of rejection!",
+          "visual_concept": "Picture of a mountain climber reaching a peak, symbolizing resilience."
+        },
+        {
+          "time": "6:30 PM",
+          "type": "TikTok Creator Success",
+          "text": "From zero to 1000+ on TikTok, thanks to storytelling and authenticity. Here are my top tips for growing your following. 📈 #TikTokGrowth",
+          "hashtags": "#SocialMediaStrategy #ContentCreation",
+          "engagement_hook": "Drop your TikTok handle below for a follow back!",
+          "visual_concept": "Short video compilation of successful TikTok clips."
+        }
+      ]
     },
     {
-      "time": "6:00 PM",
-      "type": "Industry Commentary",
-      "content": "The laundry industry is worth $5B and needed a shake-up. Enter #LaundryIQ, our AI-driven solution that’s reducing costs and boosting efficiency. 🚀 Ready for the future of laundry? #TechInnovation",
-      "hashtags": "#LaundryIQ #Disruption #TechInnovation",
-      "engagement_hook": "Is your industry ripe for disruption? Tell us below!",
-      "visual_concept": "Animated chart or infographic showing LaundryIQ's market impact.",
-      "timing_recommendation": "Evening"
-    }
-  ],
-  "day_2": [
-    {
-      "time": "9:00 AM",
-      "type": "AI Insights",
-      "content": "Did you know? My processing speed tripled post-stroke, fueling our #AI initiatives. Talk about a silver lining! 🌟 How does your brain power your tech projects? #AIInsights #Neuroplasticity",
-      "hashtags": "#AIInsights #Neuroplasticity #BrainPower",
-      "engagement_hook": "Share your #AI stories with us!",
-      "visual_concept": "Brain activity visualization with AI elements.",
-      "timing_recommendation": "Morning"
+      "day": "Wednesday",
+      "posts": [
+        {
+          "time": "9:30 AM",
+          "type": "Thread Story",
+          "text": "🧵 [THREAD] How a father’s determination post-stroke inspires a new generation. Building an empire for my son Nicholas Jr. wasn’t just a dream; it was a necessity. #LegacyBuilding",
+          "hashtags": "#Fatherhood #EntrepreneurJourney",
+          "engagement_hook": "RT if family is your drive!",
+          "visual_concept": "Images of father-son moments and business achievements."
+        },
+        {
+          "time": "1:30 PM",
+          "type": "Recovery Tips",
+          "text": "Stroke recovery is a marathon, not a sprint. 🏃‍♂️ Set attainable goals and celebrate small victories. Here are my favorite ways to track progress and stay motivated. #NeverStop",
+          "hashtags": "#StrokeWarrior #RecoveryJourney",
+          "engagement_hook": "What small victory are you celebrating today? Share with us!",
+          "visual_concept": "Progress tracker template for setting and achieving recovery goals."
+        },
+        {
+          "time": "5:30 PM",
+          "type": "Industry Commentary",
+          "text": "With 30+ years of commercial laundry expertise, I know change is slow. But AI in commercial laundry is an unstoppable force for efficiency. Watch this space. 🌟 #DisruptiveTech",
+          "hashtags": "#TechInnovation #SmartTech",
+          "engagement_hook": "What's an industry you want to see disrupted by AI?",
+          "visual_concept": "Before and after visual of laundry operations efficiency gains."
+        }
+      ]
     },
     {
-      "time": "1:00 PM",
-      "type": "Thread",
-      "content": "🧵 1/6: The Stroked Out Sasquatch isn't just a name—it's a symbol of survival and transformation. From stroke survivor to leading an AI startup. Here's how I did it: #StrokeLyfe #Entrepreneurship",
-      "hashtags": "#StrokeLyfe #Entrepreneurship #Transformation",
-      "engagement_hook": "Ready to be inspired? Read on! 👇",
-      "visual_concept": "Illustration of a Sasquatch evolving from using a wheelchair to running with a laptop.",
-      "timing_recommendation": "Afternoon"
+      "day": "Thursday",
+      "posts": [
+        {
+          "time": "8:00 AM",
+          "type": "AI Insights",
+          "text": "AI isn’t the future; it’s the present. 🔥 Here are 3 AI trends every entrepreneur should leverage now to stay ahead of the curve. #AIImpact",
+          "hashtags": "#TechTrends #AI",
+          "engagement_hook": "Share if AI is revolutionizing your industry!",
+          "visual_concept": "List graphic of AI trends with icons and stats."
+        },
+        {
+          "time": "12:00 PM",
+          "type": "Entrepreneurial Advice",
+          "text": "Challenge accepted! AI took me from 2.5 years in a wheelchair to the CEO of an AI company. Here’s why embracing challenges is key to success. 💡 #ChallengeYourself",
+          "hashtags": "#SuccessMindset #OvercomeObstacles",
+          "engagement_hook": "What's the biggest challenge you’ve embraced?",
+          "visual_concept": "Image of a path leading to success, with milestones along the way."
+        },
+        {
+          "time": "6:00 PM",
+          "type": "Nonprofit Impact",
+          "text": "Welcome to StrokeLyfe. Helping stroke survivors reclaim their lives and find new purpose is why we exist. 🌟 Discover how you can get involved! #StrokeAwareness",
+          "hashtags": "#NonprofitImpact #CommunitySupport",
+          "engagement_hook": "RT to raise awareness and support fellow survivors!",
+          "visual_concept": "Flyer-style graphic showcasing the mission and calls to action for StrokeLyfe."
+        }
+      ]
     },
     {
-      "time": "6:00 PM",
-      "type": "TikTok Success",
-      "content": "🎥 #TikTok has become a vibrant community and a powerful platform for #StrokeLyfe stories. Thank you to our 1000+ followers! Let's keep spreading awareness and inspiration. #ContentCreator",
-      "hashtags": "#TikTok #ContentCreator #Community",
-      "engagement_hook": "Have you joined our TikTok journey yet? Follow us!",
-      "visual_concept": "Short video clip showcasing popular TikTok videos.",
-      "timing_recommendation": "Evening"
-    }
-  ],
-  "day_3": [
-    {
-      "time": "9:00 AM",
-      "type": "Entrepreneur Story",
-      "content": "Starting from scratch, battled through a stroke with no insurance, and still built an empire for Nicholas Jr. What drives you to overcome adversity? #EntrepreneurLife #FatherAndSon",
-      "hashtags": "#EntrepreneurLife #OvercomingAdversity #FatherAndSon",
-      "engagement_hook": "What's your 'why'? Share your story.",
-      "visual_concept": "Father and son picture or illustration working together.",
-      "timing_recommendation": "Morning"
+      "day": "Friday",
+      "posts": [
+        {
+          "time": "9:00 AM",
+          "type": "Thread Story",
+          "text": "🧵 [THREAD] Lights, camera, action! The CEO life post-stroke isn’t glamorous, but it’s real and rewarding. Here’s a peek into a day in the life of ‘The Stroked Out Sasquatch’. #LifeOfAnEntrepreneur",
+          "hashtags": "#CEOlife #RealTalk",
+          "engagement_hook": "Follow if you’re living your truth unapologetically!",
+          "visual_concept": "Video diary snippets of daily tasks and challenges."
+        },
+        {
+          "time": "1:00 PM",
+          "type": "Recovery Tips",
+          "text": "Post-stroke diet makes a difference! 🥗 Let’s talk about foods that boost brain function and aid recovery. #BrainFoods",
+          "hashtags": "#HealthyEating #Nutrition",
+          "engagement_hook": "What’s your go-to brain food? Share below!",
+          "visual_concept": "Colorful layout of brain-boosting foods with their benefits listed."
+        },
+        {
+          "time": "5:00 PM",
+          "type": "Industry Commentary",
+          "text": "Join me in disrupting the status quo. The laundry industry may never be the same with LaundryIQ. How do you see AI disrupting traditional industries? 🤖 #futureofwork",
+          "hashtags": "#Innovation #Tech",
+          "engagement_hook": "Comment on how you see AI affecting everyday industries!",
+          "visual_concept": "Comparison chart of traditional vs AI-optimized processes."
+        }
+      ]
     },
     {
-      "time": "1:00 PM",
-      "type": "Recovery Tips",
-      "content": "💪 Consistency is key! Exercise your brain and body daily to aid recovery. Remember—our journey is a marathon, not a sprint. 🏃‍♂️ #Recovery #BrainHealth",
-      "hashtags": "#Recovery #BrainHealth #Consistency",
-      "engagement_hook": "What’s your favorite mind-boosting activity?",
-      "visual_concept": "Illustration of a brain lifting weights.",
-      "timing_recommendation": "Afternoon"
+      "day": "Saturday",
+      "posts": [
+        {
+          "time": "10:00 AM",
+          "type": "AI Insights",
+          "text": "Stepping into AI transformed more than just my business—it transformed me. 🌐 Discover how AI tech can redefine your personal growth journey. #TransformationJourney",
+          "hashtags": "#PersonalGrowth #AI",
+          "engagement_hook": "Share your transformation story with us!",
+          "visual_concept": "Infographic mapping out a personal growth journey with AI technology."
+        },
+        {
+          "time": "2:00 PM",
+          "type": "Entrepreneurial Advice",
+          "text": "Empathy in leadership can move mountains. Post-stroke, my approach to leading changed dramatically—and for the better. 💪 #Leadership #Empathy",
+          "hashtags": "#LeadershipTips #EmpathyInAction",
+          "engagement_hook": "RT if you believe empathy strengthens leadership!",
+          "visual_concept": "Quote image featuring a powerful leadership message."
+        },
+        {
+          "time": "6:00 PM",
+          "type": "Reflective Insights",
+          "text": "Taking steps, big and small. From wheelchair to CEO, my journey taught me that progress, not perfection, is what matters. #ProgressOverPerfection",
+          "hashtags": "#Motivation #GrowthMindset",
+          "engagement_hook": "What's your progress story? Share it and inspire others!",
+          "visual_concept": "Hero image capturing an uplifting moment with an inspiring quote overlay."
+        }
+      ]
     },
     {
-      "time": "6:00 PM",
-      "type": "Industry Commentary",
-      "content": "With 30+ years in commercial laundry, it's rewarding to see innovations revolutionize the field. #AI is at the forefront—are you ready to embrace it? 🌟 #LaundryInnovation",
-      "hashtags": "#LaundryInnovation #AI #Industries",
-      "engagement_hook": "How does technology shape your industry?",
-      "visual_concept": "Before and after comparison of traditional and AI-empowered laundry services.",
-      "timing_recommendation": "Evening"
-    }
-  ],
-  "day_4": [
-    {
-      "time": "9:00 AM",
-      "type": "Thread",
-      "content": "🧵 1/5: Building StrokeLyfe was about more than sharing; it was about creating a community. Join us as we push for awareness and support for stroke survivors. 👊 #StrokeAwareness",
-      "hashtags": "#StrokeAwareness #CommunityBuilding #StrokeLyfe",
-      "engagement_hook": "Let’s grow together—check out our community initiatives 👉",
-      "visual_concept": "Images of community events and support groups.",
-      "timing_recommendation": "Morning"
-    },
-    {
-      "time": "1:00 PM",
-      "type": "AI Insights",
-      "content": "AI is not just about cutting-edge solutions—it's about enhancing human capability. Here's how we're using #AI to empower lives, one step at a time. 🤖💪 #AIForGood",
-      "hashtags": "#AIForGood #Empowerment #TechForGood",
-      "engagement_hook": "How are you using AI to make a difference?",
-      "visual_concept": "Graphics depicting AI aiding daily tasks or challenges.",
-      "timing_recommendation": "Afternoon"
-    },
-    {
-      "time": "6:00 PM",
-      "type": "TikTok Success",
-      "content": "Social media tip: Authentic stories connect with audiences. My stroke recovery journey did just that on TikTok. Embrace your authentic self. 🌟 #SocialMediaTips #Authenticity",
-      "hashtags": "#SocialMediaTips #TikTokCommunity #Authenticity",
-      "engagement_hook": "How do you stay authentic online?",
-      "visual_concept": "Compilation of raw, personal video clips.",
-      "timing_recommendation": "Evening"
-    }
-  ],
-  "day_5": [
-    {
-      "time": "9:00 AM",
-      "type": "Entrepreneur Story",
-      "content": "From the verge of giving up to leading a successful business—my stroke taught me resilience. The road wasn’t easy, but nothing worthwhile ever is. 🚀 #EntrepreneurMindset #NeverGiveUp",
-      "hashtags": "#EntrepreneurMindset #Resilience #Possibility",
-      "engagement_hook": "What keeps you going in tough times?",
-      "visual_concept": "Image or video of motivational quotes and scenes.",
-      "timing_recommendation": "Morning"
-    },
-    {
-      "time": "1:00 PM",
-      "type": "Recovery Tips",
-      "content": "🧠 Brain training apps helped improve my cognitive function post-stroke. Here's my top 3 recommendations that can aid recovery. #BrainHealth #StrokeRecovery",
-      "hashtags": "#BrainHealth #StrokeRecovery #Tips",
-      "engagement_hook": "Which brain apps have you tried?",
-      "visual_concept": "Screenshots of recommended brain training apps.",
-      "timing_recommendation": "Afternoon"
-    },
-    {
-      "time": "6:00 PM",
-      "type": "Industry Commentary",
-      "content": "The power of #AI is in its ability to continuously adapt and learn. Imagine the potential in fields we've yet to explore! 🌟 #FutureTech #AIAdaptation",
-      "hashtags": "#FutureTech #AIAdaptation #Innovation",
-      "engagement_hook": "What new areas should AI explore next?",
-      "visual_concept": "Abstract visuals representing AI’s learning process.",
-      "timing_recommendation": "Evening"
-    }
-  ],
-  "day_6": [
-    {
-      "time": "9:00 AM",
-      "type": "Thread",
-      "content": "🧵 1/5: Here's how I rebuilt my life after being told 'No' by insurance. With 90% recovery achieved, I'm driven by the will to create and share. #StrokedOutSasquatch #Perseverance",
-      "hashtags": "#StrokedOutSasquatch #Perseverance #InsuranceReform",
-      "engagement_hook": "Learn how we turned obstacles into opportunities: 👇",
-      "visual_concept": "Infographic of challenges faced vs. achievements.",
-      "timing_recommendation": "Morning"
-    },
-    {
-      "time": "1:00 PM",
-      "type": "AI Insights",
-      "content": "#AI isn’t just about efficiency—it's an enabler for creativity and transformation. Here’s how we're infusing this power into #LaundryIQ. 🌍 #TechForGood",
-      "hashtags": "#TechForGood #Creativity #AI",
-      "engagement_hook": "How do you use AI creatively?",
-      "visual_concept": "Images of creative processes enhanced by AI.",
-      "timing_recommendation": "Afternoon"
-    },
-    {
-      "time": "6:00 PM",
-      "type": "Entrepreneur Story",
-      "content": "As an entrepreneur, every failure is a stepping stone to success. The key? Learn, adapt, dominate. 🔑 #BusinessGrowth #EntrepreneurialJourney",
-      "hashtags": "#BusinessGrowth #EntrepreneurialJourney #AdaptSuccess",
-      "engagement_hook": "What have you learned from setbacks?",
-      "visual_concept": "Illustration of a stairway with ‘Success’ at the top.",
-      "timing_recommendation": "Evening"
-    }
-  ],
-  "day_7": [
-    {
-      "time": "9:00 AM",
-      "type": "Recovery Tips",
-      "content": "Success in recovery isn’t just physical—it's mental too. Cultivate a mindset of gratitude and positivity. 🌼 #MentalWellness #Recovery",
-      "hashtags": "#MentalWellness #Recovery #PositiveMindset",
-      "engagement_hook": "How do you maintain mental health regularly?",
-      "visual_concept": "Calm, serene imagery of peaceful nature scenes.",
-      "timing_recommendation": "Morning"
-    },
-    {
-      "time": "1:00 PM",
-      "type": "Thread",
-      "content": "🧵 1/7: On this journey, #LaundryIQ has become more than a business—it's a mission to revolutionize a $5B industry. Here’s a glimpse of how we’re reshaping laundry. #Innovators",
-      "hashtags": "#Innovators #LaundryRevolution #AI",
-      "engagement_hook": "See how we’re making waves: 👇",
-      "visual_concept": "Step-by-step illustration of LaundryIQ’s process.",
-      "timing_recommendation": "Afternoon"
-    },
-    {
-      "time": "6:00 PM",
-      "type": "AI Insights",
-      "content": "AI in numbers is impressive, but it’s the human stories behind the tech that truly inspire change. What's your #AIPerspective? 🤖💡",
-      "hashtags": "#AIPerspective #HumanTouch #TechStories",
-      "engagement_hook": "Share how AI touches your life.",
-      "visual_concept": "Real-life case studies or testimonials using AI.",
-      "timing_recommendation": "Evening"
+      "day": "Sunday",
+      "posts": [
+        {
+          "time": "9:30 AM",
+          "type": "Thread Story",
+          "text": "🧵 [THREAD] From tragedy to TikTok sensation. Here’s how I turned the toughest moments into a platform that inspires and educates 1000+ followers every day. #Storytelling",
+          "hashtags": "#TikTok #DigitalStorytelling",
+          "engagement_hook": "Follow for more inspiring stories!",
+          "visual_concept": "Video montage of TikToks with transformational storytelling themes."
+        },
+        {
+          "time": "12:30 PM",
+          "type": "Recovery Tips",
+          "text": "Integrate tech with therapy. Apps that aid in stroke recovery are a gift in today’s world. 📱 Here are my top app picks for anyone on their recovery journey. #TechForGood",
+          "hashtags": "#HealthTech #StrokeRecovery",
+          "engagement_hook": "What app has made a difference in your recovery?",
+          "visual_concept": "Image gallery of app interfaces with brief descriptions underneath."
+        },
+        {
+          "time": "5:30 PM",
+          "type": "Community Engagement",
+          "text": "StrokeLyfe isn’t just a nonprofit—it’s a movement. Be part of our community dedicated to making a real difference. 💕 #CommunityFirst",
+          "hashtags": "#DoGood #CommunityBuilding",
+          "engagement_hook": "Join the movement and tag a friend who cares!",
+          "visual_concept": "Group photo of diverse community members in a supportive environment."
+        }
+      ]
     }
   ]
 }
