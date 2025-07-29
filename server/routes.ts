@@ -24,6 +24,7 @@ import { BusinessIntegrations } from "./business-integrations";
 import { ComprehensiveSuite } from "./comprehensive-suite";
 import { CompetitiveAnalysis } from "./competitive-analysis";
 import { registerSitemapRoutes } from "./routes/sitemap";
+import { registerStripeSetupRoutes } from "./routes/stripe-setup";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
@@ -1496,6 +1497,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Register Google Search Console & Analytics routes
   registerSitemapRoutes(app);
+  
+  // Register Stripe setup routes
+  registerStripeSetupRoutes(app);
 
   const httpServer = createServer(app);
   return httpServer;

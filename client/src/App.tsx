@@ -98,6 +98,7 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import BlogIndex from "@/pages/BlogIndex";
 import GoogleSetup from "@/pages/google-setup";
 import AnalyticsDashboard from "@/pages/analytics-dashboard";
+import StripeSetup from "@/pages/stripe-setup";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -210,6 +211,7 @@ function Router() {
       <Route path="/blog" component={BlogIndex} />
       <Route path="/google-setup" component={GoogleSetup} />
       <Route path="/analytics-dashboard" component={AnalyticsDashboard} />
+      <Route path="/stripe-setup" component={StripeSetup} />
       
       <Route component={NotFound} />
     </Switch>
