@@ -14,6 +14,7 @@ import crypto from "crypto";
 import { PredictiveAnalytics } from "./analytics";
 import { POSSystem } from "./pos-system";
 import { DALLEGenerator } from "./dalle-generator";
+import { CensusService } from "./census-api";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
@@ -747,6 +748,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error('Comprehensive Suite Error:', error);
       res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Location Intelligence API - Real Census Data
+  app.post("/api/location/analyze", async (req, res) => {
+    try {
+      const { address } = req.body;
+      
+      if (!address) {
+        return res.status(400).json({ error: "Address is required" });
+      }
+      
+      console.log(`Analyzing location: ${address}`);
+      
+      const analysis = await CensusService.analyzeLocation(address);
+      
+      res.json({
+        success: true,
+        analysis,
+        timestamp: new Date().toISOString()
+      });
+      
+    } catch (error: any) {
+      console.error("Location analysis error:", error);
+      res.status(500).json({ 
+        error: "Failed to analyze location", 
+        details: error.message 
+      });
     }
   });
 

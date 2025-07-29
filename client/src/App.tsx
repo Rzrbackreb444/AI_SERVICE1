@@ -73,6 +73,7 @@ import DirectPremium from "@/pages/direct-premium";
 import CompleteAuthTest from "@/pages/complete-auth-test";
 import IndustryTransformation from "@/pages/industry-transformation";
 import BootstrapStrategy from "@/pages/bootstrap-strategy";
+import LocationIntelligence from "@/pages/location-intelligence";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -138,6 +139,7 @@ function Router() {
       <Route path="/complete-test" component={CompleteAuthTest} />
       <Route path="/industry-transformation" component={IndustryTransformation} />
       <Route path="/bootstrap-strategy" component={BootstrapStrategy} />
+      <Route path="/location-intelligence" component={LocationIntelligence} />
       
       {/* Protected SaaS Tools */}
       <Route path="/service-guy-ai">
