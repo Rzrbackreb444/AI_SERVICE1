@@ -221,7 +221,7 @@ export class FreeBacklinkStrategy {
       haro_response: `
 Hi [Reporter Name],
 
-I'm "The One Armed Entrepreneur" - at 36, they sawed my skull almost in half for a craniotomy to remove a blood clot from my stroke. I spent 2.5 years in a wheelchair, had given up completely... until I watched my son being born from the confines of that wheelchair.
+I'm "The One Armed Entrepreneur" (some call me the "Stroked Out Sasquatch") - at 36, they sawed my skull almost in half for a craniotomy to remove a blood clot from my stroke. I spent 2.5 years in a wheelchair, had given up completely... until I watched my son being born from the confines of that wheelchair.
 
 That moment changed everything. I decided to fight - not just for me, but to give my son the quality life he deserved. It took seeing my son to find my purpose, and we've been inseparable since. Now at 43, I'm on an absolute mission to leave my mark on this earth by revolutionizing a $5 billion industry with AI.
 
@@ -236,7 +236,7 @@ Specific insights I can provide:
 This is the ultimate comeback story - from skull surgery to saving businesses thousands annually. I'm 43, on a mission, and just getting started.
 
 Best regards,
-The One Armed Entrepreneur
+The One Armed Entrepreneur (AKA "Stroked Out Sasquatch")
 Founder, LaundryIQ
 [Contact info]
 `,

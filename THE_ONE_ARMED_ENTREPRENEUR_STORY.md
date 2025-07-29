@@ -1,5 +1,6 @@
 # THE ONE ARMED ENTREPRENEUR
-## The Most Powerful Entrepreneurship Story of 2025
+## AKA "The Stroked Out Sasquatch"
+### The Most Powerful Entrepreneurship Story of 2025
 
 ### THE LIFE-CHANGING MOMENT
 At 36 years old, life changed forever. They sawed my skull almost in half for a craniotomy to remove a blood clot from my stroke. What followed was 2.5 years in a wheelchair, fighting to rebuild everything I had lost.

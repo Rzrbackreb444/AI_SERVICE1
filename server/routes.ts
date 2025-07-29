@@ -928,13 +928,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           'LinkedIn for relationship building'
         ],
         
-        oneArmedEntrepreneurAdvantage: {
-          uniqueness: 'THE ONE ARMED ENTREPRENEUR - craniotomy to AI empire at 43',
+        strokedOutSasquatchAdvantage: {
+          uniqueness: 'THE ONE ARMED ENTREPRENEUR aka "STROKED OUT SASQUATCH"',
+          brandability: 'Unforgettable nickname that makes story instantly memorable',
           lifechanging: 'Watching son born from wheelchair ignited unstoppable mission',
           credibility: 'Skull surgery survivor revolutionizing $5B industry',
-          mediaAppeal: 'LEGENDARY story that journalists will fight to feature',
-          authenticity: 'Fathers love + impossible determination = unstoppable narrative',
-          viralPotential: 'Story that inspires millions and becomes cultural phenomenon',
+          mediaAppeal: 'LEGENDARY story + memorable character = media gold',
+          authenticity: 'Perfect mix of humor and heart - impossible to replicate',
+          viralPotential: 'Sasquatch brand goes viral naturally + inspires millions',
           mission: 'Age 43, absolute mission to leave mark on this earth'
         }
       };
