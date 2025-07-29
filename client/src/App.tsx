@@ -73,6 +73,8 @@ import NotFound from "@/pages/not-found";
 import BusinessDashboard from "@/pages/business-dashboard";
 import SubscriptionSignup from "@/pages/subscription-signup";
 import CustomerManagement from "@/pages/customer-management";
+import InsaneDemo from "@/pages/insane-demo";
+import MobileOptimizedPricing from "@/pages/mobile-optimized-pricing";
 import DALLETest from "@/pages/dalle-test";
 import DirectPremium from "@/pages/direct-premium";
 import CompleteAuthTest from "@/pages/complete-auth-test";
@@ -183,6 +185,8 @@ function Router() {
       {/* Admin and Demo Routes */}
       <Route path="/admin-dashboard" component={AdminDashboard} />
       <Route path="/insane-ai-demo" component={InsaneAiDemo} />
+      <Route path="/insane-demo" component={InsaneDemo} />
+      <Route path="/mobile-pricing" component={MobileOptimizedPricing} />
       <Route path="/automated-blog-system" component={AutomatedBlogSystem} />
       <Route path="/autopilot-dashboard" component={AutopilotDashboard} />
       

@@ -30,15 +30,74 @@ export default function AIDiagnostics() {
     symptoms: ''
   });
 
-  // Pre-populate with demo data for instant testing
-  const loadDemoData = () => {
-    setFormData({
+  // Enhanced demo modes for insane demonstration
+  const [demoMode, setDemoMode] = useState<'standard' | 'critical' | 'complex'>('standard');
+  const [isRunningDemo, setIsRunningDemo] = useState(false);
+
+  const demoScenarios = {
+    standard: {
       machineType: 'washer',
       brand: 'Speed Queen',
       model: 'SC60',
       machineAge: '3',
-      symptoms: 'loud grinding noise during spin cycle, water not draining completely'
+      symptoms: 'loud grinding noise during spin cycle, water not draining completely',
+      title: '🔧 Standard Demo',
+      description: 'Common washer problem'
+    },
+    critical: {
+      machineType: 'dryer',
+      brand: 'Huebsch',
+      model: 'HT075',
+      machineAge: '7',
+      symptoms: 'burning smell, overheating, lint accumulation, drum not rotating properly, electrical sparking sounds',
+      title: '🚨 CRITICAL Demo',
+      description: 'Emergency situation'
+    },
+    complex: {
+      machineType: 'washer',
+      brand: 'Continental',
+      model: 'L1030',
+      machineAge: '12',
+      symptoms: 'intermittent electrical failures, water temperature inconsistent, vibration increasing over 6 months, occasional error codes E42 and E18, customer complaints about poor wash quality',
+      title: '🧠 COMPLEX Demo',
+      description: 'Multi-system analysis'
+    }
+  };
+
+  const loadDemoData = (scenario: 'standard' | 'critical' | 'complex' = 'standard') => {
+    const demo = demoScenarios[scenario];
+    setDemoMode(scenario);
+    setFormData({
+      machineType: demo.machineType,
+      brand: demo.brand,
+      model: demo.model,
+      machineAge: demo.machineAge,
+      symptoms: demo.symptoms
     });
+  };
+
+  const runInsaneDemo = async () => {
+    setIsRunningDemo(true);
+    
+    // Simulate real-time AI analysis with dramatic effects
+    const stages = [
+      'Initializing AI diagnostic engine...',
+      'Analyzing acoustic patterns...',
+      'Cross-referencing manufacturer database...',
+      'Calculating failure probability...',
+      'Generating parts recommendations...',
+      'Estimating business impact...',
+      'Finalizing diagnosis...'
+    ];
+
+    for (let i = 0; i < stages.length; i++) {
+      await new Promise(resolve => setTimeout(resolve, 800));
+      // Could add visual updates here
+    }
+
+    // Auto-submit the form for dramatic effect
+    diagnoseMutation.mutate(formData);
+    setIsRunningDemo(false);
   };
   
   const { toast } = useToast();
@@ -190,20 +249,56 @@ export default function AIDiagnostics() {
             <CardDescription>
               Describe the problem and get expert-level analysis instantly
             </CardDescription>
-            <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded-lg">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-semibold text-green-700">Try Demo Diagnosis</p>
-                  <p className="text-xs text-green-600">Pre-loaded washer problem example</p>
+            {/* INSANE DEMO SHOWCASE */}
+            <div className="mt-4 space-y-3">
+              <div className="text-center">
+                <p className="text-sm font-bold text-blue-700 mb-2">🤖 EXPERIENCE THE AI POWER</p>
+                <p className="text-xs text-gray-600">Choose a demo scenario and watch AI magic happen</p>
+              </div>
+              
+              <div className="grid grid-cols-3 gap-2">
+                {Object.entries(demoScenarios).map(([key, scenario]) => (
+                  <Button
+                    key={key}
+                    variant={demoMode === key ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => loadDemoData(key as any)}
+                    className={`text-xs p-2 h-auto flex flex-col ${
+                      key === 'critical' ? 'border-red-300 hover:bg-red-50' :
+                      key === 'complex' ? 'border-purple-300 hover:bg-purple-50' :
+                      'border-green-300 hover:bg-green-50'
+                    }`}
+                  >
+                    <span className="font-semibold">{scenario.title}</span>
+                    <span className="text-[10px] opacity-75">{scenario.description}</span>
+                  </Button>
+                ))}
+              </div>
+              
+              <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-bold text-blue-700">🚀 INSTANT AI ANALYSIS</p>
+                    <p className="text-xs text-blue-600">Watch real-time diagnostic process</p>
+                  </div>
+                  <Button 
+                    onClick={runInsaneDemo}
+                    disabled={!formData.symptoms || isRunningDemo}
+                    className={`bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold ${
+                      isRunningDemo ? 'animate-pulse' : 'animate-bounce'
+                    }`}
+                  >
+                    {isRunningDemo ? '🔄 Analyzing...' : '⚡ RUN DEMO'}
+                  </Button>
                 </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={loadDemoData}
-                  className="bg-green-100 hover:bg-green-200 border-green-300"
-                >
-                  🚀 Load Demo
-                </Button>
+                {isRunningDemo && (
+                  <div className="mt-2 bg-white/70 rounded p-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                      <span className="text-xs text-blue-700 font-medium">AI analyzing equipment data...</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </CardHeader>

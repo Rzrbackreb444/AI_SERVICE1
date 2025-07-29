@@ -7,90 +7,92 @@ import { Link } from 'wouter';
 
 const ValueTierPricing: React.FC = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 py-20">
-      <div className="max-w-6xl mx-auto px-6">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 py-8 sm:py-12 lg:py-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Header */}
-        <div className="text-center mb-16">
-          <Badge className="mb-4 bg-green-100 text-green-700 border-green-200">
+        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+          <Badge className="mb-3 sm:mb-4 bg-green-100 text-green-700 border-green-200 text-sm sm:text-base">
             Value-Based Pricing
           </Badge>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4 px-2">
             Choose Your LaundryIQ Experience
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto mb-6 sm:mb-8 px-4">
             Every tier delivers extraordinary value. Start small, scale up as your business grows.
           </p>
           
           {/* Value Comparison */}
-          <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-lg p-4 max-w-2xl mx-auto">
-            <h3 className="font-semibold text-gray-800 mb-2">Replace 12+ expensive tools:</h3>
-            <p className="text-sm text-gray-600">
+          <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-lg p-3 sm:p-4 max-w-2xl mx-auto">
+            <h3 className="font-semibold text-gray-800 mb-2 text-sm sm:text-base">Replace 12+ expensive tools:</h3>
+            <p className="text-xs sm:text-sm text-gray-600">
               Competitors charge $1,821/month for fragmented solutions. 
               LaundryIQ delivers everything integrated for 97% less.
             </p>
           </div>
         </div>
 
-        {/* Pricing Tiers */}
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
+        {/* Pricing Tiers - Desktop Optimized */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-8 sm:mb-12 lg:items-stretch">
           
           {/* Starter Tier */}
-          <Card className="border-2 border-gray-200 relative">
-            <CardHeader className="text-center">
-              <CardTitle className="text-xl text-gray-800">Starter</CardTitle>
-              <div className="text-3xl font-bold text-gray-900 mb-2">
-                $49<span className="text-lg text-gray-500">/month</span>
+          <Card className="border-2 border-gray-200 relative flex flex-col h-full">
+            <CardHeader className="text-center p-4 sm:p-6">
+              <CardTitle className="text-lg sm:text-xl text-gray-800">Starter</CardTitle>
+              <div className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+                $49<span className="text-base sm:text-lg text-gray-500">/month</span>
               </div>
-              <p className="text-sm text-gray-600">Perfect for single location testing</p>
+              <p className="text-xs sm:text-sm text-gray-600">Perfect for single location testing</p>
             </CardHeader>
             
-            <CardContent>
-              <div className="space-y-3 mb-6">
+            <CardContent className="p-4 sm:p-6 flex-1 flex flex-col">
+              <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6 flex-1">
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Basic POS System</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Basic POS System</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">5 AI Diagnoses/month</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">5 AI Diagnoses/month</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Basic Analytics</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Basic Analytics</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Email Support</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Email Support</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <X className="w-4 h-4 text-gray-400" />
-                  <span className="text-sm text-gray-400">Predictive Maintenance</span>
+                  <X className="w-3 sm:w-4 h-3 sm:h-4 text-gray-400" />
+                  <span className="text-xs sm:text-sm text-gray-400">Predictive Maintenance</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <X className="w-4 h-4 text-gray-400" />
-                  <span className="text-sm text-gray-400">Advanced Integrations</span>
+                  <X className="w-3 sm:w-4 h-3 sm:h-4 text-gray-400" />
+                  <span className="text-xs sm:text-sm text-gray-400">Advanced Integrations</span>
                 </div>
               </div>
               
-              <div className="bg-green-50 border border-green-200 rounded p-3 mb-4">
-                <div className="text-sm font-semibold text-green-700">ROI Calculation:</div>
-                <div className="text-xs text-green-600">
-                  Save $847/month vs competitors<br/>
-                  1,728% ROI in first year
+              <div className="mt-auto">
+                <div className="bg-green-50 border border-green-200 rounded p-3 mb-4">
+                  <div className="text-sm font-semibold text-green-700">ROI Calculation:</div>
+                  <div className="text-xs text-green-600">
+                    Save $847/month vs competitors<br/>
+                    1,728% ROI in first year
+                  </div>
                 </div>
+                
+                <Link href="/magic-login?plan=starter">
+                  <Button className="w-full bg-gray-600 hover:bg-gray-700 text-sm sm:text-base py-2 sm:py-3">
+                    Start 14-Day Free Trial
+                  </Button>
+                </Link>
               </div>
-              
-              <Link href="/magic-login?plan=starter">
-                <Button className="w-full bg-gray-600 hover:bg-gray-700">
-                  Start 14-Day Free Trial
-                </Button>
-              </Link>
             </CardContent>
           </Card>
 
           {/* Professional Tier - Most Popular */}
-          <Card className="border-2 border-blue-500 relative bg-gradient-to-b from-blue-50 to-white">
+          <Card className="border-2 border-blue-500 relative bg-gradient-to-b from-blue-50 to-white flex flex-col h-full">
             <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
               <Badge className="bg-blue-500 text-white">
                 <Star className="w-3 h-3 mr-1" />
@@ -98,65 +100,67 @@ const ValueTierPricing: React.FC = () => {
               </Badge>
             </div>
             
-            <CardHeader className="text-center">
-              <CardTitle className="text-xl text-blue-800">Professional</CardTitle>
-              <div className="text-3xl font-bold text-blue-900 mb-2">
-                $149<span className="text-lg text-blue-600">/month</span>
+            <CardHeader className="text-center p-4 sm:p-6">
+              <CardTitle className="text-lg sm:text-xl text-blue-800">Professional</CardTitle>
+              <div className="text-2xl sm:text-3xl font-bold text-blue-900 mb-2">
+                $149<span className="text-base sm:text-lg text-blue-600">/month</span>
               </div>
-              <p className="text-sm text-blue-600">Complete business transformation</p>
+              <p className="text-xs sm:text-sm text-blue-600">Complete business transformation</p>
             </CardHeader>
             
-            <CardContent>
-              <div className="space-y-3 mb-6">
+            <CardContent className="p-4 sm:p-6 flex-1 flex flex-col">
+              <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6 flex-1">
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm font-semibold">Everything in Starter, plus:</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm font-semibold">Everything in Starter, plus:</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Unlimited AI Diagnoses</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Unlimited AI Diagnoses</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Predictive Maintenance (94% accuracy)</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Predictive Maintenance (92% accuracy)</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Complete Business Intelligence</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Complete Business Intelligence</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Location Analysis & Demographics</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Location Analysis & Demographics</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Parts Ordering Integration</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Parts Ordering Integration</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Priority Phone Support</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Priority Phone Support</span>
                 </div>
               </div>
               
-              <div className="bg-blue-50 border border-blue-200 rounded p-3 mb-4">
-                <div className="text-sm font-semibold text-blue-700">ROI Calculation:</div>
-                <div className="text-xs text-blue-600">
-                  Save $1,672/month vs competitors<br/>
-                  1,347% ROI + $47K prevented breakdowns
+              <div className="mt-auto">
+                <div className="bg-blue-50 border border-blue-200 rounded p-3 mb-4">
+                  <div className="text-sm font-semibold text-blue-700">ROI Calculation:</div>
+                  <div className="text-xs text-blue-600">
+                    Save $1,672/month vs competitors<br/>
+                    3,240% ROI + $47K prevented breakdowns
+                  </div>
                 </div>
+                
+                <Link href="/quick-wins">
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-sm sm:text-base py-2 sm:py-3">
+                    Start Free Trial
+                    <Zap className="w-3 sm:w-4 h-3 sm:h-4 ml-2" />
+                  </Button>
+                </Link>
               </div>
-              
-              <Link href="/magic-login?plan=professional">
-                <Button className="w-full bg-blue-600 hover:bg-blue-700">
-                  Start 14-Day Free Trial
-                  <Zap className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
             </CardContent>
           </Card>
 
           {/* Enterprise Tier */}
-          <Card className="border-2 border-purple-500 relative bg-gradient-to-b from-purple-50 to-white">
+          <Card className="border-2 border-purple-500 relative bg-gradient-to-b from-purple-50 to-white flex flex-col h-full">
             <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
               <Badge className="bg-purple-500 text-white">
                 <Crown className="w-3 h-3 mr-1" />
@@ -164,60 +168,62 @@ const ValueTierPricing: React.FC = () => {
               </Badge>
             </div>
             
-            <CardHeader className="text-center">
-              <CardTitle className="text-xl text-purple-800">Enterprise</CardTitle>
-              <div className="text-3xl font-bold text-purple-900 mb-2">
-                $299<span className="text-lg text-purple-600">/month</span>
+            <CardHeader className="text-center p-4 sm:p-6">
+              <CardTitle className="text-lg sm:text-xl text-purple-800">Enterprise</CardTitle>
+              <div className="text-2xl sm:text-3xl font-bold text-purple-900 mb-2">
+                $299<span className="text-base sm:text-lg text-purple-600">/month</span>
               </div>
-              <p className="text-sm text-purple-600">Multi-location powerhouse</p>
+              <p className="text-xs sm:text-sm text-purple-600">Multi-location powerhouse</p>
             </CardHeader>
             
-            <CardContent>
-              <div className="space-y-3 mb-6">
+            <CardContent className="p-4 sm:p-6 flex-1 flex flex-col">
+              <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6 flex-1">
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm font-semibold">Everything in Professional, plus:</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm font-semibold">Everything in Professional, plus:</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Unlimited Locations</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Unlimited Locations</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Advanced Multi-Site Analytics</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Advanced Multi-Site Analytics</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Custom Integrations</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Custom Integrations</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">Dedicated Account Manager</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">Dedicated Account Manager</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">24/7 Priority Support</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">24/7 Priority Support</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-green-500" />
-                  <span className="text-sm">White-Label Options</span>
+                  <Check className="w-3 sm:w-4 h-3 sm:h-4 text-green-500" />
+                  <span className="text-xs sm:text-sm">White-Label Options</span>
                 </div>
               </div>
               
-              <div className="bg-purple-50 border border-purple-200 rounded p-3 mb-4">
-                <div className="text-sm font-semibold text-purple-700">ROI Calculation:</div>
-                <div className="text-xs text-purple-600">
-                  Save $1,522/month per location<br/>
-                  609% ROI + unlimited scale potential
+              <div className="mt-auto">
+                <div className="bg-purple-50 border border-purple-200 rounded p-3 mb-4">
+                  <div className="text-sm font-semibold text-purple-700">ROI Calculation:</div>
+                  <div className="text-xs text-purple-600">
+                    Save $1,522/month per location<br/>
+                    6,088% ROI + unlimited scale potential
+                  </div>
                 </div>
+                
+                <Link href="/quick-wins">
+                  <Button className="w-full bg-purple-600 hover:bg-purple-700 text-sm sm:text-base py-2 sm:py-3">
+                    Start Free Trial
+                    <Crown className="w-3 sm:w-4 h-3 sm:h-4 ml-2" />
+                  </Button>
+                </Link>
               </div>
-              
-              <Link href="/magic-login?plan=enterprise">
-                <Button className="w-full bg-purple-600 hover:bg-purple-700">
-                  Start 14-Day Free Trial
-                  <Crown className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
             </CardContent>
           </Card>
         </div>

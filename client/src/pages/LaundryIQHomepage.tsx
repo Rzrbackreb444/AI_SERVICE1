@@ -95,15 +95,17 @@ const LaundryIQHomepage: React.FC = () => {
                 </Button>
               </Link>
               
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="px-8 py-4 border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300"
-                onClick={() => document.getElementById('complete-solution')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                Watch Live Demo
-                <Activity className="ml-2 w-5 h-5" />
-              </Button>
+              <Link href="/insane-demo">
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="px-6 sm:px-8 py-3 sm:py-4 border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300"
+                >
+                  <span className="hidden sm:inline">Watch Live AI Demo</span>
+                  <span className="sm:hidden">AI Demo</span>
+                  <Activity className="ml-2 w-4 sm:w-5 h-4 sm:h-5" />
+                </Button>
+              </Link>
             </div>
             
             {/* Quick Access - Progressive Value Path */}
@@ -118,10 +120,10 @@ const LaundryIQHomepage: React.FC = () => {
                   </Button>
                 </Link>
                 <div className="grid grid-cols-2 gap-2">
-                  <Link href="/service-guy-ai">
+                  <Link href="/insane-demo">
                     <Button variant="outline" size="sm" className="w-full text-xs bg-white/50 hover:bg-purple-50">
                       <Bot className="w-4 h-4 mr-1" />
-                      AI Demo
+                      Live AI Demo
                     </Button>
                   </Link>
                   <Link href="/wash-fold-pos">
