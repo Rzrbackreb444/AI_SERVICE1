@@ -48,6 +48,8 @@ import ComprehensiveSuite from "@/pages/comprehensive-suite";
 
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
+import WashFoldPOS from "@/pages/wash-fold-pos";
+import BusinessIntelligence from "@/pages/business-intelligence";
 import MagicLogin from "@/pages/magic-login";
 import PremiumAuth from "@/components/premium-auth";
 import PremiumVisualGenerator from "@/components/premium-visual-generator";
@@ -109,6 +111,8 @@ function Router() {
 
       <Route path="/industry-demos" component={IndustryDemos} />
       <Route path="/enterprise" component={Enterprise} />
+      <Route path="/wash-fold-pos" component={WashFoldPOS} />
+      <Route path="/business-intelligence" component={BusinessIntelligence} />
       <Route path="/comprehensive-pos" component={ComprehensivePOS} />
       
       {/* Operations Control Center - Demo Access */}
