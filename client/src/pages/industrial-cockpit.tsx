@@ -110,7 +110,7 @@ export default function IndustrialCockpit() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white pb-20">
       {/* Industrial Header */}
       <div className="bg-slate-800 border-b-4 border-blue-500 shadow-2xl">
         <div className="container mx-auto px-6 py-6">
@@ -138,7 +138,7 @@ export default function IndustrialCockpit() {
       </div>
 
       <div className="container mx-auto px-6 py-8">
-        <div className="grid grid-cols-12 gap-8 h-[calc(100vh-200px)]">
+        <div className="grid grid-cols-12 gap-8 min-h-[600px]">
           
           {/* Left Control Panel */}
           <div className="col-span-5 space-y-6">
