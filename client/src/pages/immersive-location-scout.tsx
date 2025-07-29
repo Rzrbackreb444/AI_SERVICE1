@@ -139,86 +139,46 @@ export default function ImmersiveLocationScout() {
   };
 
   return (
-    <div className="min-h-screen gradient-animation relative overflow-hidden">
-      {/* Floating Elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 left-20 w-32 h-32 bg-blue-500/10 rounded-full float-animation blur-xl" />
-        <div className="absolute top-60 right-32 w-24 h-24 bg-purple-500/10 rounded-full float-animation blur-xl" style={{animationDelay: '2s'}} />
-        <div className="absolute bottom-40 left-1/4 w-40 h-40 bg-cyan-500/10 rounded-full float-animation blur-xl" style={{animationDelay: '4s'}} />
-      </div>
-
+    <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
       {/* Hero Section */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/30 to-purple-600/30 backdrop-blur-3xl" />
-        <div className="relative max-w-7xl mx-auto px-8 py-20">
-          <div className="text-center space-y-8">
-            <div className="relative inline-block">
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-20 pulse-glow" />
-              <Badge className="relative bg-gradient-to-r from-blue-600/30 to-purple-600/30 text-cyan-300 border border-cyan-500/50 px-6 py-3 text-lg font-bold backdrop-blur-sm shimmer-effect glass-morphism">
-                🚀 EXCLUSIVE BETA - INVITATION ONLY
-              </Badge>
-            </div>
-            <h1 className="text-7xl font-bold leading-tight">
-              <span className="gradient-text neon-blue">Location Scout</span>
-              <span className="block text-4xl text-cyan-300 mt-4 neon-cyan">
-                Discover Million-Dollar Laundromat Locations
+      <div className="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-700">
+        <div className="max-w-7xl mx-auto px-6 py-16">
+          <div className="text-center space-y-6">
+            <Badge variant="secondary" className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 px-3 py-1 text-sm font-medium">
+              Beta Access Available
+            </Badge>
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-white leading-tight">
+              Location Scout
+              <span className="block text-2xl text-blue-600 dark:text-blue-400 mt-2 font-medium">
+                Professional Location Intelligence Platform
               </span>
             </h1>
-            <p className="text-2xl text-slate-200 max-w-4xl mx-auto leading-relaxed font-light">
-              Professional-grade location intelligence powered by real US Census Bureau data. 
-              Make confident investment decisions with enterprise-level demographic analysis.
+            <p className="text-lg text-gray-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+              Make data-driven location decisions with comprehensive demographic analysis powered by 
+              real US Census Bureau data and market intelligence.
             </p>
             
-            {/* Success Metrics - Premium */}
-            <div className="grid md:grid-cols-3 gap-10 mt-16">
-              <div className="group scale-hover">
-                <div className="relative">
-                  <div className="absolute -inset-2 bg-gradient-to-r from-blue-600 to-blue-400 rounded-2xl blur opacity-20 group-hover:opacity-40 transition-opacity duration-300" />
-                  <div className="relative bg-gradient-to-br from-slate-900/95 to-blue-900/90 rounded-2xl p-10 border border-blue-500/30 backdrop-blur-xl glass-morphism shimmer-effect overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent" />
-                    <div className="relative text-center space-y-4">
-                      <div className="w-16 h-16 bg-gradient-to-r from-blue-500/20 to-blue-400/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <Target className="h-8 w-8 text-blue-400" />
-                      </div>
-                      <div className="text-5xl font-bold gradient-text neon-blue mb-4">142</div>
-                      <div className="text-lg text-slate-200 font-semibold">Locations Analyzed</div>
-                      <div className="text-sm text-slate-400">Since September 2024</div>
-                    </div>
-                  </div>
+            {/* Success Metrics */}
+            <div className="grid md:grid-cols-3 gap-6 mt-12">
+              <div className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 shadow-sm">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">142</div>
+                  <div className="text-sm font-medium text-gray-900 dark:text-white">Locations Analyzed</div>
+                  <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">Since September 2024</div>
                 </div>
               </div>
-
-              <div className="group scale-hover">
-                <div className="relative">
-                  <div className="absolute -inset-2 bg-gradient-to-r from-green-600 to-emerald-400 rounded-2xl blur opacity-20 group-hover:opacity-40 transition-opacity duration-300" />
-                  <div className="relative bg-gradient-to-br from-slate-900/95 to-green-900/90 rounded-2xl p-10 border border-green-500/30 backdrop-blur-xl glass-morphism shimmer-effect overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 to-transparent" />
-                    <div className="relative text-center space-y-4">
-                      <div className="w-16 h-16 bg-gradient-to-r from-green-500/20 to-emerald-400/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <CheckCircle className="h-8 w-8 text-green-400" />
-                      </div>
-                      <div className="text-5xl font-bold text-green-400 neon-blue mb-4">94%</div>
-                      <div className="text-lg text-slate-200 font-semibold">Data Accuracy</div>
-                      <div className="text-sm text-slate-400">US Census Bureau verified</div>
-                    </div>
-                  </div>
+              <div className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 shadow-sm">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-green-600 dark:text-green-400 mb-2">94%</div>
+                  <div className="text-sm font-medium text-gray-900 dark:text-white">Data Accuracy</div>
+                  <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">US Census Bureau verified</div>
                 </div>
               </div>
-
-              <div className="group scale-hover">
-                <div className="relative">
-                  <div className="absolute -inset-2 bg-gradient-to-r from-purple-600 to-pink-400 rounded-2xl blur opacity-20 group-hover:opacity-40 transition-opacity duration-300" />
-                  <div className="relative bg-gradient-to-br from-slate-900/95 to-purple-900/90 rounded-2xl p-10 border border-purple-500/30 backdrop-blur-xl glass-morphism shimmer-effect overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-transparent" />
-                    <div className="relative text-center space-y-4">
-                      <div className="w-16 h-16 bg-gradient-to-r from-purple-500/20 to-pink-400/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <BarChart3 className="h-8 w-8 text-purple-400" />
-                      </div>
-                      <div className="text-5xl font-bold neon-purple mb-4">3.2M</div>
-                      <div className="text-lg text-slate-200 font-semibold">Data Points</div>
-                      <div className="text-sm text-slate-400">Real demographic insights</div>
-                    </div>
-                  </div>
+              <div className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-gray-200 dark:border-slate-700 shadow-sm">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-2">3.2M</div>
+                  <div className="text-sm font-medium text-gray-900 dark:text-white">Data Points</div>
+                  <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">Real demographic insights</div>
                 </div>
               </div>
             </div>
@@ -226,141 +186,104 @@ export default function ImmersiveLocationScout() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-8 py-12 space-y-8">
-        {/* Analysis Input - Ultra Premium */}
+      <div className="max-w-6xl mx-auto px-6 py-8 space-y-8">
+        {/* Analysis Input */}
         <div className="relative">
-          <div className="absolute -inset-3 bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 rounded-3xl blur-xl opacity-30 pulse-glow" />
-          <Card className="relative bg-gradient-to-br from-slate-900/98 via-blue-900/95 to-slate-900/98 border border-slate-700/30 shadow-2xl backdrop-blur-2xl rounded-2xl glass-morphism overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-cyan-500/5" />
-            <CardHeader className="relative border-b border-slate-700/30 pb-8">
-              <CardTitle className="text-white flex items-center gap-4 text-3xl font-bold">
-                <div className="p-3 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-xl">
-                  <Target className="h-10 w-10 text-cyan-400" />
+          <Card className="bg-white dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700/50 shadow-lg rounded-lg">
+            <CardHeader className="border-b border-slate-200 dark:border-slate-700/50 pb-6">
+              <CardTitle className="text-slate-900 dark:text-white flex items-center gap-3 text-2xl font-semibold">
+                <div className="p-2 bg-blue-500/10 rounded-lg">
+                  <Target className="h-6 w-6 text-blue-600" />
                 </div>
-                <span className="gradient-text">Intelligence Location Analysis</span>
+                Location Analysis
               </CardTitle>
-              <p className="text-slate-300 text-lg mt-4 leading-relaxed">
-                Enter any US address to receive comprehensive demographic intelligence and market analysis powered by real Census Bureau data
+              <p className="text-slate-600 dark:text-slate-300 text-base">
+                Enter any US address to get comprehensive demographic analysis and market insights from real Census Bureau data
               </p>
             </CardHeader>
-            <CardContent className="relative space-y-8 p-8">
-              <div className="relative">
-                <div className="flex gap-6">
-                  <div className="flex-1 relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-20 group-focus-within:opacity-40 transition-opacity duration-300" />
-                    <Input
-                      placeholder="Enter complete address (e.g., 123 Main Street, Chicago, IL 60601)"
-                      value={address}
-                      onChange={(e) => setAddress(e.target.value)}
-                      className="relative w-full bg-slate-900/90 border-slate-600/30 text-white placeholder-slate-400 h-16 text-xl px-8 rounded-2xl backdrop-blur-sm focus:border-cyan-500/50 focus:ring-4 focus:ring-cyan-500/20 transition-all duration-300 glass-morphism"
-                      onKeyPress={(e) => e.key === 'Enter' && analyzeLocation()}
-                    />
-                    <div className="absolute right-6 top-1/2 -translate-y-1/2">
-                      <MapPin className="h-6 w-6 text-slate-500 group-focus-within:text-cyan-400 transition-colors" />
-                    </div>
-                  </div>
-                  <div className="relative">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 rounded-2xl blur opacity-30" />
-                    <Button 
-                      onClick={analyzeLocation}
-                      disabled={isAnalyzing}
-                      className="relative bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 hover:from-blue-700 hover:via-purple-700 hover:to-cyan-700 px-12 h-16 text-xl font-bold rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 group overflow-hidden backdrop-blur-sm"
-                    >
-                      <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      <div className="relative flex items-center">
-                        {isAnalyzing ? (
-                          <>
-                            <Zap className="h-6 w-6 mr-4 animate-spin text-cyan-300" />
-                            Analyzing...
-                          </>
-                        ) : (
-                          <>
-                            <Target className="h-6 w-6 mr-4 group-hover:rotate-12 transition-transform duration-300 text-cyan-300" />
-                            Analyze Location
-                          </>
-                        )}
-                      </div>
-                    </Button>
+            <CardContent className="space-y-6 p-6">
+              <div className="flex gap-4">
+                <div className="flex-1 relative">
+                  <Input
+                    placeholder="Enter full address (e.g., 123 Main St, Chicago, IL 60601)"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    className="w-full h-12 text-base px-4 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    onKeyPress={(e) => e.key === 'Enter' && analyzeLocation()}
+                  />
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                    <MapPin className="h-5 w-5 text-slate-400" />
                   </div>
                 </div>
+                <Button 
+                  onClick={analyzeLocation}
+                  disabled={isAnalyzing}
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-6 h-12 font-medium"
+                >
+                  {isAnalyzing ? (
+                    <>
+                      <Zap className="h-4 w-4 mr-2 animate-spin" />
+                      Analyzing...
+                    </>
+                  ) : (
+                    <>
+                      <Target className="h-4 w-4 mr-2" />
+                      Analyze
+                    </>
+                  )}
+                </Button>
               </div>
 
-              {/* Premium Demo Buttons */}
-              <div className="space-y-6 bg-gradient-to-r from-slate-900/60 to-slate-800/60 rounded-2xl p-6 backdrop-blur-sm border border-slate-700/30">
-                <p className="text-slate-300 text-lg font-medium flex items-center gap-3">
-                  <Zap className="h-5 w-5 text-cyan-400" />
-                  Try these high-potential demo locations:
+              {/* Demo Locations */}
+              <div className="space-y-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg p-4">
+                <p className="text-slate-600 dark:text-slate-400 text-sm font-medium">
+                  Try these demo addresses:
                 </p>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="flex flex-wrap gap-2">
                   {demoAddresses.map((demoAddr, index) => (
                     <Button
                       key={index}
                       variant="outline"
+                      size="sm"
                       onClick={() => setAddress(demoAddr)}
-                      className="relative border-slate-600/50 text-slate-300 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-purple-600/20 hover:border-cyan-500/50 transition-all duration-300 p-4 h-auto flex-col group glass-morphism"
+                      className="text-xs"
                     >
-                      <div className="text-sm font-semibold text-cyan-300 group-hover:text-cyan-200">
-                        {demoAddr.split(',')[1]?.trim()}
-                      </div>
-                      <div className="text-xs text-slate-500 mt-1">
-                        {demoAddr.split(',')[2]?.trim()}
-                      </div>
+                      {demoAddr.split(',')[1]?.trim()}
                     </Button>
                   ))}
                 </div>
               </div>
             
               {isAnalyzing && (
-                <div className="relative">
-                  <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/30 to-blue-500/30 rounded-2xl blur" />
-                  <div className="relative space-y-6 bg-gradient-to-br from-cyan-900/90 to-blue-900/90 rounded-2xl p-8 border border-cyan-600/50 backdrop-blur-xl glass-morphism">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-full flex items-center justify-center">
-                        <Zap className="h-6 w-6 text-cyan-400 animate-pulse" />
-                      </div>
-                      <div>
-                        <h4 className="text-xl font-bold text-white">Intelligence Processing</h4>
-                        <p className="text-cyan-300 font-medium">{currentStep}</p>
-                      </div>
+                <div className="space-y-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800/50">
+                  <div className="flex items-center gap-3">
+                    <Zap className="h-5 w-5 text-blue-600 animate-pulse" />
+                    <div>
+                      <h4 className="font-medium text-slate-900 dark:text-white">Analyzing Location</h4>
+                      <p className="text-sm text-slate-600 dark:text-slate-400">{currentStep}</p>
                     </div>
-                    <div className="space-y-3">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-slate-300">Analysis Progress</span>
-                        <span className="text-cyan-300 font-bold">{progress}%</span>
-                      </div>
-                      <Progress value={progress} className="h-4 bg-slate-800/50" />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-slate-600 dark:text-slate-400">Progress</span>
+                      <span className="font-medium text-slate-900 dark:text-white">{progress}%</span>
                     </div>
+                    <Progress value={progress} className="h-2" />
                   </div>
                 </div>
               )}
             
               {error && (
-                <div className="relative">
-                  <div className="absolute -inset-1 bg-gradient-to-r from-red-500/20 to-red-400/20 rounded-2xl blur" />
-                  <div className="relative flex items-center gap-4 text-red-300 bg-gradient-to-br from-red-900/40 to-red-800/40 rounded-2xl p-6 backdrop-blur-sm glass-morphism border border-red-500/30">
-                    <div className="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center">
-                      <AlertCircle className="h-6 w-6 text-red-400" />
-                    </div>
-                    <div>
-                      <h4 className="text-lg font-semibold text-red-200">Analysis Error</h4>
-                      <p className="text-red-300">{error}</p>
-                    </div>
-                  </div>
+                <div className="flex items-center gap-3 text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-900/20 rounded-lg p-4 border border-red-200 dark:border-red-800/50">
+                  <AlertCircle className="h-5 w-5" />
+                  <span className="text-sm">{error}</span>
                 </div>
               )}
 
               {showSuccess && (
-                <div className="relative">
-                  <div className="absolute -inset-1 bg-gradient-to-r from-green-500/20 to-emerald-400/20 rounded-2xl blur" />
-                  <div className="relative flex items-center gap-4 text-green-300 bg-gradient-to-br from-green-900/40 to-emerald-800/40 rounded-2xl p-6 backdrop-blur-sm glass-morphism border border-green-500/30">
-                    <div className="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center">
-                      <CheckCircle className="h-6 w-6 text-green-400" />
-                    </div>
-                    <div>
-                      <h4 className="text-lg font-semibold text-green-200">Intelligence Analysis Complete</h4>
-                      <p className="text-green-300">Professional-grade location insights generated using real Census Bureau data.</p>
-                    </div>
-                  </div>
+                <div className="flex items-center gap-3 text-green-700 dark:text-green-400 bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800/50">
+                  <CheckCircle className="h-5 w-5" />
+                  <span className="text-sm">Analysis complete! Real Census data retrieved successfully.</span>
                 </div>
               )}
           </CardContent>
