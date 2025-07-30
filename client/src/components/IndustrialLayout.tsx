@@ -96,16 +96,16 @@ interface IndustrialHeaderProps {
 
 export function IndustrialHeader({ title, subtitle, controls }: IndustrialHeaderProps) {
   return (
-    <div className="bg-gradient-to-r from-steel-800 to-steel-900 text-white p-6 rounded-lg mb-6">
-      <div className="flex items-center justify-between">
+    <div className="bg-gradient-to-r from-steel-800 to-steel-900 text-white p-3 sm:p-4 md:p-6 rounded-lg mb-4 md:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-mono font-bold tracking-wider">{title}</h1>
+          <h1 className="text-lg sm:text-xl md:text-3xl font-mono font-bold tracking-wider">{title}</h1>
           {subtitle && (
-            <p className="text-steel-300 font-mono text-sm mt-1">{subtitle}</p>
+            <p className="text-steel-300 font-mono text-xs sm:text-sm mt-1">{subtitle}</p>
           )}
         </div>
         {controls && (
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {controls}
           </div>
         )}
@@ -121,7 +121,7 @@ interface IndustrialGridProps {
 
 export function IndustrialGrid({ children, className }: IndustrialGridProps) {
   return (
-    <div className={cn("min-h-screen bg-steel-50 p-6", className)}>
+    <div className={cn("min-h-screen bg-steel-50 p-2 sm:p-4 md:p-6", className)}>
       <div className="max-w-7xl mx-auto">
         {children}
       </div>

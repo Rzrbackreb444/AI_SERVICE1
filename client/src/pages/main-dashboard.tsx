@@ -314,15 +314,33 @@ export default function MainDashboard() {
         </Card>
       </div>
 
+      {/* Owner Walkthrough - NEW */}
+      <div className="mt-4">
+        <Card className="border-2 border-green-300 bg-gradient-to-br from-green-50 to-green-100">
+          <CardContent className="p-4 sm:p-6 text-center">
+            <Users className="h-8 sm:h-12 w-8 sm:w-12 mx-auto mb-3 sm:mb-4 text-green-600" />
+            <div className="text-lg sm:text-xl font-mono font-bold text-green-900 mb-2">SEE HOW REAL OWNERS USE THIS</div>
+            <div className="text-xs sm:text-sm text-green-700 mb-3 sm:mb-4">5 real scenarios showing exactly how LaundryIQ saves time and money daily</div>
+            <Button 
+              className="bg-green-600 hover:bg-green-700 text-white px-4 sm:px-8 py-2 sm:py-3 font-mono text-sm sm:text-base"
+              onClick={() => window.location.href = '/owner-walkthrough'}
+            >
+              <Users className="h-4 w-4 mr-2" />
+              VIEW REAL USAGE
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Advanced Dashboard Link */}
       <div className="mt-4">
         <Card className="border-2 border-purple-300 bg-gradient-to-br from-purple-50 to-purple-100">
-          <CardContent className="p-6 text-center">
-            <Activity className="h-12 w-12 mx-auto mb-4 text-purple-600" />
-            <div className="text-xl font-mono font-bold text-purple-900 mb-2">ENTERPRISE COMMAND CENTER</div>
-            <div className="text-sm text-purple-700 mb-4">Advanced analytics, predictive insights, and comprehensive business intelligence</div>
+          <CardContent className="p-4 sm:p-6 text-center">
+            <Activity className="h-8 sm:h-12 w-8 sm:w-12 mx-auto mb-3 sm:mb-4 text-purple-600" />
+            <div className="text-lg sm:text-xl font-mono font-bold text-purple-900 mb-2">ENTERPRISE COMMAND CENTER</div>
+            <div className="text-xs sm:text-sm text-purple-700 mb-3 sm:mb-4">Advanced analytics, predictive insights, and comprehensive business intelligence</div>
             <Button 
-              className="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 font-mono"
+              className="bg-purple-600 hover:bg-purple-700 text-white px-4 sm:px-8 py-2 sm:py-3 font-mono text-sm sm:text-base"
               onClick={() => window.location.href = '/advanced-dashboard'}
             >
               <Activity className="h-4 w-4 mr-2" />

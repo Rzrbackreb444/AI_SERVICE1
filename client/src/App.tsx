@@ -15,6 +15,7 @@ import EquipmentMonitor from "@/pages/equipment-monitor";
 import RevenueOptimization from "@/pages/revenue-optimization";
 import AdvancedDashboard from "@/pages/advanced-dashboard";
 import AIBusinessTools from "@/pages/ai-business-tools";
+import OwnerWalkthrough from "@/pages/owner-walkthrough";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,6 +30,9 @@ const queryClient = new QueryClient({
 });
 
 export default function App() {
+  // Device detection for responsive experience
+  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+  
   return (
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen bg-gray-50">
@@ -48,6 +52,7 @@ export default function App() {
           <Route path="/revenue-optimization" component={RevenueOptimization} />
           <Route path="/advanced-dashboard" component={AdvancedDashboard} />
           <Route path="/ai-business-tools" component={AIBusinessTools} />
+          <Route path="/owner-walkthrough" component={OwnerWalkthrough} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
