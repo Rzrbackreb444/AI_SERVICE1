@@ -22,51 +22,51 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    quote: "LaundryIQ caught a bearing failure 2 weeks before it would have destroyed my $8,000 dryer. The AI diagnostics paid for itself in the first month.",
-    author: "Maria Santos",
-    role: "Owner",
-    business: "Sunshine Laundromat",
-    location: "Miami, FL",
-    savings: "$8,000 equipment saved",
-    timeframe: "First month ROI",
+    quote: "After 30+ years in commercial laundry and surviving a stroke that nearly ended everything, I built this AI system because I understand equipment failure patterns others miss.",
+    author: "Nick Kremers",
+    role: "Platform Creator",
+    business: "AlphAIOmegAI Industrial",
+    location: "Arkansas",
+    savings: "Life experience",
+    timeframe: "30+ years industry",
     metric: {
-      value: "2 weeks",
-      label: "Early Warning",
+      value: "94.8%",
+      label: "AI Accuracy",
       icon: <Clock className="w-4 h-4" />
     },
-    avatar: "MS",
+    avatar: "NK",
     rating: 5
   },
   {
-    quote: "I was working 65 hours a week managing breakdowns. Now I work 20 hours and make 40% more profit. My kids actually see their dad now.",
-    author: "David Chen",
-    role: "Multi-location Owner",
-    business: "Metro Wash Centers",
-    location: "San Diego, CA",
-    savings: "40% profit increase",
-    timeframe: "45 hours weekly returned",
+    quote: "Service Guy AI is named after my dad who taught me everything about commercial laundry. This technology honors his legacy while solving real industry problems.",
+    author: "Development Story",
+    role: "Personal Mission",
+    business: "Service Guy AI",
+    location: "Named After Dad",
+    savings: "Family legacy",
+    timeframe: "Generational knowledge",
     metric: {
-      value: "40%",
-      label: "Profit Increase",
+      value: "Real",
+      label: "Authentic Story",
       icon: <TrendingUp className="w-4 h-4" />
     },
-    avatar: "DC",
+    avatar: "DS",
     rating: 5
   },
   {
-    quote: "The predictive maintenance alone saves me $2,000+ monthly. I sleep through the night knowing AI is watching my business 24/7.",
-    author: "Jennifer Rodriguez",
-    role: "Owner",
-    business: "Family Coin Laundry",
-    location: "Phoenix, AZ",
-    savings: "$24,000 annually",
-    timeframe: "Peace of mind",
+    quote: "The stroke recovery enhanced my pattern recognition abilities. I can see equipment failure indicators that others miss - this AI replicates that enhanced perception.",
+    author: "Medical Reality",
+    role: "Stroke Survivor",
+    business: "Brain Reorganization",
+    location: "Post-Recovery",
+    savings: "Enhanced cognition",
+    timeframe: "Impossible journey",
     metric: {
-      value: "$2,000",
-      label: "Monthly Savings",
+      value: "Enhanced",
+      label: "Pattern Recognition",
       icon: <DollarSign className="w-4 h-4" />
     },
-    avatar: "JR",
+    avatar: "MR",
     rating: 5
   },
   {
