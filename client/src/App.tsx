@@ -73,6 +73,7 @@ import AdaptiveIndustryDetection from "@/pages/adaptive-industry-detection";
 import IntegrationsDashboard from "@/pages/integrations-dashboard";
 import AdminDashboard from "@/pages/admin-dashboard";
 import InsaneAiDemo from "@/pages/insane-ai-demo";
+import RealValueCalculator from "@/pages/real-value-calculator";
 import ChatWidget from "@/components/ChatWidget";
 import AutomationCommandCenter from "@/pages/automation-command-center";
 import OwnerCommandCenter from "@/pages/OwnerCommandCenter";
@@ -129,6 +130,7 @@ function Router() {
       <Route path="/instant-value" component={InstantValue} />
       <Route path="/quick-wins" component={QuickWins} />
       <Route path="/value-pricing" component={ValueTierPricing} />
+      <Route path="/proven-savings" component={RealValueCalculator} />
       <Route path="/feedback" component={CustomerFeedback} />
       <Route path="/subscription" component={SubscriptionManagement} />
       <Route path="/manage-subscription" component={SubscriptionManagement} />
