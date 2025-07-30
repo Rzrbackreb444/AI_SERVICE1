@@ -38,6 +38,7 @@ import BusinessEmpire from "@/pages/business-empire";
 import DogBreedingAI from "@/pages/dog-breeding-ai";
 import CrisisNavigator from "@/pages/crisis-navigator";
 import UnifiedHomepage from "@/pages/unified-homepage";
+import KreaitorverseMarketplace from "@/pages/kreaitorverse-marketplace";
 import LaundryGuys from "@/pages/laundry-guys";
 
 const queryClient = new QueryClient({
@@ -62,6 +63,7 @@ export default function App() {
         <Navigation />
         <Switch>
           <Route path="/" component={UnifiedHomepage} />
+          <Route path="/kreaitorverse" component={KreaitorverseMarketplace} />
           <Route path="/dashboard" component={MainDashboard} />
           <Route path="/service-guy" component={IndustrialServiceGuy} />
           <Route path="/utility-optimization" component={UtilityOptimization} />

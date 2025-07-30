@@ -1,276 +1,325 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Link } from "wouter";
+import { useState } from 'react';
+import { Link } from 'wouter';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { 
-  Brain, Heart, Target, BookOpen, PawPrint, Shield, 
-  Wrench, DollarSign, Zap, Trophy, Users, Phone,
-  Building, TrendingUp, ArrowRight
-} from "lucide-react";
+  Zap, 
+  BookOpen, 
+  DollarSign, 
+  Heart, 
+  ArrowRight, 
+  Sparkles, 
+  TrendingUp,
+  Users,
+  Target,
+  Brain
+} from 'lucide-react';
 
 export default function UnifiedHomepage() {
-  const businessPortfolio = [
+  const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null);
+
+  const platforms = [
     {
-      title: "AI Stroke Recovery Coach",
-      description: "Revolutionary recovery platform achieving 90% success vs 16% medical average",
-      market: "$817M Market",
-      path: "/stroke-recovery-ai",
-      icon: <Brain className="h-8 w-8 text-blue-400" />,
-      color: "from-blue-600 to-purple-600",
-      revenue: "$23.6M Potential",
-      status: "Ready to Launch"
+      id: 'laundry',
+      name: 'Cognitus Laundry Intelligence',
+      tagline: 'Enterprise AI for Commercial Laundry Operations',
+      description: 'Revolutionary AI-powered business intelligence that transforms laundry operations with predictive maintenance, revenue optimization, and real-time insights.',
+      icon: Zap,
+      color: 'from-blue-600 to-cyan-600',
+      route: '/laundry-intelligence',
+      revenue: '$149-599/month',
+      market: '$2.8B Commercial Laundry Market',
+      opportunity: 'Ryan Smith/EVI Industries Partnership',
+      features: [
+        'AI Equipment Diagnostics (94-98% accuracy)',
+        'Predictive Maintenance Alerts',
+        'Revenue Optimization Engine',
+        'Real-time Business Intelligence',
+        'Universal Equipment Integration'
+      ]
     },
     {
-      title: "LaundryIQ Platform", 
-      description: "Enterprise AI for commercial laundry operations with equipment diagnostics",
-      market: "Ryan Smith Partnership",
-      path: "/dashboard",
-      icon: <Building className="h-8 w-8 text-green-400" />,
-      color: "from-green-600 to-blue-600", 
-      revenue: "EVI Industries Deal",
-      status: "Active Demo"
+      id: 'kreaitorverse',
+      name: 'Cognitus Kreaitorverse',
+      tagline: 'AI-Powered Literary Marketplace & Publishing',
+      description: 'Complete Kindle Direct Publishing integration with dual AI ghostwriting, automated marketing, and real-time sales optimization.',
+      icon: BookOpen,
+      color: 'from-purple-600 to-pink-600',
+      route: '/kreaitorverse',
+      revenue: '$5-50/book + royalties',
+      market: '$26B Global Publishing Market',
+      opportunity: 'Unlimited AI Book Generation',
+      features: [
+        'Dual AI Ghostwriting (Claude + GPT-4o)',
+        'Complete Kindle Direct Publishing',
+        'Automated Marketing Campaigns',
+        'Real-time Sales Analytics',
+        'Genre-Specific Optimization'
+      ]
     },
     {
-      title: "AI Breed Optimizer",
-      description: "Smart dog breeding with genetic analysis and buyer matching",
-      market: "$2.1B + $136B Pet Industry",
-      path: "/dog-breeding-ai",
-      icon: <PawPrint className="h-8 w-8 text-red-400" />,
-      color: "from-red-600 to-pink-600",
-      revenue: "$5M+ Potential", 
-      status: "Development Ready"
+      id: 'loans',
+      name: 'Cognitus Loan Engine',
+      tagline: 'Comprehensive Funding & Loan Referral Platform',
+      description: 'AI-powered loan matching with enterprise referral commissions, SBA partnerships, and automated application processing.',
+      icon: DollarSign,
+      color: 'from-green-600 to-emerald-600',
+      route: '/loan-engine',
+      revenue: '1-5% referral commissions',
+      market: '$50B+ Business Lending Market',
+      opportunity: 'High-Volume Referral Revenue',
+      features: [
+        'AI Loan Matching & Scoring',
+        'SBA Partnership Integration',
+        'Automated Application Processing',
+        'Real-time Approval Tracking',
+        'Multi-Lender Network Access'
+      ]
     },
     {
-      title: "The Crisis Navigator",
-      description: "AI-powered crisis management from someone who survived them all",
-      market: "Universal Market",
-      path: "/crisis-navigator",
-      icon: <Shield className="h-8 w-8 text-yellow-400" />,
-      color: "from-yellow-600 to-orange-600",
-      revenue: "$3M+ Potential",
-      status: "Concept Phase"
-    },
-    {
-      title: "Content Empire",
-      description: "6 targeted books funded by AI platform profits instead of burning cash",
-      market: "Multiple Audiences",
-      path: "/content-empire", 
-      icon: <BookOpen className="h-8 w-8 text-purple-400" />,
-      color: "from-purple-600 to-blue-600",
-      revenue: "$1.3M+ Potential",
-      status: "Revenue-Funded Strategy"
-    },
-    {
-      title: "Business Empire Hub",
-      description: "Unified management dashboard for all revenue streams and opportunities",
-      market: "Fortune 500 Path",
-      path: "/business-empire",
-      icon: <Trophy className="h-8 w-8 text-gold-400" />,
-      color: "from-gold-500 to-yellow-500",
-      revenue: "$32M+ Combined",
-      status: "Strategic Overview"
+      id: 'recovery',
+      name: 'Cognitus Recovery AI',
+      tagline: 'Specialized Stroke Recovery Coaching Platform',
+      description: 'AI-powered stroke recovery platform leveraging your 90% recovery success vs 16% average, targeting massive underserved market.',
+      icon: Heart,
+      color: 'from-red-600 to-rose-600',
+      route: '/recovery-ai',
+      revenue: '$97-297/month',
+      market: '$817M Stroke Recovery Market',
+      opportunity: 'Unique Personal Authority',
+      features: [
+        'Personalized Recovery Plans',
+        'AI Progress Tracking',
+        'Insurance Navigation',
+        'Family Support Integration',
+        'Medical Professional Network'
+      ]
     }
   ];
 
-  const totalRevenuePotential = 32000000; // $32M+ combined potential
+  const totalMarketSize = '$79.6B+';
+  const projectedRevenue = '$2.5M - $15M annually';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-tlfg-primary via-tlfg-secondary to-purple-600">
-      <div className="container mx-auto px-4 py-8">
-        
-        {/* Hero Section */}
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="text-center">
+            <div className="flex items-center justify-center mb-6">
+              <Brain className="h-16 w-16 text-blue-400 mr-4" />
+              <div>
+                <h1 className="text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                  Cognitus™
+                </h1>
+                <p className="text-xl text-slate-300 mt-2">The Software That Thinks</p>
+              </div>
+            </div>
+            
+            <p className="text-2xl text-slate-300 max-w-4xl mx-auto mb-8">
+              Unified enterprise AI platform with <span className="text-blue-400 font-semibold">multiple revenue streams</span> targeting 
+              <span className="text-green-400 font-semibold"> {totalMarketSize} combined market opportunity</span>
+            </p>
+            
+            <div className="flex items-center justify-center space-x-8 mb-12">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-green-400">4</div>
+                <div className="text-slate-400">Revenue Streams</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-400">{totalMarketSize}</div>
+                <div className="text-slate-400">Market Opportunity</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-purple-400">{projectedRevenue}</div>
+                <div className="text-slate-400">Projected Revenue</div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center space-x-4">
+              <Badge variant="secondary" className="bg-blue-600/20 text-blue-300 border-blue-500/30">
+                <Sparkles className="h-4 w-4 mr-1" />
+                Dual AI Architecture
+              </Badge>
+              <Badge variant="secondary" className="bg-green-600/20 text-green-300 border-green-500/30">
+                <TrendingUp className="h-4 w-4 mr-1" />
+                Billion-Dollar Trajectory
+              </Badge>
+              <Badge variant="secondary" className="bg-purple-600/20 text-purple-300 border-purple-500/30">
+                <Target className="h-4 w-4 mr-1" />
+                Enterprise Scale
+              </Badge>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Platform Cards */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center mb-16">
-          <Badge className="bg-gradient-to-r from-[#FF6B6B] to-[#00D4FF] text-white px-8 py-3 text-xl mb-6 font-bold shadow-lg">
-            The Complete Business Empire
-          </Badge>
-          <h1 className="text-6xl font-bold text-white mb-6">
-            Nick's Revolutionary
-            <br />
-            <span className="bg-gradient-to-r from-[#A8E6CF] to-[#00D4FF] bg-clip-text text-transparent">
-              AI-Powered Portfolio
-            </span>
-          </h1>
-          <p className="text-2xl text-[#F5E9D3] mb-8 max-w-4xl mx-auto">
-            From stroke survivor to Fortune 500 entrepreneur - one unified platform powering multiple revolutionary businesses, 
-            all automated through AI to eliminate phone anxiety while scaling to massive success.
+          <h2 className="text-4xl font-bold text-white mb-4">Revenue Platform Portfolio</h2>
+          <p className="text-xl text-slate-300">Enterprise-scale AI solutions across multiple high-value markets</p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {platforms.map((platform) => {
+            const Icon = platform.icon;
+            const isSelected = selectedPlatform === platform.id;
+            
+            return (
+              <Card 
+                key={platform.id}
+                className={`relative overflow-hidden transition-all duration-300 cursor-pointer border-slate-700 bg-slate-800/50 backdrop-blur-sm hover:scale-105 ${
+                  isSelected ? 'ring-2 ring-blue-400 shadow-2xl shadow-blue-400/20' : 'hover:border-slate-600'
+                }`}
+                onClick={() => setSelectedPlatform(selectedPlatform === platform.id ? null : platform.id)}
+              >
+                <div className={`absolute inset-0 bg-gradient-to-br ${platform.color} opacity-5`} />
+                
+                <CardHeader className="relative">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br ${platform.color} mr-4`}>
+                        <Icon className="h-8 w-8 text-white" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-2xl text-white mb-2">{platform.name}</CardTitle>
+                        <CardDescription className="text-slate-300 text-lg">
+                          {platform.tagline}
+                        </CardDescription>
+                      </div>
+                    </div>
+                    <ArrowRight className={`h-6 w-6 text-slate-400 transition-transform duration-300 ${
+                      isSelected ? 'rotate-90' : ''
+                    }`} />
+                  </div>
+                </CardHeader>
+
+                <CardContent className="relative">
+                  <p className="text-slate-300 mb-6 leading-relaxed">
+                    {platform.description}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div className="text-center p-4 bg-slate-700/30 rounded-lg">
+                      <div className="text-lg font-semibold text-green-400">{platform.revenue}</div>
+                      <div className="text-sm text-slate-400">Revenue Model</div>
+                    </div>
+                    <div className="text-center p-4 bg-slate-700/30 rounded-lg">
+                      <div className="text-lg font-semibold text-blue-400">{platform.market}</div>
+                      <div className="text-sm text-slate-400">Market Size</div>
+                    </div>
+                    <div className="text-center p-4 bg-slate-700/30 rounded-lg">
+                      <div className="text-lg font-semibold text-purple-400">Ready</div>
+                      <div className="text-sm text-slate-400">Status</div>
+                    </div>
+                  </div>
+
+                  {isSelected && (
+                    <div className="space-y-4 animate-in slide-in-from-top-2 duration-300">
+                      <div className="bg-slate-700/50 rounded-lg p-4">
+                        <h4 className="font-semibold text-yellow-400 mb-2">Strategic Opportunity</h4>
+                        <p className="text-slate-300">{platform.opportunity}</p>
+                      </div>
+                      
+                      <div>
+                        <h4 className="font-semibold text-white mb-3">Key Features</h4>
+                        <div className="grid grid-cols-1 gap-2">
+                          {platform.features.map((feature, index) => (
+                            <div key={index} className="flex items-center text-slate-300">
+                              <div className="h-2 w-2 bg-blue-400 rounded-full mr-3" />
+                              {feature}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex justify-between items-center mt-6">
+                    <Link href={platform.route}>
+                      <Button 
+                        className={`bg-gradient-to-r ${platform.color} hover:opacity-90 text-white px-6`}
+                      >
+                        Launch Platform
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Button>
+                    </Link>
+                    
+                    <Badge variant="outline" className="border-slate-600 text-slate-300">
+                      <Users className="h-3 w-3 mr-1" />
+                      Enterprise Ready
+                    </Badge>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Strategic Advantages */}
+      <div className="bg-slate-800/50 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">Strategic Competitive Advantages</h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-gradient-to-br from-blue-600 to-cyan-600 p-4 rounded-xl w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <Brain className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-2">Dual AI Architecture</h3>
+              <p className="text-slate-300">OpenAI GPT-4o + Claude 4.0 Sonnet providing superior intelligence and insights</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-gradient-to-br from-green-600 to-emerald-600 p-4 rounded-xl w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <TrendingUp className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-2">Multiple Revenue Streams</h3>
+              <p className="text-slate-300">Diversified income across high-value markets reducing risk and maximizing opportunity</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-gradient-to-br from-purple-600 to-pink-600 p-4 rounded-xl w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <Sparkles className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-white mb-2">Unique Personal Authority</h3>
+              <p className="text-slate-300">Impossible-to-replicate stroke recovery story and industry expertise</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Call to Action */}
+      <div className="py-16">
+        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-white mb-4">Ready to Transform Industries?</h2>
+          <p className="text-xl text-slate-300 mb-8">
+            Each platform targets billion-dollar markets with enterprise-scale AI solutions.
+            Your path to building a technology empire starts here.
           </p>
           
-          {/* Key Stats */}
-          <div className="grid md:grid-cols-4 gap-6 mb-12 max-w-4xl mx-auto">
-            <div className="bg-gradient-to-br from-[#A8E6CF]/20 to-[#A8E6CF]/10 rounded-xl p-6 backdrop-blur-sm border border-[#A8E6CF]/30 shadow-lg">
-              <div className="text-3xl font-bold text-[#A8E6CF] mb-2">
-                ${(totalRevenuePotential / 1000000).toFixed(0)}M+
-              </div>
-              <div className="text-[#F5E9D3] text-sm">Combined Revenue Potential</div>
-            </div>
-            <div className="bg-gradient-to-br from-[#00D4FF]/20 to-[#00D4FF]/10 rounded-xl p-6 backdrop-blur-sm border border-[#00D4FF]/30 shadow-lg">
-              <div className="text-3xl font-bold text-[#00D4FF] mb-2">6</div>
-              <div className="text-[#F5E9D3] text-sm">Revenue Streams</div>
-            </div>
-            <div className="bg-gradient-to-br from-[#FF6B6B]/20 to-[#FF6B6B]/10 rounded-xl p-6 backdrop-blur-sm border border-[#FF6B6B]/30 shadow-lg">
-              <div className="text-3xl font-bold text-[#FF6B6B] mb-2">100%</div>
-              <div className="text-[#F5E9D3] text-sm">AI Automated</div>
-            </div>
-            <div className="bg-gradient-to-br from-purple-400/20 to-purple-400/10 rounded-xl p-6 backdrop-blur-sm border border-purple-400/30 shadow-lg">
-              <div className="text-3xl font-bold text-purple-400 mb-2">0</div>
-              <div className="text-[#F5E9D3] text-sm">Phone Calls Required</div>
-            </div>
-          </div>
-
-          <div className="flex justify-center gap-4">
-            <Link href="/business-empire">
-              <Button className="bg-gradient-to-r from-[#FF6B6B] to-[#00D4FF] text-white font-bold px-8 py-4 text-lg hover:from-[#FF6B6B]/90 hover:to-[#00D4FF]/90 shadow-xl">
-                <Trophy className="h-5 w-5 mr-2" />
-                View Complete Empire
+          <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+            <Link href="/laundry-intelligence">
+              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:opacity-90 text-white px-8">
+                Start with Ryan Smith Demo
+                <ArrowRight className="h-5 w-5 ml-2" />
               </Button>
             </Link>
-            <Link href="/stroke-recovery-ai">
-              <Button className="bg-gradient-to-r from-[#A8E6CF] to-[#00D4FF] text-white px-8 py-4 text-lg shadow-xl">
-                <Brain className="h-5 w-5 mr-2" />
-                Start With Stroke Recovery
+            
+            <Link href="/kreaitorverse">
+              <Button size="lg" variant="outline" className="border-slate-600 text-white hover:bg-slate-800">
+                Explore Kreaitorverse
+                <BookOpen className="h-5 w-5 ml-2" />
               </Button>
             </Link>
           </div>
         </div>
-
-        {/* Business Portfolio Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {businessPortfolio.map((business, index) => (
-            <Card key={index} className="bg-gradient-to-br from-white/15 to-white/5 border-white/30 hover:from-white/25 hover:to-white/10 transition-all duration-300 group shadow-xl backdrop-blur-sm">
-              <CardHeader className="pb-4">
-                <div className="flex justify-between items-start mb-4">
-                  <div className={`bg-gradient-to-r ${business.color} rounded-xl p-3`}>
-                    {business.icon}
-                  </div>
-                  <Badge className={`${business.status === 'Ready to Launch' ? 'bg-green-600' : 
-                                          business.status === 'Active Demo' ? 'bg-blue-600' :
-                                          business.status === 'Development Ready' ? 'bg-orange-600' : 
-                                          'bg-gray-600'} text-white`}>
-                    {business.status}
-                  </Badge>
-                </div>
-                <CardTitle className="text-white text-xl group-hover:text-[#A8E6CF] transition-colors">
-                  {business.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-[#F5E9D3] text-sm leading-relaxed">
-                  {business.description}
-                </p>
-                
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[#00D4FF] text-sm">Market:</span>
-                    <span className="text-white text-sm font-semibold">{business.market}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-[#A8E6CF] text-sm">Revenue:</span>
-                    <span className="text-[#A8E6CF] text-sm font-semibold">{business.revenue}</span>
-                  </div>
-                </div>
-
-                <Link href={business.path}>
-                  <Button className={`w-full bg-gradient-to-r ${business.color} text-white group-hover:scale-105 transition-transform`}>
-                    Explore Platform
-                    <ArrowRight className="h-4 w-4 ml-2" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* The Story Behind It All */}
-        <Card className="bg-gradient-to-r from-[#FF6B6B]/20 to-[#00D4FF]/20 border-[#A8E6CF]/30 mb-16 shadow-2xl backdrop-blur-sm">
-          <CardContent className="p-12">
-            <div className="text-center mb-8">
-              <h2 className="text-4xl font-bold text-white mb-6">The Impossible Journey</h2>
-              <p className="text-xl text-[#F5E9D3] max-w-4xl mx-auto">
-                From stroke victim given 16% chance of recovery to AI entrepreneur building a Fortune 500 empire. 
-                Every business in this portfolio is powered by real experience, authentic credibility, and revolutionary AI automation.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="bg-gradient-to-br from-[#FF6B6B]/30 to-[#FF6B6B]/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 border border-[#FF6B6B]/40">
-                  <Heart className="h-8 w-8 text-[#FF6B6B]" />
-                </div>
-                <h3 className="text-white font-bold mb-2">2018: Stroke at 36</h3>
-                <p className="text-[#F5E9D3] text-sm">Doctors gave 16% chance of meaningful recovery</p>
-              </div>
-              <div className="text-center">
-                <div className="bg-gradient-to-br from-[#A8E6CF]/30 to-[#A8E6CF]/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 border border-[#A8E6CF]/40">
-                  <Target className="h-8 w-8 text-[#A8E6CF]" />
-                </div>
-                <h3 className="text-white font-bold mb-2">2019-2022: 90% Recovery</h3>
-                <p className="text-[#F5E9D3] text-sm">Self-directed breakthrough methods</p>
-              </div>
-              <div className="text-center">
-                <div className="bg-gradient-to-br from-[#00D4FF]/30 to-[#00D4FF]/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 border border-[#00D4FF]/40">
-                  <Brain className="h-8 w-8 text-[#00D4FF]" />
-                </div>
-                <h3 className="text-white font-bold mb-2">2023-2024: AI Mastery</h3>
-                <p className="text-[#F5E9D3] text-sm">Dedicated years to AI technology</p>
-              </div>
-              <div className="text-center">
-                <div className="bg-gradient-to-br from-yellow-400/30 to-yellow-400/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 border border-yellow-400/40">
-                  <Trophy className="h-8 w-8 text-yellow-400" />
-                </div>
-                <h3 className="text-white font-bold mb-2">2025: Empire Launch</h3>
-                <p className="text-[#F5E9D3] text-sm">Multiple AI-powered businesses</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Quick Access Navigation */}
-        <Card className="bg-gradient-to-br from-white/15 to-white/5 border-[#A8E6CF]/30 shadow-2xl backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-white text-center text-2xl">Quick Access to All Platforms</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid md:grid-cols-3 gap-4">
-              <Link href="/stroke-recovery-ai">
-                <Button variant="outline" className="w-full text-white border-[#00D4FF]/40 hover:bg-[#00D4FF]/20 hover:border-[#00D4FF] transition-all">
-                  <Brain className="h-4 w-4 mr-2" />
-                  Stroke Recovery AI
-                </Button>
-              </Link>
-              <Link href="/dashboard">
-                <Button variant="outline" className="w-full text-white border-[#A8E6CF]/40 hover:bg-[#A8E6CF]/20 hover:border-[#A8E6CF] transition-all">
-                  <Building className="h-4 w-4 mr-2" />
-                  LaundryIQ Platform
-                </Button>
-              </Link>
-              <Link href="/dog-breeding-ai">
-                <Button variant="outline" className="w-full text-white border-[#FF6B6B]/40 hover:bg-[#FF6B6B]/20 hover:border-[#FF6B6B] transition-all">
-                  <PawPrint className="h-4 w-4 mr-2" />
-                  Dog Breeding AI
-                </Button>
-              </Link>
-              <Link href="/crisis-navigator">
-                <Button variant="outline" className="w-full text-white border-yellow-400/40 hover:bg-yellow-400/20 hover:border-yellow-400 transition-all">
-                  <Shield className="h-4 w-4 mr-2" />
-                  Crisis Navigator
-                </Button>
-              </Link>
-              <Link href="/content-empire">
-                <Button variant="outline" className="w-full text-white border-purple-400/40 hover:bg-purple-400/20 hover:border-purple-400 transition-all">
-                  <BookOpen className="h-4 w-4 mr-2" />
-                  Content Empire
-                </Button>
-              </Link>
-              <Link href="/business-empire">
-                <Button variant="outline" className="w-full text-white border-yellow-400/40 hover:bg-yellow-400/20 hover:border-yellow-400 transition-all">
-                  <Trophy className="h-4 w-4 mr-2" />
-                  Empire Overview
-                </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-
       </div>
     </div>
   );

@@ -79,7 +79,7 @@ interface OpportunityInsight {
   timeframe: string;
 }
 
-class EpiphonyEngine {
+class CognitusLaundryEngine {
   private openai: OpenAI;
   private anthropic: Anthropic;
   private equipment: Map<string, LaundryEquipment> = new Map();
@@ -674,4 +674,4 @@ class EpiphonyEngine {
   }
 }
 
-export const epiphonyEngine = new EpiphonyEngine();
+export const cognitusLaundryEngine = new CognitusLaundryEngine();
