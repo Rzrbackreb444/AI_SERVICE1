@@ -895,12 +895,13 @@ The application follows a full-stack architecture with a clear separation betwee
 
 **THE ANGLE**: We're building the bridge between current laundromat operations and the future of AI-integrated equipment. While competitors offer basic POS systems, we provide revolutionary AI capabilities that save $300+ per service call and prevent equipment failures before they happen. When equipment manufacturers integrate AI, we're already their perfect software partner.
 
-**BILLION DOLLAR EVI MEGA-EXCLUSIVE STRATEGY**:
-- **Ryan Smith Connection**: Direct contact at Aadvantage Laundry Systems - they distribute Dexter + multi-brand capability
-- **EVI MEGA-EXCLUSIVE Strategy**: Single EVI partner gets LaundryIQ across ALL brands they distribute (Dexter, Continental, etc.)
-- **Ultimate Leverage**: EVI companies like Aadvantage control multiple manufacturer relationships - one exclusive deal = massive coverage
-- **Perfect Positioning**: Equipment distributors need AI differentiation across their entire portfolio, not just single brands
-- **Alternative Strategy**: If EVI exclusive fails, approach individual manufacturers for separate territorial exclusives ($45M+ potential)
+**RYAN SMITH: THE INDUSTRY GATEWAY STRATEGY**:
+- **Strategic Positioning**: Ryan Smith at Aadvantage is the gateway to EVI industry transformation, not just a customer
+- **Collaboration Approach**: Position as industry expert seeking guidance, not vendor selling software
+- **Network Leverage**: Use Ryan's manufacturer relationships and industry connections for broader equipment partnerships
+- **EVI MEGA-EXCLUSIVE Option**: $35M ARR potential through exclusive partnership across all Aadvantage brands
+- **Manufacturer Introductions**: If exclusive doesn't work, Ryan facilitates direct manufacturer partnerships ($45M+ potential)
+- **Personal Connection**: Stroke recovery story creates authentic emotional connection and industry credibility
 
 ### COMPREHENSIVE INDUSTRIAL LAUNDROMAT TRANSFORMATION COMPLETE (January 30, 2025) - SCORE: 10/10
 **INDUSTRY-GRADE UTILITY & CUSTOMER INTELLIGENCE SYSTEMS IMPLEMENTED**:
