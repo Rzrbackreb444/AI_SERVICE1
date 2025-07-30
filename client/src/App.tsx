@@ -31,6 +31,7 @@ import EquipmentIntelligenceCenter from "@/pages/equipment-intelligence-center";
 import UnifiedEquipmentDashboard from "@/pages/unified-equipment-dashboard";
 import ServiceGuyAI from "@/pages/service-guy-ai";
 import ServiceGuyAIPremium from "@/pages/service-guy-ai-premium";
+import LaundomatFinancialGroup from "@/pages/laundromat-financial-group";
 import PlatformMasteryCenter from "@/pages/platform-mastery-center";
 import StrokeRecoveryAI from "@/pages/stroke-recovery-ai";
 import StrokeRecoverySignup from "@/pages/stroke-recovery-signup";
@@ -94,6 +95,7 @@ export default function App() {
           <Route path="/unified-equipment-dashboard" component={UnifiedEquipmentDashboard} />
           <Route path="/service-guy-ai" component={ServiceGuyAI} />
           <Route path="/service-guy-ai-premium" component={ServiceGuyAIPremium} />
+          <Route path="/laundromat-financial-group" component={LaundomatFinancialGroup} />
           <Route path="/platform-mastery-center" component={PlatformMasteryCenter} />
           <Route path="/stroke-recovery-ai" component={StrokeRecoveryAI} />
           <Route path="/stroke-recovery-signup" component={StrokeRecoverySignup} />

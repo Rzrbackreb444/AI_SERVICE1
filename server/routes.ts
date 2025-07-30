@@ -351,6 +351,45 @@ Make it feel personal and emotionally intelligent.`;
     }
   });
 
+  // Loan Application Endpoint for TLFG
+  app.post("/api/loan-application", async (req, res) => {
+    try {
+      const { loanAmount, loanType, businessType, applicantName, email, phone } = req.body;
+      
+      if (!loanAmount || !loanType || !businessType) {
+        return res.status(400).json({
+          success: false,
+          error: "Missing required fields"
+        });
+      }
+
+      const applicationId = `TLFG-${Date.now()}-${Math.random().toString(36).substring(7).toUpperCase()}`;
+      
+      console.log('🏦 Loan Application Received:', {
+        applicationId,
+        amount: loanAmount,
+        type: loanType,
+        business: businessType,
+        applicant: applicantName || 'Anonymous',
+        timestamp: new Date().toISOString()
+      });
+
+      res.json({
+        success: true,
+        applicationId,
+        message: "Pre-application submitted successfully. Our funding specialists will contact you within 24 hours.",
+        estimatedResponse: "24 hours"
+      });
+      
+    } catch (error) {
+      console.error('Loan application error:', error);
+      res.status(500).json({
+        success: false,
+        error: "Application submission failed"
+      });
+    }
+  });
+
   // Register Dexter optimization routes
   registerDexterOptimizationRoutes(app);
   
