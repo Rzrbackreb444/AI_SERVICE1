@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { 
-  Heart, DNA, PawPrint, Trophy, Users, TrendingUp, 
+  Heart, Dna, PawPrint, Trophy, Users, TrendingUp, 
   Target, Calendar, MapPin, DollarSign
 } from "lucide-react";
 
@@ -52,7 +52,7 @@ export default function DogBreedingAI() {
           <Card className="bg-gradient-to-br from-white/15 to-white/5 border-white/30 shadow-xl backdrop-blur-sm">
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
-                <DNA className="h-6 w-6 text-blue-400" />
+                <Dna className="h-6 w-6 text-blue-400" />
                 AI Genetic Matching System
               </CardTitle>
             </CardHeader>
@@ -92,7 +92,7 @@ export default function DogBreedingAI() {
                 </Select>
 
                 <Button className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white">
-                  <DNA className="h-4 w-4 mr-2" />
+                  <Dna className="h-4 w-4 mr-2" />
                   Generate Breeding Plan
                 </Button>
               </div>
