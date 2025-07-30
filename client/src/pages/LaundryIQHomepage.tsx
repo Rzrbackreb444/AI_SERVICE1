@@ -58,7 +58,7 @@ const LaundryIQHomepage: React.FC = () => {
             
             <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 mb-8 leading-relaxed max-w-4xl mx-auto">
               After 30 years in the industry, we've developed THE original and final solution. 
-              <span className="font-semibold text-blue-600"> Complete business management</span> 
+              <span className="font-semibold text-blue-600"> Complete business management </span>
               covering every aspect of commercial laundry operations.
             </p>
             
