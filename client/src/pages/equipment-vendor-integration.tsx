@@ -43,31 +43,31 @@ export default function EquipmentVendorIntegration() {
       company: "Aadvantage Laundry Systems",
       contact: "Ryan Smith (Direct Connection)",
       marketShare: "15% of commercial laundry equipment",
-      opportunity: "$50M+ with EXCLUSIVITY DEAL",
-      status: "Ready to approach - EXCLUSIVE PARTNERSHIP",
-      advantage: "Direct relationship, exclusivity creates market dominance",
-      integration: "EXCLUSIVE: LaundryIQ AI only in Aadvantage equipment",
-      revenue: "EXCLUSIVE: $100/month per machine × 30K units = $36M ARR"
+      opportunity: "$25M+ EXCLUSIVE PARTNERSHIP",
+      status: "Ready to approach - TERRITORIAL EXCLUSIVITY",
+      advantage: "Exclusive North American distribution rights",
+      integration: "EXCLUSIVE: LaundryIQ embedded in all Aadvantage equipment",
+      revenue: "EXCLUSIVE: $75/month × 25K units = $22.5M ARR"
     },
     {
-      company: "SpeedQueen/Huebsch",
-      contact: "BLOCKED by Aadvantage Exclusivity",
-      marketShare: "40% of commercial laundry equipment", 
-      opportunity: "UNAVAILABLE - Exclusive to Aadvantage",
-      status: "Excluded from partnership",
-      advantage: "Aadvantage gains competitive advantage over SpeedQueen",
-      integration: "Cannot access LaundryIQ due to exclusivity",
-      revenue: "Revenue flows to Aadvantage instead"
+      company: "Continental Girbau",
+      contact: "Partnership opportunity",
+      marketShare: "12% of commercial laundry equipment", 
+      opportunity: "$18M+ EXCLUSIVE PARTNERSHIP",
+      status: "Available for exclusive European/Industrial markets",
+      advantage: "Exclusive industrial laundry segment rights",
+      integration: "EXCLUSIVE: LaundryIQ for Continental's industrial segment",
+      revenue: "EXCLUSIVE: $100/month × 15K units = $18M ARR"
     },
     {
       company: "Electrolux Professional",
-      contact: "API already available",
+      contact: "Available for partnership",
       marketShare: "25% of commercial laundry equipment",
-      opportunity: "$25M+ annual potential", 
-      status: "API integration ready",
-      advantage: "Immediate technical integration possible",
-      integration: "Connect existing API to LaundryIQ AI",
-      revenue: "$50/month per machine × 15K units = $9M ARR"
+      opportunity: "NON-EXCLUSIVE: $12M+ potential", 
+      status: "Available at standard rates (no exclusivity)",
+      advantage: "Large market share but standard pricing",
+      integration: "Standard LaundryIQ integration, higher costs",
+      revenue: "Standard: $25/month × 20K units = $6M ARR"
     }
   ];
 
@@ -191,13 +191,19 @@ export default function EquipmentVendorIntegration() {
             <div className="space-y-4">
               <div className="bg-red-900/20 border border-red-500 rounded-lg p-4">
                 <div className="font-bold text-red-400">EXCLUSIVE: Aadvantage - Ryan Smith</div>
-                <div className="text-sm text-slate-300 mt-1">Direct connection - EXCLUSIVITY DEAL READY</div>
-                <div className="text-lg font-bold text-green-400 mt-2">$50M+ EXCLUSIVE PARTNERSHIP</div>
+                <div className="text-sm text-slate-300 mt-1">Direct connection - North American EXCLUSIVITY</div>
+                <div className="text-lg font-bold text-green-400 mt-2">$22.5M ARR - NA Exclusive</div>
+              </div>
+              
+              <div className="bg-blue-900/20 border border-blue-500 rounded-lg p-4">
+                <div className="font-bold text-blue-400">EXCLUSIVE: Continental Girbau</div>
+                <div className="text-sm text-slate-300 mt-1">European/Industrial Markets EXCLUSIVITY</div>
+                <div className="text-lg font-bold text-green-400 mt-2">$18M ARR - EU/Industrial Exclusive</div>
               </div>
               
               <div className="bg-slate-800 rounded-lg p-3">
-                <div className="text-sm font-bold text-cyan-400">EXCLUSIVE Revenue Model:</div>
-                <div className="text-sm text-slate-300">$100/month × 30K machines = $36M ARR</div>
+                <div className="text-sm font-bold text-cyan-400">DUAL EXCLUSIVE Revenue Model:</div>
+                <div className="text-sm text-slate-300">Aadvantage: $22.5M + Continental: $18M = $40.5M ARR</div>
               </div>
               
               <IndustrialButton className="w-full bg-red-600 hover:bg-red-700">
