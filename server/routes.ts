@@ -2,8 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import OpenAI from "openai";
-import { RealAutoBlogger } from "./real-auto-blogging";
-import { NuclearContentStrategy } from "./nuclear-content-strategy";
+// Removed fake blog systems
 import { setupAuth, requireAuth, hashPassword, verifyPassword, createUserSession } from "./auth";
 import express from "express";
 import { 
@@ -26,6 +25,7 @@ import { ComprehensiveSuite } from "./comprehensive-suite";
 import { CompetitiveAnalysis } from "./competitive-analysis";
 import { registerSitemapRoutes } from "./routes/sitemap";
 import { registerStripeSetupRoutes } from "./routes/stripe-setup";
+import { registerSimpleSubscriptionRoutes } from "./routes/simple-subscriptions";
 
 // Initialize OpenAI for chat support
 const openai = new OpenAI({
@@ -1707,6 +1707,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register Stripe setup routes
   registerStripeSetupRoutes(app);
+  
+  // Register simple subscription routes (no database needed)
+  registerSimpleSubscriptionRoutes(app);
 
   // Automation Command Center Health Endpoint
   app.get("/api/automation/health", async (req, res) => {

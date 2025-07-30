@@ -1,3 +1,4 @@
+import React from "react";
 import { Route, Switch, useLocation } from "wouter";
 import { SimpleGoogleAnalytics, SimpleSearchConsole } from "@/components/SimpleGoogleIntegration";
 import { useEffect } from "react";
@@ -93,7 +94,6 @@ import EmotionalTransformation from "@/pages/EmotionalTransformation";
 import EnhancedHomepage from "@/pages/EnhancedHomepage";
 import FreeTrial from "@/pages/FreeTrial";
 import SupportCenter from "@/pages/SupportCenter";
-import AutomatedBlogSystem from "@/pages/automated-blog-system";
 import AutopilotDashboard from "@/pages/autopilot-dashboard";
 import AuthVerify from "@/pages/auth-verify";
 import NotFound from "@/pages/not-found";
@@ -103,7 +103,6 @@ import CustomerManagement from "@/pages/customer-management";
 import TheStrokedOutSasquatch from "@/pages/the-stroked-out-sasquatch";
 import AutomatedOutreach from "@/pages/automated-outreach";
 import MediaKit from "@/pages/media-kit";
-import BlogCampaign from "@/pages/blog-campaign";
 import CompetitiveAnalysis from "@/pages/competitive-analysis";
 import CACAnalysis from "@/pages/cac-analysis";
 import InsaneDemo from "@/pages/insane-demo";
@@ -123,6 +122,7 @@ import BlogIndex from "@/pages/BlogIndex";
 import GoogleSetup from "@/pages/google-setup";
 import AnalyticsDashboard from "@/pages/analytics-dashboard";
 import StripeSetup from "@/pages/stripe-setup";
+import EnterpriseSubscriptionManagement from "@/pages/enterprise-subscription-management";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -248,12 +248,10 @@ function Router() {
       <Route path="/support-center" component={SupportCenter} />
       <Route path="/insane-demo" component={InsaneDemo} />
       <Route path="/mobile-pricing" component={MobileOptimizedPricing} />
-      <Route path="/automated-blog-system" component={AutomatedBlogSystem} />
       <Route path="/autopilot-dashboard" component={AutopilotDashboard} />
       <Route path="/the-stroked-out-sasquatch" component={TheStrokedOutSasquatch} />
       <Route path="/automated-outreach" component={AutomatedOutreach} />
       <Route path="/media-kit" component={MediaKit} />
-      <Route path="/blog-campaign" component={BlogCampaign} />
       <Route path="/blog" component={BlogIndex} />
       <Route path="/google-setup" component={GoogleSetup} />
       <Route path="/analytics-dashboard" component={AnalyticsDashboard} />
@@ -262,6 +260,8 @@ function Router() {
       <Route path="/optimal-social-images" component={OptimalSocialImages} />
       <Route path="/customer-intelligence" component={CustomerIntelligence} />
       <Route path="/utility-optimization" component={UtilityOptimization} />
+      <Route path="/enterprise-subscription-management" component={EnterpriseSubscriptionManagement} />
+
       
       <Route component={NotFound} />
     </Switch>

@@ -55,6 +55,8 @@ export const trialAttempts = pgTable("trial_attempts", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+// Remove duplicate - using enhanced subscriptions table below
+
 // Magic link tokens for secure authentication
 export const magicTokens = pgTable("magic_tokens", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -363,6 +365,267 @@ export const transactions = pgTable("transactions", {
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
+
+// ENTERPRISE SUBSCRIPTION MANAGEMENT TABLES
+
+// Subscription plans - comprehensive tier management
+export const subscriptionPlans = pgTable("subscription_plans", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(), // Starter, Professional, Enterprise
+  description: text("description"),
+  stripePriceId: text("stripe_price_id").unique().notNull(),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  currency: text("currency").default('usd'),
+  interval: text("interval").notNull(), // monthly, yearly
+  intervalCount: integer("interval_count").default(1),
+  trialPeriodDays: integer("trial_period_days").default(10),
+  features: jsonb("features").notNull(), // Array of feature names
+  limits: jsonb("limits").notNull(), // Usage limits per feature
+  isActive: boolean("is_active").default(true),
+  displayOrder: integer("display_order").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Enhanced user subscriptions
+export const subscriptions = pgTable("subscriptions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  planId: varchar("plan_id").references(() => subscriptionPlans.id).notNull(),
+  stripeSubscriptionId: text("stripe_subscription_id").unique().notNull(),
+  stripeCustomerId: text("stripe_customer_id").notNull(),
+  status: text("status").notNull(), // active, canceled, past_due, trialing, incomplete
+  currentPeriodStart: timestamp("current_period_start"),
+  currentPeriodEnd: timestamp("current_period_end"),
+  trialStart: timestamp("trial_start"),
+  trialEnd: timestamp("trial_end"),
+  canceledAt: timestamp("canceled_at"),
+  cancelAtPeriodEnd: boolean("cancel_at_period_end").default(false),
+  cancelReason: text("cancel_reason"),
+  metadata: jsonb("metadata"), // Additional subscription data
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Payment methods management
+export const paymentMethods = pgTable("payment_methods", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  stripePaymentMethodId: text("stripe_payment_method_id").unique().notNull(),
+  type: text("type").notNull(), // card, bank_account, etc.
+  last4: text("last4"),
+  brand: text("brand"), // visa, mastercard, etc.
+  expMonth: integer("exp_month"),
+  expYear: integer("exp_year"),
+  isDefault: boolean("is_default").default(false),
+  isActive: boolean("is_active").default(true),
+  billingDetails: jsonb("billing_details"), // Name, address, etc.
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Comprehensive billing history
+export const invoices = pgTable("invoices", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  subscriptionId: varchar("subscription_id").references(() => subscriptions.id),
+  stripeInvoiceId: text("stripe_invoice_id").unique().notNull(),
+  number: text("number").notNull(),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  amountPaid: decimal("amount_paid", { precision: 10, scale: 2 }).default("0.00"),
+  currency: text("currency").default('usd'),
+  status: text("status").notNull(), // paid, open, void, uncollectible
+  paidAt: timestamp("paid_at"),
+  dueDate: timestamp("due_date"),
+  periodStart: timestamp("period_start"),
+  periodEnd: timestamp("period_end"),
+  subtotal: decimal("subtotal", { precision: 10, scale: 2 }),
+  tax: decimal("tax", { precision: 10, scale: 2 }),
+  discount: decimal("discount", { precision: 10, scale: 2 }),
+  invoiceUrl: text("invoice_url"),
+  pdfUrl: text("pdf_url"),
+  metadata: jsonb("metadata"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Usage tracking and analytics
+export const usageRecords = pgTable("usage_records", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  subscriptionId: varchar("subscription_id").references(() => subscriptions.id),
+  feature: text("feature").notNull(), // ai_diagnostics, reports_generated, api_calls
+  quantity: integer("quantity").default(1),
+  unit: text("unit").default('count'), // count, hours, gb
+  metadata: jsonb("metadata"),
+  billingPeriod: text("billing_period"), // 2025-01, 2025-02
+  recordedAt: timestamp("recorded_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Customer support tickets
+export const supportTickets = pgTable("support_tickets", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  ticketNumber: text("ticket_number").unique().notNull(),
+  subject: text("subject").notNull(),
+  description: text("description").notNull(),
+  status: text("status").default('open'), // open, in_progress, resolved, closed
+  priority: text("priority").default('medium'), // low, medium, high, urgent
+  category: text("category"), // billing, technical, general, cancellation
+  assignedTo: text("assigned_to"),
+  tags: jsonb("tags"), // Array of tags
+  attachments: jsonb("attachments"), // File attachments
+  resolutionTime: integer("resolution_time"), // Minutes to resolution
+  satisfaction: integer("satisfaction"), // 1-5 rating
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  resolvedAt: timestamp("resolved_at"),
+});
+
+// Support ticket messages
+export const ticketMessages = pgTable("ticket_messages", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  ticketId: varchar("ticket_id").references(() => supportTickets.id).notNull(),
+  senderId: varchar("sender_id").references(() => users.id),
+  senderType: text("sender_type").notNull(), // customer, agent, system
+  message: text("message").notNull(),
+  isInternal: boolean("is_internal").default(false),
+  attachments: jsonb("attachments"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Webhook events log for audit trail
+export const webhookEvents = pgTable("webhook_events", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  stripeEventId: text("stripe_event_id").unique().notNull(),
+  eventType: text("event_type").notNull(),
+  processed: boolean("processed").default(false),
+  processingAttempts: integer("processing_attempts").default(0),
+  lastError: text("last_error"),
+  data: jsonb("data").notNull(),
+  relatedUserId: varchar("related_user_id").references(() => users.id),
+  createdAt: timestamp("created_at").defaultNow(),
+  processedAt: timestamp("processed_at"),
+});
+
+// Business metrics and analytics
+export const businessMetrics = pgTable("business_metrics", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  metric: text("metric").notNull(), // mrr, churn_rate, ltv, conversion_rate
+  value: decimal("value", { precision: 15, scale: 4 }).notNull(),
+  previousValue: decimal("previous_value", { precision: 15, scale: 4 }),
+  changePercent: decimal("change_percent", { precision: 10, scale: 4 }),
+  period: text("period").notNull(), // daily, weekly, monthly, yearly
+  periodStart: timestamp("period_start").notNull(),
+  periodEnd: timestamp("period_end").notNull(),
+  metadata: jsonb("metadata"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Subscription plan changes audit
+export const planChanges = pgTable("plan_changes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  subscriptionId: varchar("subscription_id").references(() => subscriptions.id).notNull(),
+  fromPlanId: varchar("from_plan_id").references(() => subscriptionPlans.id),
+  toPlanId: varchar("to_plan_id").references(() => subscriptionPlans.id).notNull(),
+  changeType: text("change_type").notNull(), // upgrade, downgrade, cancel
+  effectiveDate: timestamp("effective_date").notNull(),
+  proratedAmount: decimal("prorated_amount", { precision: 10, scale: 2 }),
+  reason: text("reason"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Enhanced relations
+export const subscriptionPlansRelations = relations(subscriptionPlans, ({ many }) => ({
+  subscriptions: many(subscriptions),
+  planChangesFrom: many(planChanges, { relationName: "fromPlan" }),
+  planChangesTo: many(planChanges, { relationName: "toPlan" }),
+}));
+
+export const subscriptionsRelations = relations(subscriptions, ({ one, many }) => ({
+  user: one(users, {
+    fields: [subscriptions.userId],
+    references: [users.id],
+  }),
+  plan: one(subscriptionPlans, {
+    fields: [subscriptions.planId],
+    references: [subscriptionPlans.id],
+  }),
+  invoices: many(invoices),
+  usageRecords: many(usageRecords),
+  planChanges: many(planChanges),
+}));
+
+export const paymentMethodsRelations = relations(paymentMethods, ({ one }) => ({
+  user: one(users, {
+    fields: [paymentMethods.userId],
+    references: [users.id],
+  }),
+}));
+
+export const invoicesRelations = relations(invoices, ({ one }) => ({
+  user: one(users, {
+    fields: [invoices.userId],
+    references: [users.id],
+  }),
+  subscription: one(subscriptions, {
+    fields: [invoices.subscriptionId],
+    references: [subscriptions.id],
+  }),
+}));
+
+export const usageRecordsRelations = relations(usageRecords, ({ one }) => ({
+  user: one(users, {
+    fields: [usageRecords.userId],
+    references: [users.id],
+  }),
+  subscription: one(subscriptions, {
+    fields: [usageRecords.subscriptionId],
+    references: [subscriptions.id],
+  }),
+}));
+
+export const supportTicketsRelations = relations(supportTickets, ({ one, many }) => ({
+  user: one(users, {
+    fields: [supportTickets.userId],
+    references: [users.id],
+  }),
+  messages: many(ticketMessages),
+}));
+
+export const ticketMessagesRelations = relations(ticketMessages, ({ one }) => ({
+  ticket: one(supportTickets, {
+    fields: [ticketMessages.ticketId],
+    references: [supportTickets.id],
+  }),
+  sender: one(users, {
+    fields: [ticketMessages.senderId],
+    references: [users.id],
+  }),
+}));
+
+// Type definitions for subscription management
+export type SubscriptionPlan = typeof subscriptionPlans.$inferSelect;
+export type InsertSubscriptionPlan = typeof subscriptionPlans.$inferInsert;
+export type Subscription = typeof subscriptions.$inferSelect;
+export type InsertSubscription = typeof subscriptions.$inferInsert;
+export type PaymentMethod = typeof paymentMethods.$inferSelect;
+export type InsertPaymentMethod = typeof paymentMethods.$inferInsert;
+export type Invoice = typeof invoices.$inferSelect;
+export type InsertInvoice = typeof invoices.$inferInsert;
+export type UsageRecord = typeof usageRecords.$inferSelect;
+export type InsertUsageRecord = typeof usageRecords.$inferInsert;
+export type SupportTicket = typeof supportTickets.$inferSelect;
+export type InsertSupportTicket = typeof supportTickets.$inferInsert;
+export type TicketMessage = typeof ticketMessages.$inferSelect;
+export type InsertTicketMessage = typeof ticketMessages.$inferInsert;
+export type WebhookEvent = typeof webhookEvents.$inferSelect;
+export type InsertWebhookEvent = typeof webhookEvents.$inferInsert;
+export type BusinessMetric = typeof businessMetrics.$inferSelect;
+export type InsertBusinessMetric = typeof businessMetrics.$inferInsert;
+export type PlanChange = typeof planChanges.$inferSelect;
+export type InsertPlanChange = typeof planChanges.$inferInsert;
 
 export type Customer = typeof customers.$inferSelect;
 export type InsertCustomer = typeof customers.$inferInsert;

@@ -169,10 +169,20 @@ body {
 
 :root {
   /* Industrial Steel Color System */
-  --background: 220 13% 91%; /* Light steel */
+  --background: 0 0% 100%; /* Clean white background */
   --foreground: 220 27% 15%; /* Dark steel text */
   --card: 0 0% 100%; /* Clean white cards */
   --card-foreground: 220 27% 15%;
+  
+  /* Sidebar Variables for Professional Look */
+  --sidebar: 220 13% 97%; /* Very light steel */
+  --sidebar-foreground: 220 27% 15%;
+  --sidebar-primary: 211 100% 43%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 13% 91%;
+  --sidebar-accent-foreground: 220 27% 15%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-ring: 211 100% 43%;
   --popover: 0 0% 100%;
   --popover-foreground: 220 27% 15%;
   --primary: 220 27% 25%; /* Steel blue primary */
