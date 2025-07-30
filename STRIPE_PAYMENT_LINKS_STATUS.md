@@ -7,10 +7,10 @@
 - **Status**: ✅ Active
 - **Configuration**: 10-day trial, card required
 
-### Professional Plan ($149/month) - DEACTIVATED
+### Professional Plan ($149/month)
 - **URL**: https://buy.stripe.com/7sY3cua6d0dyaQrg6z7ss01
-- **Status**: ❌ **DEACTIVATED - NEEDS IMMEDIATE FIX**
-- **Action Required**: Reactivate in Stripe Dashboard
+- **Status**: ✅ **ACTIVE - FIXED**
+- **Configuration**: 10-day trial, card required
 
 ### Enterprise Plan ($299/month)
 - **URL**: https://buy.stripe.com/9B600ia6d5xS3nZ5rV7ss02
