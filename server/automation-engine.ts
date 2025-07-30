@@ -56,8 +56,23 @@ export class AutomationEngine {
       subscriptionId?: string;
     };
   }): Promise<void> {
-    if (!process.env.SENDGRID_API_KEY) {
-      console.log('📧 Would send owner email:', data.subject);
+    const sendGridKey = process.env.SENDGRID_API_KEY;
+    if (!sendGridKey || !sendGridKey.startsWith('SG.') || sendGridKey.length < 60) {
+      console.log('Alert email credentials not configured');
+      return;
+    }
+
+    // Test SendGrid and skip if forbidden (domain verification needed)
+    const testResult = await EmailService.sendEmail({
+      to: OWNER_EMAIL,
+      from: 'support@laundryiq.solutions',
+      subject: `[${data.priority.toUpperCase()}] ${data.subject}`,
+      html: data.message,
+      text: data.message
+    });
+    
+    if (!testResult) {
+      console.log('📧 SendGrid forbidden - domain verification needed. WhatsApp alerts active.');
       return;
     }
     

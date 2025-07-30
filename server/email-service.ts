@@ -2,11 +2,11 @@ import sgMail from '@sendgrid/mail';
 
 // Initialize SendGrid if API key is available
 const sendGridKey = process.env.SENDGRID_API_KEY;
-if (sendGridKey && sendGridKey.length > 10) {
+if (sendGridKey && sendGridKey.startsWith('SG.') && sendGridKey.length > 60) {
   sgMail.setApiKey(sendGridKey);
   console.log('✅ SendGrid email service initialized');
 } else {
-  console.log('⚠️ SendGrid API key not valid - email service disabled');
+  console.log('⚠️ SendGrid API key not configured - email service disabled');
 }
 
 export interface EmailTemplate {
@@ -22,7 +22,7 @@ export class EmailService {
   
   static async sendEmail(template: EmailTemplate): Promise<boolean> {
     const sendGridKey = process.env.SENDGRID_API_KEY;
-    if (!sendGridKey || sendGridKey.length < 10) {
+    if (!sendGridKey || !sendGridKey.startsWith('SG.') || sendGridKey.length < 60) {
       console.log('📧 Email would be sent:', template.subject, 'to', template.to);
       return false;
     }
