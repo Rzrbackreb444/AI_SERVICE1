@@ -895,13 +895,13 @@ The application follows a full-stack architecture with a clear separation betwee
 
 **THE ANGLE**: We're building the bridge between current laundromat operations and the future of AI-integrated equipment. While competitors offer basic POS systems, we provide revolutionary AI capabilities that save $300+ per service call and prevent equipment failures before they happen. When equipment manufacturers integrate AI, we're already their perfect software partner.
 
-**RYAN SMITH: THE INDUSTRY GATEWAY STRATEGY**:
-- **Strategic Positioning**: Ryan Smith at Aadvantage is the gateway to EVI industry transformation, not just a customer
-- **Collaboration Approach**: Position as industry expert seeking guidance, not vendor selling software
-- **Network Leverage**: Use Ryan's manufacturer relationships and industry connections for broader equipment partnerships
-- **EVI MEGA-EXCLUSIVE Option**: $35M ARR potential through exclusive partnership across all Aadvantage brands
-- **Manufacturer Introductions**: If exclusive doesn't work, Ryan facilitates direct manufacturer partnerships ($45M+ potential)
-- **Personal Connection**: Stroke recovery story creates authentic emotional connection and industry credibility
+**EVI INDUSTRIES: $370M MARKET DOMINATION OPPORTUNITY**:
+- **MASSIVE SCALE**: NYSE-traded $370M revenue, 30+ acquisitions, 750+ employees, $100M+ liquidity
+- **MARKET DOMINATION POTENTIAL**: Single EVI partnership = control of 43.7% North American commercial laundry market
+- **RYAN SMITH GATEWAY**: Direct connection to $370M public company through $17M Aadvantage subsidiary
+- **AI GAP ANALYSIS**: Researching current EVI AI capabilities to identify exact competitive advantages
+- **BILLION DOLLAR STRATEGY**: Beyond revenue - this is complete industry transformation and market control
+- **NETWORK EFFECT**: EVI's 30+ companies + distribution network = unprecedented market penetration
 
 ### COMPREHENSIVE INDUSTRIAL LAUNDROMAT TRANSFORMATION COMPLETE (January 30, 2025) - SCORE: 10/10
 **INDUSTRY-GRADE UTILITY & CUSTOMER INTELLIGENCE SYSTEMS IMPLEMENTED**:

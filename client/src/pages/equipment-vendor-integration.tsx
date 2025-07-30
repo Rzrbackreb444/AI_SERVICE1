@@ -40,14 +40,14 @@ export default function EquipmentVendorIntegration() {
 
   const partnerOpportunities = [
     {
-      company: "Aadvantage Laundry Systems (Dexter + Multi-Brand)",
-      contact: "Ryan Smith (Direct Connection)",
-      marketShare: "15% distribution + multi-brand capability",
-      opportunity: "$35M+ EXCLUSIVE EVI PARTNERSHIP",
-      status: "Ready to approach - FULL EVI EXCLUSIVITY",
-      advantage: "Exclusive EVI rights: Dexter, Continental, multi-brand distribution",
-      integration: "EXCLUSIVE: LaundryIQ embedded across ALL brands they distribute",
-      revenue: "EXCLUSIVE: $85/month × 35K units = $35M ARR"
+      company: "EVI Industries → Aadvantage (Ryan Smith Gateway)",
+      contact: "Ryan Smith (Direct Connection to EVI Parent)",
+      marketShare: "MASSIVE: EVI owns multiple distributors nationwide",
+      opportunity: "$100M+ EVI CORPORATE PARTNERSHIP",
+      status: "Ready to approach - Ryan is gateway to EVI CORPORATE",
+      advantage: "EVI parent company controls entire distribution network",
+      integration: "CORPORATE EXCLUSIVE: LaundryIQ across ALL EVI subsidiaries",
+      revenue: "CORPORATE EXCLUSIVE: $100/month × 80K+ units = $96M+ ARR"
     },
     {
       company: "Continental Girbau",
@@ -190,9 +190,9 @@ export default function EquipmentVendorIntegration() {
             
             <div className="space-y-4">
               <div className="bg-red-900/20 border border-red-500 rounded-lg p-4">
-                <div className="font-bold text-red-400">MEGA-EXCLUSIVE: Aadvantage EVI Partnership</div>
-                <div className="text-sm text-slate-300 mt-1">Ryan Smith - FULL EVI EXCLUSIVITY (Dexter + Multi-Brand)</div>
-                <div className="text-lg font-bold text-green-400 mt-2">$35M ARR - Complete EVI Control</div>
+                <div className="font-bold text-red-400">ULTIMATE: EVI INDUSTRIES CORPORATE EXCLUSIVE</div>
+                <div className="text-sm text-slate-300 mt-1">Ryan Smith - Gateway to EVI PARENT COMPANY (All Subsidiaries)</div>
+                <div className="text-lg font-bold text-green-400 mt-2">$96M+ ARR - ENTIRE EVI NETWORK</div>
               </div>
               
               <div className="bg-yellow-900/20 border border-yellow-500 rounded-lg p-4">
@@ -202,8 +202,8 @@ export default function EquipmentVendorIntegration() {
               </div>
               
               <div className="bg-slate-800 rounded-lg p-3">
-                <div className="text-sm font-bold text-cyan-400">EVI MEGA-EXCLUSIVE Revenue Model:</div>
-                <div className="text-sm text-slate-300">Single EVI Partner: $35M ARR vs Multiple Manufacturers: $45M+ ARR</div>
+                <div className="text-sm font-bold text-cyan-400">EVI INDUSTRIES CORPORATE Revenue Model:</div>
+                <div className="text-sm text-slate-300">EVI Corporate Exclusive: $96M+ ARR (All subsidiaries) vs Individual deals</div>
               </div>
               
               <IndustrialButton className="w-full bg-red-600 hover:bg-red-700">
