@@ -161,6 +161,66 @@ Base your diagnosis on real commercial laundry equipment issues. Be specific and
     }
   });
 
+  // Utility optimization analysis endpoint
+  app.post("/api/utility-analysis", async (req, res) => {
+    try {
+      const { facilitySize, machineCount, operatingHours, utilityData } = req.body;
+
+      if (!facilitySize || !machineCount || !operatingHours || !utilityData) {
+        return res.status(400).json({ error: "All parameters required for analysis" });
+      }
+
+      const prompt = `You are an expert commercial laundry utility optimization consultant with 30+ years experience.
+
+Facility Details:
+- Size: ${facilitySize}
+- Machines: ${machineCount}
+- Operating Hours: ${operatingHours} hours/day
+- Electric Usage: ${utilityData.electric.current} kWh/month
+- Water Usage: ${utilityData.water.usage} gallons/month
+- Gas Usage: ${utilityData.gas.usage} therms/month
+
+Provide specific utility optimization recommendations in this JSON format:
+{
+  "currentMonthlyTotal": 2800,
+  "potentialSavings": 1200,
+  "yearOneSavings": 14400,
+  "recommendations": [
+    {
+      "category": "electric",
+      "title": "Specific recommendation",
+      "description": "Detailed implementation steps",
+      "monthlySavings": 450,
+      "implementationCost": 800,
+      "paybackMonths": 1.8,
+      "difficulty": "easy",
+      "priority": "high"
+    }
+  ]
+}
+
+Provide 4-6 realistic recommendations based on actual commercial laundry optimization practices.`;
+
+      const completion = await openai.chat.completions.create({
+        model: "gpt-4o",
+        messages: [{ role: "user", content: prompt }],
+        response_format: { type: "json_object" },
+      });
+
+      const result = JSON.parse(completion.choices[0].message.content || "{}");
+      
+      console.log(`Utility Analysis: ${facilitySize} facility with ${machineCount} machines`);
+      
+      res.json(result);
+    } catch (error) {
+      console.error("Utility analysis error:", error);
+      res.status(500).json({ 
+        error: "Analysis failed",
+        message: "Please try again or contact support"
+      });
+    }
+  });
+
   // Health check
   app.get("/api/health", (req, res) => {
     res.json({ 

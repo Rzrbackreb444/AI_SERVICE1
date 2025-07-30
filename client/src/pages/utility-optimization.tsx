@@ -90,91 +90,45 @@ export default function UtilityOptimization() {
 
   const currentCosts = calculateCurrentCosts();
 
-  const generateOptimizationPlan = () => {
+  const generateOptimizationPlan = async () => {
     setLoading(true);
     
-    // Simulate comprehensive analysis
-    setTimeout(() => {
-      const recommendations: OptimizationRecommendation[] = [
-        {
-          category: 'electric',
-          title: 'Time-of-Use Rate Optimization',
-          description: 'Shift 60% of operations to off-peak hours (11 PM - 7 AM) using delayed start cycles and load scheduling.',
-          monthlySavings: 485,
-          implementationCost: 1200,
-          paybackMonths: 2.5,
-          difficulty: 'easy',
-          priority: 'high'
+    try {
+      const response = await fetch('/api/utility-analysis', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
         },
-        {
-          category: 'electric',
-          title: 'High-Efficiency Motor Upgrades',
-          description: 'Replace 8 standard motors with NEMA Premium efficiency motors. Reduce consumption by 15%.',
-          monthlySavings: 340,
-          implementationCost: 4800,
-          paybackMonths: 14,
-          difficulty: 'moderate',
-          priority: 'high'
-        },
-        {
-          category: 'water',
-          title: 'Recirculation System Installation',
-          description: 'Install hot water recirculation system to reduce wait time and water waste by 25%.',
-          monthlySavings: 165,
-          implementationCost: 2800,
-          paybackMonths: 17,
-          difficulty: 'moderate',
-          priority: 'medium'
-        },
-        {
-          category: 'electric',
-          title: 'Power Factor Correction',
-          description: 'Install capacitor bank to improve power factor from 0.85 to 0.95. Eliminate demand penalties.',
-          monthlySavings: 220,
-          implementationCost: 3200,
-          paybackMonths: 14.5,
-          difficulty: 'complex',
-          priority: 'medium'
-        },
-        {
-          category: 'water',
-          title: 'Low-Flow Washers Upgrade',
-          description: 'Replace 6 older washers with low-flow models. Reduce water usage by 40% per load.',
-          monthlySavings: 280,
-          implementationCost: 48000,
-          paybackMonths: 171,
-          difficulty: 'complex',
-          priority: 'low'
-        },
-        {
-          category: 'gas',
-          title: 'Insulation & Ductwork Sealing',
-          description: 'Improve building envelope and seal HVAC ductwork. Reduce heating costs by 30%.',
-          monthlySavings: 135,
-          implementationCost: 2400,
-          paybackMonths: 18,
-          difficulty: 'moderate',
-          priority: 'medium'
-        }
-      ];
-
-      const analysis = {
-        currentMonthlyTotal: currentCosts.total,
-        potentialSavings: recommendations.reduce((sum, rec) => sum + rec.monthlySavings, 0),
-        highPriorityActions: recommendations.filter(r => r.priority === 'high'),
-        quickWins: recommendations.filter(r => r.paybackMonths < 12),
-        yearOneSavings: recommendations.reduce((sum, rec) => sum + (rec.monthlySavings * 12), 0),
-        recommendations: recommendations.sort((a, b) => a.paybackMonths - b.paybackMonths)
-      };
-
-      setAnalysisResults(analysis);
-      setLoading(false);
+        body: JSON.stringify({
+          facilitySize,
+          machineCount,
+          operatingHours,
+          utilityData
+        }),
+      });
+      
+      if (!response.ok) {
+        throw new Error('Analysis failed');
+      }
+      
+      const analysisResults = await response.json();
+      setAnalysisResults(analysisResults);
       
       toast({
         title: "Analysis Complete",
-        description: `Found ${recommendations.length} optimization opportunities with $${analysis.potentialSavings}/month potential savings`
+        description: `Found ${analysisResults.recommendations?.length || 0} optimization opportunities`,
       });
-    }, 2500);
+    } catch (error) {
+      console.error('Analysis error:', error);
+      
+      toast({
+        title: "Analysis Failed",
+        description: "Unable to complete utility analysis. Please check your connection.",
+        variant: "destructive"
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const getDifficultyColor = (difficulty: string) => {

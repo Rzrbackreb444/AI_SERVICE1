@@ -76,7 +76,10 @@ export default function IndustrialServiceGuy() {
       formData.append('symptoms', symptoms);
       formData.append('urgency', urgency);
 
-      const response = await apiRequest('POST', '/api/ai-diagnosis', formData);
+      const response = await apiRequest('POST', '/api/diagnose-equipment', {
+        equipmentType: equipmentType,
+        symptoms: symptoms
+      });
       const result = await response.json();
       
       setDiagnosis(result);
@@ -88,37 +91,10 @@ export default function IndustrialServiceGuy() {
     } catch (error) {
       console.error('Diagnosis error:', error);
       
-      // Demo diagnosis for user testing
-      const demoDiagnosis = {
-        equipment: equipmentType || 'Commercial Washer',
-        confidence: 92,
-        primaryIssue: 'Belt tensioner wear detected',
-        severity: urgency === 'emergency' ? 'Critical' : urgency === 'high' ? 'High' : 'Medium',
-        estimatedCost: '$245 - $380',
-        timeToRepair: '45-90 minutes',
-        recommendations: [
-          'Replace drive belt tensioner assembly',
-          'Inspect drive motor bearings',
-          'Check belt alignment and tension',
-          'Lubricate motor mounting points'
-        ],
-        partsNeeded: [
-          { name: 'Belt Tensioner Assembly', partNumber: 'BTA-4500', cost: '$125' },
-          { name: 'Drive Belt', partNumber: 'DB-COMM-48', cost: '$45' },
-          { name: 'Bearing Grease', partNumber: 'LUB-HI-TEMP', cost: '$18' }
-        ],
-        preventiveMaintenance: [
-          'Check belt tension every 30 days',
-          'Lubricate bearings quarterly',
-          'Inspect for unusual vibration weekly'
-        ]
-      };
-      
-      setDiagnosis(demoDiagnosis);
-      
       toast({
-        title: "Demo Analysis Complete",
-        description: "Showing example diagnostic results",
+        title: "Diagnosis Failed",
+        description: "Unable to connect to AI diagnostic system. Please check your connection.",
+        variant: "destructive"
       });
     } finally {
       setLoading(false);
