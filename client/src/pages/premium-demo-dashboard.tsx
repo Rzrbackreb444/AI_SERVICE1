@@ -157,8 +157,8 @@ export default function PremiumDemoDashboard() {
               </p>
             </div>
             <div className="flex items-center space-x-4">
-              <Badge variant="outline" className="border-green-500 text-green-400">
-                <CheckCircle className="w-4 h-4 mr-1" />
+              <Badge variant="outline" className="border-green-500 text-green-400 text-xs font-medium px-3 py-1 whitespace-nowrap">
+                <CheckCircle className="w-3 h-3 mr-1" />
                 System Online
               </Badge>
               <div className="text-right">
@@ -257,11 +257,23 @@ export default function PremiumDemoDashboard() {
 
         {/* Premium Tabs Interface */}
         <Tabs defaultValue="fleet" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 bg-slate-800/50">
-            <TabsTrigger value="fleet" className="data-[state=active]:bg-blue-600">Fleet Overview</TabsTrigger>
-            <TabsTrigger value="maintenance" className="data-[state=active]:bg-blue-600">Predictive Maintenance</TabsTrigger>
-            <TabsTrigger value="dexter" className="data-[state=active]:bg-blue-600">Dexter Integration</TabsTrigger>
-            <TabsTrigger value="continental" className="data-[state=active]:bg-blue-600">Continental Integration</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-4 bg-slate-800/50 h-auto">
+            <TabsTrigger value="fleet" className="data-[state=active]:bg-blue-600 text-xs sm:text-sm py-3 px-2">
+              <span className="hidden sm:inline">Fleet Overview</span>
+              <span className="sm:hidden">Fleet</span>
+            </TabsTrigger>
+            <TabsTrigger value="maintenance" className="data-[state=active]:bg-blue-600 text-xs sm:text-sm py-3 px-2">
+              <span className="hidden sm:inline">Predictive Maintenance</span>
+              <span className="sm:hidden">Maintenance</span>
+            </TabsTrigger>
+            <TabsTrigger value="dexter" className="data-[state=active]:bg-blue-600 text-xs sm:text-sm py-3 px-2">
+              <span className="hidden sm:inline">Dexter Integration</span>
+              <span className="sm:hidden">Dexter</span>
+            </TabsTrigger>
+            <TabsTrigger value="continental" className="data-[state=active]:bg-blue-600 text-xs sm:text-sm py-3 px-2">
+              <span className="hidden sm:inline">Continental Integration</span>
+              <span className="sm:hidden">Continental</span>
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="fleet" className="space-y-6">
@@ -278,19 +290,19 @@ export default function PremiumDemoDashboard() {
                   <div className="space-y-4">
                     <div className="flex justify-between items-center">
                       <span className="text-green-400">Operational</span>
-                      <Badge variant="outline" className="border-green-500 text-green-400">
+                      <Badge variant="outline" className="border-green-500 text-green-400 text-xs font-medium px-2 py-1 whitespace-nowrap">
                         {fleetData?.fleetHealth.healthyEquipment}
                       </Badge>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-yellow-400">Maintenance Scheduled</span>
-                      <Badge variant="outline" className="border-yellow-500 text-yellow-400">
+                      <Badge variant="outline" className="border-yellow-500 text-yellow-400 text-xs font-medium px-2 py-1 whitespace-nowrap">
                         {fleetData?.fleetHealth.maintenanceNeeded}
                       </Badge>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-red-400">Critical Attention</span>
-                      <Badge variant="outline" className="border-red-500 text-red-400">
+                      <Badge variant="outline" className="border-red-500 text-red-400 text-xs font-medium px-2 py-1 whitespace-nowrap">
                         {fleetData?.urgentActions?.filter(a => a.urgency === 'critical').length || 0}
                       </Badge>
                     </div>
@@ -318,7 +330,10 @@ export default function PremiumDemoDashboard() {
                     <div>
                       <div className="flex justify-between mb-2">
                         <span className="text-slate-300">Active Alerts</span>
-                        <Badge variant={fleetData?.realTime?.activeAlerts > 0 ? "destructive" : "secondary"}>
+                        <Badge 
+                          variant={fleetData?.realTime?.activeAlerts > 0 ? "destructive" : "secondary"}
+                          className="text-xs font-medium px-2 py-1 whitespace-nowrap"
+                        >
                           {fleetData?.realTime?.activeAlerts || 0}
                         </Badge>
                       </div>
@@ -351,7 +366,7 @@ export default function PremiumDemoDashboard() {
                         </div>
                         <Badge 
                           variant={action.urgency === 'critical' ? 'destructive' : 'outline'}
-                          className={action.urgency === 'critical' ? '' : 'border-yellow-500 text-yellow-400'}
+                          className={`${action.urgency === 'critical' ? '' : 'border-yellow-500 text-yellow-400'} text-xs font-medium px-2 py-1 whitespace-nowrap`}
                         >
                           {action.urgency.toUpperCase()}
                         </Badge>
@@ -384,7 +399,7 @@ export default function PremiumDemoDashboard() {
                         <h4 className="font-semibold text-blue-200">{equipment.status.model}</h4>
                         <Badge 
                           variant={equipment.status.status === 'operational' ? 'outline' : 'secondary'}
-                          className={equipment.status.status === 'operational' ? 'border-green-500 text-green-400' : ''}
+                          className={`${equipment.status.status === 'operational' ? 'border-green-500 text-green-400' : ''} text-xs font-medium px-2 py-1 whitespace-nowrap`}
                         >
                           {equipment.status.status.replace('_', ' ').toUpperCase()}
                         </Badge>
@@ -430,7 +445,7 @@ export default function PremiumDemoDashboard() {
                         <h4 className="font-semibold text-green-200">{equipment.status.model}</h4>
                         <Badge 
                           variant={equipment.status.status === 'operational' ? 'outline' : 'destructive'}
-                          className={equipment.status.status === 'operational' ? 'border-green-500 text-green-400' : ''}
+                          className={`${equipment.status.status === 'operational' ? 'border-green-500 text-green-400' : ''} text-xs font-medium px-2 py-1 whitespace-nowrap`}
                         >
                           {equipment.status.status.replace('_', ' ').toUpperCase()}
                         </Badge>
@@ -472,10 +487,10 @@ export default function PremiumDemoDashboard() {
               with LaundryIQ's AI-powered fleet management.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-sm sm:text-base px-4 sm:px-6 py-3 whitespace-nowrap">
                 Schedule Enterprise Demo
               </Button>
-              <Button size="lg" variant="outline" className="border-blue-400 text-blue-400 hover:bg-blue-950">
+              <Button size="lg" variant="outline" className="border-blue-400 text-blue-400 hover:bg-blue-950 text-sm sm:text-base px-4 sm:px-6 py-3 whitespace-nowrap">
                 View Pricing Plans
               </Button>
             </div>
