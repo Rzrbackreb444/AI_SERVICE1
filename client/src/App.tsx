@@ -73,6 +73,10 @@ import AdaptiveIndustryDetection from "@/pages/adaptive-industry-detection";
 import IntegrationsDashboard from "@/pages/integrations-dashboard";
 import AdminDashboard from "@/pages/admin-dashboard";
 import InsaneAiDemo from "@/pages/insane-ai-demo";
+import OwnerCommandCenter from "@/pages/OwnerCommandCenter";
+import SmartLearningEngine from "@/pages/SmartLearningEngine";
+import ModularAutomation from "@/pages/ModularAutomation";
+import TransformationStory from "@/pages/TransformationStory";
 import AutomatedBlogSystem from "@/pages/automated-blog-system";
 import AutopilotDashboard from "@/pages/autopilot-dashboard";
 import AuthVerify from "@/pages/auth-verify";
@@ -209,6 +213,10 @@ function Router() {
       {/* Admin and Demo Routes */}
       <Route path="/admin-dashboard" component={AdminDashboard} />
       <Route path="/insane-ai-demo" component={InsaneAiDemo} />
+      <Route path="/owner-command-center" component={OwnerCommandCenter} />
+      <Route path="/smart-learning-engine" component={SmartLearningEngine} />
+      <Route path="/modular-automation" component={ModularAutomation} />
+      <Route path="/transformation-story" component={TransformationStory} />
       <Route path="/insane-demo" component={InsaneDemo} />
       <Route path="/mobile-pricing" component={MobileOptimizedPricing} />
       <Route path="/automated-blog-system" component={AutomatedBlogSystem} />
