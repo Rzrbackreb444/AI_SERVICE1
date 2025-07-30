@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle, ArrowRight, Phone, Mail } from "lucide-react";
+import { CheckCircle, ArrowRight, Mail } from "lucide-react";
 import { Link } from "wouter";
 
 export default function FundingSuccess() {
@@ -53,10 +53,7 @@ export default function FundingSuccess() {
                 <Mail className="w-5 h-5 mr-2" />
                 thelaundromatfb@gmail.com
               </a>
-              <a href="tel:+15551234567" className="flex items-center text-green-600 hover:text-green-700">
-                <Phone className="w-5 h-5 mr-2" />
-                (555) 123-FUND
-              </a>
+
             </div>
           </div>
           

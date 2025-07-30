@@ -44,9 +44,8 @@ export function StructuredData() {
         ],
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+1-479-883-4314",
           "contactType": "Customer Service",
-          "email": "thelaundromatfb@gmail.com"
+          "email": "support@laundryiq.solutions"
         }
       },
       {

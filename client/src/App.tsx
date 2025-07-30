@@ -73,6 +73,8 @@ import AdaptiveIndustryDetection from "@/pages/adaptive-industry-detection";
 import IntegrationsDashboard from "@/pages/integrations-dashboard";
 import AdminDashboard from "@/pages/admin-dashboard";
 import InsaneAiDemo from "@/pages/insane-ai-demo";
+import ChatWidget from "@/components/ChatWidget";
+import AutomationCommandCenter from "@/pages/automation-command-center";
 import OwnerCommandCenter from "@/pages/OwnerCommandCenter";
 import SmartLearningEngine from "@/pages/SmartLearningEngine";
 import ModularAutomation from "@/pages/ModularAutomation";
@@ -248,6 +250,7 @@ function Router() {
       <Route path="/google-setup" component={GoogleSetup} />
       <Route path="/analytics-dashboard" component={AnalyticsDashboard} />
       <Route path="/stripe-setup" component={StripeSetup} />
+      <Route path="/automation-command-center" component={AutomationCommandCenter} />
       
       <Route component={NotFound} />
     </Switch>
@@ -276,6 +279,7 @@ function App() {
               <ContactModal>
                 <></>
               </ContactModal>
+              <ChatWidget />
             </div>
             <Toaster />
           </TooltipProvider>

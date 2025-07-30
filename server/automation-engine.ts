@@ -6,8 +6,8 @@ const twilioClient = process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_T
   ? twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN)
   : null;
 
-const OWNER_PHONE = '+14798834314';  // Your personal phone for alerts
-const TWILIO_FROM_PHONE = process.env.TWILIO_PHONE_NUMBER || '+14155238886';  // Twilio number for sending
+const OWNER_PHONE = process.env.OWNER_PHONE_NUMBER || '';  // Owner phone for alerts from env
+const TWILIO_FROM_PHONE = process.env.TWILIO_PHONE_NUMBER || 'whatsapp:+14155238886';  // Twilio WhatsApp number
 const OWNER_EMAIL = 'thelaundromatfb@gmail.com';
 
 export class AutomationEngine {
