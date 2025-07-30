@@ -185,6 +185,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Stripe Webhook Handler
+  app.post("/api/stripe/webhook", async (req, res) => {
+    const { handleStripeWebhook } = await import("./stripe-webhooks");
+    await handleStripeWebhook(req, res);
+  });
+
   // Customer Feedback API
   app.post("/api/feedback", async (req, res) => {
     try {
