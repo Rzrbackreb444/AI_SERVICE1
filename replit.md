@@ -2,7 +2,7 @@
 
 ## Overview
 
-LaundroTech™ is THE definitive enterprise-level AI-powered business intelligence platform for commercial laundry operations. Unlike competitors who offer basic POS systems, LaundryIQ provides comprehensive business analytics in simple terms that enable data-driven decisions. Built to compete directly with proven solutions like Curbsidelaundries.com ($1.5M annual revenue) by offering superior AI insights, predictive analytics, and operational intelligence that others cannot match. Complete enterprise solution including wash & fold POS, real-time business intelligence, predictive equipment maintenance, revenue optimization, and customer analytics - all designed to generate $149/month subscriptions targeting $10,000/month income for stroke survivor entrepreneur.
+LaundroTech™ is THE definitive enterprise-level AI-powered business intelligence platform for commercial laundry operations. Unlike competitors who offer basic POS systems, LaundroTech provides comprehensive business analytics in simple terms that enable data-driven decisions. Built as the universal intelligence layer that integrates with ANY equipment manufacturer API - Alliance, Dexter, Continental, Electrolux - positioning us as the brain that makes any equipment smart. Built to compete directly with proven solutions like Curbsidelaundries.com ($1.5M annual revenue) by offering superior AI insights, predictive analytics, and operational intelligence that others cannot match. Complete enterprise solution including wash & fold POS, real-time business intelligence, predictive equipment maintenance, revenue optimization, and customer analytics - all designed to generate $149/month subscriptions targeting $10,000/month income for stroke survivor entrepreneur.
 
 ## User Preferences
 
@@ -235,7 +235,7 @@ The application follows a full-stack architecture with a clear separation betwee
 - Ready for immediate Ryan Smith demonstration and partnership discussions
 - Authentic platform with real functionality, not placeholder content
 
-**PLATFORM STATUS**: Complete professional platform ready for immediate launch on owned laundryiq.solutions domain. Service Guy AI demo functional with real API connections. Ready for Ryan Smith partnership approach.
+**PLATFORM STATUS**: Complete professional platform ready for immediate launch on owned laundryiq.solutions domain. Service Guy AI demo functional with real API connections. **STRATEGIC PIVOT**: Platform positioned as universal intelligence layer that integrates with ANY manufacturer API - ready for Alliance partnership if Ryan has competing development, or direct laundromat sales if not.
 
 ### REAL BUSINESS SYSTEM COMPLETE (January 29, 2025) - SCORE: 10/10
 **FUNCTIONAL POS & SUBSCRIPTION SYSTEM FOR STROKE SURVIVOR'S FAMILY BUSINESS**:
