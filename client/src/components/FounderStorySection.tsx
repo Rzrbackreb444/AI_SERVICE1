@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Heart, Brain, Target, Users } from 'lucide-react';
-import nickKremersPhoto from "@assets/460672100_531600456183583_4302237929172513944_n_1753613127753.jpg";
+import nickKremersPhoto from "@assets/Nick_1753844331359.jpg";
 
 export default function FounderStorySection() {
   return (

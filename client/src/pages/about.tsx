@@ -7,7 +7,7 @@ import {
   Target, Lightbulb, Shield, Zap, Star, CheckCircle,
   ArrowRight, MessageCircle, Facebook, Mail
 } from 'lucide-react';
-import nickKremersPhoto from "@assets/460672100_531600456183583_4302237929172513944_n_1753613127753.jpg";
+import nickKremersPhoto from "@assets/Nick_1753844331359.jpg";
 
 export default function About() {
   const stats = [

@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Heart, Award, Users } from "lucide-react";
-import nickKremersPhoto from "@assets/460672100_531600456183583_4302237929172513944_n_1753613127753.jpg";
+import nickKremersPhoto from "@assets/Nick_1753844331359.jpg";
 import ContactModal from "@/components/contact-modal";
 
 export default function FounderStory() {

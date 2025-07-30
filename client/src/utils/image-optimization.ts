@@ -17,7 +17,7 @@ export const IMAGE_STRATEGY = {
   
   // Profile/avatar images
   profile: {
-    nick: "/assets/460672100_531600456183583_4302237929172513944_n_1753613127753.jpg",
+    nick: "/assets/Nick_1753844331359.jpg",
     purpose: "Personal branding and about pages"
   }
 };
