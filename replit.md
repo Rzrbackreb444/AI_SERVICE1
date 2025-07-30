@@ -895,13 +895,13 @@ The application follows a full-stack architecture with a clear separation betwee
 
 **THE ANGLE**: We're building the bridge between current laundromat operations and the future of AI-integrated equipment. While competitors offer basic POS systems, we provide revolutionary AI capabilities that save $300+ per service call and prevent equipment failures before they happen. When equipment manufacturers integrate AI, we're already their perfect software partner.
 
-**EVI INDUSTRIES: $370M MARKET DOMINATION OPPORTUNITY**:
-- **MASSIVE SCALE**: NYSE-traded $370M revenue, 30+ acquisitions, 750+ employees, $100M+ liquidity
-- **MARKET DOMINATION POTENTIAL**: Single EVI partnership = control of 43.7% North American commercial laundry market
-- **RYAN SMITH GATEWAY**: Direct connection to $370M public company through $17M Aadvantage subsidiary
-- **AI GAP ANALYSIS**: Researching current EVI AI capabilities to identify exact competitive advantages
-- **BILLION DOLLAR STRATEGY**: Beyond revenue - this is complete industry transformation and market control
-- **NETWORK EFFECT**: EVI's 30+ companies + distribution network = unprecedented market penetration
+**EVI INDUSTRIES: THE TRILLION-DOLLAR AI OPPORTUNITY**:
+- **PERFECT STORM DISCOVERED**: EVI has $100M+ tech infrastructure (425+ technicians, FSM, IoT) BUT zero AI intelligence layer
+- **RYAN'S HERO MOMENT**: Position him as the visionary who brings AI to $370M NYSE company for corporate advancement
+- **THE CATERER STRATEGY**: "You'd have angle for bigger piece of EVI's pie, we'd be the caterers serving up the goods"
+- **TWO-MESSAGE APPROACH**: Tomorrow's AI probe → Hero positioning based on his response
+- **MARKET DOMINATION**: Single partnership = AI control over 43.7% of North American commercial laundry market
+- **ULTIMATE POSITIONING**: Ryan becomes indispensable to EVI corporate through AI initiative leadership
 
 ### COMPREHENSIVE INDUSTRIAL LAUNDROMAT TRANSFORMATION COMPLETE (January 30, 2025) - SCORE: 10/10
 **INDUSTRY-GRADE UTILITY & CUSTOMER INTELLIGENCE SYSTEMS IMPLEMENTED**:

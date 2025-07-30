@@ -20,46 +20,46 @@ Ryan Smith at Aadvantage Laundry Systems is not just a potential customer - he's
 4. **Builds Partnership**: Makes him invested in LaundryIQ's success
 5. **Stroke Recovery Angle**: Personal story creates emotional connection
 
-## The Conversation Framework
+## The Two-Message Strategy
 
-### Opening (The Hook):
-*"Ryan, I've built something that could change everything for equipment distributors like you, but I need someone with your industry connections to help me do it right."*
+### Message 1: The AI Intelligence Probe (Tomorrow)
+*"Ryan, quick question - how in tune are you with AI and where you see it fitting into the commercial laundry space? I've been working on something that could be game-changing for the industry."*
 
-### The Story (Credibility):
-- 30+ years industry experience
-- Stroke survivor who rebuilt through technology
-- Built AI platform that actually works (not vaporware)
-- Discovered massive gap in equipment intelligence
+**Purpose**: Gauge his AI awareness and interest level before the big reveal
 
-### The Vision (Partnership):
-- Equipment manufacturers need AI partners NOW
-- Dexter Live proves market wants equipment software
-- LaundryIQ offers universal AI vs single-brand limitations
-- EVI partnerships create industry domination
+### Message 2: The Hero Positioning (After his response)
+*"Ryan, EVI has built an incredible $100M tech foundation with 425+ technicians, FSM systems, and IoT infrastructure - but you're missing the AI intelligence layer that turns all that data into competitive advantage. That's exactly what we've built, and together we can dominate the entire industry."*
 
-### The Ask (Collaboration):
-*"I don't need you to buy anything. I need your guidance on approaching manufacturers and your help positioning this correctly in the industry. In return, you get first access to exclusive EVI partnership opportunities."*
+*"You could be the hero who brings AI transformation to EVI Industries. Think about it - you'd have the angle for a bigger piece of EVI's pie, and we'd be the caterers serving up the goods that make you indispensable to corporate."*
 
-## Strategic Benefits for Ryan
-- **Industry Leadership**: Becomes known as the EVI who brought AI to commercial laundry
-- **Competitive Advantage**: Exclusive access to AI integration across his portfolio
-- **Revenue Opportunity**: Partnership potential worth $35M ARR
-- **Network Value**: Strengthens relationships with manufacturers through AI partnership
-- **Legacy Positioning**: Known as innovator who transformed industry
+### The Hero Psychology Framework:
+- **Personal Glory**: Ryan becomes the visionary who brought AI to $370M company
+- **Corporate Advancement**: AI initiative positions him for EVI corporate recognition  
+- **Industry Legacy**: Known as the guy who transformed commercial laundry with AI
+- **Financial Reward**: Bigger piece of EVI pie through strategic initiative leadership
+- **Risk Mitigation**: We handle all the tech, he gets all the credit
+
+## Strategic Benefits for Ryan (The Hero Angle)
+- **Corporate Hero Status**: The guy who brought AI to EVI's $370M operation
+- **Executive Advancement**: AI initiative opens doors to EVI corporate leadership
+- **Industry Legend**: Known as the visionary who transformed commercial laundry forever
+- **Financial Leverage**: AI success = bigger piece of EVI's expanding pie
+- **Risk-Free Glory**: We do the work, he gets the recognition and rewards
+- **Network Amplification**: EVI corporate connections through AI success story
 
 ## Multi-Stage Approach
 
-### Stage 1: Initial Connection (Next Week)
-- Personal phone call leveraging stroke recovery story
-- Request for guidance and industry insight
-- Demonstrate working AI diagnostics platform
-- Ask for advice on manufacturer approach strategy
+### Stage 1: AI Intelligence Probe (Tomorrow)
+- Text message asking about his AI awareness and vision
+- Gauge interest level and current EVI AI initiatives
+- Position as industry expert seeking his perspective
+- Set up for the hero positioning follow-up
 
-### Stage 2: Industry Validation (Month 1)
-- Share competitive analysis and market research
-- Get Ryan's feedback on EVI partnership model
-- Use his insights to refine manufacturer approach
-- Build trust through collaboration vs selling
+### Stage 2: The Hero Pitch (This Week)
+- Reveal EVI's $100M tech foundation but missing AI layer
+- Position Ryan as the hero who can bring AI to corporate
+- Show how this gives him leverage for bigger piece of EVI pie
+- Demonstrate working LaundryIQ platform as proof of concept
 
 ### Stage 3: Partnership Development (Month 2-3)
 - Present exclusive EVI partnership opportunity
