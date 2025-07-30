@@ -1,0 +1,49 @@
+⚙️ Core Components of the Demo Platform
+1. AI Companion Engine
+Behavioral modeling: Tracks user patterns (frequency of visits, stress indicators) for adaptive UX.
+
+Emotionally aware feedback: Tone-matching suggestions, prompts with empathetic phrasing.
+
+Voice UI (optional): EVI-style voice responses powered by speech-to-text + sentiment analysis.
+
+2. Predictive Diagnostics Module
+Machine simulator: Generates virtual washer/dryer statuses (runtime, efficiency, faults).
+
+Forecast engine: Predicts future failures based on simulated usage.
+
+Suggested actions: “Schedule service,” “Optimize cycle settings,” etc., with ROI estimate.
+
+3. Owner Intelligence Dashboard
+Dynamic tiles: Revenue graphs, customer flow, loyalty data, NPS score (real or mock).
+
+Scenario planner: “What happens if I upgrade X?” — simulate impact on profits and uptime.
+
+Gamified insights: Rank by performance, energy saved, happy customers.
+
+4. Whitelabel Skin Switcher
+Live toggle: Instantly change UI branding (AAdvantage, EVI, Southside, etc.).
+
+Custom color schemes: Match logos, accent colors, typography in seconds.
+
+Brand logic hooks: Different default metrics per brand (Southside = speed, EVI = loyalty).
+
+5. AI-Generated Onboarding Flow
+Avatar guide: A digital assistant walks new users through setup.
+
+Adaptive flow: If user clicks “I’m new,” it simplifies. If “I’ve done this,” it fast-tracks.
+
+Emotional tone shift: Friendly when uncertain; assertive when confident.
+
+6. Demo Mode Overlay
+Guided walkthrough timer: Optional autoplay that walks Ryan through core features.
+
+Narrative scripting: "Meet LaundryIQ — the strategic layer behind every wash."
+
+Call-to-action pause points: Prompts Ryan with questions: “Want to see ROI simulation?”
+
+🧠 Bonus Experiential Touches
+Feature	Effect	Impact
+Ambient background AI hints	Subtle tips based on usage	Feels alive and intuitive
+EVI-branded AI voice	Greets Ryan personally, reacts to his choices	Emotional connection
+Future prediction modal	“Here’s what your stores could look like in 6 months”	Visionary and practical
+Data light-up animation	Metrics update in real time with glowing node effect	Sensory engagement
