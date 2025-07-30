@@ -74,9 +74,12 @@ export default function CustomerIntelligence() {
     const loadCustomerData = async () => {
       setLoading(true);
       try {
+        console.log('Loading customer analytics...');
         const response = await fetch('/api/customer-analytics');
+        console.log('Customer analytics response status:', response.status);
         if (response.ok) {
           const data = await response.json();
+          console.log('Customer analytics data:', data);
           setAnalytics(data);
           
           // Convert API data to customer format

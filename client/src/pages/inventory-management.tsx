@@ -35,9 +35,12 @@ export default function InventoryManagement() {
   useEffect(() => {
     const loadInventory = async () => {
       try {
+        console.log('Loading inventory...');
         const response = await fetch('/api/inventory');
+        console.log('Inventory response status:', response.status);
         if (response.ok) {
           const data = await response.json();
+          console.log('Inventory data:', data);
           const formattedInventory = data.map((item: any) => ({
             id: item.id,
             name: item.name,

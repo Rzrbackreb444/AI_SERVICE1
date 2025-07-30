@@ -78,6 +78,7 @@ export default function POSSystem() {
   };
 
   const processPayment = async (paymentMethod: string) => {
+    console.log(`Processing payment: $${total} via ${paymentMethod}`);
     try {
       const response = await fetch('/api/pos/transaction', {
         method: 'POST',

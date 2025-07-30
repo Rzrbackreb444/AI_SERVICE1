@@ -20,9 +20,12 @@ export default function BusinessAnalytics() {
   useEffect(() => {
     const loadAnalytics = async () => {
       try {
+        console.log('Loading business analytics...');
         const response = await fetch('/api/customer-analytics');
+        console.log('Business analytics response status:', response.status);
         if (response.ok) {
           const data = await response.json();
+          console.log('Business analytics data:', data);
           setMetrics({
             dailyRevenue: 1247.50,
             weeklyRevenue: 8932.25,
