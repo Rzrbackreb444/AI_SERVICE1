@@ -395,6 +395,10 @@ Provide 4-6 realistic recommendations based on actual commercial laundry optimiz
     });
   });
 
+  // Import and register advanced analytics routes
+  const { registerAdvancedAnalyticsRoutes } = await import("./routes/advanced-analytics");
+  registerAdvancedAnalyticsRoutes(app);
+
   const httpServer = createServer(app);
   return httpServer;
 }

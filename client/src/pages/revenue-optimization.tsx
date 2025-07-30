@@ -1,365 +1,365 @@
-import { useState, useEffect } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState, useEffect } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { useQuery } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
-import {
-  TrendingUp,
-  TrendingDown,
-  DollarSign,
-  Target,
-  Calendar,
-  Activity,
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { 
+  DollarSign, 
+  TrendingUp, 
+  Target, 
+  Users, 
+  Clock,
+  Zap,
   BarChart3,
   PieChart,
-  LineChart,
-  Zap,
-  Clock,
-  Users,
-  Settings,
-  AlertCircle
+  Calculator,
+  Lightbulb,
+  Star,
+  ArrowUpRight
 } from "lucide-react";
+import { IndustrialPanel, IndustrialHeader, IndustrialGrid } from "@/components/IndustrialLayout";
+import { useToast } from "@/hooks/use-toast";
 
-interface RevenueOptimization {
-  category: string;
-  currentRevenue: number;
-  optimizedRevenue: number;
-  improvement: number;
-  confidence: number;
-  timeToImplement: string;
-  actions: string[];
-  priority: 'low' | 'medium' | 'high' | 'critical';
-  impact: 'minor' | 'moderate' | 'significant' | 'major';
+interface OptimizationStrategy {
+  strategy: string;
+  impact: string;
+  implementation: string;
+  roi: string;
 }
 
-interface PricingAnalysis {
-  serviceType: string;
-  currentPrice: number;
-  optimalPrice: number;
-  demandElasticity: number;
-  competitorAverage: number;
-  recommendedAdjustment: number;
-  projectedImpact: number;
+interface RevenueOptimization {
+  pricingOptimization: OptimizationStrategy[];
+  operationalImprovements: OptimizationStrategy[];
+  customerRetention: OptimizationStrategy[];
+  newRevenues: OptimizationStrategy[];
+  summary: {
+    totalPotentialIncrease: string;
+    investmentRequired: string;
+    expectedRoi: string;
+  };
 }
 
 export default function RevenueOptimization() {
-  const [selectedMetric, setSelectedMetric] = useState<'revenue' | 'pricing' | 'efficiency'>('revenue');
-  
-  // Get revenue optimization data
-  const { data: optimizations, isLoading: optimizationsLoading } = useQuery({
-    queryKey: ['/api/analytics/revenue-optimizations'],
-    refetchInterval: 60000
-  });
+  const { toast } = useToast();
+  const [currentRevenue, setCurrentRevenue] = useState('34580');
+  const [goals, setGoals] = useState('Increase monthly revenue by 25% within 6 months');
+  const [timeframe, setTimeframe] = useState('6 months');
+  const [optimization, setOptimization] = useState<RevenueOptimization | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  // Get pricing analysis
-  const { data: pricingData, isLoading: pricingLoading } = useQuery({
-    queryKey: ['/api/analytics/pricing-analysis'],
-    refetchInterval: 300000 // 5 minutes
-  });
+  const generateOptimization = async () => {
+    setLoading(true);
+    try {
+      const response = await fetch('/api/revenue-optimization', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currentRevenue: currentRevenue,
+          goals: goals,
+          timeframe: timeframe
+        })
+      });
 
-  // Get efficiency metrics
-  const { data: efficiencyData, isLoading: efficiencyLoading } = useQuery({
-    queryKey: ['/api/analytics/efficiency-metrics'],
-    refetchInterval: 30000
-  });
-
-  const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case 'critical': return 'bg-red-500';
-      case 'high': return 'bg-orange-500';
-      case 'medium': return 'bg-yellow-500';
-      case 'low': return 'bg-green-500';
-      default: return 'bg-gray-500';
+      if (response.ok) {
+        const data = await response.json();
+        setOptimization(data);
+        toast({
+          title: "Optimization Analysis Complete",
+          description: "AI-powered revenue strategies generated successfully",
+        });
+      } else {
+        throw new Error('Failed to generate optimization');
+      }
+    } catch (error) {
+      console.error('Revenue optimization error:', error);
+      toast({
+        title: "Analysis Failed",
+        description: "Unable to generate optimization strategies. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
     }
   };
-
-  const getImpactIcon = (impact: string) => {
-    switch (impact) {
-      case 'major': return <TrendingUp className="w-5 h-5 text-green-600" />;
-      case 'significant': return <BarChart3 className="w-5 h-5 text-blue-600" />;
-      case 'moderate': return <Activity className="w-5 h-5 text-yellow-600" />;
-      case 'minor': return <Clock className="w-5 h-5 text-gray-600" />;
-      default: return <Activity className="w-5 h-5" />;
-    }
-  };
-
-  if (optimizationsLoading || pricingLoading || efficiencyLoading) {
-    return (
-      <div className="p-6 space-y-6">
-        <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Revenue Optimization</h1>
-          <div className="animate-pulse bg-gray-200 h-8 w-32 rounded"></div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5, 6].map(i => (
-            <div key={i} className="animate-pulse bg-gray-200 h-48 rounded-lg"></div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  const totalOptimization = Array.isArray(optimizations) ? 
-    optimizations.reduce((sum: number, opt: RevenueOptimization) => sum + opt.improvement, 0) : 0;
-  const avgConfidence = Array.isArray(optimizations) && optimizations.length > 0 ?
-    optimizations.reduce((sum: number, opt: RevenueOptimization) => sum + opt.confidence, 0) / optimizations.length : 0;
-  const highPriorityCount = Array.isArray(optimizations) ?
-    optimizations.filter((opt: RevenueOptimization) => opt.priority === 'high' || opt.priority === 'critical').length : 0;
 
   return (
-    <div className="p-6 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Revenue Optimization</h1>
-          <p className="text-gray-600 mt-1">AI-powered profit forecasting and revenue enhancement</p>
+    <IndustrialGrid className="bg-gradient-to-br from-slate-100 to-slate-200">
+      <IndustrialHeader 
+        title="REVENUE OPTIMIZATION ENGINE"
+        subtitle="AI-POWERED BUSINESS GROWTH STRATEGIES"
+        controls={
+          <Badge className="bg-green-500 text-white font-mono">
+            <DollarSign className="h-4 w-4 mr-1" />
+            GROWTH ACCELERATOR
+          </Badge>
+        }
+      />
+
+      {/* Input Panel */}
+      <IndustrialPanel title="BUSINESS PARAMETERS" status="operational">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="space-y-2">
+            <Label className="font-mono text-steel-700">CURRENT MONTHLY REVENUE</Label>
+            <div className="relative">
+              <DollarSign className="absolute left-3 top-3 h-4 w-4 text-steel-500" />
+              <Input 
+                value={currentRevenue}
+                onChange={(e) => setCurrentRevenue(e.target.value)}
+                className="pl-10 font-mono"
+                placeholder="34580"
+              />
+            </div>
+          </div>
+          
+          <div className="space-y-2">
+            <Label className="font-mono text-steel-700">TARGET TIMEFRAME</Label>
+            <Input 
+              value={timeframe}
+              onChange={(e) => setTimeframe(e.target.value)}
+              className="font-mono"
+              placeholder="6 months"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label className="font-mono text-steel-700">BUSINESS GOALS</Label>
+            <Textarea 
+              value={goals}
+              onChange={(e) => setGoals(e.target.value)}
+              className="font-mono min-h-[100px]"
+              placeholder="Increase monthly revenue by 25% within 6 months"
+            />
+          </div>
         </div>
-        <div className="flex space-x-2">
-          {(['revenue', 'pricing', 'efficiency'] as const).map((metric) => (
-            <Button
-              key={metric}
-              variant={selectedMetric === metric ? "default" : "outline"}
-              size="sm"
-              onClick={() => setSelectedMetric(metric)}
-            >
-              {metric.charAt(0).toUpperCase() + metric.slice(1)}
-            </Button>
-          ))}
+
+        <div className="flex justify-center mt-6">
+          <Button 
+            onClick={generateOptimization}
+            disabled={loading}
+            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-3 font-mono"
+          >
+            {loading ? (
+              <>
+                <div className="animate-spin h-4 w-4 mr-2 border-2 border-white border-t-transparent rounded-full"></div>
+                ANALYZING...
+              </>
+            ) : (
+              <>
+                <Calculator className="h-4 w-4 mr-2" />
+                GENERATE OPTIMIZATION STRATEGY
+              </>
+            )}
+          </Button>
         </div>
-      </div>
+      </IndustrialPanel>
 
-      {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Optimization Potential</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">+${totalOptimization.toLocaleString()}</div>
-            <p className="text-xs text-gray-500 mt-1">Monthly revenue increase</p>
-          </CardContent>
-        </Card>
+      {/* Results */}
+      {optimization && (
+        <>
+          {/* Summary Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+            <Card className="border-green-300 bg-gradient-to-br from-green-50 to-green-100">
+              <CardContent className="p-6 text-center">
+                <TrendingUp className="h-8 w-8 mx-auto mb-3 text-green-600" />
+                <div className="text-2xl font-mono font-bold text-green-700">
+                  {optimization.summary.totalPotentialIncrease}
+                </div>
+                <div className="text-sm text-green-600">Potential Revenue Increase</div>
+              </CardContent>
+            </Card>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">High Priority Items</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-orange-600">{highPriorityCount}</div>
-            <p className="text-xs text-gray-500 mt-1">Immediate action needed</p>
-          </CardContent>
-        </Card>
+            <Card className="border-blue-300 bg-gradient-to-br from-blue-50 to-blue-100">
+              <CardContent className="p-6 text-center">
+                <DollarSign className="h-8 w-8 mx-auto mb-3 text-blue-600" />
+                <div className="text-2xl font-mono font-bold text-blue-700">
+                  {optimization.summary.investmentRequired}
+                </div>
+                <div className="text-sm text-blue-600">Investment Required</div>
+              </CardContent>
+            </Card>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Confidence Level</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-600">{avgConfidence.toFixed(1)}%</div>
-            <p className="text-xs text-gray-500 mt-1">Average recommendation confidence</p>
-          </CardContent>
-        </Card>
+            <Card className="border-purple-300 bg-gradient-to-br from-purple-50 to-purple-100">
+              <CardContent className="p-6 text-center">
+                <Target className="h-8 w-8 mx-auto mb-3 text-purple-600" />
+                <div className="text-2xl font-mono font-bold text-purple-700">
+                  {optimization.summary.expectedRoi}%
+                </div>
+                <div className="text-sm text-purple-600">Expected ROI</div>
+              </CardContent>
+            </Card>
+          </div>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Active Optimizations</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{Array.isArray(optimizations) ? optimizations.length : 0}</div>
-            <p className="text-xs text-gray-500 mt-1">Revenue opportunities</p>
-          </CardContent>
-        </Card>
-      </div>
-
-      {selectedMetric === 'revenue' && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <DollarSign className="w-5 h-5 text-green-500" />
-              <span>Revenue Optimization Opportunities</span>
-            </CardTitle>
-            <CardDescription>
-              AI-identified opportunities to increase revenue and profitability
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {Array.isArray(optimizations) && optimizations.map((optimization: RevenueOptimization, index: number) => (
-                <div key={index} className="border rounded-lg p-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      {getImpactIcon(optimization.impact)}
-                      <div>
-                        <h3 className="font-semibold">{optimization.category}</h3>
-                        <p className="text-sm text-gray-600">Impact: {optimization.impact}</p>
+          {/* Strategy Sections */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+            
+            {/* Pricing Optimization */}
+            <IndustrialPanel title="PRICING OPTIMIZATION" status="operational">
+              <div className="space-y-4">
+                {optimization.pricingOptimization.map((strategy, index) => (
+                  <Card key={index} className="border-orange-200 bg-orange-50">
+                    <CardContent className="p-4">
+                      <div className="flex items-start gap-3">
+                        <div className="bg-orange-500 text-white rounded-full p-2 flex-shrink-0">
+                          <DollarSign className="h-4 w-4" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-mono font-bold text-orange-900 mb-2">{strategy.strategy}</div>
+                          <div className="text-sm text-orange-700 mb-2">{strategy.impact}</div>
+                          <div className="text-xs text-orange-600 mb-2">
+                            <strong>Implementation:</strong> {strategy.implementation}
+                          </div>
+                          <Badge className="bg-orange-600 text-white font-mono">
+                            ROI: {strategy.roi}
+                          </Badge>
+                        </div>
                       </div>
-                    </div>
-                    <div className="text-right">
-                      <Badge className={`${getPriorityColor(optimization.priority)} text-white`}>
-                        {optimization.priority.toUpperCase()}
-                      </Badge>
-                      <p className="text-sm text-gray-600 mt-1">
-                        {optimization.timeToImplement}
-                      </p>
-                    </div>
-                  </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </IndustrialPanel>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                      <p className="text-sm font-medium text-gray-700">Current Revenue</p>
-                      <p className="text-lg font-bold">
-                        ${optimization.currentRevenue.toLocaleString()}
-                      </p>
-                    </div>
-                    
-                    <div>
-                      <p className="text-sm font-medium text-gray-700">Optimized Revenue</p>
-                      <p className="text-lg font-bold text-green-600">
-                        ${optimization.optimizedRevenue.toLocaleString()}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-sm font-medium text-gray-700">Improvement</p>
-                      <div className="flex items-center space-x-2">
-                        <TrendingUp className="w-4 h-4 text-green-500" />
-                        <span className="text-lg font-bold text-green-600">
-                          +${optimization.improvement.toLocaleString()}
-                        </span>
+            {/* Operational Improvements */}
+            <IndustrialPanel title="OPERATIONAL IMPROVEMENTS" status="operational">
+              <div className="space-y-4">
+                {optimization.operationalImprovements.map((improvement, index) => (
+                  <Card key={index} className="border-blue-200 bg-blue-50">
+                    <CardContent className="p-4">
+                      <div className="flex items-start gap-3">
+                        <div className="bg-blue-500 text-white rounded-full p-2 flex-shrink-0">
+                          <Zap className="h-4 w-4" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-mono font-bold text-blue-900 mb-2">{improvement.strategy}</div>
+                          <div className="text-sm text-blue-700 mb-2">{improvement.impact}</div>
+                          <div className="text-xs text-blue-600 mb-2">
+                            <strong>Implementation:</strong> {improvement.implementation}
+                          </div>
+                          <Badge className="bg-blue-600 text-white font-mono">
+                            ROI: {improvement.roi}
+                          </Badge>
+                        </div>
                       </div>
-                    </div>
-                  </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </IndustrialPanel>
 
-                  <div>
-                    <p className="text-sm font-medium text-gray-700 mb-2">Confidence Level</p>
-                    <div className="flex items-center space-x-2">
-                      <Progress value={optimization.confidence} className="flex-1" />
-                      <span className="text-sm font-medium">{optimization.confidence}%</span>
-                    </div>
-                  </div>
+            {/* Customer Retention */}
+            <IndustrialPanel title="CUSTOMER RETENTION" status="operational">
+              <div className="space-y-4">
+                {optimization.customerRetention.map((retention, index) => (
+                  <Card key={index} className="border-purple-200 bg-purple-50">
+                    <CardContent className="p-4">
+                      <div className="flex items-start gap-3">
+                        <div className="bg-purple-500 text-white rounded-full p-2 flex-shrink-0">
+                          <Users className="h-4 w-4" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-mono font-bold text-purple-900 mb-2">{retention.strategy}</div>
+                          <div className="text-sm text-purple-700 mb-2">{retention.impact}</div>
+                          <div className="text-xs text-purple-600 mb-2">
+                            <strong>Implementation:</strong> {retention.implementation}
+                          </div>
+                          <Badge className="bg-purple-600 text-white font-mono">
+                            ROI: {retention.roi}
+                          </Badge>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </IndustrialPanel>
 
-                  <div className="bg-blue-50 rounded p-3">
-                    <p className="text-sm font-medium text-gray-700 mb-2">Recommended Actions:</p>
-                    <ul className="text-sm text-gray-900 space-y-1">
-                      {optimization.actions.map((action, idx) => (
-                        <li key={idx} className="flex items-start space-x-2">
-                          <span className="text-blue-500 mt-0.5">•</span>
-                          <span>{action}</span>
-                        </li>
-                      ))}
-                    </ul>
+            {/* New Revenue Streams */}
+            <IndustrialPanel title="NEW REVENUE OPPORTUNITIES" status="operational">
+              <div className="space-y-4">
+                {optimization.newRevenues.map((revenue, index) => (
+                  <Card key={index} className="border-green-200 bg-green-50">
+                    <CardContent className="p-4">
+                      <div className="flex items-start gap-3">
+                        <div className="bg-green-500 text-white rounded-full p-2 flex-shrink-0">
+                          <Lightbulb className="h-4 w-4" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-mono font-bold text-green-900 mb-2">{revenue.strategy}</div>
+                          <div className="text-sm text-green-700 mb-2">{revenue.impact}</div>
+                          <div className="text-xs text-green-600 mb-2">
+                            <strong>Implementation:</strong> {revenue.implementation}
+                          </div>
+                          <Badge className="bg-green-600 text-white font-mono">
+                            ROI: {revenue.roi}
+                          </Badge>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </IndustrialPanel>
+
+          </div>
+
+          {/* Action Items */}
+          <IndustrialPanel title="IMPLEMENTATION ROADMAP" status="operational" className="mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Card className="border-steel-300">
+                <CardHeader>
+                  <CardTitle className="font-mono text-steel-900 flex items-center">
+                    <Clock className="h-5 w-5 mr-2" />
+                    IMMEDIATE (0-30 DAYS)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2 text-sm">
+                    <div>• Implement pricing adjustments</div>
+                    <div>• Launch loyalty program enhancements</div>
+                    <div>• Optimize peak hour operations</div>
                   </div>
-                </div>
-              ))}
+                </CardContent>
+              </Card>
+
+              <Card className="border-steel-300">
+                <CardHeader>
+                  <CardTitle className="font-mono text-steel-900 flex items-center">
+                    <Target className="h-5 w-5 mr-2" />
+                    SHORT-TERM (1-3 MONTHS)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2 text-sm">
+                    <div>• Deploy operational improvements</div>
+                    <div>• Launch new service offerings</div>
+                    <div>• Implement customer retention programs</div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-steel-300">
+                <CardHeader>
+                  <CardTitle className="font-mono text-steel-900 flex items-center">
+                    <Star className="h-5 w-5 mr-2" />
+                    LONG-TERM (3-6 MONTHS)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2 text-sm">
+                    <div>• Scale successful initiatives</div>
+                    <div>• Explore additional revenue streams</div>
+                    <div>• Monitor and optimize performance</div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
-          </CardContent>
-        </Card>
+          </IndustrialPanel>
+
+        </>
       )}
 
-      {selectedMetric === 'pricing' && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <Target className="w-5 h-5 text-blue-500" />
-              <span>Dynamic Pricing Analysis</span>
-            </CardTitle>
-            <CardDescription>
-              Optimal pricing recommendations based on demand elasticity and competitor analysis
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {Array.isArray(pricingData) && pricingData.map((pricing: PricingAnalysis, index: number) => (
-                <div key={index} className="border rounded-lg p-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="font-semibold">{pricing.serviceType}</h3>
-                      <p className="text-sm text-gray-600">Current: ${pricing.currentPrice.toFixed(2)}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-lg font-bold text-green-600">
-                        ${pricing.optimalPrice.toFixed(2)}
-                      </p>
-                      <p className="text-sm text-gray-600">Optimal Price</p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                      <p className="text-sm font-medium text-gray-700">Competitor Avg</p>
-                      <p className="text-sm">${pricing.competitorAverage.toFixed(2)}</p>
-                    </div>
-                    
-                    <div>
-                      <p className="text-sm font-medium text-gray-700">Demand Elasticity</p>
-                      <p className="text-sm">{pricing.demandElasticity.toFixed(2)}</p>
-                    </div>
-
-                    <div>
-                      <p className="text-sm font-medium text-gray-700">Adjustment</p>
-                      <p className={`text-sm font-medium ${pricing.recommendedAdjustment > 0 ? 'text-green-600' : 'text-red-600'}`}>
-                        {pricing.recommendedAdjustment > 0 ? '+' : ''}${pricing.recommendedAdjustment.toFixed(2)}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-sm font-medium text-gray-700">Projected Impact</p>
-                      <p className="text-sm font-bold text-green-600">
-                        +${pricing.projectedImpact.toLocaleString()}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {selectedMetric === 'efficiency' && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <Zap className="w-5 h-5 text-yellow-500" />
-              <span>Operational Efficiency</span>
-            </CardTitle>
-            <CardDescription>
-              Performance metrics and efficiency optimization recommendations
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {efficiencyData && Object.entries(efficiencyData).map(([key, data]: [string, any]) => (
-                <div key={key} className="bg-gray-50 rounded-lg p-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-semibold capitalize">{key.replace(/([A-Z])/g, ' $1')}</h3>
-                    <Activity className="w-5 h-5 text-blue-500" />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">Current</span>
-                      <span className="font-medium">{data.current}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">Target</span>
-                      <span className="font-medium text-green-600">{data.target}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">Improvement</span>
-                      <span className={`font-medium ${data.improvement > 0 ? 'text-green-600' : 'text-red-600'}`}>
-                        {data.improvement > 0 ? '+' : ''}{data.improvement}%
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      )}
-    </div>
+    </IndustrialGrid>
   );
 }

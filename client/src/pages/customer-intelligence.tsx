@@ -69,6 +69,12 @@ export default function CustomerIntelligence() {
   const [analytics, setAnalytics] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
+  // FORCE CONSOLE OUTPUT ON EVERY RENDER
+  console.log('=== CUSTOMER INTELLIGENCE COMPONENT RENDER ===');
+  console.log('Analytics state:', analytics);
+  console.log('Customer data length:', customerData.length);
+  console.log('Loading state:', loading);
+
   // Load real customer data from API
   useEffect(() => {
     const loadCustomerData = async () => {

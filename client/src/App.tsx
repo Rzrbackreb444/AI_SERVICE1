@@ -2,7 +2,7 @@ import { Route, Switch } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import Navigation from "@/components/Navigation";
-import ImmersiveDashboard from "@/pages/immersive-dashboard";
+import MainDashboard from "@/pages/main-dashboard";
 import IndustrialServiceGuy from "@/pages/industrial-service-guy";
 import UtilityOptimization from "@/pages/utility-optimization";
 import CustomerIntelligence from "@/pages/customer-intelligence";
@@ -10,6 +10,10 @@ import ApplyFunding from "@/pages/apply-funding";
 import POSSystem from "@/pages/pos-system";
 import BusinessAnalytics from "@/pages/business-analytics";
 import InventoryManagement from "@/pages/inventory-management";
+import TestRealData from "@/pages/test-real-data";
+import EquipmentMonitor from "@/pages/equipment-monitor";
+import RevenueOptimization from "@/pages/revenue-optimization";
+import AdvancedDashboard from "@/pages/advanced-dashboard";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,8 +33,8 @@ export default function App() {
       <div className="min-h-screen bg-gray-50">
         <Navigation />
         <Switch>
-          <Route path="/" component={ImmersiveDashboard} />
-          <Route path="/dashboard" component={ImmersiveDashboard} />
+          <Route path="/" component={MainDashboard} />
+          <Route path="/dashboard" component={MainDashboard} />
           <Route path="/service-guy" component={IndustrialServiceGuy} />
           <Route path="/utility-optimization" component={UtilityOptimization} />
           <Route path="/customer-intelligence" component={CustomerIntelligence} />
@@ -38,16 +42,23 @@ export default function App() {
           <Route path="/pos" component={POSSystem} />
           <Route path="/analytics" component={BusinessAnalytics} />
           <Route path="/inventory" component={InventoryManagement} />
+          <Route path="/test" component={TestRealData} />
+          <Route path="/equipment" component={EquipmentMonitor} />
+          <Route path="/revenue-optimization" component={RevenueOptimization} />
+          <Route path="/advanced-dashboard" component={AdvancedDashboard} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
                 <h1 className="text-2xl font-bold mb-4">LaundryIQ - Industrial Platform</h1>
                 <p className="text-gray-600 mb-4">Enterprise-grade laundromat management</p>
                 <div className="space-y-2">
-                  <div><a href="/" className="text-blue-600 hover:text-blue-800 underline">Dashboard</a></div>
+                  <div><a href="/dashboard" className="text-blue-600 hover:text-blue-800 underline">Main Dashboard</a></div>
                   <div><a href="/service-guy" className="text-blue-600 hover:text-blue-800 underline">Service Guy AI</a></div>
                   <div><a href="/utility-optimization" className="text-blue-600 hover:text-blue-800 underline">Utility Optimization</a></div>
                   <div><a href="/customer-intelligence" className="text-blue-600 hover:text-blue-800 underline">Customer Intelligence</a></div>
+                  <div><a href="/pos" className="text-blue-600 hover:text-blue-800 underline">POS System</a></div>
+                  <div><a href="/inventory" className="text-blue-600 hover:text-blue-800 underline">Inventory Management</a></div>
+                  <div><a href="/analytics" className="text-blue-600 hover:text-blue-800 underline">Business Analytics</a></div>
                 </div>
               </div>
             </div>
