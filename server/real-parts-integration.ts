@@ -216,8 +216,13 @@ class RealPartsIntegration {
       });
 
       let content = response.choices[0].message.content || '{}';
-      // Clean up any markdown formatting
+      // Clean up any markdown formatting and extra characters
       content = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      // Remove any trailing text after the JSON
+      const jsonMatch = content.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        content = jsonMatch[0];
+      }
       const analysis = JSON.parse(content);
       return {
         likelyPartNumbers: analysis.likelyPartNumbers || [],
