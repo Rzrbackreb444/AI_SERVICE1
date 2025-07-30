@@ -1,7 +1,10 @@
 import { Route, Switch } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
-import ComprehensiveLaundromatPlatform from "@/pages/comprehensive-laundromat-platform";
+import ImmersiveDashboard from "@/pages/immersive-dashboard";
+import IndustrialServiceGuy from "@/pages/industrial-service-guy";
+import UtilityOptimization from "@/pages/utility-optimization";
+import CustomerIntelligence from "@/pages/customer-intelligence";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,16 +23,22 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen">
         <Switch>
-          <Route path="/" component={ComprehensiveLaundromatPlatform} />
-          <Route path="/platform" component={ComprehensiveLaundromatPlatform} />
+          <Route path="/" component={ImmersiveDashboard} />
+          <Route path="/dashboard" component={ImmersiveDashboard} />
+          <Route path="/service-guy" component={IndustrialServiceGuy} />
+          <Route path="/utility-optimization" component={UtilityOptimization} />
+          <Route path="/customer-intelligence" component={CustomerIntelligence} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
-                <h1 className="text-2xl font-bold mb-4">LaundryIQ Platform</h1>
-                <p className="text-gray-600 mb-4">Comprehensive laundromat management solution</p>
-                <a href="/" className="text-blue-600 hover:text-blue-800 underline">
-                  Go to Platform
-                </a>
+                <h1 className="text-2xl font-bold mb-4">LaundryIQ - Industrial Platform</h1>
+                <p className="text-gray-600 mb-4">Enterprise-grade laundromat management</p>
+                <div className="space-y-2">
+                  <div><a href="/" className="text-blue-600 hover:text-blue-800 underline">Dashboard</a></div>
+                  <div><a href="/service-guy" className="text-blue-600 hover:text-blue-800 underline">Service Guy AI</a></div>
+                  <div><a href="/utility-optimization" className="text-blue-600 hover:text-blue-800 underline">Utility Optimization</a></div>
+                  <div><a href="/customer-intelligence" className="text-blue-600 hover:text-blue-800 underline">Customer Intelligence</a></div>
+                </div>
               </div>
             </div>
           </Route>
