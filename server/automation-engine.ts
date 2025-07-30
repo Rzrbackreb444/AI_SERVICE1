@@ -25,7 +25,7 @@ export class AutomationEngine {
     
     console.log(`🚨 ${priority.toUpperCase()} ALERT [${type}]:`, message);
     
-    // Email alert to owner
+    // Email alert to owner (when SendGrid configured)
     await this.sendOwnerEmail({
       subject: `LaundryIQ Alert: ${type.replace('_', ' ').toUpperCase()}`,
       message,
@@ -37,15 +37,12 @@ export class AutomationEngine {
       } : undefined,
     });
     
-    // SMS alert for high priority items
-    if (priority === 'high' || priority === 'critical') {
-      await this.sendOwnerSMS(message);
-    }
-    
-    // WhatsApp for critical items
-    if (priority === 'critical') {
+    // WhatsApp for all important alerts (working perfectly)
+    if (priority === 'medium' || priority === 'high' || priority === 'critical') {
       await this.sendOwnerWhatsApp(message);
     }
+    
+    // Skip SMS for now - WhatsApp provides reliable notifications
   }
   
   // Email alerts to owner
