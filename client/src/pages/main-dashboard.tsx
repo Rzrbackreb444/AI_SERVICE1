@@ -13,7 +13,8 @@ import {
   BarChart3,
   Package,
   CreditCard,
-  Brain
+  Brain,
+  Target
 } from "lucide-react";
 import { IndustrialPanel, IndustrialButton, IndustrialHeader, IndustrialGrid } from "@/components/IndustrialLayout";
 
@@ -309,6 +310,24 @@ export default function MainDashboard() {
             >
               <Brain className="h-4 w-4 mr-2" />
               LAUNCH AI TOOLS
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Industry Analysis - DOMINATION STRATEGY */}
+      <div className="mt-4">
+        <Card className="border-2 border-red-300 bg-gradient-to-br from-red-50 to-red-100">
+          <CardContent className="p-4 sm:p-6 text-center">
+            <Target className="h-8 sm:h-12 w-8 sm:w-12 mx-auto mb-3 sm:mb-4 text-red-600" />
+            <div className="text-lg sm:text-xl font-mono font-bold text-red-900 mb-2">$6.8B INDUSTRY DOMINATION</div>
+            <div className="text-xs sm:text-sm text-red-700 mb-3 sm:mb-4">Complete competitive analysis showing our AI advantages over Cents, CleanCloud, Curbside</div>
+            <Button 
+              className="bg-red-600 hover:bg-red-700 text-white px-4 sm:px-8 py-2 sm:py-3 font-mono text-sm sm:text-base"
+              onClick={() => window.location.href = '/industry-analysis'}
+            >
+              <Target className="h-4 w-4 mr-2" />
+              ANALYZE COMPETITORS
             </Button>
           </CardContent>
         </Card>
