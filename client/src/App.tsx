@@ -84,6 +84,8 @@ import ScalabilityShowcase from "@/pages/ScalabilityShowcase";
 import ComprehensiveFeatures from "@/pages/ComprehensiveFeatures";
 import EmotionalTransformation from "@/pages/EmotionalTransformation";
 import EnhancedHomepage from "@/pages/EnhancedHomepage";
+import FreeTrial from "@/pages/FreeTrial";
+import SupportCenter from "@/pages/SupportCenter";
 import AutomatedBlogSystem from "@/pages/automated-blog-system";
 import AutopilotDashboard from "@/pages/autopilot-dashboard";
 import AuthVerify from "@/pages/auth-verify";
@@ -231,6 +233,9 @@ function Router() {
       <Route path="/comprehensive-features" component={ComprehensiveFeatures} />
       <Route path="/emotional-transformation" component={EmotionalTransformation} />
       <Route path="/enhanced-homepage" component={EnhancedHomepage} />
+      <Route path="/free-trial" component={FreeTrial} />
+      <Route path="/support" component={SupportCenter} />
+      <Route path="/support-center" component={SupportCenter} />
       <Route path="/insane-demo" component={InsaneDemo} />
       <Route path="/mobile-pricing" component={MobileOptimizedPricing} />
       <Route path="/automated-blog-system" component={AutomatedBlogSystem} />
