@@ -81,6 +81,8 @@ import InteractiveFeatureShowcase from "@/pages/InteractiveFeatureShowcase";
 import TrustSignals from "@/pages/TrustSignals";
 import OnboardingFlow from "@/pages/OnboardingFlow";
 import ScalabilityShowcase from "@/pages/ScalabilityShowcase";
+import ComprehensiveFeatures from "@/pages/ComprehensiveFeatures";
+import EmotionalTransformation from "@/pages/EmotionalTransformation";
 import AutomatedBlogSystem from "@/pages/automated-blog-system";
 import AutopilotDashboard from "@/pages/autopilot-dashboard";
 import AuthVerify from "@/pages/auth-verify";
@@ -225,6 +227,8 @@ function Router() {
       <Route path="/trust-signals" component={TrustSignals} />
       <Route path="/onboarding-flow" component={OnboardingFlow} />
       <Route path="/scalability" component={ScalabilityShowcase} />
+      <Route path="/comprehensive-features" component={ComprehensiveFeatures} />
+      <Route path="/emotional-transformation" component={EmotionalTransformation} />
       <Route path="/insane-demo" component={InsaneDemo} />
       <Route path="/mobile-pricing" component={MobileOptimizedPricing} />
       <Route path="/automated-blog-system" component={AutomatedBlogSystem} />
