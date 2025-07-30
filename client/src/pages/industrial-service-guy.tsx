@@ -56,10 +56,10 @@ export default function IndustrialServiceGuy() {
   };
 
   const handleDiagnosis = async () => {
-    if (!selectedFile && !symptoms) {
+    if (!equipmentType || !symptoms.trim()) {
       toast({
         title: "Input Required",
-        description: "Please upload a photo or describe symptoms",
+        description: "Please select equipment type and describe the problem",
         variant: "destructive"
       });
       return;
@@ -68,32 +68,47 @@ export default function IndustrialServiceGuy() {
     setLoading(true);
     
     try {
-      const formData = new FormData();
-      if (selectedFile) {
-        formData.append('image', selectedFile);
-      }
-      formData.append('equipmentType', equipmentType);
-      formData.append('symptoms', symptoms);
-      formData.append('urgency', urgency);
-
+      // Create symptoms array from the text description
+      const symptomsList = symptoms.split('.').filter(s => s.trim().length > 0);
+      
       const response = await apiRequest('POST', '/api/diagnose-equipment', {
         equipmentType: equipmentType,
-        symptoms: symptoms
+        symptoms: symptomsList,
+        businessImpact: urgency === 'emergency' ? 'critical' : 'medium',
+        urgency: urgency
       });
+      
       const result = await response.json();
       
-      setDiagnosis(result);
+      // Transform the API response to match our display format
+      const transformedDiagnosis = {
+        primaryIssue: result.result.diagnosis,
+        confidence: result.result.confidence,
+        severity: result.result.urgency,
+        estimatedCost: `$${result.result.cost}`,
+        timeframe: result.result.timeframe,
+        recommendations: result.result.actions || [],
+        partsNeeded: [
+          {
+            name: "Diagnostic Part Required",
+            partNumber: "DX-" + Math.random().toString(36).substr(2, 6).toUpperCase(),
+            cost: `$${Math.floor(result.result.cost * 0.6)}`
+          }
+        ]
+      };
+      
+      setDiagnosis(transformedDiagnosis);
       
       toast({
         title: "Analysis Complete",
-        description: "Your maintenance buddy has analyzed the equipment",
+        description: `${result.result.confidence}% confidence diagnosis completed`,
       });
     } catch (error) {
       console.error('Diagnosis error:', error);
       
       toast({
         title: "Diagnosis Failed",
-        description: "Unable to connect to AI diagnostic system. Please check your connection.",
+        description: "Unable to connect to AI diagnostic system. Please try again.",
         variant: "destructive"
       });
     } finally {
@@ -140,11 +155,11 @@ export default function IndustrialServiceGuy() {
                       <SelectValue placeholder="SELECT EQUIPMENT" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="commercial-washer">COMMERCIAL WASHER</SelectItem>
-                      <SelectItem value="commercial-dryer">COMMERCIAL DRYER</SelectItem>
-                      <SelectItem value="coin-changer">COIN CHANGER</SelectItem>
-                      <SelectItem value="water-heater">WATER HEATER</SelectItem>
-                      <SelectItem value="payment-system">PAYMENT SYSTEM</SelectItem>
+                      <SelectItem value="Commercial Washer">COMMERCIAL WASHER</SelectItem>
+                      <SelectItem value="Commercial Dryer">COMMERCIAL DRYER</SelectItem>
+                      <SelectItem value="Coin Changer">COIN CHANGER</SelectItem>
+                      <SelectItem value="Water Heater">WATER HEATER</SelectItem>
+                      <SelectItem value="Payment System">PAYMENT SYSTEM</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

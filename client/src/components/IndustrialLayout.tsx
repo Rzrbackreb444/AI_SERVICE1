@@ -49,9 +49,10 @@ export function IndustrialPanel({ title, status = 'operational', children, class
 interface IndustrialButtonProps {
   children: ReactNode;
   onClick?: () => void;
-  variant?: 'primary' | 'secondary' | 'danger';
+  variant?: 'primary' | 'secondary' | 'danger' | 'steel' | 'emergency';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
+  disabled?: boolean;
 }
 
 export function IndustrialButton({ 
@@ -59,12 +60,15 @@ export function IndustrialButton({
   onClick, 
   variant = 'primary', 
   size = 'md', 
-  className 
+  className,
+  disabled = false
 }: IndustrialButtonProps) {
   const variantStyles = {
     primary: 'bg-steel-600 hover:bg-steel-700 text-white border-steel-700',
     secondary: 'bg-steel-100 hover:bg-steel-200 text-steel-900 border-steel-300',
-    danger: 'bg-red-600 hover:bg-red-700 text-white border-red-700'
+    danger: 'bg-red-600 hover:bg-red-700 text-white border-red-700',
+    steel: 'bg-steel-600 hover:bg-steel-700 text-white border-steel-700',
+    emergency: 'bg-red-600 hover:bg-red-700 text-white border-red-700 animate-pulse'
   };
 
   const sizeStyles = {
@@ -76,6 +80,7 @@ export function IndustrialButton({
   return (
     <Button
       onClick={onClick}
+      disabled={disabled}
       className={cn(
         'font-mono border-2 transition-all duration-200',
         variantStyles[variant],
