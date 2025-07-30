@@ -21,6 +21,7 @@ import EquipmentVendorIntegration from "@/pages/equipment-vendor-integration";
 import PremiumDemoDashboard from "@/pages/premium-demo-dashboard";
 import LiveDemo from "@/pages/live-demo";
 import MeetingNotes from "@/pages/meeting-notes";
+import EnterpriseIntelligence from "@/pages/enterprise-intelligence";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -63,6 +64,7 @@ export default function App() {
           <Route path="/premium-demo" component={PremiumDemoDashboard} />
           <Route path="/live-demo" component={LiveDemo} />
           <Route path="/meeting-notes" component={MeetingNotes} />
+          <Route path="/enterprise-intelligence" component={EnterpriseIntelligence} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">

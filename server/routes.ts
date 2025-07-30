@@ -5,6 +5,7 @@ import OpenAI from "openai";
 import { equipmentManager } from './equipment-integration';
 import { enterpriseStorage } from './enterprise-storage';
 import { createDexterLiveDemo, setupRealTimeDemo } from './dexter-live-integration';
+import { enterpriseAI } from './enterprise-ai-engine';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -13,46 +14,35 @@ const openai = new OpenAI({
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
 
-  // Equipment diagnostic endpoint - your competitive advantage over Curbside
+  // Enterprise AI diagnostic endpoint - intelligently scaled processing
   app.post("/api/diagnose-equipment", async (req, res) => {
     try {
-      const { equipmentType, symptoms } = req.body;
+      const { equipmentType, symptoms, realTimeData, businessImpact = 'medium', urgency = 'priority' } = req.body;
 
       if (!equipmentType || !symptoms) {
         return res.status(400).json({ error: "Equipment type and symptoms required" });
       }
 
-      const prompt = `You are an expert commercial laundry equipment technician with 30+ years experience. 
+      // Determine accuracy requirements based on business context
+      const accuracyRequired = businessImpact === 'critical' ? 98 : 
+                             businessImpact === 'high' ? 95 : 
+                             businessImpact === 'medium' ? 90 : 85;
 
-Equipment: ${equipmentType}
-Symptoms: ${symptoms}
+      const request = {
+        type: 'diagnostic' as const,
+        data: { equipmentType, symptoms, realTimeData },
+        businessImpact,
+        urgency,
+        accuracyRequired
+      };
 
-Provide a diagnostic analysis in this JSON format:
-{
-  "diagnosis": "Most likely cause of the problem",
-  "confidence": 85,
-  "estimatedCost": 350,
-  "urgency": "high",
-  "actionSteps": ["Step 1", "Step 2", "Step 3"],
-  "preventionTips": ["Prevention tip 1", "Prevention tip 2"],
-  "whenToCallTech": "Call a technician if..."
-}
-
-Base your diagnosis on real commercial laundry equipment issues. Be specific and practical.`;
-
-      const completion = await openai.chat.completions.create({
-        model: "gpt-4o",
-        messages: [{ role: "user", content: prompt }],
-        response_format: { type: "json_object" },
-      });
-
-      const result = JSON.parse(completion.choices[0].message.content || "{}");
+      const result = await enterpriseAI.processRequest(request);
       
-      console.log(`AI Diagnostic: ${equipmentType} - ${symptoms.substring(0, 50)}...`);
+      console.log(`AI Diagnostic [${result.processing.complexity}]: ${equipmentType} - ${result.processing.confidence}% confidence`);
       
       res.json(result);
     } catch (error) {
-      console.error("Equipment diagnostic error:", error);
+      console.error("Enterprise AI diagnostic error:", error);
       res.status(500).json({ 
         error: "Diagnostic failed",
         message: "Please try again or contact support"
