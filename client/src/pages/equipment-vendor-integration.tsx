@@ -144,7 +144,7 @@ export default function EquipmentVendorIntegration() {
       <div className="container mx-auto px-4 py-8">
         {/* Strategic Overview */}
         <IndustrialGrid className="mb-8">
-          <IndustrialPanel className="md:col-span-2">
+          <IndustrialPanel title="Strategic Overview" className="md:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <Factory className="h-8 w-8 text-cyan-400" />
               <div>
@@ -182,7 +182,7 @@ export default function EquipmentVendorIntegration() {
             </div>
           </IndustrialPanel>
 
-          <IndustrialPanel>
+          <IndustrialPanel title="Immediate Opportunity">
             <div className="flex items-center gap-3 mb-4">
               <Target className="h-6 w-6 text-red-400" />
               <h3 className="text-xl font-bold text-red-400">IMMEDIATE OPPORTUNITY</h3>
@@ -219,7 +219,7 @@ export default function EquipmentVendorIntegration() {
           <TabsContent value="partners" className="space-y-4">
             <div className="grid gap-4">
               {partnerOpportunities.map((partner, index) => (
-                <IndustrialPanel key={index}>
+                <IndustrialPanel key={index} title={partner.company}>
                   <div className="flex justify-between items-start mb-4">
                     <div>
                       <h3 className="text-xl font-bold text-cyan-400">{partner.company}</h3>
@@ -265,7 +265,7 @@ export default function EquipmentVendorIntegration() {
           <TabsContent value="advantages" className="space-y-4">
             <div className="grid md:grid-cols-2 gap-4">
               {eviAdvantages.map((category, index) => (
-                <IndustrialPanel key={index}>
+                <IndustrialPanel key={index} title={category.category}>
                   <h3 className="text-xl font-bold text-cyan-400 mb-4">{category.category}</h3>
                   <div className="space-y-2">
                     {category.advantages.map((advantage, idx) => (
@@ -281,7 +281,7 @@ export default function EquipmentVendorIntegration() {
           </TabsContent>
 
           <TabsContent value="projections" className="space-y-4">
-            <IndustrialPanel>
+            <IndustrialPanel title="Revenue Projections">
               <h3 className="text-xl font-bold text-cyan-400 mb-6">5-YEAR REVENUE PROJECTIONS</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -311,7 +311,7 @@ export default function EquipmentVendorIntegration() {
           </TabsContent>
 
           <TabsContent value="strategy" className="space-y-4">
-            <IndustrialPanel>
+            <IndustrialPanel title="Integration Strategy">
               <h3 className="text-xl font-bold text-cyan-400 mb-6">EQUIPMENT INTEGRATION STRATEGY</h3>
               
               <div className="space-y-6">
@@ -350,7 +350,7 @@ export default function EquipmentVendorIntegration() {
         </Tabs>
 
         {/* Call to Action */}
-        <IndustrialPanel className="mt-8 text-center">
+        <IndustrialPanel title="Ready for Action" className="mt-8 text-center">
           <Factory className="h-12 w-12 text-cyan-400 mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-cyan-400 mb-2">READY FOR RYAN SMITH APPROACH</h2>
           <p className="text-slate-300 mb-6">
