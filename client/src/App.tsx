@@ -1,10 +1,12 @@
 import { Route, Switch } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
+import Navigation from "@/components/Navigation";
 import ImmersiveDashboard from "@/pages/immersive-dashboard";
 import IndustrialServiceGuy from "@/pages/industrial-service-guy";
 import UtilityOptimization from "@/pages/utility-optimization";
 import CustomerIntelligence from "@/pages/customer-intelligence";
+import ApplyFunding from "@/pages/apply-funding";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -21,13 +23,15 @@ const queryClient = new QueryClient({
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="min-h-screen">
+      <div className="min-h-screen bg-gray-50">
+        <Navigation />
         <Switch>
           <Route path="/" component={ImmersiveDashboard} />
           <Route path="/dashboard" component={ImmersiveDashboard} />
           <Route path="/service-guy" component={IndustrialServiceGuy} />
           <Route path="/utility-optimization" component={UtilityOptimization} />
           <Route path="/customer-intelligence" component={CustomerIntelligence} />
+          <Route path="/funding" component={ApplyFunding} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
