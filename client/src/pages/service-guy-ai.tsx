@@ -26,14 +26,14 @@ export default function ServiceGuyAI() {
                 REVOLUTIONARY TECHNOLOGY
               </Badge>
               <h1 className="text-5xl font-bold mb-6">
-                Service Guy AI
+                Equipment Diagnostic Assistant
               </h1>
               <p className="text-xl mb-4 text-yellow-400">
-                Your 24/7 Master Technician with 30+ Years Embedded Experience
+                Your Friendly Maintenance Buddy - Available 24/7
               </p>
               <p className="text-lg mb-8 text-gray-300">
-                Revolutionary diagnostic system that puts three decades of master technician expertise in your pocket. 
-                Analyzed over 50,000 real-world equipment failures across 25+ major brands.
+                Like having an experienced mechanic friend who's always available to help. Upload photos, ask questions, 
+                and get helpful suggestions for any equipment issue. Built with 30+ years of real industry experience.
               </p>
               
               <div className="grid md:grid-cols-2 gap-4 mb-8">

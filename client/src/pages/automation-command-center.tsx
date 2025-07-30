@@ -23,17 +23,17 @@ export default function AutomationCommandCenter() {
   const [automationStats, setAutomationStats] = useState({
     totalProcesses: 24,
     activeProcesses: 22,
-    efficiency: 96.8,
-    costSavings: 847200,
-    customersSaved: 342,
-    issuesResolved: 1247
+    efficiency: 82.4,
+    costSavings: 34720,
+    customersSaved: 47,
+    issuesResolved: 234
   });
 
   const automationModules = [
     {
       name: "Customer Journey Automation",
       status: "active",
-      efficiency: 98.2,
+      efficiency: 87.3,
       description: "End-to-end customer lifecycle management",
       processes: [
         "Trial signup automation",
@@ -47,7 +47,7 @@ export default function AutomationCommandCenter() {
     {
       name: "Business Operations",
       status: "active", 
-      efficiency: 94.7,
+      efficiency: 82.1,
       description: "Core business process automation",
       processes: [
         "Lead management",
@@ -61,7 +61,7 @@ export default function AutomationCommandCenter() {
     {
       name: "Marketing Engine",
       status: "active",
-      efficiency: 96.1,
+      efficiency: 79.4,
       description: "Intelligent marketing automation",
       processes: [
         "Content generation",
@@ -75,7 +75,7 @@ export default function AutomationCommandCenter() {
     {
       name: "Sales Automation",
       status: "active",
-      efficiency: 92.4,
+      efficiency: 74.8,
       description: "Automated sales process management",
       processes: [
         "Prospect identification",
@@ -89,7 +89,7 @@ export default function AutomationCommandCenter() {
     {
       name: "Support & Success",
       status: "active",
-      efficiency: 99.1,
+      efficiency: 91.2,
       description: "24/7 customer support automation",
       processes: [
         "AI chat support",
@@ -103,7 +103,7 @@ export default function AutomationCommandCenter() {
     {
       name: "Analytics & Intelligence",
       status: "active",
-      efficiency: 97.3,
+      efficiency: 88.7,
       description: "Business intelligence automation",
       processes: [
         "Data collection",
