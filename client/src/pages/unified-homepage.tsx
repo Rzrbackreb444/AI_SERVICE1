@@ -314,7 +314,7 @@ export default function UnifiedHomepage() {
             
             <Link href="/kreaitorverse">
               <Button size="lg" variant="outline" className="border-slate-600 text-white hover:bg-slate-800">
-                Explore Kreaitorverse
+                Explore AlphAIOmegAI Publishing
                 <BookOpen className="h-5 w-5 ml-2" />
               </Button>
             </Link>

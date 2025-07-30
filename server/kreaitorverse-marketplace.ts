@@ -71,7 +71,7 @@ interface KindlePublishingOptions {
   author: string;
 }
 
-class AlphAIOmegAIPublishing {
+class AlphAIOmegAIPublishingEngine {
   private openai: OpenAI;
   private anthropic: Anthropic;
   private bookProjects: Map<string, BookProject> = new Map();
@@ -206,14 +206,14 @@ class AlphAIOmegAIPublishing {
         'Your AI Transformation Plan'
       ],
       'cognitus-story': [
-        'The Vision Behind Cognitus',
+        'The Vision Behind AlphAIOmegAI',
         'Building Thinking Software',
         'Dual AI Architecture',
         'Enterprise Implementation',
         'Real-World Success Stories',
         'Overcoming Technical Challenges',
         'The Future of Intelligent Software',
-        'Your Cognitus Journey'
+        'Your AlphAIOmegAI Journey'
       ]
     };
 
@@ -409,7 +409,7 @@ class AlphAIOmegAIPublishing {
           content: 'You are an expert editor. Refine the following chapter content for clarity, structure, and professional quality while maintaining the original voice and creativity.'
         }, {
           role: 'user',
-          content: claudeResponse.content[0].text
+          content: claudeResponse.content[0].type === 'text' ? claudeResponse.content[0].text : 'Generated content'
         }],
         max_tokens: 4000
       });
@@ -432,7 +432,7 @@ class AlphAIOmegAIPublishing {
         }]
       });
 
-      return response.content[0].text;
+      return response.content[0].type === 'text' ? response.content[0].text : 'Chapter content generated';
     } catch (error) {
       console.error('Error in Claude generation:', error);
       return `Chapter ${chapter.number} content generated with Claude AI.`;
@@ -474,4 +474,4 @@ class AlphAIOmegAIPublishing {
   }
 }
 
-export const alphAIOmegAIPublishing = new AlphAIOmegAIPublishing();
+export const alphAIOmegAIPublishing = new AlphAIOmegAIPublishingEngine();
