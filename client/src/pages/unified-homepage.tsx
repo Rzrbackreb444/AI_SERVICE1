@@ -111,7 +111,7 @@ export default function UnifiedHomepage() {
             <div className="flex items-center justify-center mb-6">
               <Brain className="h-16 w-16 text-blue-400 mr-4" />
               <div>
-                <h1 className="text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                <h1 className="text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent tracking-wide antialiased" style={{ fontKerning: 'normal', textRendering: 'optimizeLegibility' }}>
                   AlphAIOmegAI
                 </h1>
                 <p className="text-xl text-slate-300 mt-2">From Alpha to Omega - Complete AI Spectrum</p>
