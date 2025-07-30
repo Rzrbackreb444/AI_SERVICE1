@@ -26,6 +26,9 @@ import LiveDemoShowstopper from "@/pages/live-demo-showstopper";
 import RyanSmithDemo from "@/pages/ryan-smith-demo";
 import AdaptiveDemo from "@/pages/adaptive-demo";
 import CommandConsole from "@/pages/command-console";
+import DexterOptimizationSuite from "@/pages/dexter-optimization-suite";
+import EquipmentIntelligenceCenter from "@/pages/equipment-intelligence-center";
+import UnifiedEquipmentDashboard from "@/pages/unified-equipment-dashboard";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -73,6 +76,9 @@ export default function App() {
           <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
           <Route path="/adaptive-demo" component={AdaptiveDemo} />
           <Route path="/command-console" component={CommandConsole} />
+          <Route path="/dexter-optimization-suite" component={DexterOptimizationSuite} />
+          <Route path="/equipment-intelligence-center" component={EquipmentIntelligenceCenter} />
+          <Route path="/unified-equipment-dashboard" component={UnifiedEquipmentDashboard} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">

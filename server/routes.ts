@@ -7,6 +7,8 @@ import { equipmentManager } from './equipment-integration';
 import { enterpriseStorage } from './enterprise-storage';
 import { createDexterLiveDemo, setupRealTimeDemo } from './dexter-live-integration';
 import { enterpriseAI } from './enterprise-ai-engine';
+import { registerDexterOptimizationRoutes } from './dexter-optimization-engine';
+import { registerContinentalRoutes } from './continental-integration-engine';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -346,6 +348,12 @@ Make it feel personal and emotionally intelligent.`;
       res.status(500).json({ error: "Suggestions temporarily unavailable" });
     }
   });
+
+  // Register Dexter optimization routes
+  registerDexterOptimizationRoutes(app);
+  
+  // Register Continental integration routes  
+  registerContinentalRoutes(app);
 
   // Setup real-time demo data
   setupRealTimeDemo();
