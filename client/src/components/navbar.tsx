@@ -35,7 +35,7 @@ export default function Navbar() {
   ];
 
   const platformMenu = [
-    { name: "Free Trial", href: "/trial", desc: "7-day free trial - no credit card required" },
+    { name: "Free Trial", href: "/free-trial", desc: "10-day free trial - no credit card required" },
     { name: "Pricing Plans", href: "/pricing", desc: "$149/month vs $1,821 competitors" },
     { name: "Enterprise Solutions", href: "/enterprise", desc: "Multi-location management" },
     { name: "Integrations Hub", href: "/integrations", desc: "Connect all business systems - accounting, website, CRM, social media" },

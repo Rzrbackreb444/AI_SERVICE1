@@ -137,6 +137,7 @@ export default function FreeTrial() {
                   <Button 
                     className="w-full" 
                     variant={plan.popular ? "default" : "outline"}
+                    onClick={() => window.location.href = `/subscription-checkout?tier=${plan.name.toLowerCase()}`}
                   >
                     Start Free Trial
                   </Button>

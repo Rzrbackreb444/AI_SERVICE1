@@ -236,6 +236,7 @@ function Router() {
       <Route path="/emotional-transformation" component={EmotionalTransformation} />
       <Route path="/enhanced-homepage" component={EnhancedHomepage} />
       <Route path="/free-trial" component={FreeTrial} />
+      <Route path="/trial" component={FreeTrial} />
       <Route path="/support" component={SupportCenter} />
       <Route path="/support-center" component={SupportCenter} />
       <Route path="/insane-demo" component={InsaneDemo} />
