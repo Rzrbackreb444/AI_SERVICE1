@@ -76,7 +76,7 @@ interface KindlePublication {
   estimatedMonthlySales: number;
 }
 
-export default function KreaitorverseMarketplace() {
+export default function AlphAIOmegAIPublishing() {
   const [selectedBook, setSelectedBook] = useState<string | null>(null);
   const [isCreatingBook, setIsCreatingBook] = useState(false);
   const [newBookData, setNewBookData] = useState({
@@ -141,7 +141,7 @@ export default function KreaitorverseMarketplace() {
     {
       id: 'book_1',
       title: 'The Stroke Survivor\'s Guide to Success',
-      author: 'Cognitus AI',
+      author: 'AlphAIOmegAI',
       genre: 'Self-Help',
       targetAudience: 'Stroke survivors and families',
       description: 'Inspiring guide based on real recovery experiences',
@@ -163,7 +163,7 @@ export default function KreaitorverseMarketplace() {
     {
       id: 'book_2',
       title: 'AI-Powered Business Revolution',
-      author: 'Cognitus AI',
+      author: 'AlphAIOmegAI',
       genre: 'Business',
       targetAudience: 'Entrepreneurs and business owners',
       description: 'How AI transforms traditional business models',
@@ -210,9 +210,9 @@ export default function KreaitorverseMarketplace() {
               <BookOpen className="h-12 w-12 text-purple-400 mr-4" />
               <div>
                 <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
-                  Cognitus Kreaitorverse
+                  AlphAIOmegAI Publishing
                 </h1>
-                <p className="text-xl text-slate-300 mt-2">AI-Powered Literary Marketplace</p>
+                <p className="text-xl text-slate-300 mt-2">From Alpha to Omega - Complete AI Publishing Dominance</p>
               </div>
             </div>
             
