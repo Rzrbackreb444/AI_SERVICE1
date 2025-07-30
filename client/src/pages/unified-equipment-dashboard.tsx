@@ -87,7 +87,7 @@ export default function UnifiedEquipmentDashboard() {
           <Alert className="border-blue-600 bg-blue-950/30 max-w-4xl mx-auto">
             <Network className="h-4 w-4 text-blue-400" />
             <AlertDescription className="text-blue-200">
-              <strong>Ryan's Advantage:</strong> The only platform that provides unified intelligence 
+              <strong>Platform Advantage:</strong> The only platform that provides unified intelligence 
               across all equipment brands, creating natural sales funnels and optimization opportunities.
             </AlertDescription>
           </Alert>
@@ -559,7 +559,7 @@ export default function UnifiedEquipmentDashboard() {
               The Complete Equipment Intelligence Solution
             </h3>
             <p className="text-slate-300 mb-6 max-w-4xl mx-auto text-lg">
-              Ryan, this unified platform gives you unprecedented visibility across all equipment brands. 
+              This unified platform gives you unprecedented visibility across all equipment brands. 
               You're not just selling machines - you're selling intelligence, optimization, and strategic 
               business advantages that your competitors simply cannot match.
             </p>

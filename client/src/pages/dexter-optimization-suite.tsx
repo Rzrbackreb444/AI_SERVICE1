@@ -60,7 +60,7 @@ interface OptimizationRecommendation {
   businessCase: string;
   roi: string;
   urgency: string;
-  ryanApprovalNeeded: boolean;
+  approvalNeeded: boolean;
 }
 
 interface SalesOpportunity {
@@ -70,11 +70,11 @@ interface SalesOpportunity {
     estimatedValue: string;
     reason: string;
     timeline: string;
-    ryanBenefit: string;
+    dealerBenefit: string;
   }>;
   totalOpportunity: string;
   aiAdvantage: string;
-  ryanPositioning: string;
+  dealerPositioning: string;
 }
 
 export default function DexterOptimizationSuite() {
@@ -395,7 +395,7 @@ export default function DexterOptimizationSuite() {
                     <Alert className="border-slate-600 bg-slate-800/30">
                       <Shield className="h-4 w-4 text-slate-400" />
                       <AlertDescription className="text-slate-300">
-                        <strong>Ryan's Authority:</strong> You have full override control. 
+                        <strong>Override Authority:</strong> You have full control over all recommendations. 
                         All changes can be reversed instantly if needed.
                       </AlertDescription>
                     </Alert>
@@ -421,7 +421,7 @@ export default function DexterOptimizationSuite() {
                       <strong>AI Advantage:</strong> {salesOpportunities.aiAdvantage}
                     </p>
                     <p className="text-green-300 text-sm">
-                      <strong>Your Positioning:</strong> {salesOpportunities.ryanPositioning}
+                      <strong>Your Positioning:</strong> {salesOpportunities.dealerPositioning}
                     </p>
                   </CardContent>
                 </Card>
@@ -441,7 +441,7 @@ export default function DexterOptimizationSuite() {
                         </div>
                         <Alert className="border-green-600 bg-green-950/30">
                           <AlertDescription className="text-green-200 text-sm">
-                            <strong>Sales Angle:</strong> {opp.ryanBenefit}
+                            <strong>Sales Angle:</strong> {opp.dealerBenefit}
                           </AlertDescription>
                         </Alert>
                         <Button className="w-full bg-purple-600 hover:bg-purple-700">

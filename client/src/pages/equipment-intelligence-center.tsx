@@ -396,11 +396,11 @@ export default function EquipmentIntelligenceCenter() {
                       </Card>
                     </div>
 
-                    {/* Ryan's Recommendation */}
+                    {/* Strategic Recommendation */}
                     <Alert className={`border-2 ${getRecommendationColor(comparison.ryanRecommendation)}`}>
                       <Shield className="h-4 w-4" />
                       <AlertDescription>
-                        <strong>Ryan's Strategic Recommendation:</strong> {comparison.ryanRecommendation}
+                        <strong>Strategic Recommendation:</strong> {comparison.ryanRecommendation}
                       </AlertDescription>
                     </Alert>
                   </CardContent>
@@ -459,7 +459,7 @@ export default function EquipmentIntelligenceCenter() {
 
                 <Card className="bg-gradient-to-r from-red-900/30 to-orange-900/30 border-red-600">
                   <CardHeader>
-                    <CardTitle className="text-red-400">Ryan's Sales Playbook</CardTitle>
+                    <CardTitle className="text-red-400">Strategic Sales Playbook</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     {unifiedStrategy.ryanSalesAngles.map((angle, index) => (

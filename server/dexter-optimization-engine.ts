@@ -155,7 +155,7 @@ class DexterOptimizationEngine {
         ],
         roi: '$1,740 annual savings',
         urgency: 'medium',
-        ryanApprovalNeeded: true
+        approvalNeeded: true
       },
       {
         machineId: "DXT-T900-003",
@@ -172,7 +172,7 @@ class DexterOptimizationEngine {
         ],
         roi: '$3,200 annual energy savings + $2,100 maintenance savings',
         urgency: 'high',
-        ryanApprovalNeeded: true
+        approvalNeeded: true
       },
       {
         machineId: "DXT-T600-002",
@@ -189,7 +189,7 @@ class DexterOptimizationEngine {
         ],
         roi: '$890 annual maintenance savings + $1,200 customer satisfaction value',
         urgency: 'medium',
-        ryanApprovalNeeded: true
+        approvalNeeded: true
       }
     ];
 
@@ -227,7 +227,7 @@ class DexterOptimizationEngine {
         activeConnections: totalMachines,
         dataPoints: totalMachines * 24 * 7, // Hourly data collection
         aiRecommendations: this.recommendations.length,
-        automationLevel: 'Supervised (Ryan approval required)'
+        automationLevel: 'Supervised (approval required)'
       }
     };
   }
@@ -263,7 +263,7 @@ class DexterOptimizationEngine {
         requiresApproval: !approvedByRyan,
         estimatedDowntime: '15 minutes',
         reversible: true,
-        ryanControl: 'Full override authority maintained'
+        userControl: 'Full override authority maintained'
       },
       businessImpact: {
         customerSatisfaction: '+3% (faster cycles)',
@@ -293,7 +293,7 @@ class DexterOptimizationEngine {
           estimatedValue: '$45,000 - $65,000',
           reason: 'Efficiency below 80% threshold',
           timeline: '30-60 days',
-          ryanBenefit: 'Position as proactive upgrade preventing customer downtime'
+          dealerBenefit: 'Position as proactive upgrade preventing customer downtime'
         },
         {
           type: 'Planned Upgrades',
@@ -301,7 +301,7 @@ class DexterOptimizationEngine {
           estimatedValue: '$85,000 - $120,000',
           reason: 'Predictive lifespan under 20 months',
           timeline: '6-12 months',
-          ryanBenefit: 'Build upgrade pipeline with data-driven recommendations'
+          dealerBenefit: 'Build upgrade pipeline with data-driven recommendations'
         },
         {
           type: 'Technology Enhancement',
@@ -309,12 +309,12 @@ class DexterOptimizationEngine {
           estimatedValue: '$15,000 - $25,000',
           reason: 'X-Series connectivity upgrades',
           timeline: '3-6 months',
-          ryanBenefit: 'Differentiate with smart technology features'
+          dealerBenefit: 'Differentiate with smart technology features'
         }
       ],
       totalOpportunity: '$145,000 - $210,000',
       aiAdvantage: 'LaundryIQ identifies opportunities 6-9 months before traditional methods',
-      ryanPositioning: 'Data-driven equipment advisor using predictive analytics'
+      dealerPositioning: 'Data-driven equipment advisor using predictive analytics'
     };
   }
 }
@@ -334,8 +334,8 @@ export function registerDexterOptimizationRoutes(app: any) {
 
   app.post('/api/dexter-optimize-machine', async (req: Request, res: Response) => {
     try {
-      const { machineId, ryanApproval } = req.body;
-      const optimization = await dexterEngine.optimizeMachineSettings(machineId, ryanApproval);
+      const { machineId, userApproval } = req.body;
+      const optimization = await dexterEngine.optimizeMachineSettings(machineId, userApproval);
       res.json(optimization);
     } catch (error) {
       res.status(500).json({ error: 'Machine optimization failed' });
