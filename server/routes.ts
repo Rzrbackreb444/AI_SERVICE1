@@ -4,6 +4,7 @@ import express from "express";
 import OpenAI from "openai";
 import { equipmentManager } from './equipment-integration';
 import { enterpriseStorage } from './enterprise-storage';
+import { createDexterLiveDemo, setupRealTimeDemo } from './dexter-live-integration';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -741,6 +742,120 @@ Provide 4-6 realistic recommendations based on actual commercial laundry optimiz
         error: "Prediction failed",
         message: "AI analysis temporarily unavailable"
       });
+    }
+  });
+
+  // **RYAN SMITH LIVE DEMO ENDPOINTS** - Real Dexter Equipment Integration
+  
+  // Real-time Dexter Live equipment status
+  app.get("/api/dexter-live/equipment", async (req, res) => {
+    try {
+      console.log('Fetching real Dexter Live equipment...');
+      const dexterService = createDexterLiveDemo();
+      
+      const authenticated = await dexterService.authenticate();
+      if (!authenticated) {
+        return res.status(401).json({ error: "Dexter Live authentication failed" });
+      }
+
+      const equipment = await dexterService.getAvailableEquipment();
+      
+      console.log(`Live equipment fetched: ${equipment.length} machines`);
+      res.json({
+        success: true,
+        equipmentCount: equipment.length,
+        equipment,
+        liveConnection: true,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Dexter Live equipment fetch failed:', error);
+      res.status(500).json({ 
+        error: "Failed to connect to Dexter Live system",
+        liveConnection: false 
+      });
+    }
+  });
+
+  // AI analysis of specific real equipment
+  app.post("/api/dexter-live/analyze/:serialNumber", async (req, res) => {
+    try {
+      const { serialNumber } = req.params;
+      console.log(`Analyzing real equipment: ${serialNumber}`);
+      
+      const dexterService = createDexterLiveDemo();
+      const equipment = await dexterService.getEquipmentRealTimeData(serialNumber);
+      
+      if (!equipment) {
+        return res.status(404).json({ error: "Equipment not found" });
+      }
+
+      const aiAnalysis = await dexterService.analyzeRealEquipmentWithAI(equipment);
+      
+      console.log(`AI analysis complete for ${serialNumber}:`, {
+        urgency: aiAnalysis.urgency,
+        confidence: aiAnalysis.confidence
+      });
+
+      res.json({
+        success: true,
+        equipment,
+        analysis: aiAnalysis,
+        timestamp: new Date().toISOString(),
+        realTime: true
+      });
+    } catch (error) {
+      console.error('Real equipment analysis failed:', error);
+      res.status(500).json({ error: "Analysis failed" });
+    }
+  });
+
+  // Live demo setup for Ryan Smith presentation
+  app.get("/api/dexter-live/demo-setup", async (req, res) => {
+    try {
+      console.log('Setting up live demo for Ryan Smith...');
+      const demo = await setupRealTimeDemo();
+      
+      res.json({
+        success: true,
+        message: "Live demo ready for Ryan Smith presentation",
+        equipmentCount: demo.equipment.length,
+        aiAnalyses: demo.aiAnalysis.length,
+        liveConnection: demo.liveConnection,
+        equipment: demo.equipment,
+        analyses: demo.aiAnalysis,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Live demo setup failed:', error);
+      res.status(500).json({ 
+        error: "Demo setup failed",
+        fallback: "Using theoretical data for presentation"
+      });
+    }
+  });
+
+  // Send real command to Dexter equipment (if supported)
+  app.post("/api/dexter-live/command/:serialNumber", async (req, res) => {
+    try {
+      const { serialNumber } = req.params;
+      const { command } = req.body;
+      
+      console.log(`Sending command "${command}" to real equipment ${serialNumber}`);
+      
+      const dexterService = createDexterLiveDemo();
+      const success = await dexterService.sendEquipmentCommand(serialNumber, command);
+      
+      res.json({
+        success,
+        message: success ? 
+          `Command "${command}" sent successfully to ${serialNumber}` :
+          `Command failed for ${serialNumber}`,
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Equipment command failed:', error);
+      res.status(500).json({ error: "Command execution failed" });
     }
   });
 

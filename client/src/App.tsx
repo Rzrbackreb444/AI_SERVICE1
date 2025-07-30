@@ -19,6 +19,7 @@ import OwnerWalkthrough from "@/pages/owner-walkthrough";
 import IndustryAnalysis from "@/pages/industry-analysis";
 import EquipmentVendorIntegration from "@/pages/equipment-vendor-integration";
 import PremiumDemoDashboard from "@/pages/premium-demo-dashboard";
+import LiveDemo from "@/pages/live-demo";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -59,6 +60,7 @@ export default function App() {
           <Route path="/industry-analysis" component={IndustryAnalysis} />
           <Route path="/equipment-vendor-integration" component={EquipmentVendorIntegration} />
           <Route path="/premium-demo" component={PremiumDemoDashboard} />
+          <Route path="/live-demo" component={LiveDemo} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
