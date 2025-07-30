@@ -67,18 +67,34 @@ export const magicTokens = pgTable("magic_tokens", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-// Service Guy AI diagnostics history
+// Enterprise AI diagnostics with full audit trail
 export const aiDiagnoses = pgTable("ai_diagnoses", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").references(() => users.id),
-  equipmentType: text("equipment_type").notNull(), // washer, dryer, etc
-  symptoms: jsonb("symptoms").notNull(), // array of symptoms
-  diagnosis: jsonb("diagnosis").notNull(), // AI diagnosis result
-  confidence: integer("confidence").notNull(), // 0-100
-  estimatedCost: text("estimated_cost"),
+  companyId: varchar("company_id"), // For enterprise multi-tenant
+  equipmentType: text("equipment_type").notNull(),
+  equipmentModel: text("equipment_model"),
+  equipmentSerialNumber: text("equipment_serial_number"),
+  symptoms: jsonb("symptoms").notNull(),
+  diagnosis: jsonb("diagnosis").notNull(),
+  confidence: integer("confidence").notNull(),
+  estimatedCost: decimal("estimated_cost", { precision: 10, scale: 2 }),
+  urgency: text("urgency").notNull(), // low, medium, high, critical
+  status: text("status").default("pending"), // pending, in_progress, resolved, escalated
+  technicianAssigned: text("technician_assigned"),
+  actualCost: decimal("actual_cost", { precision: 10, scale: 2 }),
+  resolutionTime: integer("resolution_time_hours"),
+  customerSatisfaction: integer("customer_satisfaction"), // 1-5 rating
+  followUpRequired: boolean("follow_up_required").default(false),
+  followUpDate: timestamp("follow_up_date"),
+  aiModelUsed: text("ai_model_used").default("gpt-4o"),
+  processingTime: integer("processing_time_ms"),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
   parts: jsonb("parts"), // recommended parts
   resolved: boolean("resolved").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
 // Location analysis orders

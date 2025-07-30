@@ -2,6 +2,8 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import express from "express";
 import OpenAI from "openai";
+import { equipmentManager } from './equipment-integration';
+import { enterpriseStorage } from './enterprise-storage';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -647,6 +649,100 @@ Provide 4-6 realistic recommendations based on actual commercial laundry optimiz
     
     return solutions[gap] || "LaundryIQ AI-powered solution addressing this gap";
   }
+
+  // Premium Enterprise Fleet Analytics API
+  app.get("/api/enterprise/fleet-analytics", async (req, res) => {
+    try {
+      // Demo equipment fleet for Ryan Smith presentation
+      const demoFleet = [
+        { serialNumber: 'DXT-45B7K9', manufacturer: 'dexter' as const },
+        { serialNumber: 'DXT-78M3N1', manufacturer: 'dexter' as const },
+        { serialNumber: 'CGB-12K4L7', manufacturer: 'continental' as const },
+        { serialNumber: 'CGB-89P2Q6', manufacturer: 'continental' as const },
+        { serialNumber: 'DXT-33R5T8', manufacturer: 'dexter' as const },
+        { serialNumber: 'CGB-44W7E9', manufacturer: 'continental' as const }
+      ];
+
+      // Get comprehensive fleet analytics
+      const analytics = await equipmentManager.getFleetAnalytics(demoFleet);
+      
+      console.log('Enterprise Fleet Analytics Generated:', {
+        totalEquipment: analytics.fleetHealth.totalEquipment,
+        avgHealthScore: analytics.fleetHealth.avgHealthScore,
+        urgentActions: analytics.urgentActions.length,
+        potentialSavings: analytics.costAnalysis.potentialSavings
+      });
+
+      res.json(analytics);
+    } catch (error) {
+      console.error('Fleet analytics error:', error);
+      res.status(500).json({ 
+        error: "Fleet analytics failed",
+        message: "Please check equipment integrations"
+      });
+    }
+  });
+
+  // Real-time equipment status API
+  app.get("/api/enterprise/equipment/:serialNumber", async (req, res) => {
+    try {
+      const { serialNumber } = req.params;
+      const manufacturer = req.query.manufacturer as 'dexter' | 'continental';
+      
+      if (!manufacturer) {
+        return res.status(400).json({ error: "Manufacturer parameter required" });
+      }
+
+      const status = await equipmentManager.getUniversalStatus(serialNumber, manufacturer);
+      const prediction = await equipmentManager.predictUniversalMaintenance(serialNumber, manufacturer);
+      const healthScore = await enterpriseStorage.getEquipmentHealthScore(serialNumber);
+
+      res.json({
+        serialNumber,
+        manufacturer,
+        status,
+        prediction,
+        healthScore,
+        lastUpdated: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error('Equipment status error:', error);
+      res.status(500).json({ 
+        error: "Equipment status failed",
+        message: "Unable to retrieve equipment data"
+      });
+    }
+  });
+
+  // AI-powered maintenance predictions
+  app.post("/api/enterprise/predict-maintenance", async (req, res) => {
+    try {
+      const { serialNumber, manufacturer } = req.body;
+      
+      if (!serialNumber || !manufacturer) {
+        return res.status(400).json({ error: "Serial number and manufacturer required" });
+      }
+
+      const prediction = await equipmentManager.predictUniversalMaintenance(
+        serialNumber, 
+        manufacturer as 'dexter' | 'continental'
+      );
+
+      res.json({
+        serialNumber,
+        manufacturer,
+        prediction,
+        timestamp: new Date().toISOString(),
+        aiModel: 'gpt-4o'
+      });
+    } catch (error) {
+      console.error('Maintenance prediction error:', error);
+      res.status(500).json({ 
+        error: "Prediction failed",
+        message: "AI analysis temporarily unavailable"
+      });
+    }
+  });
 
   const httpServer = createServer(app);
   return httpServer;
