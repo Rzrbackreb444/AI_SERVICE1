@@ -71,7 +71,7 @@ interface KindlePublishingOptions {
   author: string;
 }
 
-class CognitusKreaitorverse {
+class AlphAIOmegAIPublishing {
   private openai: OpenAI;
   private anthropic: Anthropic;
   private bookProjects: Map<string, BookProject> = new Map();
@@ -109,7 +109,7 @@ class CognitusKreaitorverse {
       {
         id: 'book_stroke_guide',
         title: 'The Stroke Survivor\'s Guide to Success',
-        author: 'Cognitus AI',
+        author: 'AlphAIOmegAI',
         genre: 'Self-Help',
         targetAudience: 'Stroke survivors and families',
         description: 'Inspiring guide based on real recovery experiences, targeting the massive stroke recovery market',
@@ -132,7 +132,7 @@ class CognitusKreaitorverse {
       {
         id: 'book_ai_business',
         title: 'AI-Powered Business Revolution',
-        author: 'Cognitus AI',
+        author: 'AlphAIOmegAI',
         genre: 'Business',
         targetAudience: 'Entrepreneurs and business owners',
         description: 'How AI transforms traditional business models and creates new revenue streams',
@@ -155,8 +155,8 @@ class CognitusKreaitorverse {
       },
       {
         id: 'book_cognitus_story',
-        title: 'Cognitus: The Software That Thinks',
-        author: 'Cognitus AI',
+        title: 'AlphAIOmegAI: From Alpha to Omega - The Complete AI Story',
+        author: 'AlphAIOmegAI',
         genre: 'Technology',
         targetAudience: 'Tech enthusiasts and AI professionals',
         description: 'The story behind building enterprise AI that actually thinks and makes decisions',
@@ -262,7 +262,7 @@ class CognitusKreaitorverse {
     const newBook: BookProject = {
       id: bookId,
       title: bookData.title,
-      author: 'Cognitus AI',
+      author: 'AlphAIOmegAI',
       genre: bookData.genre,
       targetAudience: bookData.targetAudience,
       description: bookData.description,
@@ -474,4 +474,4 @@ class CognitusKreaitorverse {
   }
 }
 
-export const cognitusKreaitorverse = new CognitusKreaitorverse();
+export const alphAIOmegAIPublishing = new AlphAIOmegAIPublishing();

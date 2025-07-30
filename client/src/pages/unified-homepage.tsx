@@ -22,7 +22,7 @@ export default function UnifiedHomepage() {
   const platforms = [
     {
       id: 'laundry',
-      name: 'Cognitus Laundry Intelligence',
+      name: 'AlphAIOmegAI Industrial',
       tagline: 'Enterprise AI for Commercial Laundry Operations',
       description: 'Revolutionary AI-powered business intelligence that transforms laundry operations with predictive maintenance, revenue optimization, and real-time insights.',
       icon: Zap,
@@ -41,7 +41,7 @@ export default function UnifiedHomepage() {
     },
     {
       id: 'kreaitorverse',
-      name: 'Cognitus Kreaitorverse',
+      name: 'AlphAIOmegAI Publishing',
       tagline: 'AI-Powered Literary Marketplace & Publishing',
       description: 'Complete Kindle Direct Publishing integration with dual AI ghostwriting, automated marketing, and real-time sales optimization.',
       icon: BookOpen,
@@ -60,7 +60,7 @@ export default function UnifiedHomepage() {
     },
     {
       id: 'loans',
-      name: 'Cognitus Loan Engine',
+      name: 'AlphAIOmegAI Capital',
       tagline: 'Comprehensive Funding & Loan Referral Platform',
       description: 'AI-powered loan matching with enterprise referral commissions, SBA partnerships, and automated application processing.',
       icon: DollarSign,
@@ -79,7 +79,7 @@ export default function UnifiedHomepage() {
     },
     {
       id: 'recovery',
-      name: 'Cognitus Recovery AI',
+      name: 'AlphAIOmegAI Recovery',
       tagline: 'Specialized Stroke Recovery Coaching Platform',
       description: 'AI-powered stroke recovery platform leveraging your 90% recovery success vs 16% average, targeting massive underserved market.',
       icon: Heart,
@@ -112,9 +112,9 @@ export default function UnifiedHomepage() {
               <Brain className="h-16 w-16 text-blue-400 mr-4" />
               <div>
                 <h1 className="text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                  Cognitus™
+                  AlphAIOmegAI
                 </h1>
-                <p className="text-xl text-slate-300 mt-2">The Software That Thinks</p>
+                <p className="text-xl text-slate-300 mt-2">From Alpha to Omega - Complete AI Spectrum</p>
               </div>
             </div>
             
