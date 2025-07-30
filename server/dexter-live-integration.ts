@@ -181,7 +181,6 @@ export class DexterLiveService {
       ];
 
       return equipment;
-      ];
     } catch (error) {
       console.error('Failed to fetch Dexter equipment:', error);
       throw error;
