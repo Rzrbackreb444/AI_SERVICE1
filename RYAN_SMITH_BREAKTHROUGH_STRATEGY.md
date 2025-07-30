@@ -48,15 +48,15 @@
 
 **FRESH FOLLOW-UP MESSAGE - BUILDING ON MOMENTUM:**
 
-"Ryan, fantastic! I'm pumped to show you what we've built.
+"Ryan, sounds great! Looking forward to showing you the live system.
 
-Since our Teams call, I've been thinking about the parts integration angle specifically. Here's what's got me really excited - I've been working on Service Guy AI (yeah, inspired by and named after my dad since we're all friends) and the diagnostic accuracy we're hitting is incredible.
+Since we last talked, I've been diving deeper into the parts integration side. I've developed Service Guy AI - named after my dad who spent decades in equipment service - and the diagnostic accuracy is hitting some impressive numbers.
 
-But here's where I could really use your expertise. You know the dealer landscape better than anyone. The parts automation side is wild - real-time inventory matching, predictive ordering, turning service calls into profit centers. The whole nine yards.
+What's really interesting is the parts automation potential. Real-time inventory matching, predictive ordering, transforming how service techs approach customer calls. The technology is there - AI diagnostics, automated parts integration, business optimization systems.
 
-What I'm curious about is your take on implementation. The technology is ready - AI diagnostics, automated parts integration, business optimization systems. But your perspective on how dealers actually operate day-to-day would be invaluable.
+Your perspective on dealer operations would be valuable though. You understand the day-to-day challenges better than most. I'm curious about your thoughts on implementation and market fit.
 
-I have a feeling this could lead somewhere interesting. Ready to dive deep on that Teams call?
+This could lead somewhere interesting. When works best for you this week?
 
 - Nick"
 
