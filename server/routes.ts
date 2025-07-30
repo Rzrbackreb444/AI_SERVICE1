@@ -30,6 +30,7 @@ import { registerRealAIDiagnosticsRoutes } from "./routes/real-ai-diagnostics";
 import { registerRealLocationIntelligenceRoutes } from "./routes/real-location-intelligence";
 import { registerRealBusinessIntelligenceRoutes } from "./routes/real-business-intelligence";
 import { registerCompetitiveDominationRoutes } from "./routes/competitive-domination";
+import { registerViralMovementRoutes } from "./routes/viral-movement";
 
 // Initialize OpenAI for chat support
 const openai = new OpenAI({
@@ -1726,6 +1727,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register competitive domination routes
   registerCompetitiveDominationRoutes(app);
+  
+  // Register viral movement routes
+  registerViralMovementRoutes(app);
 
   // Automation Command Center Health Endpoint
   app.get("/api/automation/health", async (req, res) => {
