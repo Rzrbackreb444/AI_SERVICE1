@@ -57,6 +57,7 @@ async function handleSubscriptionCreated(subscription: Stripe.Subscription) {
   
   // Get customer details
   const customer = await stripe.customers.retrieve(subscription.customer as string) as Stripe.Customer;
+  const tier = getPlanNameFromPriceId(subscription.items.data[0].price.id);
   
   // Send welcome email with cancellation instructions
   await sendWelcomeEmail({
@@ -64,7 +65,26 @@ async function handleSubscriptionCreated(subscription: Stripe.Subscription) {
     name: customer.name || 'Valued Customer',
     subscriptionId: subscription.id,
     trialEnd: subscription.trial_end ? new Date(subscription.trial_end * 1000) : null,
-    tier: getPlanNameFromPriceId(subscription.items.data[0].price.id),
+    tier,
+  });
+  
+  // Trigger automated workflows
+  const { AutomationEngine } = await import('./automation-engine');
+  
+  await AutomationEngine.triggerCustomerWorkflow({
+    type: 'new_trial',
+    customerEmail: customer.email!,
+    customerName: customer.name || 'Valued Customer',
+    tier,
+    amount: subscription.items.data[0].price.unit_amount! / 100,
+    trialEnd: subscription.trial_end ? new Date(subscription.trial_end * 1000) : undefined,
+  });
+  
+  // Track revenue
+  await AutomationEngine.trackRevenue({
+    type: 'new_subscription',
+    amount: subscription.items.data[0].price.unit_amount! / 100,
+    customerEmail: customer.email!,
   });
   
   // Schedule trial reminder emails if in trial
@@ -164,7 +184,7 @@ function getPlanNameFromPriceId(priceId: string): string {
   return priceMap[priceId] || 'Unknown Plan';
 }
 
-// Email sending functions (implement with your preferred email service)
+// Email sending functions using professional EmailService
 async function sendWelcomeEmail(data: {
   email: string;
   name: string;
@@ -174,23 +194,19 @@ async function sendWelcomeEmail(data: {
 }) {
   console.log('Sending welcome email to:', data.email);
   
-  // TODO: Implement with SendGrid, Mailgun, or your preferred email service
-  const emailContent = `
-    Welcome to LaundryIQ ${data.tier}!
-    
-    Your 10-day free trial is now active${data.trialEnd ? ` until ${data.trialEnd.toLocaleDateString()}` : ''}.
-    
-    🔒 Easy Cancellation: Visit laundryiq.solutions/subscription anytime to cancel with one click.
-    📧 Trial Reminders: We'll email you before your trial ends.
-    🤝 No Surprises: Your card will only be charged after your trial ends.
-    
-    Need help? Reply to this email or call (479) 883-4314.
-    
-    Start using LaundryIQ: https://laundryiq.solutions/dashboard
-  `;
+  if (!data.trialEnd) {
+    console.log('No trial end date provided, skipping welcome email');
+    return;
+  }
+
+  const { EmailService } = await import('./email-service');
   
-  // In production, send actual email here
-  console.log('Welcome email content:', emailContent);
+  await EmailService.sendWelcomeEmail({
+    email: data.email,
+    name: data.name,
+    tier: data.tier,
+    trialEnd: data.trialEnd,
+  });
 }
 
 async function sendTrialEndingEmail(data: {
@@ -202,20 +218,15 @@ async function sendTrialEndingEmail(data: {
 }) {
   console.log('Sending trial ending email to:', data.email);
   
-  const emailContent = `
-    Hi ${data.name},
-    
-    Your LaundryIQ free trial ends ${data.trialEnd.toLocaleDateString()}.
-    
-    Your card will be charged $${data.amount} tomorrow unless you cancel.
-    
-    ✅ Keep LaundryIQ: Do nothing - you're all set!
-    ❌ Cancel: Visit laundryiq.solutions/subscription (takes 30 seconds)
-    
-    Questions? Reply to this email or call (479) 883-4314.
-  `;
+  const { EmailService } = await import('./email-service');
   
-  console.log('Trial ending email content:', emailContent);
+  await EmailService.sendTrialReminderEmail({
+    email: data.email,
+    name: data.name,
+    tier: 'Professional', // Default for now
+    trialEnd: data.trialEnd,
+    amount: data.amount,
+  });
 }
 
 async function sendTrialEndedEmail(data: {
@@ -275,16 +286,11 @@ async function sendPaymentFailedEmail(data: {
 }) {
   console.log('Sending payment failed email to:', data.email);
   
-  const emailContent = `
-    Hi ${data.name},
-    
-    We couldn't process your $${data.amount} payment for LaundryIQ.
-    
-    🔧 Fix Payment: Update your card at laundryiq.solutions/subscription
-    ⏰ Account Access: You have 3 days before service is suspended
-    
-    Questions? Reply to this email or call (479) 883-4314.
-  `;
+  const { EmailService } = await import('./email-service');
   
-  console.log('Payment failed email content:', emailContent);
+  await EmailService.sendPaymentFailedEmail({
+    email: data.email,
+    name: data.name,
+    amount: data.amount,
+  });
 }
