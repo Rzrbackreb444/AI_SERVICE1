@@ -26,6 +26,9 @@ import { CompetitiveAnalysis } from "./competitive-analysis";
 import { registerSitemapRoutes } from "./routes/sitemap";
 import { registerStripeSetupRoutes } from "./routes/stripe-setup";
 import { registerSimpleSubscriptionRoutes } from "./routes/simple-subscriptions";
+import { registerRealAIDiagnosticsRoutes } from "./routes/real-ai-diagnostics";
+import { registerRealLocationIntelligenceRoutes } from "./routes/real-location-intelligence";
+import { registerRealBusinessIntelligenceRoutes } from "./routes/real-business-intelligence";
 
 // Initialize OpenAI for chat support
 const openai = new OpenAI({
@@ -1710,6 +1713,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register simple subscription routes (no database needed)
   registerSimpleSubscriptionRoutes(app);
+  
+  // Register real AI diagnostics
+  registerRealAIDiagnosticsRoutes(app);
+  
+  // Register real location intelligence  
+  registerRealLocationIntelligenceRoutes(app);
+  
+  // Register real business intelligence
+  registerRealBusinessIntelligenceRoutes(app);
 
   // Automation Command Center Health Endpoint
   app.get("/api/automation/health", async (req, res) => {
