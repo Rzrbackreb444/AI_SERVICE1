@@ -1,11 +1,12 @@
 import sgMail from '@sendgrid/mail';
 
 // Initialize SendGrid if API key is available
-if (process.env.SENDGRID_API_KEY) {
-  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+const sendGridKey = process.env.SENDGRID_API_KEY;
+if (sendGridKey && sendGridKey.length > 10) {
+  sgMail.setApiKey(sendGridKey);
   console.log('✅ SendGrid email service initialized');
 } else {
-  console.log('⚠️ SendGrid API key not found - email service disabled');
+  console.log('⚠️ SendGrid API key not valid - email service disabled');
 }
 
 export interface EmailTemplate {
@@ -20,7 +21,8 @@ export class EmailService {
   private static fromEmail = 'support@laundryiq.solutions';
   
   static async sendEmail(template: EmailTemplate): Promise<boolean> {
-    if (!process.env.SENDGRID_API_KEY) {
+    const sendGridKey = process.env.SENDGRID_API_KEY;
+    if (!sendGridKey || sendGridKey.length < 10) {
       console.log('📧 Email would be sent:', template.subject, 'to', template.to);
       return false;
     }

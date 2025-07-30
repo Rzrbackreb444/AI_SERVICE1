@@ -6,7 +6,8 @@ const twilioClient = process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_T
   ? twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN)
   : null;
 
-const OWNER_PHONE = process.env.TWILIO_PHONE_NUMBER || '+14798834314';
+const OWNER_PHONE = '+14798834314';  // Your personal phone for alerts
+const TWILIO_FROM_PHONE = process.env.TWILIO_PHONE_NUMBER || '+14155238886';  // Twilio number for sending
 const OWNER_EMAIL = 'thelaundromatfb@gmail.com';
 
 export class AutomationEngine {
@@ -140,7 +141,7 @@ export class AutomationEngine {
     try {
       await twilioClient.messages.create({
         body: `LaundryIQ Alert: ${message.substring(0, 140)}`,
-        from: process.env.TWILIO_PHONE_NUMBER,
+        from: TWILIO_FROM_PHONE,
         to: OWNER_PHONE,
       });
       console.log('✅ SMS alert sent to owner');
@@ -159,7 +160,7 @@ export class AutomationEngine {
     try {
       await twilioClient.messages.create({
         body: `🚨 CRITICAL LaundryIQ Alert: ${message}`,
-        from: `whatsapp:${process.env.TWILIO_PHONE_NUMBER}`,
+        from: `whatsapp:${TWILIO_FROM_PHONE}`,
         to: `whatsapp:${OWNER_PHONE}`,
       });
       console.log('✅ WhatsApp alert sent to owner');
