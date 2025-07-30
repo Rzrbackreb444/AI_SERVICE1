@@ -555,6 +555,35 @@ Provide 4-6 realistic recommendations based on actual commercial laundry optimiz
         "No demographic analysis",
         "No preventive maintenance AI"
       ]
+    },
+    {
+      company: "Dexter Live",
+      revenue: "$15M+ estimated",
+      customers: 1200,
+      strengths: [
+        "Equipment manufacturer with software",
+        "Integrated hardware/software approach",
+        "Growing market presence",
+        "Direct equipment control"
+      ],
+      weaknesses: [
+        "Limited to Dexter equipment only",
+        "No true AI capabilities yet",
+        "Basic predictive features",
+        "Proprietary ecosystem lock-in"
+      ],
+      integrations: [
+        "Dexter washers/dryers only",
+        "Basic connectivity features",
+        "Limited third-party integrations"
+      ],
+      pricing: "Bundled with equipment purchase",
+      gaps: [
+        "No OpenAI-powered diagnostics",
+        "No cross-brand equipment support",
+        "No advanced predictive maintenance",
+        "No demographic/census integration"
+      ]
     }
   ];
 
