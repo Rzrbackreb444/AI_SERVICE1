@@ -25,6 +25,7 @@ import EnterpriseIntelligence from "@/pages/enterprise-intelligence";
 import LiveDemoShowstopper from "@/pages/live-demo-showstopper";
 import RyanSmithDemo from "@/pages/ryan-smith-demo";
 import AdaptiveDemo from "@/pages/adaptive-demo";
+import CommandConsole from "@/pages/command-console";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -71,6 +72,7 @@ export default function App() {
           <Route path="/demo-showstopper" component={LiveDemoShowstopper} />
           <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
           <Route path="/adaptive-demo" component={AdaptiveDemo} />
+          <Route path="/command-console" component={CommandConsole} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
