@@ -40,14 +40,14 @@ export default function EquipmentVendorIntegration() {
 
   const partnerOpportunities = [
     {
-      company: "Aadvantage Laundry Systems",
+      company: "Aadvantage Laundry Systems (Dexter + Multi-Brand)",
       contact: "Ryan Smith (Direct Connection)",
-      marketShare: "15% of commercial laundry equipment",
-      opportunity: "$25M+ EXCLUSIVE PARTNERSHIP",
-      status: "Ready to approach - TERRITORIAL EXCLUSIVITY",
-      advantage: "Exclusive North American distribution rights",
-      integration: "EXCLUSIVE: LaundryIQ embedded in all Aadvantage equipment",
-      revenue: "EXCLUSIVE: $75/month × 25K units = $22.5M ARR"
+      marketShare: "15% distribution + multi-brand capability",
+      opportunity: "$35M+ EXCLUSIVE EVI PARTNERSHIP",
+      status: "Ready to approach - FULL EVI EXCLUSIVITY",
+      advantage: "Exclusive EVI rights: Dexter, Continental, multi-brand distribution",
+      integration: "EXCLUSIVE: LaundryIQ embedded across ALL brands they distribute",
+      revenue: "EXCLUSIVE: $85/month × 35K units = $35M ARR"
     },
     {
       company: "Continental Girbau",
@@ -190,20 +190,20 @@ export default function EquipmentVendorIntegration() {
             
             <div className="space-y-4">
               <div className="bg-red-900/20 border border-red-500 rounded-lg p-4">
-                <div className="font-bold text-red-400">EXCLUSIVE: Aadvantage - Ryan Smith</div>
-                <div className="text-sm text-slate-300 mt-1">Direct connection - North American EXCLUSIVITY</div>
-                <div className="text-lg font-bold text-green-400 mt-2">$22.5M ARR - NA Exclusive</div>
+                <div className="font-bold text-red-400">MEGA-EXCLUSIVE: Aadvantage EVI Partnership</div>
+                <div className="text-sm text-slate-300 mt-1">Ryan Smith - FULL EVI EXCLUSIVITY (Dexter + Multi-Brand)</div>
+                <div className="text-lg font-bold text-green-400 mt-2">$35M ARR - Complete EVI Control</div>
               </div>
               
-              <div className="bg-blue-900/20 border border-blue-500 rounded-lg p-4">
-                <div className="font-bold text-blue-400">EXCLUSIVE: Continental Girbau</div>
-                <div className="text-sm text-slate-300 mt-1">European/Industrial Markets EXCLUSIVITY</div>
-                <div className="text-lg font-bold text-green-400 mt-2">$18M ARR - EU/Industrial Exclusive</div>
+              <div className="bg-yellow-900/20 border border-yellow-500 rounded-lg p-4">
+                <div className="font-bold text-yellow-400">ALTERNATIVE: Direct Manufacturer Approach</div>
+                <div className="text-sm text-slate-300 mt-1">If EVI exclusive fails, approach manufacturers individually</div>
+                <div className="text-lg font-bold text-green-400 mt-2">$45M+ ARR - Multiple Exclusives</div>
               </div>
               
               <div className="bg-slate-800 rounded-lg p-3">
-                <div className="text-sm font-bold text-cyan-400">DUAL EXCLUSIVE Revenue Model:</div>
-                <div className="text-sm text-slate-300">Aadvantage: $22.5M + Continental: $18M = $40.5M ARR</div>
+                <div className="text-sm font-bold text-cyan-400">EVI MEGA-EXCLUSIVE Revenue Model:</div>
+                <div className="text-sm text-slate-300">Single EVI Partner: $35M ARR vs Multiple Manufacturers: $45M+ ARR</div>
               </div>
               
               <IndustrialButton className="w-full bg-red-600 hover:bg-red-700">
