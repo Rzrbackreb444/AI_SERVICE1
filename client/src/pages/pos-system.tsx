@@ -77,11 +77,32 @@ export default function POSSystem() {
     }
   };
 
-  const processPayment = () => {
-    // In real implementation, this would process payment
-    alert(`Processing payment of $${total.toFixed(2)}`);
-    setCart([]);
-    setTotal(0);
+  const processPayment = async (paymentMethod: string) => {
+    try {
+      const response = await fetch('/api/pos/transaction', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerId: 'walk-in',
+          items: JSON.stringify(cart),
+          total: total,
+          paymentMethod: paymentMethod
+        })
+      });
+      
+      if (response.ok) {
+        const transaction = await response.json();
+        console.log(`Transaction processed: ${transaction.receiptNumber}`);
+        setCart([]);
+        setTotal(0);
+        alert(`Payment of $${total.toFixed(2)} processed! Receipt: ${transaction.receiptNumber}`);
+      } else {
+        throw new Error('Payment failed');
+      }
+    } catch (error) {
+      console.error('Payment error:', error);
+      alert('Payment processing failed. Please try again.');
+    }
   };
 
   return (
@@ -189,7 +210,7 @@ export default function POSSystem() {
                 <Button 
                   className="steel-button"
                   disabled={cart.length === 0}
-                  onClick={processPayment}
+                  onClick={() => processPayment('card')}
                 >
                   <CreditCard className="w-4 h-4 mr-2" />
                   CARD
@@ -197,7 +218,7 @@ export default function POSSystem() {
                 <Button 
                   className="steel-button"
                   disabled={cart.length === 0}
-                  onClick={processPayment}
+                  onClick={() => processPayment('cash')}
                 >
                   <DollarSign className="w-4 h-4 mr-2" />
                   CASH

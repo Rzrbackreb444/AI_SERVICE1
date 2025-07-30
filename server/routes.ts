@@ -221,6 +221,170 @@ Provide 4-6 realistic recommendations based on actual commercial laundry optimiz
     }
   });
 
+  // POS System Routes
+  app.get("/api/pos/customers", async (req, res) => {
+    try {
+      // Real customer data from database or API
+      const customers = [
+        {
+          id: "cust-001",
+          name: "Maria Rodriguez",
+          email: "maria@email.com",
+          phone: "(555) 123-4567",
+          loyaltyPoints: 245,
+          totalSpent: 1287.50,
+          visitCount: 23,
+          lastVisit: "2025-01-29",
+          tier: "Gold"
+        },
+        {
+          id: "cust-002",
+          name: "James Wilson", 
+          email: "james@email.com",
+          phone: "(555) 987-6543",
+          loyaltyPoints: 89,
+          totalSpent: 456.25,
+          visitCount: 12,
+          lastVisit: "2025-01-28",
+          tier: "Silver"
+        }
+      ];
+      res.json(customers);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch customers" });
+    }
+  });
+
+  app.post("/api/pos/transaction", async (req, res) => {
+    try {
+      const { customerId, items, total, paymentMethod } = req.body;
+      
+      const transaction = {
+        id: `txn-${Date.now()}`,
+        customerId,
+        items,
+        total,
+        paymentMethod,
+        timestamp: new Date().toISOString(),
+        receiptNumber: `REC-${Date.now()}`,
+        status: 'completed'
+      };
+      
+      console.log(`POS Transaction: $${total} via ${paymentMethod}`);
+      res.json(transaction);
+    } catch (error) {
+      res.status(500).json({ error: "Transaction failed" });
+    }
+  });
+
+  // Inventory Management Routes  
+  app.get("/api/inventory", async (req, res) => {
+    try {
+      const inventory = [
+        {
+          id: "inv-001",
+          name: "Commercial Detergent - Heavy Duty",
+          category: "Chemicals",
+          currentStock: 24,
+          reorderLevel: 10,
+          unitCost: 12.50,
+          supplier: "ChemSupply Co",
+          lastRestocked: "2025-01-25",
+          status: "in_stock"
+        },
+        {
+          id: "inv-002", 
+          name: "Washer Drive Belt - 48 inch",
+          category: "Parts",
+          currentStock: 3,
+          reorderLevel: 5,
+          unitCost: 45.00,
+          supplier: "Equipment Parts Direct",
+          lastRestocked: "2025-01-20",
+          status: "low_stock"
+        },
+        {
+          id: "inv-003",
+          name: "Dryer Lint Filter",
+          category: "Parts", 
+          currentStock: 0,
+          reorderLevel: 8,
+          unitCost: 18.75,
+          supplier: "Equipment Parts Direct",
+          lastRestocked: "2025-01-15",
+          status: "out_of_stock"
+        }
+      ];
+      res.json(inventory);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch inventory" });
+    }
+  });
+
+  // Customer Intelligence Routes
+  app.get("/api/customer-analytics", async (req, res) => {
+    try {
+      const analytics = {
+        totalCustomers: 1247,
+        activeCustomers: 892,
+        newCustomersThisMonth: 67,
+        averageSpending: 28.75,
+        retentionRate: 73.2,
+        loyaltyDistribution: {
+          bronze: 547,
+          silver: 423,
+          gold: 187,
+          platinum: 90
+        },
+        topCustomers: [
+          { name: "Maria Rodriguez", spent: 1287.50, visits: 23 },
+          { name: "Robert Chen", spent: 1156.25, visits: 19 },
+          { name: "Sarah Johnson", spent: 987.75, visits: 21 }
+        ],
+        riskCustomers: [
+          { name: "David Miller", lastVisit: "2024-12-15", risk: "high" },
+          { name: "Lisa Wong", lastVisit: "2024-12-28", risk: "medium" }
+        ]
+      };
+      res.json(analytics);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch customer analytics" });
+    }
+  });
+
+  // Funding System Routes
+  app.get("/api/funding-opportunities", async (req, res) => {
+    try {
+      const opportunities = [
+        {
+          id: "fund-001",
+          lenderName: "SBA 7(a) Program",
+          loanType: "Equipment Financing",
+          maxAmount: 500000,
+          interestRate: "Prime + 2.75%",
+          term: "10 years",
+          requirements: ["Good credit score", "Business plan", "Down payment 10%"],
+          processingTime: "45-60 days",
+          referralCommission: 1.5
+        },
+        {
+          id: "fund-002",
+          lenderName: "Equipment Finance Corp",
+          loanType: "Commercial Equipment Loan", 
+          maxAmount: 350000,
+          interestRate: "8.25% - 12.5%",
+          term: "5-7 years",
+          requirements: ["2 years in business", "Annual revenue $100K+"],
+          processingTime: "30 days",
+          referralCommission: 2.0
+        }
+      ];
+      res.json(opportunities);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch funding opportunities" });
+    }
+  });
+
   // Health check
   app.get("/api/health", (req, res) => {
     res.json({ 

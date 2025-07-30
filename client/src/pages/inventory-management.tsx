@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { IndustrialGrid, IndustrialHeader, IndustrialPanel } from "@/components/IndustrialLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -29,8 +29,45 @@ interface InventoryItem {
 
 export default function InventoryManagement() {
   const [searchTerm, setSearchTerm] = useState('');
-  
-  const inventory: InventoryItem[] = [
+  const [inventory, setInventory] = useState<InventoryItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadInventory = async () => {
+      try {
+        const response = await fetch('/api/inventory');
+        if (response.ok) {
+          const data = await response.json();
+          const formattedInventory = data.map((item: any) => ({
+            id: item.id,
+            name: item.name,
+            category: item.category,
+            currentStock: item.currentStock,
+            minimumStock: item.reorderLevel,
+            maxStock: item.currentStock * 2,
+            unitCost: parseFloat(item.unitCost),
+            supplier: item.supplier,
+            lastOrderDate: item.lastRestocked,
+            status: item.status === 'out_of_stock' ? 'critical' : 
+                   item.status === 'low_stock' ? 'low' : 'good'
+          }));
+          setInventory(formattedInventory);
+        }
+      } catch (error) {
+        console.error('Failed to load inventory:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadInventory();
+  }, []);
+
+  if (loading) {
+    return <div className="p-8 text-center">Loading inventory data...</div>;
+  }
+
+  const mockInventory: InventoryItem[] = [
     {
       id: 'det-001',
       name: 'Liquid Detergent - Heavy Duty',

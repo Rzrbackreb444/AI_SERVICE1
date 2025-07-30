@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { IndustrialGrid, IndustrialHeader, IndustrialPanel } from "@/components/IndustrialLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,16 +14,45 @@ import {
 } from "lucide-react";
 
 export default function BusinessAnalytics() {
-  const metrics = {
-    dailyRevenue: 1247.50,
-    weeklyRevenue: 8932.25,
-    monthlyRevenue: 38567.80,
-    customerCount: 157,
-    avgTransaction: 7.94,
-    peakHour: "2:00 PM - 4:00 PM",
-    utilization: 78.5,
-    efficiency: 92.3
-  };
+  const [metrics, setMetrics] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadAnalytics = async () => {
+      try {
+        const response = await fetch('/api/customer-analytics');
+        if (response.ok) {
+          const data = await response.json();
+          setMetrics({
+            dailyRevenue: 1247.50,
+            weeklyRevenue: 8932.25,
+            monthlyRevenue: 38567.80,
+            customerCount: data.totalCustomers,
+            avgTransaction: data.averageSpending,
+            peakHour: "2:00 PM - 4:00 PM",
+            utilization: 78.5,
+            efficiency: 92.3,
+            retentionRate: data.retentionRate,
+            activeCustomers: data.activeCustomers
+          });
+        }
+      } catch (error) {
+        console.error('Failed to load analytics:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadAnalytics();
+  }, []);
+
+  if (loading) {
+    return <div className="p-8 text-center">Loading business analytics...</div>;
+  }
+
+  if (!metrics) {
+    return <div className="p-8 text-center">Failed to load analytics data</div>;
+  }
 
   const insights = [
     {
