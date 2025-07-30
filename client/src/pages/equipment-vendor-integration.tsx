@@ -43,21 +43,21 @@ export default function EquipmentVendorIntegration() {
       company: "Aadvantage Laundry Systems",
       contact: "Ryan Smith (Direct Connection)",
       marketShare: "15% of commercial laundry equipment",
-      opportunity: "$15M+ annual potential",
-      status: "Ready to approach",
-      advantage: "Direct relationship, proven AI capabilities",
-      integration: "Embed LaundryIQ AI in all new equipment",
-      revenue: "$50/month per machine × 10K units = $6M ARR"
+      opportunity: "$50M+ with EXCLUSIVITY DEAL",
+      status: "Ready to approach - EXCLUSIVE PARTNERSHIP",
+      advantage: "Direct relationship, exclusivity creates market dominance",
+      integration: "EXCLUSIVE: LaundryIQ AI only in Aadvantage equipment",
+      revenue: "EXCLUSIVE: $100/month per machine × 30K units = $36M ARR"
     },
     {
       company: "SpeedQueen/Huebsch",
-      contact: "Partnership required",
+      contact: "BLOCKED by Aadvantage Exclusivity",
       marketShare: "40% of commercial laundry equipment", 
-      opportunity: "$40M+ annual potential",
-      status: "Partnership needed",
-      advantage: "Superior AI vs current basic systems",
-      integration: "Replace existing software with LaundryIQ",
-      revenue: "$50/month per machine × 25K units = $15M ARR"
+      opportunity: "UNAVAILABLE - Exclusive to Aadvantage",
+      status: "Excluded from partnership",
+      advantage: "Aadvantage gains competitive advantage over SpeedQueen",
+      integration: "Cannot access LaundryIQ due to exclusivity",
+      revenue: "Revenue flows to Aadvantage instead"
     },
     {
       company: "Electrolux Professional",
@@ -190,14 +190,14 @@ export default function EquipmentVendorIntegration() {
             
             <div className="space-y-4">
               <div className="bg-red-900/20 border border-red-500 rounded-lg p-4">
-                <div className="font-bold text-red-400">Aadvantage - Ryan Smith</div>
-                <div className="text-sm text-slate-300 mt-1">Direct connection ready to approach</div>
-                <div className="text-lg font-bold text-green-400 mt-2">$15M+ Annual Potential</div>
+                <div className="font-bold text-red-400">EXCLUSIVE: Aadvantage - Ryan Smith</div>
+                <div className="text-sm text-slate-300 mt-1">Direct connection - EXCLUSIVITY DEAL READY</div>
+                <div className="text-lg font-bold text-green-400 mt-2">$50M+ EXCLUSIVE PARTNERSHIP</div>
               </div>
               
               <div className="bg-slate-800 rounded-lg p-3">
-                <div className="text-sm font-bold text-cyan-400">Revenue Model:</div>
-                <div className="text-sm text-slate-300">$50/month × 10K machines = $6M ARR</div>
+                <div className="text-sm font-bold text-cyan-400">EXCLUSIVE Revenue Model:</div>
+                <div className="text-sm text-slate-300">$100/month × 30K machines = $36M ARR</div>
               </div>
               
               <IndustrialButton className="w-full bg-red-600 hover:bg-red-700">
