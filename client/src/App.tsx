@@ -22,6 +22,9 @@ import PremiumDemoDashboard from "@/pages/premium-demo-dashboard";
 import LiveDemo from "@/pages/live-demo";
 import MeetingNotes from "@/pages/meeting-notes";
 import EnterpriseIntelligence from "@/pages/enterprise-intelligence";
+import LiveDemoShowstopper from "@/pages/live-demo-showstopper";
+import RyanSmithDemo from "@/pages/ryan-smith-demo";
+import AdaptiveDemo from "@/pages/adaptive-demo";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -65,6 +68,9 @@ export default function App() {
           <Route path="/live-demo" component={LiveDemo} />
           <Route path="/meeting-notes" component={MeetingNotes} />
           <Route path="/enterprise-intelligence" component={EnterpriseIntelligence} />
+          <Route path="/demo-showstopper" component={LiveDemoShowstopper} />
+          <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
+          <Route path="/adaptive-demo" component={AdaptiveDemo} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
