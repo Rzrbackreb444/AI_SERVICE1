@@ -8,7 +8,10 @@ import {
   Users, 
   Settings,
   BarChart3,
-  DollarSign
+  DollarSign,
+  ShoppingCart,
+  TrendingUp,
+  Package
 } from "lucide-react";
 
 export default function Navigation() {
@@ -38,6 +41,24 @@ export default function Navigation() {
       label: "Customer Intelligence", 
       icon: Users,
       active: location === "/customer-intelligence"
+    },
+    { 
+      path: "/pos", 
+      label: "POS System", 
+      icon: ShoppingCart,
+      active: location === "/pos"
+    },
+    { 
+      path: "/analytics", 
+      label: "Business Analytics", 
+      icon: TrendingUp,
+      active: location === "/analytics"
+    },
+    { 
+      path: "/inventory", 
+      label: "Inventory Management", 
+      icon: Package,
+      active: location === "/inventory"
     },
     { 
       path: "/funding", 
