@@ -53,6 +53,7 @@ import QuickWins from "@/pages/QuickWins";
 import ValueTierPricing from "@/pages/ValueTierPricing";
 import CustomerFeedback from "@/pages/CustomerFeedback";
 import SubscriptionManagement from "@/pages/SubscriptionManagement";
+import SubscriptionCheckout from "@/pages/SubscriptionCheckout";
 
 import Enterprise from "@/pages/enterprise";
 import IndustryDemos from "@/pages/industry-demos";
@@ -115,6 +116,7 @@ function Router() {
       <Route path="/feedback" component={CustomerFeedback} />
       <Route path="/subscription" component={SubscriptionManagement} />
       <Route path="/manage-subscription" component={SubscriptionManagement} />
+      <Route path="/checkout" component={SubscriptionCheckout} />
       <Route path="/funding" component={EnterpriseHomepage} />
       <Route path="/simple" component={SimpleHome} />
       <Route path="/enterprise-home" component={EnterpriseHome} />

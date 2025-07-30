@@ -87,7 +87,7 @@ const ValueTierPricing: React.FC = () => {
                 </div>
                 
                 <Button 
-                  onClick={() => window.open("https://buy.stripe.com/7sY3cu5PXgcwe2D1bF7ss00", "_blank")}
+                  onClick={() => window.location.href = "/checkout?tier=starter"}
                   className="w-full bg-gray-600 hover:bg-gray-700 text-sm sm:text-base py-2 sm:py-3"
                 >
                   Start 10-Day Free Trial
@@ -159,7 +159,7 @@ const ValueTierPricing: React.FC = () => {
                 </div>
                 
                 <Button 
-                  onClick={() => window.open("https://buy.stripe.com/7sY3cua6d0dyaQrg6z7ss01", "_blank")}
+                  onClick={() => window.location.href = "/checkout?tier=professional"}
                   className="w-full bg-blue-600 hover:bg-blue-700 text-sm sm:text-base py-2 sm:py-3"
                 >
                   Start 10-Day Free Trial
@@ -231,12 +231,13 @@ const ValueTierPricing: React.FC = () => {
                   </div>
                 </div>
                 
-                <a href="https://buy.stripe.com/9B600ia6d5xS3nZ5rV7ss02" target="_blank" rel="noopener noreferrer">
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700 text-sm sm:text-base py-2 sm:py-3">
-                    Start 10-Day Free Trial
-                    <Crown className="w-3 sm:w-4 h-3 sm:h-4 ml-2" />
-                  </Button>
-                </a>
+                <Button 
+                  onClick={() => window.location.href = "/checkout?tier=enterprise"}
+                  className="w-full bg-purple-600 hover:bg-purple-700 text-sm sm:text-base py-2 sm:py-3"
+                >
+                  Start 10-Day Free Trial
+                  <Crown className="w-3 sm:w-4 h-3 sm:h-4 ml-2" />
+                </Button>
               </div>
             </CardContent>
           </Card>

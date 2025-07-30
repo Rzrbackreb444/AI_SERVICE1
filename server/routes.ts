@@ -33,6 +33,90 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize comprehensive enterprise platform
   ComprehensiveSuite.initialize();
 
+  // Email verification and subscription checking
+  app.post("/api/subscription/check-email", async (req, res) => {
+    try {
+      const { email } = req.body;
+      
+      // In production, this would check Stripe customer database
+      console.log("Checking email for existing subscription:", email);
+      
+      // For demo: simulate checking if email already has subscription
+      // You could implement actual Stripe customer lookup here
+      const hasExistingSubscription = false; // Change to true to test existing subscription flow
+      
+      if (hasExistingSubscription) {
+        res.json({
+          hasSubscription: true,
+          subscription: {
+            tier: "Professional",
+            price: 149,
+            status: "active",
+            nextBilling: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
+          }
+        });
+      } else {
+        res.json({
+          hasSubscription: false,
+          message: "Email available for new subscription"
+        });
+      }
+    } catch (error) {
+      console.error("Email check error:", error);
+      res.status(500).json({ error: "Failed to check email" });
+    }
+  });
+
+  app.post("/api/subscription/create-checkout", async (req, res) => {
+    try {
+      const { tier, email, name, phone, company, priceId } = req.body;
+      
+      console.log("Creating checkout session for:", email, tier);
+      
+      // Store customer information for trial tracking
+      const customerData = {
+        email,
+        name,
+        phone,
+        company,
+        tier,
+        createdAt: new Date().toISOString(),
+      };
+      
+      // In production, you would create actual Stripe checkout session here
+      // const session = await stripe.checkout.sessions.create({
+      //   customer_email: email,
+      //   line_items: [{
+      //     price: priceId,
+      //     quantity: 1,
+      //   }],
+      //   mode: 'subscription',
+      //   success_url: `${req.headers.origin}/subscription-success?session_id={CHECKOUT_SESSION_ID}`,
+      //   cancel_url: `${req.headers.origin}/value-pricing`,
+      //   subscription_data: {
+      //     trial_period_days: 10,
+      //   },
+      // });
+      
+      // For demo, redirect to the actual Stripe payment link
+      const paymentLinks = {
+        starter: "https://buy.stripe.com/7sY3cu5PXgcwe2D1bF7ss00",
+        professional: "https://buy.stripe.com/7sY3cua6d0dyaQrg6z7ss01",
+        enterprise: "https://buy.stripe.com/9B600ia6d5xS3nZ5rV7ss02"
+      };
+      
+      res.json({
+        checkoutUrl: paymentLinks[tier as keyof typeof paymentLinks] || paymentLinks.professional,
+        customerId: `cus_${Date.now()}`,
+        sessionId: `cs_${Date.now()}`
+      });
+      
+    } catch (error) {
+      console.error("Checkout creation error:", error);
+      res.status(500).json({ error: "Failed to create checkout session" });
+    }
+  });
+
   // Subscription Management APIs
   app.post("/api/subscription/lookup", async (req, res) => {
     try {
