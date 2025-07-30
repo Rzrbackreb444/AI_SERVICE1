@@ -17,6 +17,7 @@ import AdvancedDashboard from "@/pages/advanced-dashboard";
 import AIBusinessTools from "@/pages/ai-business-tools";
 import OwnerWalkthrough from "@/pages/owner-walkthrough";
 import IndustryAnalysis from "@/pages/industry-analysis";
+import EquipmentVendorIntegration from "@/pages/equipment-vendor-integration";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/ai-business-tools" component={AIBusinessTools} />
           <Route path="/owner-walkthrough" component={OwnerWalkthrough} />
           <Route path="/industry-analysis" component={IndustryAnalysis} />
+          <Route path="/equipment-vendor-integration" component={EquipmentVendorIntegration} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">

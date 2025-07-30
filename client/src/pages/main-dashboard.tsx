@@ -315,6 +315,24 @@ export default function MainDashboard() {
         </Card>
       </div>
 
+      {/* Equipment Vendor Integration - BILLION DOLLAR OPPORTUNITY */}
+      <div className="mt-4">
+        <Card className="border-2 border-purple-300 bg-gradient-to-br from-purple-50 to-purple-100">
+          <CardContent className="p-4 sm:p-6 text-center">
+            <Brain className="h-8 sm:h-12 w-8 sm:w-12 mx-auto mb-3 sm:mb-4 text-purple-600" />
+            <div className="text-lg sm:text-xl font-mono font-bold text-purple-900 mb-2">BILLION $ EVI STRATEGY</div>
+            <div className="text-xs sm:text-sm text-purple-700 mb-3 sm:mb-4">Ryan Smith @ Aadvantage ready - embed LaundryIQ AI directly into equipment</div>
+            <Button 
+              className="bg-purple-600 hover:bg-purple-700 text-white px-4 sm:px-8 py-2 sm:py-3 font-mono text-sm sm:text-base"
+              onClick={() => window.location.href = '/equipment-vendor-integration'}
+            >
+              <Brain className="h-4 w-4 mr-2" />
+              VIEW EVI STRATEGY
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Industry Analysis - DOMINATION STRATEGY */}
       <div className="mt-4">
         <Card className="border-2 border-red-300 bg-gradient-to-br from-red-50 to-red-100">
