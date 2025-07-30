@@ -63,6 +63,34 @@ interface BusinessIntelligence {
   marketIntelligence: MarketInsights;
 }
 
+interface OperationalInsights {
+  currentEfficiency: number;
+  optimizationPotential: number;
+  costReductions: number;
+  recommendedActions: string[];
+}
+
+interface CustomerInsights {
+  totalCustomers: number;
+  retentionRate: number;
+  averageSpend: number;
+  growthOpportunities: string[];
+}
+
+interface MarketInsights {
+  competitorAnalysis: string[];
+  marketShare: number;
+  growthPotential: number;
+  threats: string[];
+}
+
+interface PricingInsight {
+  category: string;
+  currentPrice: number;
+  recommendedPrice: number;
+  impactEstimate: number;
+}
+
 interface RevenueInsights {
   currentMRR: number;
   projectedMRR: number;

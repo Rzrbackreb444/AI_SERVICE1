@@ -10,6 +10,7 @@ import { enterpriseAI } from './enterprise-ai-engine';
 import { registerDexterOptimizationRoutes } from './dexter-optimization-engine';
 import { registerContinentalRoutes } from './continental-integration-engine';
 import { registerStrokeRecoveryRoutes } from './routes/stroke-recovery-ai';
+import { registerRealIntegrationRoutes } from './real-integration-api';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -358,6 +359,9 @@ Make it feel personal and emotionally intelligent.`;
   
   // Register Stroke Recovery AI routes
   registerStrokeRecoveryRoutes(app);
+
+  // REAL Equipment & Parts Integration Routes - For Ryan Smith and Production Use
+  registerRealIntegrationRoutes(app);
 
   // Setup real-time demo data
   setupRealTimeDemo();
