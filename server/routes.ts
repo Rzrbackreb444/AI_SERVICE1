@@ -399,6 +399,75 @@ Provide 4-6 realistic recommendations based on actual commercial laundry optimiz
   const { registerAdvancedAnalyticsRoutes } = await import("./routes/advanced-analytics");
   registerAdvancedAnalyticsRoutes(app);
 
+  // Import OpenAI integration
+  const { 
+    analyzeEquipmentSymptoms, 
+    optimizeBusinessOperations,
+    analyzeCustomerBehavior,
+    predictMaintenanceNeeds,
+    optimizeOperationalEfficiency
+  } = await import("./openai-integration");
+
+  // Real OpenAI Equipment Diagnostics
+  app.post("/api/ai-diagnostics", async (req, res) => {
+    try {
+      const { symptoms, equipment } = req.body;
+      
+      if (!symptoms || !equipment) {
+        return res.status(400).json({ error: "Missing symptoms or equipment type" });
+      }
+
+      const analysis = await analyzeEquipmentSymptoms(symptoms, equipment);
+      res.json(analysis);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Real OpenAI Business Optimization
+  app.post("/api/business-optimization", async (req, res) => {
+    try {
+      const businessData = req.body;
+      const optimization = await optimizeBusinessOperations(businessData);
+      res.json(optimization);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Real OpenAI Customer Analysis
+  app.post("/api/customer-analysis", async (req, res) => {
+    try {
+      const customerData = req.body;
+      const analysis = await analyzeCustomerBehavior(customerData);
+      res.json(analysis);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Real OpenAI Maintenance Prediction
+  app.post("/api/maintenance-prediction", async (req, res) => {
+    try {
+      const equipmentData = req.body;
+      const predictions = await predictMaintenanceNeeds(equipmentData);
+      res.json(predictions);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // Real OpenAI Efficiency Optimization
+  app.post("/api/efficiency-optimization", async (req, res) => {
+    try {
+      const operationalData = req.body;
+      const optimization = await optimizeOperationalEfficiency(operationalData);
+      res.json(optimization);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

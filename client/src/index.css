@@ -5,6 +5,116 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    /* Industrial Color Palette */
+    --steel-50: 210 40% 98%;
+    --steel-100: 210 40% 96%;
+    --steel-200: 214 32% 91%;
+    --steel-300: 213 27% 84%;
+    --steel-400: 215 20% 65%;
+    --steel-500: 215 16% 47%;
+    --steel-600: 215 19% 35%;
+    --steel-700: 215 25% 27%;
+    --steel-800: 217 33% 17%;
+    --steel-900: 222 47% 11%;
+    --steel-950: 229 84% 5%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+/* Industrial Steel Color Classes */
+.bg-steel-50 { background-color: hsl(var(--steel-50)); }
+.bg-steel-100 { background-color: hsl(var(--steel-100)); }
+.bg-steel-200 { background-color: hsl(var(--steel-200)); }
+.bg-steel-300 { background-color: hsl(var(--steel-300)); }
+.bg-steel-400 { background-color: hsl(var(--steel-400)); }
+.bg-steel-500 { background-color: hsl(var(--steel-500)); }
+.bg-steel-600 { background-color: hsl(var(--steel-600)); }
+.bg-steel-700 { background-color: hsl(var(--steel-700)); }
+.bg-steel-800 { background-color: hsl(var(--steel-800)); }
+.bg-steel-900 { background-color: hsl(var(--steel-900)); }
+
+.text-steel-50 { color: hsl(var(--steel-50)); }
+.text-steel-100 { color: hsl(var(--steel-100)); }
+.text-steel-200 { color: hsl(var(--steel-200)); }
+.text-steel-300 { color: hsl(var(--steel-300)); }
+.text-steel-400 { color: hsl(var(--steel-400)); }
+.text-steel-500 { color: hsl(var(--steel-500)); }
+.text-steel-600 { color: hsl(var(--steel-600)); }
+.text-steel-700 { color: hsl(var(--steel-700)); }
+.text-steel-800 { color: hsl(var(--steel-800)); }
+.text-steel-900 { color: hsl(var(--steel-900)); }
+
+.border-steel-200 { border-color: hsl(var(--steel-200)); }
+.border-steel-300 { border-color: hsl(var(--steel-300)); }
+.border-steel-400 { border-color: hsl(var(--steel-400)); }
+.border-steel-500 { border-color: hsl(var(--steel-500)); }
+.border-steel-600 { border-color: hsl(var(--steel-600)); }
+.border-steel-700 { border-color: hsl(var(--steel-700)); }
+
+.hover\:bg-steel-50:hover { background-color: hsl(var(--steel-50)); }
+.hover\:bg-steel-100:hover { background-color: hsl(var(--steel-100)); }
+.hover\:bg-steel-200:hover { background-color: hsl(var(--steel-200)); }
+.hover\:bg-steel-700:hover { background-color: hsl(var(--steel-700)); }
+.hover\:bg-steel-800:hover { background-color: hsl(var(--steel-800)); }
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
 /* Industrial Variables */
 :root {
   /* Steel & Metal Colors */

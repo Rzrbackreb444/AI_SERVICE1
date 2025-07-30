@@ -14,6 +14,7 @@ import TestRealData from "@/pages/test-real-data";
 import EquipmentMonitor from "@/pages/equipment-monitor";
 import RevenueOptimization from "@/pages/revenue-optimization";
 import AdvancedDashboard from "@/pages/advanced-dashboard";
+import AIBusinessTools from "@/pages/ai-business-tools";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/equipment" component={EquipmentMonitor} />
           <Route path="/revenue-optimization" component={RevenueOptimization} />
           <Route path="/advanced-dashboard" component={AdvancedDashboard} />
+          <Route path="/ai-business-tools" component={AIBusinessTools} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">

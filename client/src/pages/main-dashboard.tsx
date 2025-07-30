@@ -296,11 +296,29 @@ export default function MainDashboard() {
         </Card>
       </div>
 
-      {/* Advanced Dashboard Link */}
+      {/* AI Business Tools - Revolutionary OpenAI Integration */}
       <div className="mt-6">
+        <Card className="border-2 border-green-300 bg-gradient-to-br from-green-50 to-green-100">
+          <CardContent className="p-6 text-center">
+            <Brain className="h-12 w-12 mx-auto mb-4 text-green-600" />
+            <div className="text-xl font-mono font-bold text-green-900 mb-2">AI BUSINESS SOLUTIONS</div>
+            <div className="text-sm text-green-700 mb-4">Real OpenAI-powered tools: Equipment diagnostics, business optimization, maintenance prediction</div>
+            <Button 
+              className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 font-mono"
+              onClick={() => window.location.href = '/ai-business-tools'}
+            >
+              <Brain className="h-4 w-4 mr-2" />
+              LAUNCH AI TOOLS
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Advanced Dashboard Link */}
+      <div className="mt-4">
         <Card className="border-2 border-purple-300 bg-gradient-to-br from-purple-50 to-purple-100">
           <CardContent className="p-6 text-center">
-            <Brain className="h-12 w-12 mx-auto mb-4 text-purple-600" />
+            <Activity className="h-12 w-12 mx-auto mb-4 text-purple-600" />
             <div className="text-xl font-mono font-bold text-purple-900 mb-2">ENTERPRISE COMMAND CENTER</div>
             <div className="text-sm text-purple-700 mb-4">Advanced analytics, predictive insights, and comprehensive business intelligence</div>
             <Button 
