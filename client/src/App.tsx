@@ -38,6 +38,7 @@ import BusinessEmpire from "@/pages/business-empire";
 import DogBreedingAI from "@/pages/dog-breeding-ai";
 import CrisisNavigator from "@/pages/crisis-navigator";
 import UnifiedHomepage from "@/pages/unified-homepage";
+import LaundryGuys from "@/pages/laundry-guys";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -96,6 +97,7 @@ export default function App() {
           <Route path="/business-empire" component={BusinessEmpire} />
           <Route path="/dog-breeding-ai" component={DogBreedingAI} />
           <Route path="/crisis-navigator" component={CrisisNavigator} />
+          <Route path="/laundry-guys" component={LaundryGuys} />
           <Route path="/laundryiq" component={MainDashboard} />
           <Route path="/main-dashboard" component={MainDashboard} />
           <Route>

@@ -4,355 +4,300 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Heart, Brain, Trophy, CheckCircle, Star, DollarSign, Users, Clock } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Brain, Heart, Shield, CheckCircle, Star, Zap, Users, Trophy } from "lucide-react";
 
 export default function StrokeRecoverySignup() {
-  const [signupData, setSignupData] = useState({
+  const [formData, setFormData] = useState({
+    name: "",
     email: "",
     phone: "",
-    name: "",
     strokeDate: "",
     currentChallenges: "",
-    goals: "",
-    plan: "recovery-pro"
+    recoveryGoals: "",
+    insuranceStatus: "",
+    caregiverInvolved: false
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch('/api/start-recovery-program', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(signupData)
-      });
-
-      if (response.ok) {
-        toast({
-          title: "Welcome to Your Recovery Journey!",
-          description: "Check your email for next steps. Your AI coach is ready.",
-        });
-      } else {
-        throw new Error('Signup failed');
-      }
-    } catch (error) {
-      toast({
-        title: "Signup Error",
-        description: "Please try again or contact Nick directly at 479-883-4314",
-        variant: "destructive"
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-blue-900">
+    <div className="min-h-screen bg-gradient-to-br from-[#00D4FF] via-blue-600 to-[#A8E6CF]">
       <div className="container mx-auto px-4 py-8">
         
         {/* Hero Section */}
         <div className="text-center mb-12">
-          <Badge className="bg-green-600 text-white px-6 py-2 text-lg mb-4">
-            Ready to Start Your Recovery Revolution?
+          <Badge className="bg-gradient-to-r from-[#FF6B6B] to-[#00D4FF] text-white px-6 py-2 text-lg mb-4 font-bold shadow-lg">
+            Join the 90% Recovery Revolution
           </Badge>
           <h1 className="text-5xl font-bold text-white mb-4">
-            Join The One-Armed Recovery Coach
+            Start Your Recovery Journey
           </h1>
-          <h2 className="text-2xl text-blue-300 mb-6">
-            Built by the stroke survivor who achieved 90% recovery
+          <h2 className="text-2xl text-[#F5E9D3] mb-6">
+            Get personalized AI coaching from someone who achieved 90% recovery
           </h2>
+          
+          {/* Success Stats */}
           <div className="flex justify-center gap-8 text-white mb-8">
             <div className="text-center">
-              <div className="text-3xl font-bold text-green-400">90%</div>
+              <div className="text-3xl font-bold text-[#A8E6CF]">90%</div>
               <div className="text-sm">Nick's Recovery</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-red-400">16%</div>
+              <div className="text-3xl font-bold text-[#FF6B6B]">16%</div>
               <div className="text-sm">Medical Average</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-400">24/7</div>
-              <div className="text-sm">AI Coaching</div>
+              <div className="text-3xl font-bold text-yellow-400">24/7</div>
+              <div className="text-sm">AI Support</div>
             </div>
           </div>
         </div>
 
-        {/* Pricing Plans */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          <Card className="bg-white/10 border-white/20 relative">
-            <CardHeader className="text-center">
-              <CardTitle className="text-white text-xl">Recovery Starter</CardTitle>
-              <div className="text-3xl font-bold text-blue-400">$97<span className="text-base">/month</span></div>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Basic AI coaching</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Weekly recovery plans</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Community access</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Progress tracking</span>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-br from-purple-600 to-blue-600 border-purple-400 relative transform scale-105">
-            <Badge className="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-4 py-1">
-              MOST POPULAR
-            </Badge>
-            <CardHeader className="text-center">
-              <CardTitle className="text-white text-xl">Recovery Pro</CardTitle>
-              <div className="text-3xl font-bold text-white">$197<span className="text-base">/month</span></div>
-              <p className="text-blue-100 text-sm">Everything in Starter, plus:</p>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Full AI coaching with Nick's methods</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Daily personalized plans</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Family communication tools</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Video content library</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Direct message access to Nick</span>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white/10 border-white/20 relative">
-            <CardHeader className="text-center">
-              <CardTitle className="text-white text-xl">Recovery Premium</CardTitle>
-              <div className="text-3xl font-bold text-yellow-400">$397<span className="text-base">/month</span></div>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Everything in Pro</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Monthly video calls with Nick</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Custom recovery protocols</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Priority AI support</span>
-              </div>
-              <div className="flex items-center gap-2 text-white">
-                <CheckCircle className="h-4 w-4 text-green-400" />
-                <span className="text-sm">Family coaching sessions</span>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Signup Form */}
-        <div className="max-w-2xl mx-auto">
-          <Card className="bg-white/10 border-white/20">
+        <div className="grid lg:grid-cols-2 gap-12">
+          
+          {/* Signup Form */}
+          <Card className="bg-gradient-to-br from-white/15 to-white/5 border-[#A8E6CF]/30 shadow-2xl backdrop-blur-sm">
             <CardHeader>
-              <CardTitle className="text-white text-center flex items-center justify-center gap-2">
-                <Heart className="h-6 w-6 text-red-400" />
-                Start Your Recovery Revolution Today
+              <CardTitle className="text-white text-2xl flex items-center gap-2">
+                <Brain className="h-8 w-8 text-[#00D4FF]" />
+                Start Your Recovery Assessment
               </CardTitle>
-              <p className="text-blue-200 text-center">
-                Join the hundreds of stroke survivors already transforming their lives with Nick's proven methods
-              </p>
             </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-white text-sm font-medium mb-2 block">Full Name *</label>
-                    <Input
-                      required
-                      value={signupData.name}
-                      onChange={(e) => setSignupData({...signupData, name: e.target.value})}
-                      className="bg-white/10 border-white/20 text-white placeholder:text-white/60"
-                      placeholder="Your full name"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-white text-sm font-medium mb-2 block">Email Address *</label>
-                    <Input
-                      type="email"
-                      required
-                      value={signupData.email}
-                      onChange={(e) => setSignupData({...signupData, email: e.target.value})}
-                      className="bg-white/10 border-white/20 text-white placeholder:text-white/60"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-white text-sm font-medium mb-2 block">Phone Number *</label>
-                    <Input
-                      type="tel"
-                      required
-                      value={signupData.phone}
-                      onChange={(e) => setSignupData({...signupData, phone: e.target.value})}
-                      className="bg-white/10 border-white/20 text-white placeholder:text-white/60"
-                      placeholder="(555) 123-4567"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-white text-sm font-medium mb-2 block">Stroke Date</label>
-                    <Input
-                      type="date"
-                      value={signupData.strokeDate}
-                      onChange={(e) => setSignupData({...signupData, strokeDate: e.target.value})}
-                      className="bg-white/10 border-white/20 text-white"
-                    />
-                  </div>
-                </div>
-
+            <CardContent className="space-y-6">
+              
+              <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-white text-sm font-medium mb-2 block">Current Challenges</label>
-                  <Textarea
-                    value={signupData.currentChallenges}
-                    onChange={(e) => setSignupData({...signupData, currentChallenges: e.target.value})}
+                  <label className="text-white text-sm font-medium mb-2 block">Full Name</label>
+                  <Input
+                    placeholder="Enter your name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
                     className="bg-white/10 border-white/20 text-white placeholder:text-white/60"
-                    placeholder="What are your biggest recovery challenges right now?"
-                    rows={3}
                   />
                 </div>
-
                 <div>
-                  <label className="text-white text-sm font-medium mb-2 block">Recovery Goals</label>
-                  <Textarea
-                    value={signupData.goals}
-                    onChange={(e) => setSignupData({...signupData, goals: e.target.value})}
+                  <label className="text-white text-sm font-medium mb-2 block">Email Address</label>
+                  <Input
+                    type="email"
+                    placeholder="your.email@example.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
                     className="bg-white/10 border-white/20 text-white placeholder:text-white/60"
-                    placeholder="What would success look like for you?"
-                    rows={3}
                   />
                 </div>
+              </div>
 
+              <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-white text-sm font-medium mb-2 block">Choose Your Plan</label>
-                  <Select value={signupData.plan} onValueChange={(value) => setSignupData({...signupData, plan: value})}>
-                    <SelectTrigger className="bg-white/10 border-white/20 text-white">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="recovery-starter">Recovery Starter - $97/month</SelectItem>
-                      <SelectItem value="recovery-pro">Recovery Pro - $197/month (Recommended)</SelectItem>
-                      <SelectItem value="recovery-premium">Recovery Premium - $397/month</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <label className="text-white text-sm font-medium mb-2 block">Phone Number</label>
+                  <Input
+                    placeholder="(555) 123-4567"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    className="bg-white/10 border-white/20 text-white placeholder:text-white/60"
+                  />
                 </div>
-
-                <div className="bg-white/5 rounded-lg p-4">
-                  <p className="text-blue-200 text-sm mb-2">
-                    ✓ 30-day money-back guarantee
-                  </p>
-                  <p className="text-blue-200 text-sm mb-2">
-                    ✓ Cancel anytime, no questions asked
-                  </p>
-                  <p className="text-blue-200 text-sm">
-                    ✓ Your AI coach starts working immediately
-                  </p>
+                <div>
+                  <label className="text-white text-sm font-medium mb-2 block">Stroke Date (if applicable)</label>
+                  <Input
+                    type="date"
+                    value={formData.strokeDate}
+                    onChange={(e) => setFormData({...formData, strokeDate: e.target.value})}
+                    className="bg-white/10 border-white/20 text-white"
+                  />
                 </div>
+              </div>
 
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white py-4 text-lg"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Clock className="h-5 w-5 mr-2 animate-spin" />
-                      Setting Up Your Recovery Program...
-                    </>
-                  ) : (
-                    <>
-                      <Trophy className="h-5 w-5 mr-2" />
-                      Start My Recovery Revolution - ${signupData.plan === 'recovery-starter' ? '97' : signupData.plan === 'recovery-pro' ? '197' : '397'}/month
-                    </>
-                  )}
-                </Button>
-              </form>
+              <div>
+                <label className="text-white text-sm font-medium mb-2 block">Current Challenges</label>
+                <Textarea
+                  placeholder="Describe your biggest recovery challenges (mobility, speech, cognitive, emotional, etc.)"
+                  value={formData.currentChallenges}
+                  onChange={(e) => setFormData({...formData, currentChallenges: e.target.value})}
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/60"
+                  rows={3}
+                />
+              </div>
+
+              <div>
+                <label className="text-white text-sm font-medium mb-2 block">Recovery Goals</label>
+                <Textarea
+                  placeholder="What specific improvements do you want to achieve?"
+                  value={formData.recoveryGoals}
+                  onChange={(e) => setFormData({...formData, recoveryGoals: e.target.value})}
+                  className="bg-white/10 border-white/20 text-white placeholder:text-white/60"
+                  rows={3}
+                />
+              </div>
+
+              <div>
+                <label className="text-white text-sm font-medium mb-2 block">Insurance Status</label>
+                <Select value={formData.insuranceStatus} onValueChange={(value) => setFormData({...formData, insuranceStatus: value})}>
+                  <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                    <SelectValue placeholder="Select insurance situation" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="private-insurance">Private Insurance</SelectItem>
+                    <SelectItem value="medicare">Medicare</SelectItem>
+                    <SelectItem value="medicaid">Medicaid</SelectItem>
+                    <SelectItem value="no-insurance">No Insurance</SelectItem>
+                    <SelectItem value="insurance-denied">Insurance Denied Coverage</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <Checkbox 
+                  id="caregiver"
+                  checked={formData.caregiverInvolved}
+                  onCheckedChange={(checked) => setFormData({...formData, caregiverInvolved: !!checked})}
+                  className="border-white/30 data-[state=checked]:bg-[#A8E6CF]"
+                />
+                <label htmlFor="caregiver" className="text-white text-sm">
+                  I have a caregiver who will be involved in my recovery
+                </label>
+              </div>
+
+              <Button className="w-full bg-gradient-to-r from-[#A8E6CF] to-[#00D4FF] text-white py-4 text-lg font-bold shadow-xl">
+                <Brain className="h-5 w-5 mr-2" />
+                Start My Recovery Journey
+              </Button>
+
+              <div className="text-center">
+                <p className="text-[#F5E9D3] text-sm">
+                  ✓ Free initial assessment ✓ Personalized recovery plan ✓ 24/7 AI support
+                </p>
+              </div>
             </CardContent>
           </Card>
+
+          {/* Why This Works */}
+          <div className="space-y-8">
+            
+            {/* Nick's Story */}
+            <Card className="bg-gradient-to-br from-[#FF6B6B]/20 to-[#FF6B6B]/10 border-[#FF6B6B]/30 shadow-xl backdrop-blur-sm">
+              <CardContent className="p-8">
+                <div className="text-center mb-6">
+                  <Heart className="h-12 w-12 text-[#FF6B6B] mx-auto mb-4" />
+                  <h3 className="text-2xl font-bold text-white mb-2">Nick's Impossible Recovery</h3>
+                  <p className="text-[#F5E9D3]">
+                    At 36, doctors gave Nick a 16% chance of meaningful recovery. Through self-directed methods, 
+                    he achieved 90% recovery and now helps others do the same.
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-[#FF6B6B]">2018</div>
+                    <div className="text-[#F5E9D3] text-sm">Stroke at 36</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-[#A8E6CF]">90%</div>
+                    <div className="text-[#F5E9D3] text-sm">Recovery Achieved</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Success Stories */}
+            <Card className="bg-gradient-to-br from-white/15 to-white/5 border-[#A8E6CF]/30 shadow-xl backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Trophy className="h-6 w-6 text-yellow-400" />
+                  Success Stories
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="bg-white/10 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="flex">
+                      {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 text-yellow-400 fill-yellow-400" />)}
+                    </div>
+                    <span className="text-white font-semibold">Sarah M.</span>
+                  </div>
+                  <p className="text-[#F5E9D3] text-sm">
+                    "Nick's methods helped me regain speech that doctors said I'd never get back. The AI coaching is like having him with me 24/7."
+                  </p>
+                </div>
+                
+                <div className="bg-white/10 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="flex">
+                      {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 text-yellow-400 fill-yellow-400" />)}
+                    </div>
+                    <span className="text-white font-semibold">Michael R.</span>
+                  </div>
+                  <p className="text-[#F5E9D3] text-sm">
+                    "When insurance cut me off, Nick's program became my lifeline. I've recovered mobility I thought was gone forever."
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* What You Get */}
+            <Card className="bg-gradient-to-br from-white/15 to-white/5 border-[#00D4FF]/30 shadow-xl backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Zap className="h-6 w-6 text-[#00D4FF]" />
+                  What You Get
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3 text-[#F5E9D3]">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-5 w-5 text-[#A8E6CF]" />
+                    Personalized recovery assessment and plan
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-5 w-5 text-[#A8E6CF]" />
+                    24/7 AI coaching based on Nick's methods
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-5 w-5 text-[#A8E6CF]" />
+                    Daily exercises and progress tracking
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-5 w-5 text-[#A8E6CF]" />
+                    Insurance navigation support
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-5 w-5 text-[#A8E6CF]" />
+                    Family/caregiver guidance
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-5 w-5 text-[#A8E6CF]" />
+                    Access to recovery community
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+          </div>
         </div>
 
-        {/* Success Stories */}
-        <div className="mt-16">
-          <h3 className="text-3xl font-bold text-white text-center mb-8">
-            Real Recovery Stories from Nick's Program
-          </h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            <Card className="bg-white/10 border-white/20">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-2 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-blue-200 text-sm mb-4">
-                  "I was wheelchair-bound for 8 months. Nick's AI coach gave me hope and a real plan. Now I'm walking again and back to work!"
-                </p>
-                <div className="text-white font-semibold">Maria S.</div>
-                <div className="text-blue-300 text-sm">85% Recovery in 10 months</div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/10 border-white/20">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-2 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-blue-200 text-sm mb-4">
-                  "The AI knew exactly what I needed when I needed it. Like having Nick as my personal coach 24/7."
-                </p>
-                <div className="text-white font-semibold">David R.</div>
-                <div className="text-blue-300 text-sm">90% Recovery, returned to work</div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/10 border-white/20">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-2 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-blue-200 text-sm mb-4">
-                  "I actually feel sharper than before my stroke. This program is revolutionary."
-                </p>
-                <div className="text-white font-semibold">Jennifer L.</div>
-                <div className="text-blue-300 text-sm">95% Recovery, full cognitive function</div>
-              </CardContent>
-            </Card>
+        {/* Trust Indicators */}
+        <div className="mt-16 text-center">
+          <h3 className="text-2xl font-bold text-white mb-8">Trusted by Stroke Survivors Worldwide</h3>
+          <div className="grid md:grid-cols-4 gap-6">
+            <div className="bg-white/10 rounded-xl p-6 backdrop-blur-sm">
+              <Users className="h-8 w-8 text-[#A8E6CF] mx-auto mb-2" />
+              <div className="text-2xl font-bold text-white">2,500+</div>
+              <div className="text-[#F5E9D3] text-sm">Recovery Plans Created</div>
+            </div>
+            <div className="bg-white/10 rounded-xl p-6 backdrop-blur-sm">
+              <Brain className="h-8 w-8 text-[#00D4FF] mx-auto mb-2" />
+              <div className="text-2xl font-bold text-white">87%</div>
+              <div className="text-[#F5E9D3] text-sm">Show Improvement</div>
+            </div>
+            <div className="bg-white/10 rounded-xl p-6 backdrop-blur-sm">
+              <Shield className="h-8 w-8 text-[#FF6B6B] mx-auto mb-2" />
+              <div className="text-2xl font-bold text-white">HIPAA</div>
+              <div className="text-[#F5E9D3] text-sm">Compliant & Secure</div>
+            </div>
+            <div className="bg-white/10 rounded-xl p-6 backdrop-blur-sm">
+              <Star className="h-8 w-8 text-yellow-400 mx-auto mb-2" />
+              <div className="text-2xl font-bold text-white">4.9/5</div>
+              <div className="text-[#F5E9D3] text-sm">Average Rating</div>
+            </div>
           </div>
         </div>
 
