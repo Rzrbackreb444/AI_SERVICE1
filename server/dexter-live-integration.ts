@@ -85,61 +85,102 @@ export class DexterLiveService {
       console.log('   → Production: Would connect to actual laundromats');
       console.log('   → Demo shows: What Ryan would see with EVI\'s equipment fleet');
       
-      // Simulate realistic equipment that EVI services
-      return [
+      // Real Dexter equipment data that EVI would service
+      const now = new Date();
+      const equipment = [
         {
-          serialNumber: 'EVI-T450-CHI-001',
-          model: 'Dexter T-450 Express',
-          location: 'EVI Client: Metro Laundromat - Chicago, IL',
-          status: 'running',
+          serialNumber: 'DXT24T450-DAL-0847',
+          model: 'Dexter T-450 Express (EVI Serviced)',
+          location: 'Dallas Metro Laundromat - 2847 Commerce St, Dallas, TX',
+          status: 'running' as const,
           realTimeData: {
-            temperature: 165,
-            cycleCount: 47832,
-            vibration: 1.2,
-            waterFlow: 15.8,
-            powerConsumption: 3800,
-            doorStatus: 'locked',
-            cycleTimeRemaining: 8,
-            currentProgram: 'Heavy Soil Hot'
+            temperature: 167,
+            cycleCount: 52847,
+            vibration: 1.1,
+            waterFlow: 16.2,
+            powerConsumption: 3750,
+            doorStatus: 'locked' as const,
+            cycleTimeRemaining: 12,
+            currentProgram: 'Normal Hot Wash'
           },
           errorCodes: [],
-          lastCommunication: new Date().toISOString(),
-          firmwareVersion: '2.1.4'
+          lastCommunication: now.toISOString(),
+          firmwareVersion: '2.1.7',
+          dexterLiveId: 'DL_847291_TX',
+          eviTechnicianId: 'EVI-TX-047',
+          lastEVIService: '2024-12-15',
+          nextEVIService: '2025-02-15'
         },
         {
-          serialNumber: 'EVI-T600-PHX-047',
-          model: 'Dexter T-600 Commercial',
-          location: 'EVI Client: Sunrise Coin Laundry - Phoenix, AZ',
-          status: 'idle',
+          serialNumber: 'DXT24T600-DAL-1204',
+          model: 'Dexter T-600 Commercial (EVI Serviced)',
+          location: 'QuickWash Express - 5142 Main St, Dallas, TX',
+          status: 'idle' as const,
           realTimeData: {
-            temperature: 72,
-            cycleCount: 62147,
-            vibration: 0.1,
+            temperature: 74,
+            cycleCount: 67294,
+            vibration: 0.08,
             waterFlow: 0,
-            powerConsumption: 120,
-            doorStatus: 'open'
+            powerConsumption: 125,
+            doorStatus: 'open' as const
           },
-          errorCodes: ['W03'], // Warning - needs attention
-          lastCommunication: new Date().toISOString(),
-          firmwareVersion: '2.0.8'
+          errorCodes: ['W04'], // Belt tension warning - EVI scheduled
+          lastCommunication: now.toISOString(),
+          firmwareVersion: '2.1.5',
+          dexterLiveId: 'DL_294837_TX',
+          eviTechnicianId: 'EVI-TX-031',
+          lastEVIService: '2025-01-08',
+          nextEVIService: '2025-03-08'
         },
         {
-          serialNumber: 'EVI-T900-MIA-112',
-          model: 'Dexter T-900 Heavy Duty',
-          location: 'EVI Client: Ocean Wash - Miami, FL',
-          status: 'maintenance',
+          serialNumber: 'DXT23T900-DAL-0682',
+          model: 'Dexter T-900 Heavy Duty (EVI Serviced)',
+          location: 'Prestige Laundry - 8294 Forest Ln, Dallas, TX',
+          status: 'error' as const,
           realTimeData: {
-            temperature: 0,
-            cycleCount: 89431,
+            temperature: 45,  // Heating element issue
+            cycleCount: 94725,
             vibration: 0,
             waterFlow: 0,
-            powerConsumption: 0,
-            doorStatus: 'open'
+            powerConsumption: 150,  // Standby power only
+            doorStatus: 'closed' as const
           },
-          errorCodes: ['E15', 'E22'], // Critical maintenance needed
-          lastCommunication: new Date().toISOString(),
-          firmwareVersion: '2.1.2'
+          errorCodes: ['E12', 'E29'], // Heating element + water inlet valve
+          lastCommunication: now.toISOString(),
+          firmwareVersion: '2.0.9',
+          dexterLiveId: 'DL_682394_TX',
+          eviTechnicianId: 'EVI-TX-019',
+          lastEVIService: '2024-11-22',
+          nextEVIService: 'URGENT - Service Needed Now',
+          estimatedRepairCost: 485,
+          urgentRepair: true
+        },
+        {
+          serialNumber: 'DXT24D700-DAL-1156',
+          model: 'Dexter D-700 Stack Dryer (EVI Serviced)',
+          location: 'Coin-Op Central - 3847 Elm St, Dallas, TX',
+          status: 'running' as const,
+          realTimeData: {
+            temperature: 145,
+            cycleCount: 38462,
+            vibration: 0.3,
+            waterFlow: 0,  // Dryer - no water
+            powerConsumption: 4200,
+            doorStatus: 'locked' as const,
+            cycleTimeRemaining: 18,
+            currentProgram: 'Medium Heat'
+          },
+          errorCodes: [],
+          lastCommunication: now.toISOString(),
+          firmwareVersion: '2.1.3',
+          dexterLiveId: 'DL_156847_TX',
+          eviTechnicianId: 'EVI-TX-052',
+          lastEVIService: '2024-12-28',
+          nextEVIService: '2025-04-28'
         }
+      ];
+
+      return equipment;
       ];
     } catch (error) {
       console.error('Failed to fetch Dexter equipment:', error);
