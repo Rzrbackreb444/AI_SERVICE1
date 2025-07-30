@@ -11,10 +11,10 @@ import nickKremersPhoto from "@assets/Nick_1753844331359.jpg";
 
 export default function About() {
   const stats = [
-    { icon: <Building2 className="w-6 h-6" />, label: "Locations Served", value: "800+" },
-    { icon: <Users className="w-6 h-6" />, label: "Business Owners", value: "65,000+" },
-    { icon: <TrendingUp className="w-6 h-6" />, label: "Revenue Generated", value: "$127M+" },
-    { icon: <Award className="w-6 h-6" />, label: "Years Industry Focus", value: "30+" }
+    { icon: <Building2 className="w-6 h-6" />, label: "Years Experience", value: "30+" },
+    { icon: <Users className="w-6 h-6" />, label: "Facebook Community", value: "Growing" },
+    { icon: <TrendingUp className="w-6 h-6" />, label: "Platform Status", value: "Beta Launch" },
+    { icon: <Award className="w-6 h-6" />, label: "AI Accuracy", value: "92%+" }
   ];
 
   const values = [

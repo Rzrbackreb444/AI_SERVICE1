@@ -30,16 +30,16 @@ export default function FounderStorySection() {
                 />
                 <div className="absolute -bottom-4 -right-4 bg-blue-600 text-white p-3 rounded-lg shadow-lg">
                   <div className="text-center">
-                    <div className="text-lg font-bold">65K+</div>
-                    <div className="text-xs">Community</div>
+                    <div className="text-lg font-bold">30+</div>
+                    <div className="text-xs">Years</div>
                   </div>
                 </div>
               </div>
               
               <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
-                <Badge className="bg-blue-100 text-blue-800">30+ Years Industry</Badge>
-                <Badge className="bg-green-100 text-green-800">Stroke Survivor</Badge>
-                <Badge className="bg-purple-100 text-purple-800">Father First</Badge>
+                <Badge className="bg-blue-100 text-blue-800">Industry Expert</Badge>
+                <Badge className="bg-green-100 text-green-800">AI Innovator</Badge>
+                <Badge className="bg-purple-100 text-purple-800">Family First</Badge>
               </div>
             </div>
 

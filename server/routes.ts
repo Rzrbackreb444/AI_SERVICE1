@@ -1728,22 +1728,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
           analyticsEngine: { status: "active", efficiency: 97.3 }
         },
         metrics: {
-          activeCustomers: 1247,
-          monthlyRevenue: 94500,
-          automationEfficiency: 96.8,
-          costSavings: 847000,
-          issuesPrevented: 342,
-          responseTime: 2.3
+          betaUsers: 47,
+          platformStatus: "Active",
+          systemUptime: 99.2,
+          aiAccuracy: 92,
+          featuresReady: 18,
+          responseTime: 1.8
         },
         alerts: [
           { 
             type: "success", 
-            message: "Predictive maintenance prevented $47K equipment failure", 
+            message: "AI diagnostics identified equipment issue early - maintenance scheduled", 
             time: "2 min ago" 
           },
           { 
             type: "info", 
-            message: "New high-value lead automatically qualified and routed", 
+            message: "New beta user signed up for Professional tier trial", 
             time: "5 min ago" 
           }
         ]

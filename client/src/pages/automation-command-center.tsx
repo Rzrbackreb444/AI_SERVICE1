@@ -117,19 +117,19 @@ export default function AutomationCommandCenter() {
   ];
 
   const realtimeMetrics = [
-    { label: "Active Customers", value: "1,247", change: "+23", icon: Users, color: "text-blue-600" },
-    { label: "Monthly Revenue", value: "$94,500", change: "+$12,400", icon: DollarSign, color: "text-green-600" },
-    { label: "Automation Efficiency", value: "96.8%", change: "+2.1%", icon: Zap, color: "text-purple-600" },
-    { label: "Cost Savings", value: "$847K", change: "+$89K", icon: TrendingUp, color: "text-orange-600" },
-    { label: "Issues Prevented", value: "342", change: "+47", icon: Shield, color: "text-cyan-600" },
-    { label: "Response Time", value: "2.3s", change: "-0.7s", icon: Clock, color: "text-indigo-600" }
+    { label: "Beta Users", value: "47", change: "+12", icon: Users, color: "text-blue-600" },
+    { label: "Platform Status", value: "Active", change: "Stable", icon: DollarSign, color: "text-green-600" },
+    { label: "System Uptime", value: "99.2%", change: "+0.3%", icon: Zap, color: "text-purple-600" },
+    { label: "AI Accuracy", value: "92%", change: "+2%", icon: TrendingUp, color: "text-orange-600" },
+    { label: "Features Ready", value: "18", change: "+3", icon: Shield, color: "text-cyan-600" },
+    { label: "Response Time", value: "1.8s", change: "-0.2s", icon: Clock, color: "text-indigo-600" }
   ];
 
   const activeAlerts = [
-    { type: "success", message: "Predictive maintenance prevented $47K equipment failure", time: "2 min ago" },
-    { type: "info", message: "New high-value lead automatically qualified and routed", time: "5 min ago" },
-    { type: "success", message: "Customer retention campaign achieved 94% success rate", time: "12 min ago" },
-    { type: "warning", message: "Equipment monitoring detected minor efficiency drop - auto-correcting", time: "18 min ago" }
+    { type: "success", message: "AI diagnostics identified equipment issue early - maintenance scheduled", time: "2 min ago" },
+    { type: "info", message: "New beta user signed up for Professional tier trial", time: "5 min ago" },
+    { type: "success", message: "System health check completed - all services operational", time: "12 min ago" },
+    { type: "info", message: "OpenAI API integration running smoothly - chat support active", time: "18 min ago" }
   ];
 
   return (

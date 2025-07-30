@@ -23,9 +23,9 @@ export default function FounderStory() {
             {/* Floating Stats */}
             <Card className="absolute -bottom-6 -right-6 bg-white shadow-xl border-0">
               <CardContent className="p-6 text-center">
-                <div className="text-3xl font-bold text-[#0A1F44]">43</div>
-                <div className="text-sm text-[#333333] font-medium">Years Old</div>
-                <div className="text-xs text-[#FF6B6B] font-bold">Stroke Survivor</div>
+                <div className="text-3xl font-bold text-[#0A1F44]">30+</div>
+                <div className="text-sm text-[#333333] font-medium">Years Experience</div>
+                <div className="text-xs text-[#FF6B6B] font-bold">Industry Expert</div>
               </CardContent>
             </Card>
           </div>
