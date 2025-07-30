@@ -1,46 +1,133 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Lato:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap');
+/* Industrial Laundromat Design System */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Clean, professional effects only */
-.scale-hover {
-  transition: transform 0.3s ease;
+/* Industrial Variables */
+:root {
+  /* Steel & Metal Colors */
+  --steel-blue: #2c3e50;
+  --steel-gray: #34495e;
+  --steel-light: #7f8c8d;
+  --steel-dark: #1a252f;
+  --steel-accent: #3498db;
+  
+  /* Industrial Orange/Warning */
+  --industrial-orange: #e67e22;
+  --industrial-red: #e74c3c;
+  --industrial-yellow: #f1c40f;
+  
+  /* Chrome & Metal Finishes */
+  --chrome-light: #ecf0f1;
+  --chrome-medium: #bdc3c7;
+  --chrome-dark: #95a5a6;
+  
+  /* Rivets & Hardware */
+  --rivet-shadow: rgba(0, 0, 0, 0.3);
+  --metal-gradient: linear-gradient(145deg, #ecf0f1 0%, #bdc3c7 50%, #95a5a6 100%);
+  --steel-gradient: linear-gradient(145deg, #2c3e50 0%, #34495e 50%, #1a252f 100%);
 }
 
-.scale-hover:hover {
-  transform: scale(1.02);
+.dark {
+  /* Dark Industrial Theme */
+  --steel-blue: #1a252f;
+  --steel-gray: #2c3e50;
+  --steel-light: #34495e;
+  --steel-dark: #0f1419;
+  --chrome-light: #2c3e50;
+  --chrome-medium: #34495e;
+  --chrome-dark: #1a252f;
 }
 
-/* Advanced glass morphism */
-.glass-morphism {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+/* Industrial Laundromat Effects */
+.industrial-panel {
+  background: var(--metal-gradient);
+  border: 2px solid var(--steel-gray);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
 }
 
-/* Premium gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #60a5fa, #a78bfa, #34d399);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.rivet {
+  position: relative;
+  background: var(--chrome-medium);
+  border-radius: 50%;
+  box-shadow: 
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-/* Neon glow effects */
-.neon-blue {
-  text-shadow: 0 0 5px #60a5fa, 0 0 10px #60a5fa, 0 0 15px #60a5fa;
+.rivet::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40%;
+  height: 40%;
+  background: var(--steel-dark);
+  border-radius: 50%;
 }
 
-.neon-purple {
-  text-shadow: 0 0 5px #a78bfa, 0 0 10px #a78bfa, 0 0 15px #a78bfa;
+.steel-button {
+  background: var(--steel-gradient);
+  border: 1px solid var(--steel-gray);
+  color: var(--chrome-light);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
 }
 
-.neon-cyan {
-  text-shadow: 0 0 5px #22d3ee, 0 0 10px #22d3ee, 0 0 15px #22d3ee;
+.steel-button:hover {
+  background: var(--steel-blue);
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.industrial-warning {
+  background: var(--industrial-orange);
+  color: white;
+  border-left: 4px solid var(--industrial-red);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.machine-status-led {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 4px currentColor,
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.industrial-grid {
+  background-image: 
+    linear-gradient(rgba(124, 143, 150, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 143, 150, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bolt-pattern {
+  background-image: radial-gradient(circle at 10px 10px, var(--chrome-dark) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 html {
@@ -81,26 +168,27 @@ body {
 }
 
 :root {
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(20, 14.3%, 4.1%);
-  --muted: hsl(60, 4.8%, 95.9%);
-  --muted-foreground: hsl(25, 5.3%, 44.7%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(20, 14.3%, 4.1%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(20, 14.3%, 4.1%);
-  --border: hsl(20, 5.9%, 90%);
-  --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(170, 76%, 42%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(174, 83%, 23%);
-  --secondary-foreground: hsl(0, 0%, 100%);
-  --accent: hsl(123, 61%, 52%);
-  --accent-foreground: hsl(0, 0%, 100%);
-  --destructive: hsl(0, 84.2%, 60.2%);
-  --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(170, 76%, 42%);
-  --radius: 0.5rem;
+  /* Industrial Steel Color System */
+  --background: 220 13% 91%; /* Light steel */
+  --foreground: 220 27% 15%; /* Dark steel text */
+  --card: 0 0% 100%; /* Clean white cards */
+  --card-foreground: 220 27% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 27% 15%;
+  --primary: 220 27% 25%; /* Steel blue primary */
+  --primary-foreground: 0 0% 98%;
+  --secondary: 220 13% 91%; /* Light steel secondary */
+  --secondary-foreground: 220 27% 15%;
+  --muted: 220 13% 91%;
+  --muted-foreground: 220 9% 46%;
+  --accent: 24 74% 58%; /* Industrial orange accent */
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 84% 60%; /* Industrial red */
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 13% 85%; /* Steel border */
+  --input: 220 13% 95%; /* Light input background */
+  --ring: 220 27% 25%; /* Steel focus ring */
+  --radius: 0.125rem; /* Sharp industrial corners */
   
   /* Professional TLFG Brand Colors - From Brand Guidelines */
   --tlfg-navy: #0A1F44; /* Deep Navy - Trust, stability, CTA buttons */
@@ -119,25 +207,27 @@ body {
 }
 
 .dark {
-  --background: hsl(240, 10%, 3.9%);
-  --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(240, 3.7%, 15.9%);
-  --muted-foreground: hsl(240, 5%, 64.9%);
-  --popover: hsl(240, 10%, 3.9%);
-  --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(240, 10%, 3.9%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(240, 3.7%, 15.9%);
-  --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(170, 76%, 42%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(240, 3.7%, 15.9%);
-  --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(240, 3.7%, 15.9%);
-  --accent-foreground: hsl(0, 0%, 98%);
-  --destructive: hsl(0, 62.8%, 30.6%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(240, 4.9%, 83.9%);
+  /* Dark Industrial Theme */
+  --background: 220 27% 8%; /* Dark steel background */
+  --foreground: 220 13% 91%; /* Light steel text */
+  --card: 220 27% 12%; /* Dark steel cards */
+  --card-foreground: 220 13% 91%;
+  --popover: 220 27% 12%;
+  --popover-foreground: 220 13% 91%;
+  --primary: 24 74% 58%; /* Industrial orange primary */
+  --primary-foreground: 220 27% 8%;
+  --secondary: 220 27% 15%; /* Dark steel secondary */
+  --secondary-foreground: 220 13% 91%;
+  --muted: 220 27% 15%;
+  --muted-foreground: 220 9% 65%;
+  --accent: 220 27% 25%; /* Steel blue accent */
+  --accent-foreground: 220 13% 91%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 220 13% 91%;
+  --border: 220 27% 18%; /* Dark steel border */
+  --input: 220 27% 15%; /* Dark input background */
+  --ring: 24 74% 58%; /* Orange focus ring */
+  --radius: 0.125rem; /* Sharp industrial corners */
 }
 
 @layer base {

@@ -75,7 +75,10 @@ import AdminDashboard from "@/pages/admin-dashboard";
 import InsaneAiDemo from "@/pages/insane-ai-demo";
 import AutomationCommandCenter from "@/pages/automation-command-center";
 import OptimalSocialImages from "@/components/optimal-social-images";
+import IndustrialServiceGuy from "@/pages/industrial-service-guy";
 import RealValueCalculator from "@/pages/real-value-calculator";
+import CustomerIntelligence from "@/pages/customer-intelligence";
+import UtilityOptimization from "@/pages/utility-optimization";
 import ChatWidget from "@/components/ChatWidget";
 import OwnerCommandCenter from "@/pages/OwnerCommandCenter";
 import SmartLearningEngine from "@/pages/SmartLearningEngine";
@@ -196,7 +199,8 @@ function Router() {
       <Route path="/demo" component={AuthBypass} />
       
       {/* Demo Access - No Auth Required */}
-      <Route path="/service-guy-ai" component={IndustrialCockpit} />
+      <Route path="/service-guy-ai" component={IndustrialServiceGuy} />
+      <Route path="/industrial-service" component={IndustrialServiceGuy} />
       <Route path="/service-guy-demo" component={ServiceGuyDemo} />
       <Route path="/parts-catalog" component={PartsCatalog} />
       <Route path="/location-analysis" component={LocationAnalysis} />
@@ -256,6 +260,8 @@ function Router() {
       <Route path="/stripe-setup" component={StripeSetup} />
       <Route path="/automation-command-center" component={AutomationCommandCenter} />
       <Route path="/optimal-social-images" component={OptimalSocialImages} />
+      <Route path="/customer-intelligence" component={CustomerIntelligence} />
+      <Route path="/utility-optimization" component={UtilityOptimization} />
       
       <Route component={NotFound} />
     </Switch>
