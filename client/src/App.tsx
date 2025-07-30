@@ -29,6 +29,8 @@ import CommandConsole from "@/pages/command-console";
 import DexterOptimizationSuite from "@/pages/dexter-optimization-suite";
 import EquipmentIntelligenceCenter from "@/pages/equipment-intelligence-center";
 import UnifiedEquipmentDashboard from "@/pages/unified-equipment-dashboard";
+import ServiceGuyAI from "@/pages/service-guy-ai";
+import PlatformMasteryCenter from "@/pages/platform-mastery-center";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -79,6 +81,8 @@ export default function App() {
           <Route path="/dexter-optimization-suite" component={DexterOptimizationSuite} />
           <Route path="/equipment-intelligence-center" component={EquipmentIntelligenceCenter} />
           <Route path="/unified-equipment-dashboard" component={UnifiedEquipmentDashboard} />
+          <Route path="/service-guy-ai" component={ServiceGuyAI} />
+          <Route path="/platform-mastery-center" component={PlatformMasteryCenter} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
