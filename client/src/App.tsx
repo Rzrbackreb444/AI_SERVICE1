@@ -77,6 +77,10 @@ import OwnerCommandCenter from "@/pages/OwnerCommandCenter";
 import SmartLearningEngine from "@/pages/SmartLearningEngine";
 import ModularAutomation from "@/pages/ModularAutomation";
 import TransformationStory from "@/pages/TransformationStory";
+import InteractiveFeatureShowcase from "@/pages/InteractiveFeatureShowcase";
+import TrustSignals from "@/pages/TrustSignals";
+import OnboardingFlow from "@/pages/OnboardingFlow";
+import ScalabilityShowcase from "@/pages/ScalabilityShowcase";
 import AutomatedBlogSystem from "@/pages/automated-blog-system";
 import AutopilotDashboard from "@/pages/autopilot-dashboard";
 import AuthVerify from "@/pages/auth-verify";
@@ -217,6 +221,10 @@ function Router() {
       <Route path="/smart-learning-engine" component={SmartLearningEngine} />
       <Route path="/modular-automation" component={ModularAutomation} />
       <Route path="/transformation-story" component={TransformationStory} />
+      <Route path="/interactive-features" component={InteractiveFeatureShowcase} />
+      <Route path="/trust-signals" component={TrustSignals} />
+      <Route path="/onboarding-flow" component={OnboardingFlow} />
+      <Route path="/scalability" component={ScalabilityShowcase} />
       <Route path="/insane-demo" component={InsaneDemo} />
       <Route path="/mobile-pricing" component={MobileOptimizedPricing} />
       <Route path="/automated-blog-system" component={AutomatedBlogSystem} />
