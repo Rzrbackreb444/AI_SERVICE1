@@ -17,7 +17,7 @@ export default function StrokeRecoveryAI() {
     goals: "",
     support: ""
   });
-  const [aiAnalysis, setAiAnalysis] = useState(null);
+  const [aiAnalysis, setAiAnalysis] = useState<any>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   const handleAnalyze = async () => {
@@ -25,7 +25,7 @@ export default function StrokeRecoveryAI() {
     
     // Simulate AI analysis - in real app, this would call OpenAI
     setTimeout(() => {
-      setAiAnalysis({
+      const mockAnalysis = {
         recoveryPlan: {
           phase1: "Foundation Building (Weeks 1-4)",
           phase2: "Active Recovery (Weeks 5-12)", 
@@ -43,7 +43,8 @@ export default function StrokeRecoveryAI() {
         ],
         recoveryProbability: 87,
         timeEstimate: "8-12 months to functional independence"
-      });
+      };
+      setAiAnalysis(mockAnalysis);
       setIsAnalyzing(false);
     }, 3000);
   };

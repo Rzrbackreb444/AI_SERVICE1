@@ -9,6 +9,7 @@ import { createDexterLiveDemo, setupRealTimeDemo } from './dexter-live-integrati
 import { enterpriseAI } from './enterprise-ai-engine';
 import { registerDexterOptimizationRoutes } from './dexter-optimization-engine';
 import { registerContinentalRoutes } from './continental-integration-engine';
+import { registerStrokeRecoveryRoutes } from './routes/stroke-recovery-ai';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -354,6 +355,9 @@ Make it feel personal and emotionally intelligent.`;
   
   // Register Continental integration routes  
   registerContinentalRoutes(app);
+  
+  // Register Stroke Recovery AI routes
+  registerStrokeRecoveryRoutes(app);
 
   // Setup real-time demo data
   setupRealTimeDemo();

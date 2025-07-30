@@ -31,6 +31,13 @@ import EquipmentIntelligenceCenter from "@/pages/equipment-intelligence-center";
 import UnifiedEquipmentDashboard from "@/pages/unified-equipment-dashboard";
 import ServiceGuyAI from "@/pages/service-guy-ai";
 import PlatformMasteryCenter from "@/pages/platform-mastery-center";
+import StrokeRecoveryAI from "@/pages/stroke-recovery-ai";
+import StrokeRecoverySignup from "@/pages/stroke-recovery-signup";
+import ContentEmpireDashboard from "@/pages/content-empire-dashboard";
+import BusinessEmpire from "@/pages/business-empire";
+import DogBreedingAI from "@/pages/dog-breeding-ai";
+import CrisisNavigator from "@/pages/crisis-navigator";
+import UnifiedHomepage from "@/pages/unified-homepage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -53,7 +60,7 @@ export default function App() {
       <div className="min-h-screen bg-gray-50">
         <Navigation />
         <Switch>
-          <Route path="/" component={MainDashboard} />
+          <Route path="/" component={UnifiedHomepage} />
           <Route path="/dashboard" component={MainDashboard} />
           <Route path="/service-guy" component={IndustrialServiceGuy} />
           <Route path="/utility-optimization" component={UtilityOptimization} />
@@ -83,6 +90,14 @@ export default function App() {
           <Route path="/unified-equipment-dashboard" component={UnifiedEquipmentDashboard} />
           <Route path="/service-guy-ai" component={ServiceGuyAI} />
           <Route path="/platform-mastery-center" component={PlatformMasteryCenter} />
+          <Route path="/stroke-recovery-ai" component={StrokeRecoveryAI} />
+          <Route path="/stroke-recovery-signup" component={StrokeRecoverySignup} />
+          <Route path="/content-empire" component={ContentEmpireDashboard} />
+          <Route path="/business-empire" component={BusinessEmpire} />
+          <Route path="/dog-breeding-ai" component={DogBreedingAI} />
+          <Route path="/crisis-navigator" component={CrisisNavigator} />
+          <Route path="/laundryiq" component={MainDashboard} />
+          <Route path="/main-dashboard" component={MainDashboard} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
