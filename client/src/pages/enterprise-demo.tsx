@@ -189,6 +189,14 @@ export default function EnterpriseDemo() {
                     SERVICE GUY AI
                   </h1>
                   <p className="text-cyan-400 text-sm">Enterprise Fleet Management • EVI Industries Partnership Demo</p>
+                  <div className="flex items-center space-x-4 mt-2">
+                    <div className="bg-yellow-500/20 border border-yellow-400/50 text-yellow-300 px-2 py-1 rounded text-xs font-medium">
+                      🔒 EXCLUSIVE PARTNERSHIP WINDOW
+                    </div>
+                    <div className="bg-green-500/20 border border-green-400/50 text-green-300 px-2 py-1 rounded text-xs font-medium">
+                      🚀 65K+ FACEBOOK GROUP LAUNCH READY
+                    </div>
+                  </div>
                 </div>
               </div>
               
@@ -246,7 +254,8 @@ export default function EnterpriseDemo() {
               </div>
               <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
                 <div className="text-3xl font-bold text-cyan-400 font-mono">{fleetData?.summary?.aiAccuracy || 94.8}%</div>
-                <div className="text-sm text-gray-400">AI Accuracy</div>
+                <div className="text-sm text-gray-400">AI Diagnostic Accuracy</div>
+                <div className="text-xs text-gray-500 mt-1">OpenAI GPT-4o Analysis</div>
               </div>
               <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
                 <div className="text-3xl font-bold text-yellow-400 font-mono">
@@ -317,15 +326,81 @@ export default function EnterpriseDemo() {
           </CardContent>
         </Card>
 
-        {/* Partnership Opportunity */}
-        <Card className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 border-cyan-500/20 backdrop-blur-sm shadow-2xl">
+        {/* Strategic Partnership vs Global Launch Positioning */}
+        <Card className="bg-gradient-to-br from-yellow-900/30 to-orange-900/30 border-yellow-500/30 backdrop-blur-sm shadow-2xl">
           <CardHeader>
-            <CardTitle className="text-xl text-white">Exclusive AAdvantage Partnership Opportunity</CardTitle>
+            <CardTitle className="text-xl text-white flex items-center space-x-2">
+              <Shield className="w-5 h-5 text-yellow-400" />
+              <span>Exclusive Partnership Window vs Massive Global Launch</span>
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-              <div className="space-y-2">
-                <p className="text-gray-300 text-lg">First-mover advantage in AI-powered commercial laundry management</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              
+              {/* Exclusive Partnership Track */}
+              <div className="bg-gradient-to-br from-yellow-500/10 to-orange-500/10 border border-yellow-500/30 rounded-lg p-6">
+                <h3 className="text-lg font-bold text-yellow-400 mb-4 flex items-center">
+                  🔒 EXCLUSIVE AADVANTAGE PARTNERSHIP
+                </h3>
+                <div className="space-y-3 text-gray-300">
+                  <div className="flex items-center space-x-2">
+                    <CheckCircle className="w-4 h-4 text-green-400" />
+                    <span>First-mover advantage in AI diagnostics</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <CheckCircle className="w-4 h-4 text-green-400" />
+                    <span>Exclusive access to complete LaundryIQ platform</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <CheckCircle className="w-4 h-4 text-green-400" />
+                    <span>White-label branding for AAdvantage</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <CheckCircle className="w-4 h-4 text-green-400" />
+                    <span>Protected territory rights</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Clock className="w-4 h-4 text-yellow-400" />
+                    <span className="text-yellow-300 font-semibold">Limited time exclusive window</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Global Launch Track */}
+              <div className="bg-gradient-to-br from-green-500/10 to-blue-500/10 border border-green-500/30 rounded-lg p-6">
+                <h3 className="text-lg font-bold text-green-400 mb-4 flex items-center">
+                  🚀 MASSIVE GLOBAL LAUNCH READY
+                </h3>
+                <div className="space-y-3 text-gray-300">
+                  <div className="flex items-center space-x-2">
+                    <TrendingUp className="w-4 h-4 text-green-400" />
+                    <span>65,000+ Facebook group members ready</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <TrendingUp className="w-4 h-4 text-green-400" />
+                    <span>Industry media campaign prepared</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <TrendingUp className="w-4 h-4 text-green-400" />
+                    <span>Direct-to-customer platform ready</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <TrendingUp className="w-4 h-4 text-green-400" />
+                    <span>National stroke recovery story campaign</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <AlertTriangle className="w-4 h-4 text-orange-400" />
+                    <span className="text-orange-300 font-semibold">Launch imminent without partnership</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 p-4 bg-slate-700/40 rounded-lg border border-cyan-500/20">
+              <p className="text-center text-gray-300 text-lg mb-4">
+                <strong className="text-yellow-400">Strategic Decision Point:</strong> Exclusive partnership opportunity vs competing with global launch
+              </p>
+              <div className="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-6">
                 <div className="flex items-center space-x-4 text-sm text-gray-400">
                   <div className="flex items-center space-x-1">
                     <Phone className="w-4 h-4" />
@@ -336,14 +411,14 @@ export default function EnterpriseDemo() {
                     <span>nick@alphaiomagaai.com</span>
                   </div>
                 </div>
+                <Button 
+                  className="bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white font-semibold px-8 shadow-lg"
+                  size="lg"
+                >
+                  Secure Exclusive Partnership Now
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
               </div>
-              <Button 
-                className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold px-8 shadow-lg"
-                size="lg"
-              >
-                Discuss Exclusive Partnership
-                <ChevronRight className="w-4 h-4 ml-2" />
-              </Button>
             </div>
           </CardContent>
         </Card>
