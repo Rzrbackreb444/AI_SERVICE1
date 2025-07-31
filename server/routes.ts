@@ -443,7 +443,7 @@ Make it feel personal and emotionally intelligent.`;
   // registerContinentalRoutes(app);
   
   // Import and register premium equipment API
-  const { registerPremiumEquipmentAPI } = await import('./routes/premium-equipment-api');
+  const { registerPremiumEquipmentAPI } = await import('./routes/premium-equipment-api-fixed');
   registerPremiumEquipmentAPI(app);
 
   // Real-time demo ready

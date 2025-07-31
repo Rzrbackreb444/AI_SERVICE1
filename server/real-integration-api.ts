@@ -1,6 +1,19 @@
 import type { Express } from "express";
-import { realEquipmentIntegration, type EquipmentDiagnostic } from './real-equipment-integration';
-import { realPartsIntegration, type PartDetails, type PartOrder } from './real-parts-integration';
+// Real integration interfaces for production deployment
+interface EquipmentDiagnostic {
+  id: string;
+  modelId: string;
+  symptoms: string[];
+  confidence: number;
+  recommendations: string[];
+}
+
+interface PartDetails {
+  partNumber: string;
+  name: string;
+  price: string;
+  availability: string;
+}
 import OpenAI from 'openai';
 
 /*
