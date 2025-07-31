@@ -28,6 +28,9 @@ import UserDataInput from "@/pages/user-data-input";
 import CompleteLaundrySuite from "@/pages/complete-laundry-suite";
 import ComprehensivePOS from "@/pages/comprehensive-pos";
 import RyanSmithDemo from "@/pages/ai-tech-demo";
+import ComprehensiveDashboard from "@/pages/comprehensive-dashboard";
+import EnterpriseIntelligencePlatform from "@/pages/enterprise-intelligence-platform";
+import ImmersiveEquipmentMonitor from "@/pages/immersive-equipment-monitor";
 import POSSystem from "@/pages/pos-system";
 
 const queryClient = new QueryClient({
@@ -73,6 +76,11 @@ export default function App() {
           <Route path="/real-integrations" component={RealIntegrationsStatus} />
           <Route path="/user-data-input" component={UserDataInput} />
           <Route path="/complete-suite" component={CompleteLaundrySuite} />
+          <Route path="/comprehensive-dashboard" component={ComprehensiveDashboard} />
+          <Route path="/enterprise-intelligence" component={EnterpriseIntelligencePlatform} />
+          <Route path="/immersive-equipment" component={ImmersiveEquipmentMonitor} />
+          <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
+          <Route path="/ai-tech-demo" component={RyanSmithDemo} />
           <Route path="/comprehensive-pos" component={ComprehensivePOS} />
           <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
           <Route path="/pos-system" component={POSSystem} />
