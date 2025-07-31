@@ -5,6 +5,98 @@
 @tailwind components;
 @tailwind utilities;
 
+/* GLOBAL SOLID BACKGROUND ENFORCEMENT - NO TRANSPARENT DRAWERS */
+
+/* Force all cards to have solid white backgrounds */
+[data-radix-card],
+.card,
+[class*="card"],
+[data-testid*="card"] {
+  background: white !important;
+  background-color: white !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Force all collapsible content to be solid */
+[data-state="open"] > [data-radix-collapsible-content],
+[data-radix-collapsible-content],
+.collapsible-content,
+[class*="collapsible"] {
+  background: white !important;
+  background-color: white !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+}
+
+/* Force all dropdown and drawer content solid */
+[data-radix-dropdown-menu-content],
+[data-radix-select-content],
+[data-radix-popover-content],
+.dropdown-content,
+.drawer-content,
+[class*="dropdown"],
+[class*="drawer"] {
+  background: white !important;
+  background-color: white !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Force all tab content areas solid */
+[data-radix-tabs-content],
+.tab-content,
+[class*="tab-content"] {
+  background: white !important;
+  background-color: white !important;
+}
+
+/* Force all modal and dialog content solid */
+[data-radix-dialog-content],
+[data-radix-alert-dialog-content],
+.modal-content,
+.dialog-content {
+  background: white !important;
+  background-color: white !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Force all tooltip and hover content solid */
+[data-radix-tooltip-content],
+[data-radix-hover-card-content],
+.tooltip-content {
+  background: white !important;
+  background-color: white !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Ensure no transparency in ANY background */
+* {
+  background-color: inherit;
+}
+
+*[style*="background: transparent"],
+*[style*="background-color: transparent"] {
+  background: white !important;
+  background-color: white !important;
+}
+
+/* Dark mode solid backgrounds */
+.dark [data-radix-card],
+.dark .card,
+.dark [class*="card"],
+.dark [data-radix-collapsible-content],
+.dark [data-radix-dropdown-menu-content],
+.dark [data-radix-select-content],
+.dark [data-radix-popover-content],
+.dark [data-radix-tabs-content],
+.dark [data-radix-dialog-content],
+.dark [data-radix-tooltip-content] {
+  background: #1e293b !important;
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
 /* Mobile-First Responsive Typography */
 html {
   font-size: 14px;

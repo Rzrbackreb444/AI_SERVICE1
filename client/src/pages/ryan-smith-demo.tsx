@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Wrench, 
@@ -16,7 +17,8 @@ import {
   CheckCircle,
   AlertTriangle,
   Target,
-  Zap
+  Zap,
+  ChevronDown
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
@@ -26,6 +28,10 @@ export default function RyanSmithDemo() {
   const [locationData, setLocationData] = useState<any>(null);
   const [dashboardData, setDashboardData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isAIGuiding, setIsAIGuiding] = useState(false);
+  const [aiNarration, setAiNarration] = useState("");
+  const [currentDemoStep, setCurrentDemoStep] = useState(0);
+  const [highlightZone, setHighlightZone] = useState("");
   const { toast } = useToast();
 
   // Load demo data on component mount
@@ -180,6 +186,82 @@ export default function RyanSmithDemo() {
     }
   };
 
+  // AI Demo Guide Script
+  const demoSteps = [
+    {
+      narration: "Welcome to AlphAIOmegAI Industrial. I'm Service Guy AI, and I'll demonstrate our revolutionary equipment intelligence platform for AAdvantage Laundry Systems.",
+      action: "highlight",
+      target: "header",
+      duration: 3000
+    },
+    {
+      narration: "Notice we're monitoring three commercial washing machines in real-time. Washer #5 shows critical 45% health with multiple failure indicators.",
+      action: "highlight",
+      target: "equipment-critical",
+      duration: 4000
+    },
+    {
+      narration: "Traditional service waits for complete breakdown. We predict failures weeks in advance using advanced AI analysis.",
+      action: "click",
+      target: "diagnostic-button",
+      duration: 3000
+    },
+    {
+      narration: "Analyzing symptoms using OpenAI GPT-4o integration: low water temperature, high vibration, efficiency dropping. Cross-referencing against thousands of failure patterns.",
+      action: "highlight",
+      target: "ai-processing",
+      duration: 5000
+    },
+    {
+      narration: "Analysis complete. Diagnosis: Failing drum bearing with 85% confidence. Estimated repair cost $247 if addressed now. Without intervention, this becomes $800+ emergency replacement.",
+      action: "highlight", 
+      target: "results",
+      duration: 4000
+    },
+    {
+      narration: "For AAdvantage dealers, this represents complete market transformation. While competitors sell equipment, you sell intelligence.",
+      action: "highlight",
+      target: "competitive-advantages",
+      duration: 4000
+    }
+  ];
+
+  const startAIGuide = async () => {
+    setIsAIGuiding(true);
+    setCurrentDemoStep(0);
+    
+    for (let i = 0; i < demoSteps.length; i++) {
+      const step = demoSteps[i];
+      setCurrentDemoStep(i);
+      setAiNarration(step.narration);
+      setHighlightZone(step.target);
+      
+      // Speak the narration
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(step.narration);
+        utterance.rate = 0.9;
+        utterance.pitch = 1.0;
+        utterance.volume = 0.8;
+        speechSynthesis.speak(utterance);
+      }
+      
+      // Perform action
+      if (step.action === "click" && step.target === "diagnostic-button") {
+        const criticalEquipment = equipmentData?.find((eq: any) => eq.health === 45);
+        if (criticalEquipment) {
+          setTimeout(() => runAIDiagnostic(criticalEquipment), 1000);
+        }
+      }
+      
+      // Wait for step duration
+      await new Promise(resolve => setTimeout(resolve, step.duration));
+    }
+    
+    setIsAIGuiding(false);
+    setHighlightZone("");
+    setAiNarration("AI demonstration complete. Ready for your questions, Ryan.");
+  };
+
   return (
     <div className="container mx-auto p-6 space-y-6">
       
@@ -203,6 +285,33 @@ export default function RyanSmithDemo() {
             Predictive Intelligence
           </Badge>
         </div>
+        
+        {/* AI Guide Controls */}
+        <div className="flex justify-center gap-4">
+          <Button 
+            onClick={startAIGuide} 
+            disabled={isAIGuiding || isLoading}
+            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+          >
+            <Brain className="h-4 w-4 mr-2" />
+            {isAIGuiding ? "AI Presenting..." : "Start AI Demo Guide"}
+          </Button>
+        </div>
+        
+        {/* AI Narration Display */}
+        {isAIGuiding && (
+          <Card className="border-2 border-blue-500 bg-white shadow-lg">
+            <CardContent className="p-4">
+              <div className="flex items-center gap-3">
+                <Brain className="h-6 w-6 text-blue-600 animate-pulse" />
+                <div>
+                  <div className="font-medium text-blue-900">Service Guy AI</div>
+                  <div className="text-sm text-blue-700">{aiNarration}</div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       <Tabs defaultValue="equipment" className="space-y-6">
@@ -215,19 +324,19 @@ export default function RyanSmithDemo() {
 
         {/* Equipment Intelligence */}
         <TabsContent value="equipment" className="space-y-6">
-          <Card>
-            <CardHeader>
+          <Card className="bg-white border border-gray-200">
+            <CardHeader className="bg-white">
               <CardTitle className="flex items-center gap-2">
                 <Activity className="h-5 w-5" />
                 Live Equipment Monitoring
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="bg-white">
               {equipmentData ? (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {equipmentData.map((equipment: any) => (
-                    <Card key={equipment.id}>
-                      <CardContent className="p-4">
+                    <Card key={equipment.id} className="bg-white border border-gray-200">
+                      <CardContent className="p-4 bg-white">
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
                             <h3 className="font-medium">{equipment.name}</h3>
@@ -286,7 +395,7 @@ export default function RyanSmithDemo() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-8">Loading equipment data...</div>
+                <div className="text-center py-8 bg-white">Loading equipment data...</div>
               )}
             </CardContent>
           </Card>
@@ -294,14 +403,14 @@ export default function RyanSmithDemo() {
 
         {/* AI Diagnostics */}
         <TabsContent value="diagnostics" className="space-y-6">
-          <Card>
-            <CardHeader>
+          <Card className="bg-white border border-gray-200">
+            <CardHeader className="bg-white">
               <CardTitle className="flex items-center gap-2">
                 <Brain className="h-5 w-5" />
                 AI-Powered Equipment Diagnostics
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="bg-white">
               {diagnosticResult ? (
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
@@ -369,7 +478,7 @@ export default function RyanSmithDemo() {
                   </div>
                 </div>
               ) : (
-                <div className="text-center py-8">
+                <div className="text-center py-8 bg-white">
                   <Brain className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
                   <p className="text-muted-foreground">
                     Select equipment from the Equipment Intelligence tab to run AI diagnostics
@@ -382,14 +491,14 @@ export default function RyanSmithDemo() {
 
         {/* Location Intelligence */}
         <TabsContent value="location" className="space-y-6">
-          <Card>
-            <CardHeader>
+          <Card className="bg-white border border-gray-200">
+            <CardHeader className="bg-white">
               <CardTitle className="flex items-center gap-2">
                 <MapPin className="h-5 w-5" />
                 Location Intelligence & Market Analysis
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="bg-white">
               <div className="space-y-4">
                 <Button onClick={analyzeLocation} disabled={isLoading}>
                   {isLoading ? "Analyzing..." : "Analyze Demo Location"}
@@ -398,8 +507,8 @@ export default function RyanSmithDemo() {
                 {locationData && (
                   <div className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <Card>
-                        <CardContent className="p-4 text-center">
+                      <Card className="bg-white border border-gray-200">
+                        <CardContent className="p-4 text-center bg-white">
                           <div className="text-2xl font-bold text-green-600">
                             {locationData.businessPotential.laundryScore}%
                           </div>
@@ -409,8 +518,8 @@ export default function RyanSmithDemo() {
                         </CardContent>
                       </Card>
 
-                      <Card>
-                        <CardContent className="p-4 text-center">
+                      <Card className="bg-white border border-gray-200">
+                        <CardContent className="p-4 text-center bg-white">
                           <div className="text-2xl font-bold text-blue-600">
                             {locationData.demographics.population}
                           </div>
@@ -420,8 +529,8 @@ export default function RyanSmithDemo() {
                         </CardContent>
                       </Card>
 
-                      <Card>
-                        <CardContent className="p-4 text-center">
+                      <Card className="bg-white border border-gray-200">
+                        <CardContent className="p-4 text-center bg-white">
                           <div className="text-2xl font-bold text-purple-600">
                             ${locationData.demographics.medianIncome}
                           </div>
@@ -452,18 +561,18 @@ export default function RyanSmithDemo() {
 
         {/* Business Intelligence */}
         <TabsContent value="business" className="space-y-6">
-          <Card>
-            <CardHeader>
+          <Card className="bg-white border border-gray-200">
+            <CardHeader className="bg-white">
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 Business Intelligence Dashboard
               </CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="bg-white">
               {dashboardData ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <Card>
-                    <CardContent className="p-4 text-center">
+                  <Card className="bg-white border border-gray-200">
+                    <CardContent className="p-4 text-center bg-white">
                       <div className="text-2xl font-bold text-green-600">
                         ${dashboardData.business.totalRevenue}
                       </div>
@@ -471,8 +580,8 @@ export default function RyanSmithDemo() {
                     </CardContent>
                   </Card>
 
-                  <Card>
-                    <CardContent className="p-4 text-center">
+                  <Card className="bg-white border border-gray-200">
+                    <CardContent className="p-4 text-center bg-white">
                       <div className="text-2xl font-bold text-blue-600">
                         {dashboardData.platform.activeSubscribers}
                       </div>
@@ -480,8 +589,8 @@ export default function RyanSmithDemo() {
                     </CardContent>
                   </Card>
 
-                  <Card>
-                    <CardContent className="p-4 text-center">
+                  <Card className="bg-white border border-gray-200">
+                    <CardContent className="p-4 text-center bg-white">
                       <div className="text-2xl font-bold text-purple-600">
                         {dashboardData.platform.totalDiagnoses}
                       </div>
@@ -489,8 +598,8 @@ export default function RyanSmithDemo() {
                     </CardContent>
                   </Card>
 
-                  <Card>
-                    <CardContent className="p-4 text-center">
+                  <Card className="bg-white border border-gray-200">
+                    <CardContent className="p-4 text-center bg-white">
                       <div className="text-2xl font-bold text-orange-600">
                         ${dashboardData.business.avgTransactionValue}
                       </div>
@@ -499,7 +608,7 @@ export default function RyanSmithDemo() {
                   </Card>
                 </div>
               ) : (
-                <div className="text-center py-8">Loading business intelligence...</div>
+                <div className="text-center py-8 bg-white">Loading business intelligence...</div>
               )}
             </CardContent>
           </Card>
@@ -507,11 +616,11 @@ export default function RyanSmithDemo() {
       </Tabs>
 
       {/* Competitive Advantages */}
-      <Card>
-        <CardHeader>
+      <Card className="bg-white border border-gray-200">
+        <CardHeader className="bg-white">
           <CardTitle>Competitive Advantages for AAdvantage Partnership</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="bg-white">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
               <h4 className="font-medium text-green-600">✓ First-Mover Advantages</h4>
