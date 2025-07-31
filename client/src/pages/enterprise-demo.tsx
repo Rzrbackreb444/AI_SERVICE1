@@ -34,6 +34,7 @@ import {
   WifiOff
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
+import LifelikeEquipment from "@/components/LifelikeEquipment";
 
 // Types for our premium equipment data
 interface EquipmentStatus {
@@ -134,8 +135,6 @@ export default function EnterpriseDemo() {
       default: return 'border-gray-500 bg-gray-50 text-gray-800';
     }
   };
-
-import LifelikeEquipment from "@/components/LifelikeEquipment";
 
   if (isLoading) {
     return (
