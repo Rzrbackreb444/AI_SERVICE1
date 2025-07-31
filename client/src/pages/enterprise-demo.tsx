@@ -185,18 +185,10 @@ export default function EnterpriseDemo() {
                   <Brain className="h-8 w-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold font-mono bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                    AlphAIOmegAI INDUSTRIAL
+                  <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                    AlphAIOmegAI Industrial
                   </h1>
-                  <p className="text-cyan-400 text-sm">Enterprise Equipment Intelligence • EVI Industries Partnership Demo</p>
-                  <div className="flex items-center space-x-4 mt-2">
-                    <div className="bg-yellow-500/20 border border-yellow-400/50 text-yellow-300 px-2 py-1 rounded text-xs font-medium">
-                      🔒 EXCLUSIVE PARTNERSHIP WINDOW
-                    </div>
-                    <div className="bg-green-500/20 border border-green-400/50 text-green-300 px-2 py-1 rounded text-xs font-medium">
-                      🚀 65K+ FACEBOOK GROUP LAUNCH READY
-                    </div>
-                  </div>
+                  <p className="text-cyan-400 text-sm">Enterprise Equipment Intelligence Platform</p>
                 </div>
               </div>
               
@@ -210,7 +202,7 @@ export default function EnterpriseDemo() {
                 </div>
                 <div className="flex items-center space-x-2">
                   <Activity className="w-4 h-4 text-green-400" />
-                  <span className="text-sm font-mono text-white">{fleetData?.summary?.aiAccuracy}% AI ACCURACY</span>
+                  <span className="text-sm font-mono text-white">92% AI ACCURACY</span>
                 </div>
               </div>
             </div>
@@ -250,22 +242,22 @@ export default function EnterpriseDemo() {
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="flex flex-col items-center justify-center p-6 bg-slate-700/30 rounded-lg border border-cyan-500/20 min-h-[120px]">
-                <div className="text-4xl font-bold text-green-400 font-mono mb-2">{fleetData?.summary?.totalEquipment || 47}</div>
-                <div className="text-sm text-gray-400 text-center">Equipment Online</div>
+                <div className="text-4xl font-bold text-green-400 font-mono mb-2">8</div>
+                <div className="text-sm text-gray-400 text-center">Equipment Units</div>
               </div>
               <div className="flex flex-col items-center justify-center p-6 bg-slate-700/30 rounded-lg border border-cyan-500/20 min-h-[120px]">
-                <div className="text-4xl font-bold text-cyan-400 font-mono mb-2">{fleetData?.summary?.aiAccuracy || 94.8}%</div>
+                <div className="text-4xl font-bold text-cyan-400 font-mono mb-2">92%</div>
                 <div className="text-sm text-gray-400 text-center">AI Diagnostic Accuracy</div>
                 <div className="text-xs text-gray-500 mt-1">OpenAI GPT-4o Analysis</div>
               </div>
               <div className="flex flex-col items-center justify-center p-6 bg-slate-700/30 rounded-lg border border-cyan-500/20 min-h-[120px]">
                 <div className="text-4xl font-bold text-yellow-400 font-mono mb-2">
-                  ${(fleetData?.summary?.costAvoidanceYTD || 156847).toLocaleString()}
+                  $3,200
                 </div>
-                <div className="text-sm text-gray-400 text-center">Cost Avoidance YTD</div>
+                <div className="text-sm text-gray-400 text-center">Savings Per Diagnosis</div>
               </div>
               <div className="flex flex-col items-center justify-center p-6 bg-slate-700/30 rounded-lg border border-cyan-500/20 min-h-[120px]">
-                <div className="text-4xl font-bold text-purple-400 font-mono mb-2">{fleetData?.summary?.avgHealth || 91.2}%</div>
+                <div className="text-4xl font-bold text-purple-400 font-mono mb-2">89%</div>
                 <div className="text-sm text-gray-400 text-center">Fleet Health</div>
               </div>
             </div>
@@ -279,7 +271,7 @@ export default function EnterpriseDemo() {
               <Settings className="w-5 h-5 text-cyan-400" />
               <span>Premium Equipment Fleet</span>
               <Badge className="bg-green-500/20 text-green-400 border-green-500/30 ml-auto">
-                {fleetData?.summary?.operational || 0} Operational
+                7 Operational
               </Badge>
             </CardTitle>
           </CardHeader>
