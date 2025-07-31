@@ -6,6 +6,7 @@ import { createServer, type Server } from "http";
 import OpenAI from "openai";
 import Stripe from "stripe";
 import { storage } from "./storage";
+import { DualAIEngine } from "./dual-ai-engine";
 
 // Initialize services only if API keys exist
 const openai = process.env.OPENAI_API_KEY ? new OpenAI({
@@ -28,10 +29,10 @@ interface DiagnosticResult {
 
 export async function registerCorePlatform(app: Express): Promise<Server> {
   
-  // ==================== AI DIAGNOSTIC ENGINE ====================
+  // ==================== DUAL AI DIAGNOSTIC ENGINE ====================
   app.post("/api/equipment-diagnosis", async (req, res) => {
-    if (!openai) {
-      return res.status(503).json({ error: "AI diagnostic service not configured" });
+    if (!DualAIEngine.isAvailable()) {
+      return res.status(503).json({ error: "Dual AI diagnostic service not fully configured" });
     }
     
     try {
@@ -41,43 +42,24 @@ export async function registerCorePlatform(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Symptoms and equipment type required" });
       }
 
-      const prompt = `As a commercial laundry equipment expert, analyze these symptoms:
-Equipment: ${equipmentType} ${machineModel || ''}
-Symptoms: ${symptoms}
-
-Provide a JSON response with:
-- issue: Brief description of the problem
-- confidence: Percentage (0-100) of diagnostic confidence
-- severity: "low", "medium", "high", or "critical"
-- recommendation: Specific action to take
-- estimatedCost: Estimated repair cost in USD (if applicable)
-- urgency: "immediate", "within_week", "within_month", or "routine"`;
-
-      const response = await openai.chat.completions.create({
-        model: "gpt-4o",
-        messages: [{ role: "user", content: prompt }],
-        response_format: { type: "json_object" },
-        max_tokens: 500,
-        temperature: 0.3
-      });
-
-      const result = JSON.parse(response.choices[0].message.content || '{}');
+      // Use dual AI for high-rate forecasting
+      const dualResult = await DualAIEngine.diagnoseWithDualAI(symptoms, equipmentType);
       
       res.json({
-        diagnosis: {
-          issue: result.issue,
-          confidence: Math.min(100, Math.max(0, result.confidence)),
-          severity: ['low', 'medium', 'high', 'critical'].includes(result.severity) ? result.severity : 'medium',
-          recommendation: result.recommendation,
-          estimatedCost: result.estimatedCost || undefined,
-          urgency: ['immediate', 'within_week', 'within_month', 'routine'].includes(result.urgency) ? result.urgency : 'within_week'
+        diagnosis: dualResult.consensus,
+        dualAIAnalysis: {
+          gptAnalysis: dualResult.primaryResult,
+          claudeAnalysis: dualResult.secondaryResult,
+          confidence: dualResult.confidence,
+          forecastAccuracy: dualResult.forecastAccuracy,
+          processingTime: dualResult.processingTime
         },
         timestamp: new Date().toISOString(),
-        service: 'alphaiomagaai-industrial'
+        service: 'alphaiomagaai-industrial-dual-ai'
       });
 
     } catch (error) {
-      console.error('AI diagnosis failed:', error);
+      console.error('Dual AI diagnosis failed:', error);
       res.status(500).json({ error: "Equipment diagnosis failed" });
     }
   });
@@ -184,12 +166,15 @@ Provide a JSON response with:
         status: 'operational',
         timestamp: new Date().toISOString(),
         services: {
-          ai_diagnostics: !!openai,
+          dual_ai_diagnostics: DualAIEngine.isAvailable(),
+          gpt4o_engine: !!openai,
+          claude_sonnet4: !!process.env.ANTHROPIC_API_KEY,
           payment_processing: !!stripe,
           database: !!process.env.DATABASE_URL,
           email_automation: !!process.env.SENDGRID_API_KEY,
           sms_notifications: !!(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN)
-        }
+        },
+        aiStatus: DualAIEngine.getServiceStatus()
       };
 
       const workingServices = Object.values(status.services).filter(Boolean).length;
@@ -207,10 +192,39 @@ Provide a JSON response with:
     }
   });
 
+  // ==================== EQUIPMENT HEALTH FORECASTING ====================
+  app.post("/api/equipment-forecast", async (req, res) => {
+    if (!DualAIEngine.isAvailable()) {
+      return res.status(503).json({ error: "Dual AI forecasting service not fully configured" });
+    }
+    
+    try {
+      const { equipmentData } = req.body;
+
+      if (!equipmentData) {
+        return res.status(400).json({ error: "Equipment data required for forecasting" });
+      }
+
+      // Use dual AI for equipment health forecasting
+      const forecasts = await DualAIEngine.forecastEquipmentHealth(equipmentData);
+      
+      res.json({
+        forecasts,
+        forecastTimestamp: new Date().toISOString(),
+        processingEngine: 'dual-ai-forecasting',
+        totalEquipment: forecasts.length
+      });
+
+    } catch (error) {
+      console.error('Equipment forecasting failed:', error);
+      res.status(500).json({ error: "Equipment forecasting failed" });
+    }
+  });
+
   // ==================== AI CHAT SUPPORT ====================
   app.post("/api/ai-chat", async (req, res) => {
-    if (!openai) {
-      return res.status(503).json({ error: "AI chat service not configured" });
+    if (!DualAIEngine.isAvailable()) {
+      return res.status(503).json({ error: "Dual AI chat service not configured" });
     }
     
     try {

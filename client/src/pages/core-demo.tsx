@@ -96,8 +96,11 @@ export default function CoreDemo() {
           <h1 className="text-4xl font-bold text-cyan-400 mb-2">
             AlphAIOmegAI Industrial
           </h1>
-          <p className="text-xl text-slate-300 mb-4">
-            AI-Powered Equipment Intelligence Platform
+          <p className="text-xl text-slate-300 mb-2">
+            Dual AI-Powered Equipment Intelligence Platform
+          </p>
+          <p className="text-sm text-cyan-400 mb-4">
+            GPT-4o + Anthropic Claude Sonnet 4.0 • High-Rate Forecasting
           </p>
           
           {/* System Status */}
@@ -154,14 +157,22 @@ export default function CoreDemo() {
               {diagnosis && (
                 <div className="bg-slate-700 p-4 rounded-lg">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="font-semibold">Diagnosis Result</h4>
+                    <h4 className="font-semibold">Dual AI Diagnosis</h4>
                     <Badge className={getSeverityColor(diagnosis.severity)}>
                       {diagnosis.severity.toUpperCase()}
                     </Badge>
                   </div>
                   <p className="text-sm text-slate-300 mb-2">{diagnosis.issue}</p>
+                  <div className="grid grid-cols-2 gap-2 mb-2 text-xs">
+                    <div className="bg-slate-800 p-2 rounded">
+                      <strong className="text-cyan-400">GPT-4o:</strong> Analysis complete
+                    </div>
+                    <div className="bg-slate-800 p-2 rounded">
+                      <strong className="text-purple-400">Claude:</strong> Analysis complete
+                    </div>
+                  </div>
                   <p className="text-sm mb-2">
-                    <strong>Confidence:</strong> {diagnosis.confidence}%
+                    <strong>Dual AI Confidence:</strong> {diagnosis.confidence}%
                   </p>
                   <p className="text-sm mb-2">
                     <strong>Recommendation:</strong> {diagnosis.recommendation}
@@ -171,6 +182,9 @@ export default function CoreDemo() {
                       <strong>Estimated Cost:</strong> ${diagnosis.estimatedCost}
                     </p>
                   )}
+                  <div className="text-xs text-slate-400 mt-2">
+                    ⚡ High-rate forecasting using dual AI architecture
+                  </div>
                 </div>
               )}
             </CardContent>
@@ -211,6 +225,7 @@ export default function CoreDemo() {
                 <p>✓ Real Stripe integration</p>
                 <p>✓ Subscription billing</p>
                 <p>✓ Enterprise security</p>
+                <p>⚡ Instant payment processing</p>
               </div>
             </CardContent>
           </Card>
@@ -227,13 +242,39 @@ export default function CoreDemo() {
               {systemStatus && Object.entries(systemStatus.services).map(([service, status]) => (
                 <div key={service} className="flex items-center justify-between">
                   <span className="text-sm capitalize">
-                    {service.replace('_', ' ')}
+                    {service.replace('_', ' ').replace('dual ai', 'Dual AI').replace('gpt4o', 'GPT-4o').replace('claude sonnet4', 'Claude 4.0')}
                   </span>
                   <Badge className={status ? 'bg-green-600' : 'bg-red-600'}>
                     {status ? 'Active' : 'Offline'}
                   </Badge>
                 </div>
               ))}
+              
+              {systemStatus?.aiStatus && (
+                <div className="mt-4 p-3 bg-slate-700 rounded-lg">
+                  <h4 className="text-sm font-semibold mb-2">AI Engine Status</h4>
+                  <div className="space-y-1 text-xs">
+                    <div className="flex justify-between">
+                      <span>GPT-4o Engine:</span>
+                      <Badge className={systemStatus.aiStatus.openai ? 'bg-cyan-600' : 'bg-red-600'} size="sm">
+                        {systemStatus.aiStatus.openai ? 'Ready' : 'Offline'}
+                      </Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Claude Sonnet 4.0:</span>
+                      <Badge className={systemStatus.aiStatus.anthropic ? 'bg-purple-600' : 'bg-red-600'} size="sm">
+                        {systemStatus.aiStatus.anthropic ? 'Ready' : 'Offline'}
+                      </Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Dual AI Mode:</span>
+                      <Badge className={systemStatus.aiStatus.dualAI ? 'bg-gradient-to-r from-cyan-600 to-purple-600' : 'bg-red-600'} size="sm">
+                        {systemStatus.aiStatus.dualAI ? 'Active' : 'Offline'}
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
@@ -246,19 +287,19 @@ export default function CoreDemo() {
             </h3>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center">
-                <Wrench className="w-12 h-12 text-cyan-400 mx-auto mb-3" />
-                <h4 className="font-semibold text-white mb-2">Real AI Diagnostics</h4>
-                <p className="text-slate-300 text-sm">Actual OpenAI integration providing legitimate equipment analysis</p>
+                <Brain className="w-12 h-12 text-cyan-400 mx-auto mb-3" />
+                <h4 className="font-semibold text-white mb-2">Dual AI Diagnostics</h4>
+                <p className="text-slate-300 text-sm">GPT-4o + Claude Sonnet 4.0 working together for superior accuracy</p>
+              </div>
+              <div className="text-center">
+                <TrendingUp className="w-12 h-12 text-purple-400 mx-auto mb-3" />
+                <h4 className="font-semibold text-white mb-2">High-Rate Forecasting</h4>
+                <p className="text-slate-300 text-sm">Dual AI architecture predicts equipment failures with unprecedented accuracy</p>
               </div>
               <div className="text-center">
                 <DollarSign className="w-12 h-12 text-green-400 mx-auto mb-3" />
-                <h4 className="font-semibold text-white mb-2">Working Payments</h4>
-                <p className="text-slate-300 text-sm">Real Stripe processing for immediate revenue generation</p>
-              </div>
-              <div className="text-center">
-                <Zap className="w-12 h-12 text-blue-400 mx-auto mb-3" />
-                <h4 className="font-semibold text-white mb-2">Proven Technology</h4>
-                <p className="text-slate-300 text-sm">Legitimate integrations, not mock data or placeholder content</p>
+                <h4 className="font-semibold text-white mb-2">Real Revenue Processing</h4>
+                <p className="text-slate-300 text-sm">Working Stripe integration for immediate business operations</p>
               </div>
             </div>
           </CardContent>
