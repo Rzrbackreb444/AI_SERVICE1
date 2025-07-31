@@ -63,7 +63,7 @@ export default function App() {
       <div className="min-h-screen bg-gray-50">
         <Navigation />
         <Switch>
-          <Route path="/" component={UnifiedHomepage} />
+          <Route path="/" component={CleanDemo} />
           <Route path="/kreaitorverse" component={AlphAIOmegAIPublishing} />
           <Route path="/dashboard" component={MainDashboard} />
           <Route path="/service-guy" component={IndustrialServiceGuy} />
