@@ -28,6 +28,7 @@ import UserDataInput from "@/pages/user-data-input";
 import CompleteLaundrySuite from "@/pages/complete-laundry-suite";
 import ComprehensivePOS from "@/pages/comprehensive-pos";
 import RyanSmithDemo from "@/pages/ryan-smith-demo";
+import POSSystem from "@/pages/pos-system";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -74,6 +75,7 @@ export default function App() {
           <Route path="/complete-suite" component={CompleteLaundrySuite} />
           <Route path="/comprehensive-pos" component={ComprehensivePOS} />
           <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
+          <Route path="/pos-system" component={POSSystem} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">

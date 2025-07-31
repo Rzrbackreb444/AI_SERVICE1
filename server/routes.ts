@@ -5,6 +5,8 @@ import express from "express";
 import OpenAI from "openai";
 import Stripe from "stripe";
 import { storage } from "./storage";
+import { registerProductionRoutes } from "./routes-production";
+import { setupAuthSystem } from "./auth-system";
 import { 
   getComprehensiveDashboard, 
   searchParts, 
@@ -31,10 +33,16 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
   
+  // Setup authentication system
+  const { requireAuth } = setupAuthSystem(app);
+  
+  // Register production-ready systems with real APIs
+  const productionServer = await registerProductionRoutes(app);
+  
   // Register comprehensive backend systems
   registerComprehensiveBackend(app);
   
-  // Register data integration systems
+  // Register data integration systems  
   registerDataIntegrationBackend(app);
 
   // REAL POS SYSTEM - Payment Processing Routes

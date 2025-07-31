@@ -55,7 +55,62 @@ export const trialAttempts = pgTable("trial_attempts", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-// Remove duplicate - using enhanced subscriptions table below
+// Customer management for POS system
+export const customers = pgTable("customers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id), // business owner
+  phone: text("phone").notNull().unique(),
+  name: text("name"),
+  email: text("email"),
+  address: text("address"),
+  city: text("city"),
+  state: text("state"),
+  zipCode: text("zip_code"),
+  loyaltyPoints: integer("loyalty_points").default(0),
+  totalSpent: decimal("total_spent", { precision: 10, scale: 2 }).default("0.00"),
+  visitCount: integer("visit_count").default(0),
+  lastVisit: timestamp("last_visit"),
+  notes: text("notes"),
+  status: text("status").default("active"), // active, inactive, blocked
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// Real POS transactions with Stripe integration
+export const transactions = pgTable("transactions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id), // business owner
+  customerId: varchar("customer_id").references(() => customers.id),
+  receiptNumber: text("receipt_number").notNull().unique(),
+  items: jsonb("items").notNull(), // array of items with service, quantity, price
+  subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(),
+  taxRate: decimal("tax_rate", { precision: 5, scale: 4 }).notNull(),
+  taxAmount: decimal("tax_amount", { precision: 10, scale: 2 }).notNull(),
+  total: decimal("total", { precision: 10, scale: 2 }).notNull(),
+  paymentMethod: text("payment_method").notNull(), // card, cash, check
+  paymentIntentId: text("payment_intent_id"), // Stripe payment intent ID
+  status: text("status").default("completed"), // pending, completed, refunded, failed
+  notes: text("notes"),
+  loyaltyPointsEarned: integer("loyalty_points_earned").default(0),
+  loyaltyPointsUsed: integer("loyalty_points_used").default(0),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  processedAt: timestamp("processed_at"),
+});
+
+// Business analytics tracking
+export const businessMetrics = pgTable("business_metrics", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  date: timestamp("date").defaultNow().notNull(),
+  dailyRevenue: decimal("daily_revenue", { precision: 10, scale: 2 }).default("0.00"),
+  transactionCount: integer("transaction_count").default(0),
+  customerCount: integer("customer_count").default(0),
+  avgTransactionValue: decimal("avg_transaction_value", { precision: 10, scale: 2 }).default("0.00"),
+  equipmentUptime: decimal("equipment_uptime", { precision: 5, scale: 2 }).default("100.00"),
+  serviceCalls: integer("service_calls").default(0),
+  maintenanceCost: decimal("maintenance_cost", { precision: 10, scale: 2 }).default("0.00"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
 
 // Magic link tokens for secure authentication
 export const magicTokens = pgTable("magic_tokens", {
@@ -164,11 +219,24 @@ export const fundingApplications = pgTable("funding_applications", {
 
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
+  customers: many(customers),
+  transactions: many(transactions),
+  businessMetrics: many(businessMetrics),
   aiDiagnoses: many(aiDiagnoses),
   locationOrders: many(locationOrders),
   partsOrders: many(partsOrders),
   consultations: many(consultations),
   fundingApplications: many(fundingApplications),
+}));
+
+export const customersRelations = relations(customers, ({ one, many }) => ({
+  user: one(users, { fields: [customers.userId], references: [users.id] }),
+  transactions: many(transactions),
+}));
+
+export const transactionsRelations = relations(transactions, ({ one }) => ({
+  user: one(users, { fields: [transactions.userId], references: [users.id] }),
+  customer: one(customers, { fields: [transactions.customerId], references: [customers.id] }),
 }));
 
 export const aiDiagnosesRelations = relations(aiDiagnoses, ({ one, many }) => ({
@@ -226,6 +294,11 @@ export type Consultation = typeof consultations.$inferSelect;
 export type InsertConsultation = typeof consultations.$inferInsert;
 export type FundingApplication = typeof fundingApplications.$inferSelect;
 export type InsertFundingApplication = typeof fundingApplications.$inferInsert;
+export type Customer = typeof customers.$inferSelect;
+export type InsertCustomer = typeof customers.$inferInsert;
+export type Transaction = typeof transactions.$inferSelect;
+export type InsertTransaction = typeof transactions.$inferInsert;
+export type BusinessMetric = typeof businessMetrics.$inferSelect;
 
 // Zod schemas for validation
 export const insertUserSchema = createInsertSchema(users).omit({
@@ -328,21 +401,7 @@ export type InsertTrialAttemptType = z.infer<typeof insertTrialAttemptSchema>;
 
 export type InsertFundingApplicationType = z.infer<typeof insertFundingApplicationSchema>;
 
-// POS SYSTEM TABLES
-export const customers = pgTable("customers", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  firstName: varchar("first_name").notNull(),
-  lastName: varchar("last_name").notNull(),
-  email: varchar("email").unique().notNull(),
-  phone: varchar("phone"),
-  loyaltyPoints: integer("loyalty_points").default(0),
-  totalSpent: decimal("total_spent", { precision: 10, scale: 2 }).default("0.00"),
-  visitCount: integer("visit_count").default(0),
-  lastVisit: timestamp("last_visit").defaultNow(),
-  stripeCustomerId: varchar("stripe_customer_id"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-});
+// POS SYSTEM TABLES (reusing enhanced customers table from above)
 
 export const machines = pgTable("machines", {
   id: varchar("id").primaryKey(),
@@ -363,24 +422,7 @@ export const machines = pgTable("machines", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const transactions = pgTable("transactions", {
-  id: varchar("id").primaryKey(),
-  timestamp: timestamp("timestamp").defaultNow(),
-  customerId: varchar("customer_id").references(() => customers.id),
-  customerName: varchar("customer_name"),
-  items: jsonb("items").notNull(),
-  subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(),
-  tax: decimal("tax", { precision: 10, scale: 2 }).notNull(),
-  total: decimal("total", { precision: 10, scale: 2 }).notNull(),
-  paymentMethod: varchar("payment_method").notNull(),
-  paymentIntentId: varchar("payment_intent_id"),
-  status: varchar("status").notNull().default("pending"),
-  machineAssignments: jsonb("machine_assignments").default("[]"),
-  receiptNumber: varchar("receipt_number").notNull(),
-  notes: text("notes"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-});
+// Reusing enhanced transactions table from above
 
 // ENTERPRISE SUBSCRIPTION MANAGEMENT TABLES
 
@@ -525,18 +567,7 @@ export const webhookEvents = pgTable("webhook_events", {
 });
 
 // Business metrics and analytics
-export const businessMetrics = pgTable("business_metrics", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  metric: text("metric").notNull(), // mrr, churn_rate, ltv, conversion_rate
-  value: decimal("value", { precision: 15, scale: 4 }).notNull(),
-  previousValue: decimal("previous_value", { precision: 15, scale: 4 }),
-  changePercent: decimal("change_percent", { precision: 10, scale: 4 }),
-  period: text("period").notNull(), // daily, weekly, monthly, yearly
-  periodStart: timestamp("period_start").notNull(),
-  periodEnd: timestamp("period_end").notNull(),
-  metadata: jsonb("metadata"),
-  createdAt: timestamp("created_at").defaultNow(),
-});
+// Reusing enhanced businessMetrics table from above
 
 // Subscription plan changes audit
 export const planChanges = pgTable("plan_changes", {

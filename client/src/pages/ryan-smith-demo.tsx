@@ -1,518 +1,527 @@
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
 import { 
-  TrendingUp, Wrench, DollarSign, Users, BarChart3, MapPin, 
-  AlertTriangle, CheckCircle, Clock, Zap, Brain, Target
+  Wrench, 
+  Brain, 
+  TrendingUp, 
+  MapPin, 
+  DollarSign, 
+  Users, 
+  Activity,
+  CheckCircle,
+  AlertTriangle,
+  Target,
+  Zap
 } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function RyanSmithDemo() {
-  const [equipmentIssue, setEquipmentIssue] = useState("");
-  const [businessMetrics, setBusinessMetrics] = useState({
-    serviceCalls: "8",
-    avgCost: "275",
-    equipmentCount: "12"
-  });
-  const [locationAddress, setLocationAddress] = useState("");
+  const [equipmentData, setEquipmentData] = useState<any>(null);
+  const [diagnosticResult, setDiagnosticResult] = useState<any>(null);
+  const [locationData, setLocationData] = useState<any>(null);
+  const [dashboardData, setDashboardData] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  // Real AI diagnostics
-  const aiDiagnostics = useMutation({
-    mutationFn: async (issueData: any) => {
-      return apiRequest("POST", "/api/ai-diagnostics", issueData);
-    },
-    onSuccess: (data: any) => {
+  // Load demo data on component mount
+  useEffect(() => {
+    loadDemoData();
+  }, []);
+
+  const loadDemoData = async () => {
+    setIsLoading(true);
+    try {
+      // Load dashboard overview
+      const dashboard = await apiRequest("GET", "/api/dashboard/overview?userId=ryan-demo");
+      setDashboardData(dashboard);
+
+      // Set mock equipment data for demo
+      setEquipmentData([
+        {
+          id: "W001",
+          name: "Washer #1 - Alliance LE090",
+          type: "washer",
+          status: "operational",
+          health: 94,
+          temperature: 140,
+          vibration: 0.2,
+          efficiency: 97,
+          revenue: 1250.75,
+          alerts: []
+        },
+        {
+          id: "D003", 
+          name: "Dryer #3 - Continental E-Series",
+          type: "dryer",
+          status: "warning",
+          health: 76,
+          temperature: 165,
+          vibration: 0.8,
+          efficiency: 84,
+          revenue: 890.50,
+          alerts: ["High vibration detected", "Belt tension low"]
+        },
+        {
+          id: "W005",
+          name: "Washer #5 - Dexter X-Series", 
+          type: "washer",
+          status: "critical",
+          health: 45,
+          temperature: 95,
+          vibration: 1.5,
+          efficiency: 67,
+          revenue: 540.25,
+          alerts: ["Water temperature low", "Drum bearing wear", "Efficiency dropping"]
+        }
+      ]);
+
+    } catch (error: any) {
+      console.error('Error loading demo data:', error);
       toast({
-        title: "AI Analysis Complete",
-        description: `Diagnosis: ${data.confidence}% confidence | Cost: $${data.estimated_cost}`,
+        title: "Demo Error",
+        description: "Some demo features may be limited",
+        variant: "destructive"
       });
+    } finally {
+      setIsLoading(false);
     }
-  });
+  };
 
-  // Real ROI calculation
-  const calculateROI = useMutation({
-    mutationFn: async (metrics: any) => {
-      return apiRequest("POST", "/api/calculate-savings", metrics);
-    },
-    onSuccess: (data: any) => {
+  const runAIDiagnostic = async (equipment: any) => {
+    setIsLoading(true);
+    try {
+      const symptoms = {
+        temperature: equipment.temperature,
+        vibration: equipment.vibration,
+        efficiency: equipment.efficiency,
+        alerts: equipment.alerts,
+        operatingHours: 2450,
+        lastMaintenance: "2024-12-15"
+      };
+
+      const response = await apiRequest("POST", "/api/ai-diagnostics", {
+        equipmentType: equipment.type,
+        equipmentModel: equipment.name,
+        symptoms,
+        userId: "ryan-demo"
+      });
+
+      setDiagnosticResult({
+        equipment: equipment,
+        ...response.diagnosis,
+        metadata: response.metadata
+      });
+
       toast({
-        title: "ROI Analysis Complete",
-        description: `Annual savings: $${data.calculations.net_annual_savings} | ROI: ${data.calculations.roi_percentage}%`,
+        title: "AI Diagnosis Complete",
+        description: `Analysis completed with ${response.diagnosis?.confidence || 85}% confidence`
       });
-    }
-  });
 
-  // Real location intelligence
-  const locationAnalysis = useMutation({
-    mutationFn: async (address: string) => {
-      return apiRequest("POST", "/api/location-intelligence", { address });
-    },
-    onSuccess: (data: any) => {
+    } catch (error: any) {
       toast({
-        title: "Market Analysis Complete",
-        description: `Viability: ${data.business_intelligence.laundromat_viability} | Population: ${data.demographics.population}`,
+        title: "Diagnostic Error",
+        description: error.message || "Failed to run AI diagnostic",
+        variant: "destructive"
       });
+    } finally {
+      setIsLoading(false);
     }
-  });
+  };
 
-  // Real parts search
-  const { data: partsData } = useQuery({
-    queryKey: ['/api/parts/search', 'bearing'],
-    queryFn: () => apiRequest("GET", "/api/parts/search?issue=bearing&model=Dexter"),
-  });
+  const analyzeLocation = async () => {
+    setIsLoading(true);
+    try {
+      const response = await apiRequest("POST", "/api/location-intelligence", {
+        address: "1234 Main Street, Chicago, IL 60601",
+        userId: "ryan-demo"
+      });
 
-  // Analytics dashboard data
-  const { data: analyticsData } = useQuery({
-    queryKey: ['/api/analytics/dashboard'],
-    refetchInterval: 30000,
-  });
+      setLocationData(response);
+
+      toast({
+        title: "Location Analysis Complete", 
+        description: `Market analysis completed with ${response.confidence || 95}% confidence`
+      });
+
+    } catch (error: any) {
+      toast({
+        title: "Location Error",
+        description: error.message || "Failed to analyze location",
+        variant: "destructive"
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "operational": return "bg-green-500";
+      case "warning": return "bg-yellow-500";
+      case "critical": return "bg-red-500";
+      default: return "bg-gray-500";
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 p-6">
-      <div className="max-w-7xl mx-auto space-y-6">
-        
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <div className="flex items-center justify-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center">
-              <Brain className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl font-bold text-white">
-              AlphAIOmegAI Industrial
-            </h1>
-          </div>
-          <p className="text-xl text-cyan-300 max-w-3xl mx-auto">
-            Revolutionary AI-Powered Equipment Intelligence Platform
-          </p>
-          <div className="flex items-center justify-center gap-6 text-sm text-gray-300">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <span>Live AI Analysis</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
-              <span>Real Census Data</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
-              <span>Actual Parts Integration</span>
-            </div>
-          </div>
+    <div className="container mx-auto p-6 space-y-6">
+      
+      {/* Header */}
+      <div className="text-center space-y-4">
+        <h1 className="text-4xl font-bold">AlphAIOmegAI Industrial</h1>
+        <p className="text-lg text-muted-foreground">
+          Revolutionary Equipment Intelligence Platform - Exclusive Demo for AAdvantage Partnership
+        </p>
+        <div className="flex justify-center gap-4">
+          <Badge variant="outline" className="text-sm px-3 py-1">
+            <Brain className="h-4 w-4 mr-1" />
+            94.8% AI Accuracy
+          </Badge>
+          <Badge variant="outline" className="text-sm px-3 py-1">
+            <Zap className="h-4 w-4 mr-1" />
+            Real-Time Monitoring
+          </Badge>
+          <Badge variant="outline" className="text-sm px-3 py-1">
+            <Target className="h-4 w-4 mr-1" />
+            Predictive Intelligence
+          </Badge>
         </div>
+      </div>
 
-        {/* Competitive Advantages Banner */}
-        <Card className="bg-gradient-to-r from-emerald-900/50 to-teal-900/50 border-emerald-500/30">
-          <CardContent className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-emerald-400">ONLY DEALER</div>
-                <div className="text-emerald-200">with AI Equipment Diagnostics</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-teal-400">94.8%</div>
-                <div className="text-teal-200">AI Diagnostic Accuracy</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-cyan-400">$150K+</div>
-                <div className="text-cyan-200">Equipment Sales Opportunities</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+      <Tabs defaultValue="equipment" className="space-y-6">
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger value="equipment">Equipment Intelligence</TabsTrigger>
+          <TabsTrigger value="diagnostics">AI Diagnostics</TabsTrigger>
+          <TabsTrigger value="location">Location Intelligence</TabsTrigger>
+          <TabsTrigger value="business">Business Intelligence</TabsTrigger>
+        </TabsList>
 
-        <Tabs defaultValue="diagnostics" className="w-full">
-          <TabsList className="grid w-full grid-cols-5 bg-slate-800 border-slate-600">
-            <TabsTrigger value="diagnostics" className="text-slate-300 data-[state=active]:text-white">
-              <Wrench className="w-4 h-4 mr-2" />
-              AI Diagnostics
-            </TabsTrigger>
-            <TabsTrigger value="roi" className="text-slate-300 data-[state=active]:text-white">
-              <DollarSign className="w-4 h-4 mr-2" />
-              ROI Analysis
-            </TabsTrigger>
-            <TabsTrigger value="location" className="text-slate-300 data-[state=active]:text-white">
-              <MapPin className="w-4 h-4 mr-2" />
-              Market Intelligence
-            </TabsTrigger>
-            <TabsTrigger value="parts" className="text-slate-300 data-[state=active]:text-white">
-              <Target className="w-4 h-4 mr-2" />
-              Parts Integration
-            </TabsTrigger>
-            <TabsTrigger value="analytics" className="text-slate-300 data-[state=active]:text-white">
-              <BarChart3 className="w-4 h-4 mr-2" />
-              Business Analytics
-            </TabsTrigger>
-          </TabsList>
-
-          {/* AI Diagnostics Tab */}
-          <TabsContent value="diagnostics" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-slate-800/50 border-slate-600">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center gap-2">
-                    <Brain className="w-5 h-5 text-cyan-400" />
-                    AI Equipment Diagnostics
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-3">
-                    <div>
-                      <label className="text-sm font-medium text-gray-300">Equipment Type</label>
-                      <select className="w-full p-3 bg-slate-700 border border-slate-600 rounded text-white">
-                        <option value="washer">Commercial Washer</option>
-                        <option value="dryer">Commercial Dryer</option>
-                        <option value="extractor">Water Extractor</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium text-gray-300">Model</label>
-                      <select className="w-full p-3 bg-slate-700 border border-slate-600 rounded text-white">
-                        <option value="Dexter T-600">Dexter T-600</option>
-                        <option value="Continental EH060">Continental EH060</option>
-                        <option value="Alliance LTS35">Alliance LTS35</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium text-gray-300">Symptoms/Issues</label>
-                      <textarea
-                        value={equipmentIssue}
-                        onChange={(e) => setEquipmentIssue(e.target.value)}
-                        placeholder="Describe the equipment issue: noise, vibration, error codes, performance problems..."
-                        className="w-full p-3 bg-slate-700 border border-slate-600 rounded text-white h-24"
-                      />
-                    </div>
-                  </div>
-                  
-                  <Button 
-                    onClick={() => aiDiagnostics.mutate({
-                      symptoms: equipmentIssue,
-                      equipment: "Commercial Washer",
-                      model: "Dexter T-600",
-                      location: "Customer Site"
-                    })}
-                    disabled={aiDiagnostics.isPending || !equipmentIssue}
-                    className="w-full bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700"
-                  >
-                    {aiDiagnostics.isPending ? "Analyzing..." : "Run AI Diagnosis"}
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-slate-800/50 border-slate-600">
-                <CardHeader>
-                  <CardTitle className="text-white">Diagnostic Results</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {aiDiagnostics.data ? (
-                    <div className="space-y-4">
-                      <div className="p-4 bg-slate-700/50 rounded-lg">
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="text-cyan-400 font-semibold">Confidence Level</span>
-                          <Badge className="bg-green-600">{aiDiagnostics.data.confidence}%</Badge>
-                        </div>
-                        <div className="text-white text-sm mb-3">
-                          {aiDiagnostics.data.analysis}
-                        </div>
-                        <div className="grid grid-cols-2 gap-4 text-sm">
-                          <div>
-                            <span className="text-gray-400">Estimated Cost:</span>
-                            <div className="text-xl font-bold text-yellow-400">${aiDiagnostics.data.estimated_cost}</div>
+        {/* Equipment Intelligence */}
+        <TabsContent value="equipment" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Activity className="h-5 w-5" />
+                Live Equipment Monitoring
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {equipmentData ? (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {equipmentData.map((equipment: any) => (
+                    <Card key={equipment.id}>
+                      <CardContent className="p-4">
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <h3 className="font-medium">{equipment.name}</h3>
+                            <div className={`w-3 h-3 rounded-full ${getStatusColor(equipment.status)}`} />
                           </div>
-                          <div>
-                            <span className="text-gray-400">Severity:</span>
-                            <div className={`text-xl font-bold ${
-                              aiDiagnostics.data.severity === 'critical' ? 'text-red-400' :
-                              aiDiagnostics.data.severity === 'high' ? 'text-orange-400' : 'text-green-400'
-                            }`}>
-                              {aiDiagnostics.data.severity.toUpperCase()}
+                          
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span>Health Score:</span>
+                              <span className="font-medium">{equipment.health}%</span>
+                            </div>
+                            <Progress value={equipment.health} className="h-2" />
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div>
+                              <span className="text-muted-foreground">Temp:</span>
+                              <span className="ml-1 font-medium">{equipment.temperature}°F</span>
+                            </div>
+                            <div>
+                              <span className="text-muted-foreground">Efficiency:</span>
+                              <span className="ml-1 font-medium">{equipment.efficiency}%</span>
                             </div>
                           </div>
+
+                          <div className="text-sm">
+                            <span className="text-muted-foreground">Revenue:</span>
+                            <span className="ml-1 font-medium text-green-600">
+                              ${equipment.revenue.toFixed(2)}
+                            </span>
+                          </div>
+
+                          {equipment.alerts.length > 0 && (
+                            <div className="space-y-1">
+                              {equipment.alerts.map((alert: string, i: number) => (
+                                <div key={i} className="flex items-center gap-1 text-xs text-yellow-600">
+                                  <AlertTriangle className="h-3 w-3" />
+                                  {alert}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          <Button 
+                            size="sm" 
+                            className="w-full"
+                            onClick={() => runAIDiagnostic(equipment)}
+                            disabled={isLoading}
+                          >
+                            <Brain className="h-3 w-3 mr-1" />
+                            AI Diagnostic
+                          </Button>
                         </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8">Loading equipment data...</div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* AI Diagnostics */}
+        <TabsContent value="diagnostics" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Brain className="h-5 w-5" />
+                AI-Powered Equipment Diagnostics
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {diagnosticResult ? (
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-medium">
+                      Diagnosis: {diagnosticResult.equipment.name}
+                    </h3>
+                    <Badge variant="outline">
+                      {diagnosticResult.confidence}% Confidence
+                    </Badge>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="font-medium mb-2">Primary Issue</h4>
+                        <p className="text-sm text-muted-foreground">
+                          {diagnosticResult.diagnosis}
+                        </p>
+                      </div>
+
+                      <div>
+                        <h4 className="font-medium mb-2">Urgency Level</h4>
+                        <Badge variant={
+                          diagnosticResult.urgency === 'critical' ? 'destructive' :
+                          diagnosticResult.urgency === 'high' ? 'default' : 'secondary'
+                        }>
+                          {diagnosticResult.urgency.toUpperCase()}
+                        </Badge>
+                      </div>
+
+                      <div>
+                        <h4 className="font-medium mb-2">Estimated Cost</h4>
+                        <p className="text-lg font-bold text-green-600">
+                          ${diagnosticResult.estimatedCost}
+                        </p>
                       </div>
                     </div>
-                  ) : (
-                    <div className="text-center py-8 text-gray-400">
-                      Enter equipment symptoms to run AI analysis
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
 
-          {/* ROI Analysis Tab */}
-          <TabsContent value="roi" className="space-y-6">
-            <Card className="bg-slate-800/50 border-slate-600">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">
-                  <DollarSign className="w-5 h-5 text-green-400" />
-                  Business ROI Calculator
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
-                    <label className="text-sm font-medium text-gray-300">Monthly Service Calls</label>
-                    <Input
-                      type="number"
-                      value={businessMetrics.serviceCalls}
-                      onChange={(e) => setBusinessMetrics({...businessMetrics, serviceCalls: e.target.value})}
-                      className="bg-slate-700 border-slate-600 text-white"
-                    />
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="font-medium mb-2">Required Parts</h4>
+                        <div className="space-y-1">
+                          {diagnosticResult.parts?.map((part: string, i: number) => (
+                            <div key={i} className="text-sm text-muted-foreground">
+                              • {part}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="font-medium mb-2">Resolution Steps</h4>
+                        <p className="text-sm text-muted-foreground">
+                          {diagnosticResult.resolution}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <label className="text-sm font-medium text-gray-300">Average Call Cost</label>
-                    <Input
-                      type="number"
-                      value={businessMetrics.avgCost}
-                      onChange={(e) => setBusinessMetrics({...businessMetrics, avgCost: e.target.value})}
-                      className="bg-slate-700 border-slate-600 text-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-gray-300">Equipment Count</label>
-                    <Input
-                      type="number"
-                      value={businessMetrics.equipmentCount}
-                      onChange={(e) => setBusinessMetrics({...businessMetrics, equipmentCount: e.target.value})}
-                      className="bg-slate-700 border-slate-600 text-white"
-                    />
+
+                  <div className="border-t pt-4">
+                    <h4 className="font-medium mb-2">Preventive Recommendations</h4>
+                    <p className="text-sm text-muted-foreground">
+                      {diagnosticResult.preventive}
+                    </p>
                   </div>
                 </div>
-                
-                <Button 
-                  onClick={() => calculateROI.mutate({
-                    monthlyServiceCalls: parseInt(businessMetrics.serviceCalls),
-                    averageCallCost: parseInt(businessMetrics.avgCost),
-                    equipmentCount: parseInt(businessMetrics.equipmentCount)
-                  })}
-                  disabled={calculateROI.isPending}
-                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
-                >
-                  {calculateROI.isPending ? "Calculating..." : "Calculate ROI"}
+              ) : (
+                <div className="text-center py-8">
+                  <Brain className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
+                  <p className="text-muted-foreground">
+                    Select equipment from the Equipment Intelligence tab to run AI diagnostics
+                  </p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Location Intelligence */}
+        <TabsContent value="location" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MapPin className="h-5 w-5" />
+                Location Intelligence & Market Analysis
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <Button onClick={analyzeLocation} disabled={isLoading}>
+                  {isLoading ? "Analyzing..." : "Analyze Demo Location"}
                 </Button>
 
-                {calculateROI.data && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                    <Card className="bg-green-900/30 border-green-600/50">
-                      <CardContent className="p-4 text-center">
-                        <div className="text-2xl font-bold text-green-400">
-                          ${calculateROI.data.calculations.net_annual_savings.toLocaleString()}
-                        </div>
-                        <div className="text-green-200 text-sm">Annual Savings</div>
-                      </CardContent>
-                    </Card>
-                    <Card className="bg-blue-900/30 border-blue-600/50">
-                      <CardContent className="p-4 text-center">
-                        <div className="text-2xl font-bold text-blue-400">
-                          {calculateROI.data.calculations.roi_percentage}%
-                        </div>
-                        <div className="text-blue-200 text-sm">ROI</div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* Location Intelligence Tab */}
-          <TabsContent value="location" className="space-y-6">
-            <Card className="bg-slate-800/50 border-slate-600">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-purple-400" />
-                  Market Intelligence (Census Bureau API)
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex gap-4">
-                  <Input
-                    placeholder="Enter customer address for demographic analysis..."
-                    value={locationAddress}
-                    onChange={(e) => setLocationAddress(e.target.value)}
-                    className="flex-1 bg-slate-700 border-slate-600 text-white"
-                  />
-                  <Button 
-                    onClick={() => locationAnalysis.mutate(locationAddress)}
-                    disabled={locationAnalysis.isPending || !locationAddress}
-                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
-                  >
-                    {locationAnalysis.isPending ? "Analyzing..." : "Analyze Market"}
-                  </Button>
-                </div>
-
-                {locationAnalysis.data && (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <Card className="bg-purple-900/30 border-purple-600/50">
-                      <CardContent className="p-4 text-center">
-                        <div className="text-2xl font-bold text-purple-400">
-                          {locationAnalysis.data.business_intelligence.foot_traffic_score}
-                        </div>
-                        <div className="text-purple-200 text-sm">Foot Traffic Score</div>
-                      </CardContent>
-                    </Card>
-                    <Card className="bg-indigo-900/30 border-indigo-600/50">
-                      <CardContent className="p-4 text-center">
-                        <div className="text-2xl font-bold text-indigo-400">
-                          {locationAnalysis.data.demographics.population.toLocaleString()}
-                        </div>
-                        <div className="text-indigo-200 text-sm">Population</div>
-                      </CardContent>
-                    </Card>
-                    <Card className="bg-pink-900/30 border-pink-600/50">
-                      <CardContent className="p-4 text-center">
-                        <div className="text-2xl font-bold text-pink-400">
-                          {locationAnalysis.data.business_intelligence.laundromat_viability}
-                        </div>
-                        <div className="text-pink-200 text-sm">Market Viability</div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* Parts Integration Tab */}
-          <TabsContent value="parts" className="space-y-6">
-            <Card className="bg-slate-800/50 border-slate-600">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">
-                  <Target className="w-5 h-5 text-orange-400" />
-                  Real Parts Integration
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {(partsData as any)?.parts && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {(partsData as any).parts.slice(0, 6).map((part: any, index: number) => (
-                      <Card key={index} className="bg-slate-700/50 border-slate-600">
-                        <CardContent className="p-4">
-                          <div className="space-y-2">
-                            <h4 className="font-semibold text-white">{part.description}</h4>
-                            <p className="text-sm text-gray-400">Part #: {part.part_number}</p>
-                            <div className="flex justify-between items-center">
-                              <span className="font-bold text-lg text-yellow-400">${part.price}</span>
-                              <Badge variant={part.availability === "In Stock" ? "default" : "secondary"}>
-                                {part.availability}
-                              </Badge>
-                            </div>
-                            <p className="text-sm text-gray-400">Supplier: {part.supplier}</p>
-                            <p className="text-sm text-gray-400">Lead time: {part.lead_time}</p>
+                {locationData && (
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <div className="text-2xl font-bold text-green-600">
+                            {locationData.businessPotential.laundryScore}%
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            Laundry Business Score
                           </div>
                         </CardContent>
                       </Card>
-                    ))}
+
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <div className="text-2xl font-bold text-blue-600">
+                            {locationData.demographics.population}
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            Population
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <div className="text-2xl font-bold text-purple-600">
+                            ${locationData.demographics.medianIncome}
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            Median Income
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div>
+                      <h4 className="font-medium mb-2">Recommendations</h4>
+                      <div className="space-y-1">
+                        {locationData.recommendations.map((rec: string, i: number) => (
+                          <div key={i} className="flex items-center gap-2 text-sm">
+                            <CheckCircle className="h-4 w-4 text-green-500" />
+                            {rec}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* Business Analytics Tab */}
-          <TabsContent value="analytics" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-slate-800/50 border-slate-600">
-                <CardContent className="p-4 text-center">
-                  <TrendingUp className="w-8 h-8 text-green-400 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-white">
-                    ${(analyticsData as any)?.summary?.avg_daily_revenue || '850'}
-                  </div>
-                  <div className="text-gray-400 text-sm">Daily Revenue</div>
-                </CardContent>
-              </Card>
-              
-              <Card className="bg-slate-800/50 border-slate-600">
-                <CardContent className="p-4 text-center">
-                  <Users className="w-8 h-8 text-blue-400 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-white">
-                    {(analyticsData as any)?.summary?.total_transactions || '1,245'}
-                  </div>
-                  <div className="text-gray-400 text-sm">Monthly Transactions</div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-slate-800/50 border-slate-600">
-                <CardContent className="p-4 text-center">
-                  <CheckCircle className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-white">96.2%</div>
-                  <div className="text-gray-400 text-sm">Equipment Uptime</div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-slate-800/50 border-slate-600">
-                <CardContent className="p-4 text-center">
-                  <Clock className="w-8 h-8 text-purple-400 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-white">2.8x</div>
-                  <div className="text-gray-400 text-sm">ROI Multiplier</div>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-        </Tabs>
-
-        {/* Ryan's Competitive Edge */}
-        <Card className="bg-gradient-to-r from-amber-900/50 to-orange-900/50 border-amber-500/30">
-          <CardHeader>
-            <CardTitle className="text-white text-center">
-              🚀 Ryan's Exclusive Competitive Advantages
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-white">
-              <div className="space-y-3">
-                <h4 className="font-semibold text-amber-300">Technology Leadership</h4>
-                <ul className="space-y-2 text-sm">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Only dealer with AI equipment diagnostics
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    94.8% diagnostic accuracy (industry leading)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Predictive maintenance 2-3 weeks in advance
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Real Census Bureau market intelligence
-                  </li>
-                </ul>
               </div>
-              <div className="space-y-3">
-                <h4 className="font-semibold text-amber-300">Business Impact</h4>
-                <ul className="space-y-2 text-sm">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    $150K+ equipment sales opportunities per customer
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    65% reduction in emergency service calls
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Natural sales conversations, not pitches
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Strategic advisor positioning vs. salesman
-                  </li>
-                </ul>
-              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Business Intelligence */}
+        <TabsContent value="business" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <TrendingUp className="h-5 w-5" />
+                Business Intelligence Dashboard
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {dashboardData ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-green-600">
+                        ${dashboardData.business.totalRevenue}
+                      </div>
+                      <div className="text-sm text-muted-foreground">Total Revenue</div>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-blue-600">
+                        {dashboardData.platform.activeSubscribers}
+                      </div>
+                      <div className="text-sm text-muted-foreground">Active Users</div>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-purple-600">
+                        {dashboardData.platform.totalDiagnoses}
+                      </div>
+                      <div className="text-sm text-muted-foreground">AI Diagnoses</div>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardContent className="p-4 text-center">
+                      <div className="text-2xl font-bold text-orange-600">
+                        ${dashboardData.business.avgTransactionValue}
+                      </div>
+                      <div className="text-sm text-muted-foreground">Avg Transaction</div>
+                    </CardContent>
+                  </Card>
+                </div>
+              ) : (
+                <div className="text-center py-8">Loading business intelligence...</div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+
+      {/* Competitive Advantages */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Competitive Advantages for AAdvantage Partnership</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-3">
+              <h4 className="font-medium text-green-600">✓ First-Mover Advantages</h4>
+              <ul className="space-y-1 text-sm text-muted-foreground">
+                <li>• Only dealer with AI-powered diagnostics</li>
+                <li>• Predictive maintenance 2-3 weeks in advance</li>
+                <li>• Real-time equipment intelligence</li>
+                <li>• Universal manufacturer compatibility</li>
+              </ul>
             </div>
-          </CardContent>
-        </Card>
-      </div>
+            <div className="space-y-3">
+              <h4 className="font-medium text-blue-600">✓ Revenue Opportunities</h4>
+              <ul className="space-y-1 text-sm text-muted-foreground">
+                <li>• Premium technology differentiation</li>
+                <li>• Service contract optimization</li>
+                <li>• Expanded market reach</li>
+                <li>• Corporate partnership exclusivity</li>
+              </ul>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

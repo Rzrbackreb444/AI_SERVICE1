@@ -8,6 +8,7 @@ import {
   fundingApplications,
   customers,
   transactions,
+  businessMetrics,
   type User, 
   type InsertUser,
   type MagicToken,
@@ -19,7 +20,12 @@ import {
   type Consultation,
   type InsertConsultation,
   type FundingApplication,
-  type InsertFundingApplication
+  type InsertFundingApplication,
+  type Customer,
+  type InsertCustomer,
+  type Transaction,
+  type InsertTransaction,
+  type BusinessMetric
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, count, and, gte, sql } from "drizzle-orm";
@@ -73,6 +79,21 @@ export interface IStorage {
   // Analytics operations
   getTotalUsers(): Promise<number>;
   getActiveSubscribers(): Promise<number>;
+  
+  // Customer operations
+  createCustomer(customer: InsertCustomer): Promise<Customer>;
+  getCustomer(id: string): Promise<Customer | undefined>;
+  getCustomerByPhone(phone: string): Promise<Customer | undefined>;
+  updateCustomer(id: string, updates: Partial<Customer>): Promise<Customer>;
+  
+  // Transaction operations
+  createTransaction(transaction: InsertTransaction): Promise<Transaction>;
+  getTransaction(id: string): Promise<Transaction | undefined>;
+  getUserTransactions(userId: string): Promise<Transaction[]>;
+  
+  // Business metrics
+  createBusinessMetric(metric: Omit<BusinessMetric, 'id' | 'createdAt'>): Promise<BusinessMetric>;
+  getBusinessMetrics(userId: string, period: string): Promise<BusinessMetric[]>;
   getTotalDiagnoses(): Promise<number>;
   getTotalRevenue(): Promise<number>;
 
@@ -371,6 +392,59 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.subscriptionStatus, 'active'));
     return result.count;
   }
+  
+  // Customer operations
+  async createCustomer(customer: InsertCustomer): Promise<Customer> {
+    const [newCustomer] = await db.insert(customers).values(customer).returning();
+    return newCustomer;
+  }
+  
+  async getCustomer(id: string): Promise<Customer | undefined> {
+    const [customer] = await db.select().from(customers).where(eq(customers.id, id));
+    return customer;
+  }
+  
+  async getCustomerByPhone(phone: string): Promise<Customer | undefined> {
+    const [customer] = await db.select().from(customers).where(eq(customers.phone, phone));
+    return customer;
+  }
+  
+  async updateCustomer(id: string, updates: Partial<Customer>): Promise<Customer> {
+    const [updated] = await db.update(customers)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(customers.id, id))
+      .returning();
+    return updated;
+  }
+  
+  // Transaction operations
+  async createTransaction(transaction: InsertTransaction): Promise<Transaction> {
+    const [newTransaction] = await db.insert(transactions).values(transaction).returning();
+    return newTransaction;
+  }
+  
+  async getTransaction(id: string): Promise<Transaction | undefined> {
+    const [transaction] = await db.select().from(transactions).where(eq(transactions.id, id));
+    return transaction;
+  }
+  
+  async getUserTransactions(userId: string): Promise<Transaction[]> {
+    return await db.select().from(transactions)
+      .where(eq(transactions.userId, userId))
+      .orderBy(desc(transactions.createdAt));
+  }
+  
+  // Business metrics
+  async createBusinessMetric(metric: Omit<BusinessMetric, 'id' | 'createdAt'>): Promise<BusinessMetric> {
+    const [newMetric] = await db.insert(businessMetrics).values(metric).returning();
+    return newMetric;
+  }
+  
+  async getBusinessMetrics(userId: string, period: string): Promise<BusinessMetric[]> {
+    return await db.select().from(businessMetrics)
+      .where(eq(businessMetrics.userId, userId))
+      .orderBy(desc(businessMetrics.date));
+  }
 
   async getTotalDiagnoses(): Promise<number> {
     const [result] = await db
@@ -384,25 +458,7 @@ export class DatabaseStorage implements IStorage {
     const activeSubscribers = await this.getActiveSubscribers();
     return activeSubscribers * 149; // $149/month per subscriber
   }
-  // REAL POS System - Customer operations with database storage
-  async createCustomer(customer: { firstName: string; lastName: string; email: string; phone?: string | null; stripeCustomerId?: string }): Promise<any> {
-    const [newCustomer] = await db
-      .insert(customers)
-      .values({
-        firstName: customer.firstName,
-        lastName: customer.lastName,
-        email: customer.email,
-        phone: customer.phone || null,
-        stripeCustomerId: customer.stripeCustomerId || null,
-        loyaltyPoints: 0,
-        totalSpent: "0.00",
-        visitCount: 0
-      })
-      .returning();
-    return newCustomer;
-  }
-
-  async getAllCustomers(): Promise<any[]> {
+  async getAllCustomers(): Promise<Customer[]> {
     return await db
       .select()
       .from(customers)
