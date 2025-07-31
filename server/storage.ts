@@ -6,6 +6,8 @@ import {
   partsOrders,
   consultations,
   fundingApplications,
+  customers,
+  transactions,
   type User, 
   type InsertUser,
   type MagicToken,
@@ -73,6 +75,39 @@ export interface IStorage {
   getActiveSubscribers(): Promise<number>;
   getTotalDiagnoses(): Promise<number>;
   getTotalRevenue(): Promise<number>;
+
+  // POS System operations
+  createCustomer(customer: { firstName: string; lastName: string; email: string; phone?: string | null; stripeCustomerId?: string }): Promise<any>;
+  getAllCustomers(): Promise<any[]>;
+  updateCustomerLoyalty(customerId: string, points: number): Promise<void>;
+  
+  // Transaction operations
+  createTransaction(transaction: {
+    customerId?: string | null;
+    customerName: string;
+    items: string;
+    subtotal: string;
+    tax: string;
+    total: string;
+    paymentMethod: string;
+    paymentIntentId?: string | null;
+    machineAssignments: string;
+    receiptNumber: string;
+    notes?: string | null;
+    status: string;
+  }): Promise<any>;
+  getAllTransactions(): Promise<any[]>;
+  
+  // Business analytics
+  getBusinessAnalytics(): Promise<{
+    totalRevenue: number;
+    todayRevenue: number;
+    totalTransactions: number;
+    totalCustomers: number;
+    averageTransaction: number;
+    topCustomers: any[];
+    recentTransactions: any[];
+  }>;
 }
 
 // Complete database storage implementation
@@ -349,28 +384,169 @@ export class DatabaseStorage implements IStorage {
     const activeSubscribers = await this.getActiveSubscribers();
     return activeSubscribers * 149; // $149/month per subscriber
   }
-  // Customer operations for POS
-  async getCustomer(customerId: string): Promise<any> {
-    // Simulate customer data - replace with real DB query
-    return {
-      id: customerId,
-      firstName: "John",
-      lastName: "Doe", 
-      email: "john@example.com",
-      loyaltyPoints: 150,
-      totalSpent: 245.50,
-      visitCount: 12
-    };
+  // REAL POS System - Customer operations with database storage
+  async createCustomer(customer: { firstName: string; lastName: string; email: string; phone?: string | null; stripeCustomerId?: string }): Promise<any> {
+    const [newCustomer] = await db
+      .insert(customers)
+      .values({
+        firstName: customer.firstName,
+        lastName: customer.lastName,
+        email: customer.email,
+        phone: customer.phone || null,
+        stripeCustomerId: customer.stripeCustomerId || null,
+        loyaltyPoints: 0,
+        totalSpent: "0.00",
+        visitCount: 0
+      })
+      .returning();
+    return newCustomer;
   }
 
-  async createCustomer(customerData: any): Promise<any> {
-    // Store customer in database
-    console.log('Creating customer:', customerData);
-    return customerData;
+  async getAllCustomers(): Promise<any[]> {
+    return await db
+      .select()
+      .from(customers)
+      .orderBy(desc(customers.createdAt));
   }
 
   async updateCustomerLoyalty(customerId: string, points: number): Promise<void> {
-    console.log(`Updating customer ${customerId} loyalty points to ${points}`);
+    await db
+      .update(customers)
+      .set({ 
+        loyaltyPoints: sql`${customers.loyaltyPoints} + ${points}`,
+        visitCount: sql`${customers.visitCount} + 1`,
+        lastVisit: new Date()
+      })
+      .where(eq(customers.id, customerId));
+  }
+
+  // REAL Transaction operations with database storage
+  async createTransaction(transaction: {
+    customerId?: string | null;
+    customerName: string;
+    items: string;
+    subtotal: string;
+    tax: string;
+    total: string;
+    paymentMethod: string;
+    paymentIntentId?: string | null;
+    machineAssignments: string;
+    receiptNumber: string;
+    notes?: string | null;
+    status: string;
+  }): Promise<any> {
+    const [newTransaction] = await db
+      .insert(transactions)
+      .values({
+        id: `TXN-${Date.now()}`,
+        customerId: transaction.customerId,
+        customerName: transaction.customerName,
+        items: transaction.items,
+        subtotal: transaction.subtotal,
+        tax: transaction.tax,
+        total: transaction.total,
+        paymentMethod: transaction.paymentMethod,
+        paymentIntentId: transaction.paymentIntentId,
+        machineAssignments: transaction.machineAssignments,
+        receiptNumber: transaction.receiptNumber,
+        notes: transaction.notes,
+        status: transaction.status
+      })
+      .returning();
+
+    // Update customer spending if customer exists
+    if (transaction.customerId) {
+      await db
+        .update(customers)
+        .set({ 
+          totalSpent: sql`${customers.totalSpent} + ${transaction.total}::decimal`,
+          lastVisit: new Date()
+        })
+        .where(eq(customers.id, transaction.customerId));
+    }
+
+    return newTransaction;
+  }
+
+  async getAllTransactions(): Promise<any[]> {
+    return await db
+      .select()
+      .from(transactions)
+      .orderBy(desc(transactions.timestamp));
+  }
+
+  // REAL Business analytics from actual data
+  async getBusinessAnalytics(): Promise<{
+    totalRevenue: number;
+    todayRevenue: number;
+    totalTransactions: number;
+    totalCustomers: number;
+    averageTransaction: number;
+    topCustomers: any[];
+    recentTransactions: any[];
+  }> {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    // Get total revenue from completed transactions
+    const [totalRevenueResult] = await db
+      .select({ 
+        total: sql<string>`COALESCE(SUM(${transactions.total}::decimal), 0)` 
+      })
+      .from(transactions)
+      .where(eq(transactions.status, 'completed'));
+
+    // Get today's revenue
+    const [todayRevenueResult] = await db
+      .select({ 
+        total: sql<string>`COALESCE(SUM(${transactions.total}::decimal), 0)` 
+      })
+      .from(transactions)
+      .where(
+        and(
+          eq(transactions.status, 'completed'),
+          gte(transactions.timestamp, today)
+        )
+      );
+
+    // Get transaction count
+    const [transactionCount] = await db
+      .select({ count: count() })
+      .from(transactions);
+
+    // Get customer count
+    const [customerCount] = await db
+      .select({ count: count() })
+      .from(customers);
+
+    // Get top customers by spending
+    const topCustomers = await db
+      .select()
+      .from(customers)
+      .orderBy(desc(customers.totalSpent))
+      .limit(5);
+
+    // Get recent transactions
+    const recentTransactions = await db
+      .select()
+      .from(transactions)
+      .orderBy(desc(transactions.timestamp))
+      .limit(10);
+
+    const totalRevenue = parseFloat(totalRevenueResult.total) || 0;
+    const todayRevenue = parseFloat(todayRevenueResult.total) || 0;
+    const totalTransactionCount = transactionCount.count;
+    const averageTransaction = totalTransactionCount > 0 ? totalRevenue / totalTransactionCount : 0;
+
+    return {
+      totalRevenue,
+      todayRevenue,
+      totalTransactions: totalTransactionCount,
+      totalCustomers: customerCount.count,
+      averageTransaction,
+      topCustomers,
+      recentTransactions
+    };
   }
 
   // Machine operations for POS

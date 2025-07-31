@@ -3,16 +3,171 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import express from "express";
 import OpenAI from "openai";
-// Core integrations for enterprise demo
-// Additional route imports (when available)
-// import { registerStrokeRecoveryRoutes } from './routes/stroke-recovery-ai';
+import Stripe from "stripe";
+import { storage } from "./storage";
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error('STRIPE_SECRET_KEY is required for payment processing');
+}
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: "2024-06-20",
+});
+
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
+
+  // REAL POS SYSTEM - Payment Processing Routes
+  app.post("/api/create-payment-intent", async (req, res) => {
+    try {
+      const { amount, currency = 'usd', customer_id, items, receipt_number } = req.body;
+
+      if (!amount || amount <= 0) {
+        return res.status(400).json({ error: "Valid amount required" });
+      }
+
+      // Create Stripe payment intent for REAL payment processing
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount * 100), // Convert to cents
+        currency,
+        metadata: {
+          customer_id: customer_id || 'guest',
+          receipt_number: receipt_number || `RCP-${Date.now()}`,
+          items: JSON.stringify(items || [])
+        }
+      });
+
+      res.json({
+        client_secret: paymentIntent.client_secret,
+        payment_intent_id: paymentIntent.id
+      });
+
+    } catch (error) {
+      console.error('Payment intent creation failed:', error);
+      res.status(500).json({ error: "Payment processing failed" });
+    }
+  });
+
+  // REAL CUSTOMER MANAGEMENT - Create/Update customers
+  app.post("/api/customers", async (req, res) => {
+    try {
+      const { firstName, lastName, email, phone } = req.body;
+
+      if (!firstName || !lastName || !email) {
+        return res.status(400).json({ error: "First name, last name, and email required" });
+      }
+
+      // Create real Stripe customer for payment processing
+      const stripeCustomer = await stripe.customers.create({
+        name: `${firstName} ${lastName}`,
+        email,
+        phone: phone || undefined
+      });
+
+      // Store in database
+      const customer = await storage.createCustomer({
+        firstName,
+        lastName,
+        email,
+        phone: phone || null,
+        stripeCustomerId: stripeCustomer.id
+      });
+
+      res.json(customer);
+
+    } catch (error) {
+      console.error('Customer creation failed:', error);
+      res.status(500).json({ error: "Customer creation failed" });
+    }
+  });
+
+  // REAL TRANSACTION PROCESSING - Record completed transactions
+  app.post("/api/transactions", async (req, res) => {
+    try {
+      const {
+        customer_id,
+        customer_name,
+        items,
+        subtotal,
+        tax,
+        total,
+        payment_method,
+        payment_intent_id,
+        machine_assignments,
+        notes
+      } = req.body;
+
+      if (!items || !subtotal || !total || !payment_method) {
+        return res.status(400).json({ error: "Items, amounts, and payment method required" });
+      }
+
+      const receiptNumber = `RCP-${Date.now()}`;
+
+      // Store transaction in database
+      const transaction = await storage.createTransaction({
+        customerId: customer_id || null,
+        customerName: customer_name || 'Guest',
+        items: JSON.stringify(items),
+        subtotal: subtotal.toString(),
+        tax: tax.toString(),
+        total: total.toString(),
+        paymentMethod: payment_method,
+        paymentIntentId: payment_intent_id || null,
+        machineAssignments: JSON.stringify(machine_assignments || []),
+        receiptNumber,
+        notes: notes || null,
+        status: 'completed'
+      });
+
+      // Update customer loyalty points if customer exists
+      if (customer_id) {
+        await storage.updateCustomerLoyalty(customer_id, Math.floor(total));
+      }
+
+      res.json(transaction);
+
+    } catch (error) {
+      console.error('Transaction creation failed:', error);
+      res.status(500).json({ error: "Transaction recording failed" });
+    }
+  });
+
+  // REAL BUSINESS ANALYTICS - Get actual transaction data
+  app.get("/api/analytics/dashboard", async (req, res) => {
+    try {
+      const analytics = await storage.getBusinessAnalytics();
+      res.json(analytics);
+    } catch (error) {
+      console.error('Analytics fetch failed:', error);
+      res.status(500).json({ error: "Analytics fetch failed" });
+    }
+  });
+
+  // REAL CUSTOMER LIST - Get all customers with transaction history
+  app.get("/api/customers", async (req, res) => {
+    try {
+      const customers = await storage.getAllCustomers();
+      res.json(customers);
+    } catch (error) {
+      console.error('Customer fetch failed:', error);
+      res.status(500).json({ error: "Customer fetch failed" });
+    }
+  });
+
+  // REAL TRANSACTION HISTORY - Get all transactions
+  app.get("/api/transactions", async (req, res) => {
+    try {
+      const transactions = await storage.getAllTransactions();
+      res.json(transactions);
+    } catch (error) {
+      console.error('Transaction fetch failed:', error);
+      res.status(500).json({ error: "Transaction fetch failed" });
+    }
+  });
 
   // Enterprise AI diagnostic endpoint - intelligently scaled processing
   app.post("/api/diagnose-equipment", async (req, res) => {
