@@ -13,6 +13,8 @@ import {
   getStaffingOptimization 
 } from "./comprehensive-suite";
 import { registerRealIntegrations } from "./real-integrations-routes";
+import { registerComprehensiveBackend } from "./routes/comprehensive-backend";
+import { registerDataIntegrationBackend } from "./routes/data-integration-backend";
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -28,6 +30,12 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.use(express.json());
+  
+  // Register comprehensive backend systems
+  registerComprehensiveBackend(app);
+  
+  // Register data integration systems
+  registerDataIntegrationBackend(app);
 
   // REAL POS SYSTEM - Payment Processing Routes
   app.post("/api/create-payment-intent", async (req, res) => {

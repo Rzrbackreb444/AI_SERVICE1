@@ -55,7 +55,7 @@ export default function CompleteLaundrySuite() {
 
   // Real-time dashboard data
   const { data: dashboardData } = useQuery({
-    queryKey: ['/api/business-dashboard'],
+    queryKey: ['/api/analytics/dashboard'],
     refetchInterval: 30000,
   });
 
@@ -65,10 +65,10 @@ export default function CompleteLaundrySuite() {
     refetchInterval: 15000,
   });
 
-  // POS system data
-  const { data: posData } = useQuery({
-    queryKey: ['/api/pos/daily-summary'],
-    refetchInterval: 60000,
+  // Location intelligence data
+  const { data: locationData } = useQuery({
+    queryKey: ['/api/location-intelligence'],
+    enabled: false, // Only fetch when user provides address
   });
 
   // Calculate business metrics

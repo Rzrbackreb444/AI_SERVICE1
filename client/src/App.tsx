@@ -26,6 +26,8 @@ import DataIntegrationCenter from "@/pages/data-integration-center";
 import RealIntegrationsStatus from "@/pages/real-integrations-status";
 import UserDataInput from "@/pages/user-data-input";
 import CompleteLaundrySuite from "@/pages/complete-laundry-suite";
+import ComprehensivePOS from "@/pages/comprehensive-pos";
+import RyanSmithDemo from "@/pages/ryan-smith-demo";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -70,6 +72,8 @@ export default function App() {
           <Route path="/real-integrations" component={RealIntegrationsStatus} />
           <Route path="/user-data-input" component={UserDataInput} />
           <Route path="/complete-suite" component={CompleteLaundrySuite} />
+          <Route path="/comprehensive-pos" component={ComprehensivePOS} />
+          <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
