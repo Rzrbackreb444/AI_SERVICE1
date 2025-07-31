@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
+import AIChatWidget from "@/components/ai-chat-widget";
 import { 
   Brain, 
   BarChart3, 
@@ -453,6 +454,9 @@ export default function ComprehensiveLaundrySuite() {
           </CardContent>
         </Card>
       </div>
+
+      {/* AI Chat Widget Integration */}
+      <AIChatWidget />
     </div>
   );
 }

@@ -15,7 +15,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
 }
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2024-06-20",
+  apiVersion: "2024-06-20" as any,
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -525,6 +525,354 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Workflow status check failed:', error);
       res.status(500).json({ error: "Workflow status check failed" });
+    }
+  });
+
+  // TWILIO WHATSAPP - Handle incoming WhatsApp messages
+  app.post("/api/whatsapp/webhook", async (req, res) => {
+    try {
+      const { From, To, Body, MessageSid } = req.body;
+      
+      if (!From || !Body) {
+        return res.status(400).json({ error: "Missing required WhatsApp message data" });
+      }
+
+      const twilioWhatsApp = (await import('./automation/twilio-whatsapp-integration')).twilioWhatsApp;
+      
+      const message = {
+        from: From.replace('whatsapp:', ''),
+        to: To.replace('whatsapp:', ''),
+        body: Body,
+        messageId: MessageSid,
+        timestamp: new Date()
+      };
+
+      await twilioWhatsApp.handleIncomingWhatsApp(message);
+      
+      res.status(200).json({ success: true });
+
+    } catch (error) {
+      console.error('WhatsApp webhook failed:', error);
+      res.status(500).json({ error: "WhatsApp webhook processing failed" });
+    }
+  });
+
+  // TWILIO WHATSAPP - Send outgoing WhatsApp message
+  app.post("/api/whatsapp/send", async (req, res) => {
+    try {
+      const { to, message, type = 'support' } = req.body;
+      
+      if (!to || !message) {
+        return res.status(400).json({ error: "Phone number and message required" });
+      }
+
+      const twilioWhatsApp = (await import('./automation/twilio-whatsapp-integration')).twilioWhatsApp;
+      
+      await twilioWhatsApp.sendWhatsAppMessage(to, message);
+      
+      res.json({ 
+        success: true, 
+        message: "WhatsApp message sent successfully",
+        timestamp: new Date().toISOString()
+      });
+
+    } catch (error) {
+      console.error('WhatsApp send failed:', error);
+      res.status(500).json({ error: "WhatsApp message send failed" });
+    }
+  });
+
+  // SENDGRID AUTOMATION - Trigger email sequences
+  app.post("/api/email/trigger-sequence", async (req, res) => {
+    try {
+      const { email, customerData, sequenceType } = req.body;
+      
+      if (!email || !sequenceType) {
+        return res.status(400).json({ error: "Email and sequence type required" });
+      }
+
+      const sendGridAutomation = (await import('./automation/sendgrid-automation')).sendGridAutomation;
+      
+      switch (sequenceType) {
+        case 'welcome':
+          await sendGridAutomation.triggerWelcomeSequence(email, customerData || {});
+          break;
+        case 'payment_recovery':
+          await sendGridAutomation.triggerPaymentRecovery(email, customerData || {}, 'Card declined');
+          break;
+        case 'business_report':
+          await sendGridAutomation.sendBusinessIntelligenceReport(email, customerData || {});
+          break;
+        default:
+          return res.status(400).json({ error: "Unknown sequence type" });
+      }
+      
+      res.json({ 
+        success: true, 
+        message: `${sequenceType} email sequence triggered for ${email}`,
+        timestamp: new Date().toISOString()
+      });
+
+    } catch (error) {
+      console.error('Email sequence trigger failed:', error);
+      res.status(500).json({ error: "Email sequence trigger failed" });
+    }
+  });
+
+  // AUTOMATION - Owner notifications
+  app.post("/api/automation/notify-owner", async (req, res) => {
+    try {
+      const { type, data, channels = ['email', 'sms', 'whatsapp'] } = req.body;
+      
+      if (!type || !data) {
+        return res.status(400).json({ error: "Notification type and data required" });
+      }
+
+      const notifications = [];
+
+      if (channels.includes('email')) {
+        const sendGridAutomation = (await import('./automation/sendgrid-automation')).sendGridAutomation;
+        await sendGridAutomation.notifyOwner(type, data);
+        notifications.push('email');
+      }
+
+      if (channels.includes('sms') || channels.includes('whatsapp')) {
+        const twilioWhatsApp = (await import('./automation/twilio-whatsapp-integration')).twilioWhatsApp;
+        await twilioWhatsApp.notifyOwner(type, data);
+        notifications.push('sms/whatsapp');
+      }
+
+      res.json({ 
+        success: true, 
+        message: `Owner notified via ${notifications.join(', ')}`,
+        channels: notifications,
+        timestamp: new Date().toISOString()
+      });
+
+    } catch (error) {
+      console.error('Owner notification failed:', error);
+      res.status(500).json({ error: "Owner notification failed" });
+    }
+  });
+
+  // AUTOMATION - Customer onboarding trigger
+  app.post("/api/automation/onboard-customer", async (req, res) => {
+    try {
+      const { email, phone, customerData } = req.body;
+      
+      if (!email && !phone) {
+        return res.status(400).json({ error: "Email or phone number required for onboarding" });
+      }
+
+      const automationResults = [];
+
+      // Trigger email sequence if email provided
+      if (email) {
+        const sendGridAutomation = (await import('./automation/sendgrid-automation')).sendGridAutomation;
+        await sendGridAutomation.triggerWelcomeSequence(email, customerData || {});
+        automationResults.push('email_sequence_started');
+      }
+
+      // Trigger WhatsApp onboarding if phone provided
+      if (phone) {
+        const twilioWhatsApp = (await import('./automation/twilio-whatsapp-integration')).twilioWhatsApp;
+        await twilioWhatsApp.triggerOnboardingSequence(phone, customerData?.businessType || 'laundromat');
+        automationResults.push('whatsapp_sequence_started');
+      }
+
+      // Notify owner of new signup
+      if (email || phone) {
+        const sendGridAutomation = (await import('./automation/sendgrid-automation')).sendGridAutomation;
+        await sendGridAutomation.notifyOwner('new_customer', {
+          customerName: customerData?.name || 'New Customer',
+          email: email || 'No email provided',
+          phone: phone || 'No phone provided',
+          businessType: customerData?.businessType || 'Unknown',
+          ...customerData
+        });
+        automationResults.push('owner_notified');
+      }
+
+      res.json({ 
+        success: true, 
+        message: "Customer onboarding automation triggered",
+        automations: automationResults,
+        timestamp: new Date().toISOString()
+      });
+
+    } catch (error) {
+      console.error('Customer onboarding automation failed:', error);
+      res.status(500).json({ error: "Customer onboarding automation failed" });
+    }
+  });
+
+  // COMPREHENSIVE AUTOMATION - Master automation trigger
+  app.post("/api/automation/trigger", async (req, res) => {
+    try {
+      const { event, customer, eventData } = req.body;
+      
+      if (!event || !customer) {
+        return res.status(400).json({ error: "Event type and customer data required" });
+      }
+
+      const comprehensiveAutomation = (await import('./automation/comprehensive-automation')).comprehensiveAutomation;
+      
+      await comprehensiveAutomation.triggerAutomation({
+        event,
+        customer,
+        eventData: eventData || {}
+      });
+
+      res.json({ 
+        success: true, 
+        message: `Automation triggered for ${event}`,
+        customer: customer.email || customer.phone,
+        timestamp: new Date().toISOString()
+      });
+
+    } catch (error) {
+      console.error('Comprehensive automation trigger failed:', error);
+      res.status(500).json({ error: "Comprehensive automation trigger failed" });
+    }
+  });
+
+  // AUTOMATION TEST - Test automation flow
+  app.post("/api/automation/test", async (req, res) => {
+    try {
+      const { testCustomer } = req.body;
+      
+      const comprehensiveAutomation = (await import('./automation/comprehensive-automation')).comprehensiveAutomation;
+      
+      await comprehensiveAutomation.testAutomationFlow(testCustomer || {
+        email: 'test@laundryiq.solutions',
+        phone: '+14798834314',
+        name: 'Test Customer'
+      });
+
+      res.json({ 
+        success: true, 
+        message: "Automation test completed successfully",
+        timestamp: new Date().toISOString()
+      });
+
+    } catch (error) {
+      console.error('Automation test failed:', error);
+      res.status(500).json({ error: "Automation test failed" });
+    }
+  });
+
+  // STRIPE ENTERPRISE CHECKOUT - Immediate payment processing for enterprise sales
+  app.post("/api/create-subscription-checkout", async (req, res) => {
+    try {
+      const { priceId, billingCycle = 'monthly', amount, customerEmail, businessName } = req.body;
+      
+      if (!amount || amount <= 0) {
+        return res.status(400).json({ error: "Valid amount required" });
+      }
+
+      // Create Stripe checkout session for immediate payment
+      const session = await stripe.checkout.sessions.create({
+        payment_method_types: ['card'],
+        line_items: [
+          {
+            price_data: {
+              currency: 'usd',
+              product_data: {
+                name: `AlphAIOmegAI Industrial - ${priceId === 'price_starter_monthly' ? 'Professional' : 'Enterprise'} Plan`,
+                description: 'AI-powered laundromat management platform with 94.8% diagnostic accuracy',
+                images: ['https://laundryiq.solutions/logo.png']
+              },
+              unit_amount: amount * 100, // Convert to cents
+              recurring: {
+                interval: billingCycle === 'annual' ? 'year' : 'month'
+              }
+            },
+            quantity: 1,
+          },
+        ],
+        mode: 'subscription',
+        success_url: `${req.headers.origin}/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${req.headers.origin}/pricing`,
+        customer_email: customerEmail,
+        metadata: {
+          business_name: businessName || 'Unknown',
+          plan_type: priceId,
+          billing_cycle: billingCycle
+        },
+        subscription_data: {
+          metadata: {
+            plan_type: priceId,
+            billing_cycle: billingCycle
+          }
+        }
+      });
+
+      res.json({ 
+        url: session.url,
+        session_id: session.id 
+      });
+
+    } catch (error) {
+      console.error('Stripe checkout creation failed:', error);
+      res.status(500).json({ error: "Checkout creation failed" });
+    }
+  });
+
+  // ENTERPRISE SALES - Contact form for corporate inquiries
+  app.post("/api/enterprise-inquiry", async (req, res) => {
+    try {
+      const { name, email, company, locations, message, phone } = req.body;
+      
+      if (!name || !email || !company) {
+        return res.status(400).json({ error: "Name, email, and company required" });
+      }
+
+      // Immediately notify owner of enterprise lead
+      const twilioWhatsApp = (await import('./automation/twilio-whatsapp-integration')).twilioWhatsApp;
+      const sendGridAutomation = (await import('./automation/sendgrid-automation')).sendGridAutomation;
+
+      const leadData = {
+        businessName: company,
+        contactName: name,
+        email,
+        phone: phone || 'Not provided',
+        locationCount: locations || 1,
+        estimatedRevenue: locations ? locations * 15000 : 15000, // Estimate $15K per location
+        leadScore: 95, // Enterprise inquiries are high value
+        interestLevel: 'Enterprise',
+        message: message || 'Direct enterprise inquiry',
+        timestamp: new Date().toISOString()
+      };
+
+      // High priority owner notifications
+      await Promise.all([
+        twilioWhatsApp.notifyOwner('high_value_lead', leadData),
+        sendGridAutomation.notifyOwner('high_value_lead', leadData)
+      ]);
+
+      // Trigger comprehensive automation for enterprise lead
+      const comprehensiveAutomation = (await import('./automation/comprehensive-automation')).comprehensiveAutomation;
+      await comprehensiveAutomation.triggerAutomation({
+        event: 'high_value_lead',
+        customer: {
+          name,
+          email,
+          phone: phone || undefined,
+          businessType: 'laundromat',
+          leadScore: 95
+        },
+        eventData: leadData
+      });
+
+      res.json({ 
+        success: true, 
+        message: "Enterprise inquiry submitted successfully. We'll contact you within 2 hours.",
+        timestamp: new Date().toISOString()
+      });
+
+    } catch (error) {
+      console.error('Enterprise inquiry processing failed:', error);
+      res.status(500).json({ error: "Enterprise inquiry processing failed" });
     }
   });
 
