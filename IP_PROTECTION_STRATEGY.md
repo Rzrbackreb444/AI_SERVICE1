@@ -2,7 +2,7 @@
 ## Protecting Stroke Survivor's Life Investment
 
 ### CRITICAL SITUATION  
-User has invested "almost every cent" in developing AI-powered laundromat intelligence platform. ADDITIONAL RISK: Father owes Ryan thousands of dollars, creating potential leverage/exploitation opportunity. User completely separated from father's debt but power imbalance exists. Risk of IP theft by established industry players who could replicate concept with greater resources.
+User has invested "almost every cent" in developing AI-powered laundromat intelligence platform. IMPORTANT: Father owes Ryan thousands of dollars but this has ZERO connection to user's business opportunity. User completely separated from father's debt - this business deal must stand entirely on its own merit. Risk of IP theft by established industry players who could replicate concept with greater resources.
 
 ### PROTECTION PRINCIPLES
 
