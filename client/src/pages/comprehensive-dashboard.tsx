@@ -82,8 +82,8 @@ export default function ComprehensiveDashboard() {
   const [selectedLocation, setSelectedLocation] = useState('all');
 
   // Real-time business intelligence data
-  const businessIntelligence = useQuery({
-    queryKey: ['/api/business-intelligence', selectedTimeframe],
+  const businessIntelligence = useQuery<BusinessIntelligence>({
+    queryKey: ['/api/business-dashboard', selectedTimeframe],
     refetchInterval: 30000
   });
 
@@ -431,9 +431,9 @@ export default function ComprehensiveDashboard() {
                     </CardHeader>
                     <CardContent>
                       <div className="text-3xl font-bold text-white mb-2">
-                        {customerAnalytics.data.satisfactionScore}/5.0
+                        {customerAnalytics.data?.satisfactionScore || 0}/5.0
                       </div>
-                      <Progress value={customerAnalytics.data.satisfactionScore * 20} className="mb-2" />
+                      <Progress value={(customerAnalytics.data?.satisfactionScore || 0) * 20} className="mb-2" />
                       <p className="text-sm text-slate-400">Based on recent feedback</p>
                     </CardContent>
                   </Card>
@@ -447,9 +447,9 @@ export default function ComprehensiveDashboard() {
                     </CardHeader>
                     <CardContent>
                       <div className="text-3xl font-bold text-white mb-2">
-                        {formatPercentage(customerAnalytics.data.retentionRate)}
+                        {formatPercentage(customerAnalytics.data?.retentionRate || 0)}
                       </div>
-                      <Progress value={customerAnalytics.data.retentionRate * 100} className="mb-2" />
+                      <Progress value={(customerAnalytics.data?.retentionRate || 0) * 100} className="mb-2" />
                       <p className="text-sm text-slate-400">Monthly cohort analysis</p>
                     </CardContent>
                   </Card>
@@ -463,7 +463,7 @@ export default function ComprehensiveDashboard() {
                     </CardHeader>
                     <CardContent>
                       <div className="text-3xl font-bold text-white mb-2">
-                        {formatCurrency(customerAnalytics.data.lifetimeValue)}
+                        {formatCurrency(customerAnalytics.data?.lifetimeValue || 0)}
                       </div>
                       <div className="flex items-center gap-1 mt-2">
                         <ArrowUp className="w-3 h-3 text-green-400" />
