@@ -401,6 +401,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Staffing Optimization - AI-powered scheduling
   app.get("/api/staffing-optimization", getStaffingOptimization);
 
+  // REAL INTEGRATIONS - No demonstrations, only legitimate APIs
+  const { registerRealIntegrations } = await import('./real-integrations-routes');
+  registerRealIntegrations(app);
+
   // LOCATION INTELLIGENCE - Traffic pattern predictions
   app.post("/api/location/traffic-patterns", async (req, res) => {
     try {

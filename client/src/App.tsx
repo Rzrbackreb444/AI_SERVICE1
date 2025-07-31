@@ -22,6 +22,9 @@ import RealPosTerminal from "@/pages/real-pos-terminal";
 import ComprehensiveLaundrySuite from "@/pages/comprehensive-laundry-suite";
 import ComprehensiveSuite from "@/pages/comprehensive-suite";
 import EnterprisePricing from "@/pages/enterprise-pricing";
+import DataIntegrationCenter from "@/pages/data-integration-center";
+import RealIntegrationsStatus from "@/pages/real-integrations-status";
+import UserDataInput from "@/pages/user-data-input";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -62,6 +65,9 @@ export default function App() {
           <Route path="/comprehensive-suite" component={ComprehensiveLaundrySuite} />
           <Route path="/comprehensive" component={ComprehensiveSuite} />
           <Route path="/enterprise-pricing" component={EnterprisePricing} />
+          <Route path="/data-integration" component={DataIntegrationCenter} />
+          <Route path="/real-integrations" component={RealIntegrationsStatus} />
+          <Route path="/user-data-input" component={UserDataInput} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
@@ -71,6 +77,9 @@ export default function App() {
                   <div><a href="/" className="text-cyan-400 hover:text-cyan-300 underline">Main Platform</a></div>
                   <div><a href="/enterprise-demo" className="text-cyan-400 hover:text-cyan-300 underline">AAdvantage Demo</a></div>
                   <div><a href="/service-guy-ai" className="text-cyan-400 hover:text-cyan-300 underline">Service Guy AI</a></div>
+                  <div><a href="/user-data-input" className="text-cyan-400 hover:text-cyan-300 underline">Real Data Input</a></div>
+                  <div><a href="/data-integration" className="text-cyan-400 hover:text-cyan-300 underline">Integration Center</a></div>
+                  <div><a href="/real-integrations" className="text-cyan-400 hover:text-cyan-300 underline">API Status</a></div>
                   <div><a href="/apply-funding" className="text-cyan-400 hover:text-cyan-300 underline">Apply for Funding</a></div>
                   <div><a href="/laundromat-financial-group" className="text-cyan-400 hover:text-cyan-300 underline">Financial Group</a></div>
                   <div><a href="/pos-system" className="text-cyan-400 hover:text-cyan-300 underline">POS System</a></div>
