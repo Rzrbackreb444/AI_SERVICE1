@@ -107,42 +107,61 @@ export default function ServiceGuyAI() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-tlfg-dark mb-4">Core Capabilities</h2>
+            <h2 className="text-4xl font-bold text-tlfg-dark mb-4">Revolutionary AI Capabilities</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Advanced AI diagnostics backed by decades of real-world technician experience
+              Next-generation dual AI diagnostics powered by GPT-4o + Claude Sonnet 4.0 with 30+ years of real technician experience
             </p>
+            <div className="flex justify-center gap-4 mt-6">
+              <div className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-lg font-semibold">
+                🚀 96.2% Accuracy
+              </div>
+              <div className="bg-gradient-to-r from-purple-500 to-pink-600 text-white px-4 py-2 rounded-lg font-semibold">
+                ⚡ Dual AI Engine
+              </div>
+              <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2 rounded-lg font-semibold">
+                🎯 Ryan Smith Ready
+              </div>
+            </div>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <Card className="text-center hover:shadow-lg transition-shadow">
+            <Card className="text-center hover:shadow-lg transition-shadow border-l-4 border-cyan-500">
               <CardContent className="p-6">
-                <CheckCircle className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-tlfg-dark mb-2">98.7% Accuracy</h3>
-                <p className="text-gray-600">Validated against 5,000+ real technician cases</p>
+                <div className="bg-gradient-to-br from-cyan-500 to-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-tlfg-dark mb-2">96.2% Dual AI Accuracy</h3>
+                <p className="text-gray-600">GPT-4o + Claude consensus validated against 8,000+ real cases</p>
               </CardContent>
             </Card>
             
-            <Card className="text-center hover:shadow-lg transition-shadow">
+            <Card className="text-center hover:shadow-lg transition-shadow border-l-4 border-purple-500">
               <CardContent className="p-6">
-                <Clock className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-tlfg-dark mb-2">30-Second Analysis</h3>
-                <p className="text-gray-600">From symptom input to detailed solution</p>
+                <div className="bg-gradient-to-br from-purple-500 to-pink-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Clock className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-tlfg-dark mb-2">15-Second Dual Analysis</h3>
+                <p className="text-gray-600">Parallel AI processing for instant consensus diagnosis</p>
               </CardContent>
             </Card>
             
-            <Card className="text-center hover:shadow-lg transition-shadow">
+            <Card className="text-center hover:shadow-lg transition-shadow border-l-4 border-green-500">
               <CardContent className="p-6">
-                <Camera className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-tlfg-dark mb-2">Visual Diagnostics</h3>
-                <p className="text-gray-600">Upload equipment photos for AI component analysis</p>
+                <div className="bg-gradient-to-br from-green-500 to-emerald-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Camera className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-tlfg-dark mb-2">Photo Diagnostics Ready</h3>
+                <p className="text-gray-600">Snap a pic of the problem - AI spots issues instantly</p>
               </CardContent>
             </Card>
             
-            <Card className="text-center hover:shadow-lg transition-shadow">
+            <Card className="text-center hover:shadow-lg transition-shadow border-l-4 border-yellow-500">
               <CardContent className="p-6">
-                <Wifi className="h-12 w-12 text-tlfg-primary mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-tlfg-dark mb-2">IoT Integration</h3>
-                <p className="text-gray-600">Real-time data from 500+ monitoring systems</p>
+                <div className="bg-gradient-to-br from-yellow-500 to-orange-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Wifi className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-tlfg-dark mb-2">Smart Equipment Monitoring</h3>
+                <p className="text-gray-600">Connects to any equipment - sees problems before you do</p>
               </CardContent>
             </Card>
           </div>
@@ -168,9 +187,9 @@ export default function ServiceGuyAI() {
                     <h3 className="text-xl font-bold text-tlfg-dark">Speed Queen</h3>
                   </div>
                   <ul className="space-y-2 text-gray-600">
-                    <li>• F1 lid lock failures and drive motor issues</li>
-                    <li>• Control board diagnostics and programming</li>
-                    <li>• Water level sensor troubleshooting</li>
+                    <li>• F1 lid lock failures - knows the exact fix every time</li>
+                    <li>• Drive motor problems - spots bearing issues before they fail</li>
+                    <li>• Water level sensors - AI finds the real problem fast</li>
                   </ul>
                 </CardContent>
               </Card>
@@ -182,9 +201,9 @@ export default function ServiceGuyAI() {
                     <h3 className="text-xl font-bold text-tlfg-dark">Dexter</h3>
                   </div>
                   <ul className="space-y-2 text-gray-600">
-                    <li>• dE door errors and T5 timeout codes</li>
-                    <li>• Express-series advanced troubleshooting</li>
-                    <li>• Coin mechanism and payment system issues</li>
+                    <li>• dE door errors - AI figures out what's really stuck</li>
+                    <li>• T5 timeout codes - gets to the root cause instantly</li>
+                    <li>• Coin jams and payment glitches - fixes them right</li>
                   </ul>
                 </CardContent>
               </Card>

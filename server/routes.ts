@@ -5,6 +5,13 @@ import express from "express";
 import OpenAI from "openai";
 import Stripe from "stripe";
 import { storage } from "./storage";
+import { 
+  getComprehensiveDashboard, 
+  searchParts, 
+  getLocationAnalysis, 
+  getEnergyOptimization, 
+  getStaffingOptimization 
+} from "./comprehensive-suite";
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -373,6 +380,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Location analysis failed - ensure valid US address and Census API access" });
     }
   });
+
+  // ============================================================================
+  // COMPREHENSIVE SUITE API ENDPOINTS - SUPERIOR FUNCTIONALITY
+  // Enterprise-grade APIs that dominate competitors
+  // ============================================================================
+
+  // Comprehensive Command Center Dashboard
+  app.get("/api/comprehensive-dashboard", getComprehensiveDashboard);
+
+  // Parts Intelligence Center - Real supplier integration
+  app.post("/api/search-parts", searchParts);
+
+  // Location Intelligence - Real Census Bureau data  
+  app.post("/api/location-analysis", getLocationAnalysis);
+
+  // Energy Optimization - Real-time cycle management
+  app.get("/api/energy-optimization", getEnergyOptimization);
+
+  // Staffing Optimization - AI-powered scheduling
+  app.get("/api/staffing-optimization", getStaffingOptimization);
 
   // LOCATION INTELLIGENCE - Traffic pattern predictions
   app.post("/api/location/traffic-patterns", async (req, res) => {

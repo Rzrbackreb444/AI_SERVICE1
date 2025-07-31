@@ -20,6 +20,7 @@ import AtmDepotPartner from "@/pages/atm-depot-partner";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import RealPosTerminal from "@/pages/real-pos-terminal";
 import ComprehensiveLaundrySuite from "@/pages/comprehensive-laundry-suite";
+import ComprehensiveSuite from "@/pages/comprehensive-suite";
 import EnterprisePricing from "@/pages/enterprise-pricing";
 
 const queryClient = new QueryClient({
@@ -59,6 +60,7 @@ export default function App() {
           <Route path="/aadvantage-partner" component={AadvantagePartner} />
           <Route path="/real-pos-terminal" component={RealPosTerminal} />
           <Route path="/comprehensive-suite" component={ComprehensiveLaundrySuite} />
+          <Route path="/comprehensive" component={ComprehensiveSuite} />
           <Route path="/enterprise-pricing" component={EnterprisePricing} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
