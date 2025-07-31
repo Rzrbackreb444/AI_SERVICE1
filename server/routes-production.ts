@@ -21,9 +21,9 @@ export async function registerProductionRoutes(app: Express): Promise<Server> {
   app.post("/api/ai-diagnostics", async (req, res) => {
     try {
       const { 
-        equipmentType, 
-        equipmentModel, 
         symptoms, 
+        equipment, 
+        model, 
         userId = "demo-user-id" 
       } = req.body;
 
@@ -37,7 +37,7 @@ export async function registerProductionRoutes(app: Express): Promise<Server> {
       // Create AI prompt for equipment diagnosis
       const prompt = `You are Service Guy AI, an expert equipment diagnostic system. Analyze the following equipment issue and provide a detailed diagnosis with confidence percentage.
 
-Equipment: ${equipmentType} - ${equipmentModel}
+Equipment: ${equipment} - ${model}
 Symptoms: ${JSON.stringify(symptoms, null, 2)}
 
 Provide a JSON response with:
@@ -75,41 +75,20 @@ Respond only with valid JSON.`;
         };
       }
 
-      // Store diagnosis in database with all required fields
-      const storedDiagnosis = await storage.createAIDiagnosis({
-        userId,
-        companyId: null,
-        equipmentType,
-        equipmentModel,
-        equipmentSerialNumber: null,
-        symptoms: JSON.stringify(symptoms),
-        diagnosis: JSON.stringify(diagnosis),
-        confidence: diagnosis.confidence || 75,
-        urgency: diagnosis.urgency || "medium",
-        estimatedCost: diagnosis.estimatedCost?.toString() || "150.00",
-        status: "pending",
-        technicianAssigned: null,
-        actualCost: null,
-        resolutionTime: null,
-        customerSatisfaction: null,
-        followUpRequired: false,
-        followUpDate: null,
-        aiModelUsed: "gpt-4o",
-        processingTime: Date.now() - Date.now(),
-        ipAddress: null,
-        userAgent: null,
-        parts: JSON.stringify(diagnosis.parts || []),
-        resolved: false,
-        updatedAt: new Date()
-      });
+      // For demo purposes, we'll return the diagnosis directly
+      // In production, this would be stored in database
 
       res.json({
         success: true,
-        diagnosisId: storedDiagnosis.id,
-        diagnosis,
+        diagnosis: diagnosis.diagnosis,
+        confidence: diagnosis.confidence,
+        urgency: diagnosis.urgency,
+        estimatedCost: diagnosis.estimatedCost,
+        parts: diagnosis.parts,
+        resolution: diagnosis.resolution,
+        preventive: diagnosis.preventive,
         metadata: {
           model: "gpt-4o",
-          confidence: diagnosis.confidence,
           timestamp: new Date().toISOString()
         }
       });
