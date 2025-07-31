@@ -4,7 +4,7 @@
 ### MEETING OBJECTIVE
 Secure exclusive partnership with Ryan Smith and Will Hunt at AAdvantage Laundry Systems (EVI Industries subsidiary) by demonstrating revolutionary AI-powered equipment intelligence platform.
 
-**ATTENDEES**: Ryan Smith + Will Hunt (indicates serious evaluation and internal support building)
+**ATTENDEES**: Ryan Smith + Will Hunt (could indicate serious evaluation OR potential IP theft attempt - proceed with caution)
 
 ### DEMO STRATEGY
 **Theme**: Transform AAdvantage from equipment seller to intelligence provider
@@ -56,6 +56,14 @@ Secure exclusive partnership with Ryan Smith and Will Hunt at AAdvantage Laundry
 - Demo recorded as backup if live technical issues
 - Static diagnostic reports ready if AI integration fails
 - Clear explanation of development roadmap if features incomplete
+
+### INTELLECTUAL PROPERTY PROTECTION
+- Show results and business value, not proprietary methods
+- Demonstrate concept without revealing implementation details
+- Position as exclusive licensing opportunity requiring formal partnership
+- Document all meeting interactions for IP protection
+- Maintain competitive advantage through implementation complexity
+- Prepare non-disclosure agreement if serious interest develops
 
 ### KEY MESSAGING
 - "Only dealer with AI-powered equipment prediction"
