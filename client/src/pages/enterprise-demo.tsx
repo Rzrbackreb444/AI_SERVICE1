@@ -349,7 +349,7 @@ export default function EnterpriseDemo() {
                   </div>
                   <div className="flex items-center space-x-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
-                    <span>Exclusive access to complete LaundryIQ platform</span>
+                    <span>Exclusive access to complete AlphAIOmegAI Industrial platform</span>
                   </div>
                   <div className="flex items-center space-x-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />

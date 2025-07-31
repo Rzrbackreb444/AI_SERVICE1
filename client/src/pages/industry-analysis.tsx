@@ -359,7 +359,7 @@ export default function IndustryAnalysis() {
               onClick={() => window.location.href = '/industrial-service-guy'}
             >
               <Brain className="h-5 w-5 mr-2" />
-              TEST SERVICE GUY AI
+              TEST AlphAIOmegAI INDUSTRIAL
             </IndustrialButton>
           </div>
         </CardContent>

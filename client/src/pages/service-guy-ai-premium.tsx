@@ -152,7 +152,7 @@ export default function ServiceGuyAIPremium() {
                 <Brain className="h-8 w-8 text-cyan-400" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-white font-mono">SERVICE GUY AI</h1>
+                <h1 className="text-2xl font-bold text-white font-mono">AlphAIOmegAI INDUSTRIAL</h1>
                 <p className="text-cyan-400 text-sm">Named after Dad • 30+ Years Experience • 94.8% Accuracy</p>
               </div>
             </div>
@@ -414,7 +414,7 @@ export default function ServiceGuyAIPremium() {
                   <div className="bg-cyan-500/20 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                     <Brain className="h-12 w-12 text-cyan-400" />
                   </div>
-                  <h2 className="text-3xl font-bold text-white mb-4 font-mono">SERVICE GUY AI READY</h2>
+                  <h2 className="text-3xl font-bold text-white mb-4 font-mono">AlphAIOmegAI INDUSTRIAL READY</h2>
                   <p className="text-slate-300 mb-6 max-w-md mx-auto">
                     Advanced AI diagnostics powered by 30+ years of commercial laundry expertise. 
                     Input your equipment details to receive instant analysis.
