@@ -5,96 +5,195 @@
 @tailwind components;
 @tailwind utilities;
 
-/* GLOBAL SOLID BACKGROUND ENFORCEMENT - NO TRANSPARENT DRAWERS */
+/* FORCE ALL DROPDOWN AND DRAWER BACKGROUNDS SOLID - NO TRANSPARENCY */
 
-/* Force all cards to have solid white backgrounds */
-[data-radix-card],
-.card,
-[class*="card"],
-[data-testid*="card"] {
-  background: white !important;
-  background-color: white !important;
-  border: 1px solid #e2e8f0 !important;
-}
-
-/* Force all collapsible content to be solid */
-[data-state="open"] > [data-radix-collapsible-content],
-[data-radix-collapsible-content],
-.collapsible-content,
-[class*="collapsible"] {
-  background: white !important;
-  background-color: white !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 8px !important;
-}
-
-/* Force all dropdown and drawer content solid */
+/* All Radix UI dropdown/select/popover content */
 [data-radix-dropdown-menu-content],
 [data-radix-select-content],
 [data-radix-popover-content],
-.dropdown-content,
-.drawer-content,
-[class*="dropdown"],
-[class*="drawer"] {
+[data-radix-navigation-menu-content],
+[data-radix-menubar-content],
+[data-radix-context-menu-content],
+[data-radix-hover-card-content] {
   background: white !important;
   background-color: white !important;
-  border: 1px solid #e2e8f0 !important;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #d1d5db !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  border-radius: 6px !important;
 }
 
-/* Force all tab content areas solid */
-[data-radix-tabs-content],
-.tab-content,
-[class*="tab-content"] {
+/* All Radix UI collapsible content */
+[data-radix-collapsible-content],
+[data-state="open"] [data-radix-collapsible-content] {
   background: white !important;
   background-color: white !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 6px !important;
+  margin-top: 4px !important;
+  padding: 8px !important;
 }
 
-/* Force all modal and dialog content solid */
+/* All Radix UI accordion content */
+[data-radix-accordion-content] {
+  background: white !important;
+  background-color: white !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  padding: 16px !important;
+}
+
+/* All Radix UI dialog/modal content */
 [data-radix-dialog-content],
-[data-radix-alert-dialog-content],
-.modal-content,
-.dialog-content {
+[data-radix-alert-dialog-content] {
   background: white !important;
   background-color: white !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
 }
 
-/* Force all tooltip and hover content solid */
-[data-radix-tooltip-content],
-[data-radix-hover-card-content],
-.tooltip-content {
+/* All Radix UI tooltip content */
+[data-radix-tooltip-content] {
   background: white !important;
   background-color: white !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 4px !important;
+  padding: 8px 12px !important;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
 }
 
-/* Ensure no transparency in ANY background */
-* {
-  background-color: inherit;
+/* All Radix UI tabs content */
+[data-radix-tabs-content] {
+  background: white !important;
+  background-color: white !important;
+  border-radius: 6px !important;
+  padding: 16px !important;
 }
 
-*[style*="background: transparent"],
-*[style*="background-color: transparent"] {
+/* Force all select items to be solid */
+[data-radix-select-item],
+[data-radix-dropdown-menu-item],
+[data-radix-menubar-item],
+[data-radix-context-menu-item] {
   background: white !important;
   background-color: white !important;
 }
 
-/* Dark mode solid backgrounds */
-.dark [data-radix-card],
-.dark .card,
-.dark [class*="card"],
-.dark [data-radix-collapsible-content],
+[data-radix-select-item]:hover,
+[data-radix-dropdown-menu-item]:hover,
+[data-radix-menubar-item]:hover,
+[data-radix-context-menu-item]:hover {
+  background: #f3f4f6 !important;
+  background-color: #f3f4f6 !important;
+}
+
+/* Override any transparent backgrounds globally */
+*[style*="background-color: transparent"],
+*[style*="background: transparent"] {
+  background: white !important;
+  background-color: white !important;
+}
+
+/* Ensure uniform appearance across all UI components */
+.ui-dropdown,
+.ui-select,
+.ui-popover,
+.ui-collapsible,
+.ui-accordion,
+.ui-dialog,
+.ui-modal,
+.ui-tooltip {
+  background: white !important;
+  background-color: white !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+}
+
+/* COMPREHENSIVE UI COMPONENT BACKGROUND ENFORCEMENT */
+
+/* Ensure EVERY possible UI element has solid background */
+[role="menu"],
+[role="listbox"],
+[role="combobox"],
+[role="dialog"],
+[role="alertdialog"],
+[role="tooltip"],
+[role="tabpanel"],
+[data-side],
+[data-state="open"],
+.ui-popover,
+.ui-dropdown,
+.ui-select,
+.ui-collapsible,
+.ui-accordion,
+.ui-dialog,
+.ui-modal,
+.ui-tooltip,
+.ui-menu,
+.ui-listbox {
+  background: white !important;
+  background-color: white !important;
+  border: 1px solid #d1d5db !important;
+}
+
+/* Force specific CSS selectors for shadcn components */
+.bg-popover {
+  background: white !important;
+  background-color: white !important;
+}
+
+.bg-card {
+  background: white !important;
+  background-color: white !important;
+}
+
+.bg-background {
+  background: white !important;
+  background-color: white !important;
+}
+
+/* Target any element with popover/dropdown data attributes */
+[data-radix-popper-content-wrapper] > *,
+[data-radix-dropdown-menu-portal] > *,
+[data-radix-select-portal] > *,
+[data-radix-dialog-portal] > *,
+[data-radix-tooltip-portal] > * {
+  background: white !important;
+  background-color: white !important;
+  border: 1px solid #d1d5db !important;
+}
+
+/* Dark mode overrides */
 .dark [data-radix-dropdown-menu-content],
 .dark [data-radix-select-content],
 .dark [data-radix-popover-content],
-.dark [data-radix-tabs-content],
+.dark [data-radix-collapsible-content],
+.dark [data-radix-accordion-content],
 .dark [data-radix-dialog-content],
-.dark [data-radix-tooltip-content] {
-  background: #1e293b !important;
-  background-color: #1e293b !important;
-  border-color: #334155 !important;
+.dark [data-radix-tooltip-content],
+.dark [data-radix-tabs-content],
+.dark [role="menu"],
+.dark [role="listbox"],
+.dark [role="dialog"],
+.dark .bg-popover,
+.dark .bg-card,
+.dark .bg-background {
+  background: #1f2937 !important;
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+}
+
+.dark [data-radix-select-item],
+.dark [data-radix-dropdown-menu-item] {
+  background: #1f2937 !important;
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+.dark [data-radix-select-item]:hover,
+.dark [data-radix-dropdown-menu-item]:hover {
+  background: #374151 !important;
+  background-color: #374151 !important;
 }
 
 /* Mobile-First Responsive Typography */
