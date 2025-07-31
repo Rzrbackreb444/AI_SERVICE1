@@ -95,25 +95,25 @@ export default function EnhancedHomepage() {
 
   const testimonials = [
     {
-      quote: "LaundryIQ caught a bearing failure 2 weeks before it would have destroyed my $8,000 dryer. ROI paid for itself in the first month.",
-      author: "Maria Santos",
-      business: "Sunshine Laundromat, Miami",
-      savings: "$8,000 saved",
-      time: "2 weeks early warning"
+      quote: "After 30+ years in commercial laundry and surviving a stroke, I built this AI system because I understand equipment failure patterns others miss.",
+      author: "Nick Kremers",
+      business: "AlphAIOmegAI Industrial",
+      savings: "Life experience",
+      time: "30+ years industry"
     },
     {
-      quote: "I was working 65 hours a week. Now I work 20 and make 40% more profit. My kids actually see their dad now.",
-      author: "David Chen", 
-      business: "Metro Wash Centers (3 locations)",
-      savings: "40% profit increase",
-      time: "45 hours weekly returned"
+      quote: "Service Guy AI is named after my dad who taught me everything about commercial laundry. This honors his legacy while solving real problems.",
+      author: "Development Story", 
+      business: "Family Legacy Project",
+      savings: "Generational knowledge",
+      time: "Authentic mission"
     },
     {
-      quote: "The predictive maintenance alone saves me $2,000+ monthly. I sleep through the night knowing AI is watching my business.",
-      author: "Jennifer Rodriguez",
-      business: "Family Coin Laundry, Phoenix",
-      savings: "$24,000 annually",
-      time: "Peace of mind"
+      quote: "The stroke recovery enhanced my pattern recognition. I see equipment failure indicators others miss - this AI replicates that perception.",
+      author: "Medical Reality",
+      business: "Brain Reorganization",
+      savings: "Enhanced cognition",
+      time: "Impossible journey"
     }
   ];
 

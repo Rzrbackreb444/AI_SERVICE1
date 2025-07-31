@@ -79,27 +79,27 @@ export default function EnterpriseHome() {
 
   const testimonials = [
     {
-      name: "Sarah Mitchell",
-      title: "CEO, Metro Laundry Chain",
-      location: "Chicago, IL",
-      quote: "LaundryIQ transformed our 12-location operation. We've seen 40% profit increase and eliminated equipment downtime completely.",
-      savings: "$156K Annual Savings",
+      name: "Nick Kremers",
+      title: "Platform Creator & Stroke Survivor",
+      location: "Arkansas",
+      quote: "After 30+ years in commercial laundry and surviving a stroke, I built this AI system because I understand equipment failure patterns others miss.",
+      savings: "Life Experience",
       rating: 5
     },
     {
-      name: "David Chen",
-      title: "Owner, Sunrise Coin Laundry",
-      location: "San Francisco, CA", 
-      quote: "The AI diagnostics caught a $8,000 repair before it became catastrophic. This platform pays for itself every month.",
-      savings: "$89K Prevented Losses",
+      name: "Development Story",
+      title: "Service Guy AI Named After Dad",
+      location: "Family Legacy", 
+      quote: "Service Guy AI is named after my dad who taught me everything about commercial laundry. This technology honors his legacy while solving real industry problems.",
+      savings: "Generational Knowledge",
       rating: 5
     },
     {
-      name: "Maria Rodriguez",
-      title: "Operations Director, CleanCorp",
-      location: "Miami, FL",
-      quote: "Professional-grade analytics that rival Fortune 500 tools. Our efficiency increased 35% in the first quarter.",
-      savings: "$203K Revenue Increase",
+      name: "Medical Reality",
+      title: "Enhanced Pattern Recognition",
+      location: "Post-Stroke Recovery",
+      quote: "The stroke recovery enhanced my pattern recognition abilities. I can see equipment failure indicators that others miss - this AI replicates that enhanced perception.",
+      savings: "Enhanced Cognition",
       rating: 5
     }
   ];

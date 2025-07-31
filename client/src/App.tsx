@@ -95,6 +95,7 @@ export default function App() {
           <Route path="/unified-equipment-dashboard" component={UnifiedEquipmentDashboard} />
           <Route path="/service-guy-ai" component={ServiceGuyAI} />
           <Route path="/service-guy-ai-premium" component={ServiceGuyAIPremium} />
+          <Route path="/enterprise-demo" component={() => import('./pages/enterprise-demo').then(module => module.default)} />
           <Route path="/laundromat-financial-group" component={LaundomatFinancialGroup} />
           <Route path="/platform-mastery-center" component={PlatformMasteryCenter} />
           <Route path="/stroke-recovery-ai" component={StrokeRecoveryAI} />

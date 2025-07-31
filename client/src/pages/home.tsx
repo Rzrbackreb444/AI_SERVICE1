@@ -142,24 +142,24 @@ export default function Home() {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <TestimonialCard 
-              quote="I opened my first store with zero business credit. Now I own three locations and the AI handles everything."
-              author="Jasmine Rodriguez"
-              location="Miami, FL"
-              business="Sunshine Laundromat Chain"
+              quote="After 30+ years in commercial laundry and surviving a stroke, I built this AI system because I understand equipment failure patterns others miss."
+              author="Nick Kremers"
+              location="Arkansas"
+              business="AlphAIOmegAI Industrial"
             />
             
             <TestimonialCard 
-              quote="The AI tools saved me $1,200 per month in staffing costs. It's like having a 24/7 manager."
-              author="Leo Chen"
-              location="San Francisco, CA"
-              business="Tech Wash"
+              quote="Service Guy AI is named after my dad who taught me everything about commercial laundry. This honors his legacy while solving real problems."
+              author="Development Story"
+              location="Family Legacy"
+              business="Service Guy AI Project"
             />
             
             <TestimonialCard 
-              quote="From zero to $500K funding in 30 days. Nick's expertise made it possible when banks said no."
-              author="Maria Santos"
-              location="Austin, TX"
-              business="Clean Start Laundromat"
+              quote="The stroke recovery enhanced my pattern recognition. I see equipment failure indicators others miss - this AI replicates that perception."
+              author="Medical Reality"
+              location="Post-Recovery"
+              business="Brain Reorganization"
             />
           </div>
         </div>
