@@ -445,6 +445,18 @@ Make it feel personal and emotionally intelligent.`;
   // Import and register premium equipment API
   const { registerPremiumEquipmentAPI } = await import('./routes/premium-equipment-api-fixed');
   registerPremiumEquipmentAPI(app);
+  
+  // AAdvantage Multi-Brand Integration System
+  const { registerAAdvantageIntegration } = await import('./routes/aadvantage-integration');
+  registerAAdvantageIntegration(app);
+  
+  // Universal Equipment Engine
+  const { registerUniversalEquipmentEngine } = await import('./routes/universal-equipment-engine');
+  registerUniversalEquipmentEngine(app);
+  
+  // Ryan Smith Access Control
+  const { registerRyanAccessControl } = await import('./routes/ryan-access-control');
+  registerRyanAccessControl(app);
 
   // Real-time demo ready
 
