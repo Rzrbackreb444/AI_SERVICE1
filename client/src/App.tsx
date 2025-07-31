@@ -42,6 +42,7 @@ import CrisisNavigator from "@/pages/crisis-navigator";
 import UnifiedHomepage from "@/pages/unified-homepage";
 import AlphAIOmegAIPublishing from "@/pages/kreaitorverse-marketplace";
 import LaundryGuys from "@/pages/laundry-guys";
+import EnterpriseDemo from "@/pages/enterprise-demo";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -95,7 +96,7 @@ export default function App() {
           <Route path="/unified-equipment-dashboard" component={UnifiedEquipmentDashboard} />
           <Route path="/service-guy-ai" component={ServiceGuyAI} />
           <Route path="/service-guy-ai-premium" component={ServiceGuyAIPremium} />
-          <Route path="/enterprise-demo" component={() => import('./pages/enterprise-demo').then(module => module.default)} />
+          <Route path="/enterprise-demo" component={EnterpriseDemo} />
           <Route path="/laundromat-financial-group" component={LaundomatFinancialGroup} />
           <Route path="/platform-mastery-center" component={PlatformMasteryCenter} />
           <Route path="/stroke-recovery-ai" component={StrokeRecoveryAI} />

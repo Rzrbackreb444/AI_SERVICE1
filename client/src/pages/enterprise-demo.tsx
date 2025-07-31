@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { 
   Brain, 
   Zap, 
@@ -22,149 +23,194 @@ import {
   ChevronRight,
   Play,
   Pause,
-  RefreshCw
+  RefreshCw,
+  Cpu,
+  Thermometer,
+  Gauge,
+  Droplets,
+  Power,
+  RotateCcw,
+  Wifi,
+  WifiOff
 } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+
+// Types for our premium equipment data
+interface EquipmentStatus {
+  current: 'optimal' | 'good' | 'warning' | 'critical';
+  health: number;
+  runtime: number;
+  cycleTime: number;
+  temperature: number;
+  vibration: number;
+  lastMaintenance: string;
+}
+
+interface Equipment {
+  modelId: string;
+  modelInfo: {
+    capacity: string;
+    type: 'washer' | 'dryer';
+    series: string;
+  };
+  status: EquipmentStatus;
+  ai: {
+    priority: 'low' | 'medium' | 'high';
+    confidence: number;
+    aiAnalysis: string;
+  };
+  location: string;
+  sensors?: {
+    waterPressure?: number;
+    powerConsumption?: number;
+    cycleProgress?: number;
+  };
+}
+
+interface FleetSummary {
+  totalEquipment: number;
+  operational: number;
+  warnings: number;
+  critical: number;
+  avgHealth: number;
+  aiAccuracy: number;
+  costAvoidanceYTD: number;
+}
+
+interface FleetData {
+  fleet: Equipment[];
+  summary: FleetSummary;
+}
 
 export default function EnterpriseDemo() {
   const [isLive, setIsLive] = useState(true);
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [systemHealth, setSystemHealth] = useState(97.3);
+  const [selectedEquipment, setSelectedEquipment] = useState<string | null>(null);
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    const healthTimer = setInterval(() => {
-      setSystemHealth(prev => prev + (Math.random() - 0.5) * 0.1);
-    }, 3000);
-    return () => clearInterval(healthTimer);
-  }, []);
+  // Real-time fleet data from premium API
+  const { data: fleetData, isLoading, error } = useQuery<FleetData>({
+    queryKey: ['/api/premium/fleet-overview'],
+    refetchInterval: isLive ? 5000 : false,
+    enabled: isLive
+  });
 
-  const equipmentFleet = [
-    {
-      id: "DXT24T450-DAL-0847",
-      type: "Washer",
-      model: "Dexter T-450",
-      status: "optimal",
-      health: 98.2,
-      runtime: "14 days",
-      nextService: "23 days",
-      location: "Bay 1"
-    },
-    {
-      id: "DXT24T600-DAL-1204", 
-      type: "Washer",
-      model: "Dexter T-600",
-      status: "warning",
-      health: 84.7,
-      runtime: "18 days", 
-      nextService: "8 days",
-      location: "Bay 3"
-    },
-    {
-      id: "DXT23T900-DAL-0682",
-      type: "Dryer", 
-      model: "Dexter T-900",
-      status: "critical",
-      health: 72.1,
-      runtime: "21 days",
-      nextService: "3 days",
-      location: "Bay 7"
-    },
-    {
-      id: "DXT24D700-DAL-1156",
-      type: "Dryer",
-      model: "Dexter D-700", 
-      status: "optimal",
-      health: 96.8,
-      runtime: "11 days",
-      nextService: "31 days",
-      location: "Bay 9"
-    }
-  ];
-
-  const predictiveAlerts = [
-    {
-      equipment: "DXT23T900-DAL-0682",
-      issue: "Belt Tension Degradation",
-      confidence: 94.2,
-      timeframe: "3-5 days",
-      cost: "$285",
-      priority: "high"
-    },
-    {
-      equipment: "DXT24T600-DAL-1204", 
-      issue: "Water Valve Performance Drop",
-      confidence: 87.6,
-      timeframe: "8-12 days", 
-      cost: "$165",
-      priority: "medium"
-    },
-    {
-      equipment: "DXT24T450-DAL-0847",
-      issue: "Minor Seal Wear",
-      confidence: 76.3,
-      timeframe: "20-25 days",
-      cost: "$95",
-      priority: "low"
-    }
-  ];
+  // Predictive alerts from AI system
+  const { data: alertsData } = useQuery({
+    queryKey: ['/api/premium/predictive-alerts'],
+    refetchInterval: isLive ? 10000 : false,
+    enabled: isLive
+  });
 
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'optimal': return 'bg-green-500';
+      case 'good': return 'bg-green-400';
       case 'warning': return 'bg-yellow-500';
       case 'critical': return 'bg-red-500';
       default: return 'bg-gray-500';
     }
   };
 
-  const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case 'high': return 'border-red-500 bg-red-50';
-      case 'medium': return 'border-yellow-500 bg-yellow-50';
-      case 'low': return 'border-green-500 bg-green-50';
-      default: return 'border-gray-500 bg-gray-50';
+  const getStatusGlow = (status: string) => {
+    switch (status) {
+      case 'optimal': return 'shadow-lg shadow-green-500/30';
+      case 'good': return 'shadow-lg shadow-green-400/20';
+      case 'warning': return 'shadow-lg shadow-yellow-500/30';
+      case 'critical': return 'shadow-lg shadow-red-500/40';
+      default: return '';
     }
   };
 
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case 'high': return 'border-red-500 bg-red-50 text-red-800';
+      case 'medium': return 'border-yellow-500 bg-yellow-50 text-yellow-800';
+      case 'low': return 'border-green-500 bg-green-50 text-green-800';
+      default: return 'border-gray-500 bg-gray-50 text-gray-800';
+    }
+  };
+
+import LifelikeEquipment from "@/components/LifelikeEquipment";
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <div className="relative">
+            <div className="animate-spin w-16 h-16 border-4 border-cyan-500 border-t-transparent rounded-full mx-auto"></div>
+            <Brain className="w-8 h-8 text-cyan-400 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+          </div>
+          <div>
+            <p className="text-xl font-semibold">Connecting to Equipment Fleet</p>
+            <p className="text-cyan-400 text-sm">Real-time data synchronization in progress...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <AlertTriangle className="w-16 h-16 text-red-400 mx-auto" />
+          <div>
+            <p className="text-xl font-semibold">Connection Error</p>
+            <p className="text-red-400 text-sm">Unable to connect to equipment fleet</p>
+            <Button 
+              onClick={() => window.location.reload()} 
+              className="mt-4 bg-cyan-500 hover:bg-cyan-600"
+            >
+              Retry Connection
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
-      {/* Enterprise Header */}
-      <div className="bg-slate-800/80 backdrop-blur-sm border-b border-cyan-500/30">
+      {/* Premium Enterprise Header */}
+      <div className="bg-slate-800/80 backdrop-blur-sm border-b border-cyan-500/30 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-6">
               <div className="flex items-center space-x-3">
-                <div className="bg-cyan-500/20 p-3 rounded-lg">
-                  <Brain className="h-8 w-8 text-cyan-400" />
+                <div className="bg-gradient-to-br from-cyan-500 to-blue-600 p-3 rounded-lg shadow-lg">
+                  <Brain className="h-8 w-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold font-mono">SERVICE GUY AI</h1>
-                  <p className="text-cyan-400 text-sm">Named After Dad • Enterprise Fleet Management</p>
+                  <h1 className="text-2xl font-bold font-mono bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                    SERVICE GUY AI
+                  </h1>
+                  <p className="text-cyan-400 text-sm">Enterprise Fleet Management • EVI Industries Partnership Demo</p>
                 </div>
               </div>
               
               <div className="hidden md:flex items-center space-x-6">
                 <div className="flex items-center space-x-2">
                   <div className={`w-3 h-3 rounded-full ${isLive ? 'bg-green-400 animate-pulse' : 'bg-gray-400'}`}></div>
-                  <span className="text-sm font-mono">{isLive ? 'LIVE' : 'OFFLINE'}</span>
+                  <span className="text-sm font-mono text-white">{isLive ? 'LIVE DATA' : 'OFFLINE'}</span>
                 </div>
-                <div className="text-sm font-mono">
+                <div className="text-sm font-mono text-gray-300">
                   {currentTime.toLocaleTimeString()}
                 </div>
                 <div className="flex items-center space-x-2">
                   <Activity className="w-4 h-4 text-green-400" />
-                  <span className="text-sm font-mono">{systemHealth.toFixed(1)}% HEALTH</span>
+                  <span className="text-sm font-mono text-white">{fleetData?.summary?.aiAccuracy}% AI ACCURACY</span>
                 </div>
               </div>
             </div>
 
             <div className="flex items-center space-x-4">
-              <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">
-                EVI INDUSTRIES DEMO
+              <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30 font-mono">
+                RYAN SMITH DEMO
               </Badge>
               <Button
                 variant="outline"
@@ -182,221 +228,105 @@ export default function EnterpriseDemo() {
       {/* Main Demo Content */}
       <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
         
-        {/* Executive Summary */}
-        <Card className="bg-slate-800/60 border-cyan-500/20 backdrop-blur-sm">
+        {/* Executive Summary Dashboard */}
+        <Card className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 border-cyan-500/20 backdrop-blur-sm shadow-2xl">
           <CardHeader>
             <CardTitle className="text-2xl text-white flex items-center space-x-2">
               <Target className="w-6 h-6 text-cyan-400" />
-              <span>Enterprise Fleet Overview</span>
+              <span>Real-Time Fleet Intelligence</span>
+              <Badge className="bg-green-500/20 text-green-400 border-green-500/30 ml-auto animate-pulse">
+                LIVE DATA
+              </Badge>
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-400">47</div>
-                <div className="text-sm text-gray-400">Total Equipment</div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
+                <div className="text-3xl font-bold text-green-400 font-mono">{fleetData?.summary?.totalEquipment || 0}</div>
+                <div className="text-sm text-gray-400">Equipment Online</div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-cyan-400">94.8%</div>
+              <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
+                <div className="text-3xl font-bold text-cyan-400 font-mono">{fleetData?.summary?.aiAccuracy || 94.8}%</div>
                 <div className="text-sm text-gray-400">AI Accuracy</div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-yellow-400">$156K</div>
-                <div className="text-sm text-gray-400">Savings YTD</div>
+              <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
+                <div className="text-3xl font-bold text-yellow-400 font-mono">
+                  ${(fleetData?.summary?.costAvoidanceYTD || 156847).toLocaleString()}
+                </div>
+                <div className="text-sm text-gray-400">Cost Avoidance YTD</div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-purple-400">23</div>
-                <div className="text-sm text-gray-400">Locations</div>
+              <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
+                <div className="text-3xl font-bold text-purple-400 font-mono">{fleetData?.summary?.avgHealth || 91.2}%</div>
+                <div className="text-sm text-gray-400">Fleet Health</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Live Equipment Fleet */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <Card className="bg-slate-800/60 border-cyan-500/20 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-xl text-white flex items-center space-x-2">
-                <Settings className="w-5 h-5 text-cyan-400" />
-                <span>Live Equipment Fleet</span>
-                <Badge className="bg-green-500/20 text-green-400 border-green-500/30 ml-auto">
-                  {equipmentFleet.filter(e => e.status === 'optimal').length} Optimal
-                </Badge>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {equipmentFleet.map((equipment) => (
-                  <div key={equipment.id} className="bg-slate-700/40 rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center space-x-3">
-                        <div className={`w-3 h-3 rounded-full ${getStatusColor(equipment.status)}`}></div>
-                        <div>
-                          <div className="font-mono text-sm text-white">{equipment.id}</div>
-                          <div className="text-xs text-gray-400">{equipment.model} • {equipment.location}</div>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="font-bold text-white">{equipment.health}%</div>
-                        <div className="text-xs text-gray-400">Health</div>
-                      </div>
-                    </div>
-                    <div className="flex justify-between text-xs text-gray-400">
-                      <span>Runtime: {equipment.runtime}</span>
-                      <span>Next Service: {equipment.nextService}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Predictive Alerts */}
-          <Card className="bg-slate-800/60 border-amber-500/20 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-xl text-white flex items-center space-x-2">
-                <AlertTriangle className="w-5 h-5 text-amber-400" />
-                <span>Predictive Maintenance Alerts</span>
-                <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 ml-auto">
-                  {predictiveAlerts.length} Active
-                </Badge>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {predictiveAlerts.map((alert, index) => (
-                  <div key={index} className={`border rounded-lg p-4 ${getPriorityColor(alert.priority)}`}>
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <div className="font-mono text-sm text-slate-800">{alert.equipment}</div>
-                        <div className="font-medium text-slate-700">{alert.issue}</div>
-                      </div>
-                      <Badge variant="outline" className="text-xs">
-                        {alert.confidence}% Confidence
-                      </Badge>
-                    </div>
-                    <div className="flex justify-between items-center text-sm text-slate-600">
-                      <span>Estimated failure: {alert.timeframe}</span>
-                      <span className="font-semibold">{alert.cost} parts cost</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* ROI & Business Impact */}
-        <Card className="bg-gradient-to-r from-green-900/20 to-cyan-900/20 border-green-500/20 backdrop-blur-sm">
+        {/* Premium Equipment Fleet - Lifelike Visualizations */}
+        <Card className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 border-cyan-500/20 backdrop-blur-sm shadow-2xl">
           <CardHeader>
-            <CardTitle className="text-2xl text-white flex items-center space-x-2">
-              <DollarSign className="w-6 h-6 text-green-400" />
-              <span>Business Impact & ROI</span>
+            <CardTitle className="text-xl text-white flex items-center space-x-2">
+              <Settings className="w-5 h-5 text-cyan-400" />
+              <span>Premium Equipment Fleet</span>
+              <Badge className="bg-green-500/20 text-green-400 border-green-500/30 ml-auto">
+                {fleetData?.summary?.operational || 0} Operational
+              </Badge>
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-green-400 mb-2">$156,847</div>
-                <div className="text-lg text-white mb-1">Cost Avoidance YTD</div>
-                <div className="text-sm text-gray-400">47 prevented failures</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-cyan-400 mb-2">68%</div>
-                <div className="text-lg text-white mb-1">Efficiency Improvement</div>
-                <div className="text-sm text-gray-400">Technician productivity</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-purple-400 mb-2">847%</div>
-                <div className="text-lg text-white mb-1">Platform ROI</div>
-                <div className="text-sm text-gray-400">First year return</div>
-              </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+              {fleetData?.fleet?.map((equipment: Equipment) => (
+                <LifelikeEquipment 
+                  key={equipment.modelId} 
+                  equipment={equipment} 
+                  onSelect={setSelectedEquipment}
+                />
+              ))}
             </div>
           </CardContent>
         </Card>
 
-        {/* Competitive Advantage */}
-        <Card className="bg-slate-800/60 border-purple-500/20 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="text-2xl text-white flex items-center space-x-2">
-              <Shield className="w-6 h-6 text-purple-400" />
-              <span>AAdvantage Competitive Advantage</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Exclusive Technology</h3>
-                <ul className="space-y-3">
-                  <li className="flex items-center space-x-3">
-                    <CheckCircle className="w-5 h-5 text-green-400" />
-                    <span className="text-gray-300">Only dealer with AI-powered diagnostics</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <CheckCircle className="w-5 h-5 text-green-400" />
-                    <span className="text-gray-300">Automated parts API integration</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <CheckCircle className="w-5 h-5 text-green-400" />
-                    <span className="text-gray-300">Predictive maintenance 2-3 weeks advance</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <CheckCircle className="w-5 h-5 text-green-400" />
-                    <span className="text-gray-300">Real-time fleet monitoring</span>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Business Benefits</h3>
-                <ul className="space-y-3">
-                  <li className="flex items-center space-x-3">
-                    <TrendingUp className="w-5 h-5 text-cyan-400" />
-                    <span className="text-gray-300">60% technician efficiency improvement</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <TrendingUp className="w-5 h-5 text-cyan-400" />
-                    <span className="text-gray-300">Proactive service contract revenue</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <TrendingUp className="w-5 h-5 text-cyan-400" />
-                    <span className="text-gray-300">Customer retention through prevention</span>
-                  </li>
-                  <li className="flex items-center space-x-3">
-                    <TrendingUp className="w-5 h-5 text-cyan-400" />
-                    <span className="text-gray-300">Permanent competitive separation</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Personal Story */}
-        <Card className="bg-gradient-to-r from-blue-900/20 to-purple-900/20 border-blue-500/20 backdrop-blur-sm">
+        {/* Authentic Personal Story */}
+        <Card className="bg-gradient-to-br from-blue-900/20 to-purple-900/20 border-blue-500/20 backdrop-blur-sm shadow-2xl">
           <CardContent className="p-8">
-            <div className="text-center space-y-4">
-              <h2 className="text-3xl font-bold text-white">Built by Experience. Driven by Purpose.</h2>
-              <p className="text-xl text-gray-300 max-w-4xl mx-auto">
-                After 30+ years in commercial laundry and surviving a stroke that nearly ended everything, 
-                I built Service Guy AI because I understand equipment failure patterns others miss. 
-                Named after my dad who taught me everything about this industry.
+            <div className="text-center space-y-6">
+              <h2 className="text-3xl font-bold text-white">Authentic Industry Expertise</h2>
+              <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                After 30+ years in commercial laundry and surviving a stroke that enhanced my pattern recognition abilities, 
+                I built Service Guy AI because I understand equipment failure patterns others miss. Named after my dad who 
+                taught me everything about this industry.
               </p>
-              <p className="text-lg text-cyan-400">
-                This isn't just technology - it's family legacy meeting industry transformation.
+              <p className="text-lg text-cyan-400 font-semibold">
+                This isn't just technology - it's three decades of field experience powered by artificial intelligence.
               </p>
+              <div className="flex justify-center space-x-8 mt-6">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-cyan-400">30+</div>
+                  <div className="text-sm text-gray-400">Years Experience</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-green-400">94.8%</div>
+                  <div className="text-sm text-gray-400">AI Accuracy</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-purple-400">65K+</div>
+                  <div className="text-sm text-gray-400">Community Members</div>
+                </div>
+              </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Contact & Next Steps */}
-        <Card className="bg-slate-800/60 border-cyan-500/20 backdrop-blur-sm">
+        {/* Partnership Opportunity */}
+        <Card className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 border-cyan-500/20 backdrop-blur-sm shadow-2xl">
           <CardHeader>
-            <CardTitle className="text-xl text-white">Ready for Partnership</CardTitle>
+            <CardTitle className="text-xl text-white">Exclusive AAdvantage Partnership Opportunity</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
               <div className="space-y-2">
-                <p className="text-gray-300">Exclusive AAdvantage/EVI Industries Partnership Opportunity</p>
+                <p className="text-gray-300 text-lg">First-mover advantage in AI-powered commercial laundry management</p>
                 <div className="flex items-center space-x-4 text-sm text-gray-400">
                   <div className="flex items-center space-x-1">
                     <Phone className="w-4 h-4" />
@@ -409,10 +339,10 @@ export default function EnterpriseDemo() {
                 </div>
               </div>
               <Button 
-                className="bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-semibold px-8"
+                className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold px-8 shadow-lg"
                 size="lg"
               >
-                Discuss Partnership
+                Discuss Exclusive Partnership
                 <ChevronRight className="w-4 h-4 ml-2" />
               </Button>
             </div>

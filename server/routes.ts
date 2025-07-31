@@ -401,6 +401,10 @@ Make it feel personal and emotionally intelligent.`;
 
   // REAL Equipment & Parts Integration Routes - For Ryan Smith and Production Use
   registerRealIntegrationRoutes(app);
+  
+  // Import and register premium equipment API
+  const { registerPremiumEquipmentAPI } = await import('./routes/premium-equipment-api');
+  registerPremiumEquipmentAPI(app);
 
   // Setup real-time demo data
   setupRealTimeDemo();
