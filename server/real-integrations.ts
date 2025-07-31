@@ -26,7 +26,7 @@ export async function getRealDemographics(req: Request, res: Response) {
     const geocodeUrl = `https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=${encodeURIComponent(address)}&benchmark=2020&format=json`;
     
     const geocodeResponse = await fetch(geocodeUrl);
-    const geocodeData = await geocodeResponse.json();
+    const geocodeData: any = await geocodeResponse.json();
 
     if (!geocodeData.result?.addressMatches?.[0]) {
       return res.status(404).json({ error: 'Address not found in Census database' });
@@ -39,7 +39,7 @@ export async function getRealDemographics(req: Request, res: Response) {
     const fipsUrl = `https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=${longitude}&y=${latitude}&benchmark=2020&vintage=2020&format=json`;
     
     const fipsResponse = await fetch(fipsUrl);
-    const fipsData = await fipsResponse.json();
+    const fipsData: any = await fipsResponse.json();
 
     const state = fipsData.result.geographies?.['States']?.[0]?.STATE;
     const county = fipsData.result.geographies?.['Counties']?.[0]?.COUNTY;
@@ -66,7 +66,7 @@ export async function getRealDemographics(req: Request, res: Response) {
     const acsUrl = `https://api.census.gov/data/2021/acs/acs5?get=${acsVariables.join(',')}&for=tract:${tract}&in=state:${state}&in=county:${county}`;
     
     const acsResponse = await fetch(acsUrl);
-    const acsData = await acsResponse.json();
+    const acsData: any = await acsResponse.json();
 
     if (!acsData || acsData.length < 2) {
       return res.status(500).json({ error: 'No demographic data available for this location' });
@@ -409,7 +409,7 @@ async function checkModbusConnection(host: string, port: number): Promise<string
 
 async function checkAPIConnection(url: string): Promise<string> {
   try {
-    const response = await fetch(url, { method: 'HEAD', timeout: 5000 });
+    const response = await fetch(url, { method: 'HEAD' });
     return response.ok ? 'connected' : 'error';
   } catch (error) {
     return 'offline';
@@ -447,10 +447,10 @@ Keep analysis practical and actionable.`;
       temperature: 0.1
     });
 
-    const analysis = completion.choices[0].message.content;
+    const analysis = completion.choices[0].message.content || '';
 
     // Extract performance rating
-    const ratingMatch = analysis?.match(/(\d+(?:\.\d+)?)\s*(?:\/10|out of 10)/i);
+    const ratingMatch = analysis.match(/(\d+(?:\.\d+)?)\s*(?:\/10|out of 10)/i);
     const performanceRating = ratingMatch ? parseFloat(ratingMatch[1]) : 6.5;
 
     return {

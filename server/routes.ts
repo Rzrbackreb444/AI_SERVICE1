@@ -12,6 +12,7 @@ import {
   getEnergyOptimization, 
   getStaffingOptimization 
 } from "./comprehensive-suite";
+import { registerRealIntegrations } from "./real-integrations-routes";
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
@@ -1350,6 +1351,9 @@ Make it feel personal and emotionally intelligent.`;
   // Ryan Smith Access Control
   const { registerRyanAccessControl } = await import('./routes/ryan-access-control');
   registerRyanAccessControl(app);
+
+  // REGISTER REAL API INTEGRATIONS - NO DEMONSTRATIONS
+  registerRealIntegrations(app);
 
   // Real-time demo ready
 

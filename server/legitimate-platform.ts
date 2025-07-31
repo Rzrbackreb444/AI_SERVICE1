@@ -354,6 +354,11 @@ export async function registerLegitimateBackend(app: Express): Promise<Server> {
     }
   });
 
+  // ==================== REGISTER REAL API INTEGRATIONS ====================
+  // Import and register all real API integrations before Vite takes over
+  const { registerRealIntegrations } = await import("./real-integrations-routes");
+  registerRealIntegrations(app);
+
   const httpServer = createServer(app);
   return httpServer;
 }
@@ -641,3 +646,4 @@ async function testStripe(): Promise<boolean> {
     return false;
   }
 }
+
