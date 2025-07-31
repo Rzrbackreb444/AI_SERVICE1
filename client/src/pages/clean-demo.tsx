@@ -59,7 +59,9 @@ export default function CleanDemo() {
               <div className="flex items-center space-x-2 text-sm">
                 <a href="/" className="text-cyan-400 hover:text-cyan-300 px-2 py-1 rounded">Main Platform</a>
                 <a href="/service-guy-ai" className="text-slate-400 hover:text-cyan-300 px-2 py-1 rounded">Service Guy AI</a>
-                <a href="/enterprise-demo" className="text-slate-400 hover:text-cyan-300 px-2 py-1 rounded">Enterprise Demo</a>
+                <a href="/enterprise-demo" className="text-slate-400 hover:text-cyan-300 px-2 py-1 rounded">AAdvantage</a>
+                <a href="/apply-funding" className="text-slate-400 hover:text-cyan-300 px-2 py-1 rounded">Apply Funding</a>
+                <a href="/laundromat-financial-group" className="text-slate-400 hover:text-cyan-300 px-2 py-1 rounded">Financial Group</a>
               </div>
               <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">
                 LIVE DEMO

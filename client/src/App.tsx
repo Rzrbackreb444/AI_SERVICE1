@@ -4,6 +4,16 @@ import { Toaster } from "@/components/ui/toaster";
 import CleanDemo from "@/pages/clean-demo";
 import ServiceGuyAI from "@/pages/service-guy-ai";
 import EnterpriseDemo from "@/pages/enterprise-demo";
+import ApplyFunding from "@/pages/apply-funding";
+import AutomatedFundingPortal from "@/pages/automated-funding-portal";
+import LaundromatFinancialGroup from "@/pages/laundromat-financial-group";
+import StartupFunding from "@/pages/startup-funding";
+import TlfgPricing from "@/pages/tlfg-pricing";
+import PosSystem from "@/pages/pos-system";
+import CustomerManagement from "@/pages/customer-management";
+import AnalyticsDashboard from "@/pages/analytics-dashboard";
+import EquipmentMonitor from "@/pages/equipment-monitor";
+import BusinessDashboard from "@/pages/business-dashboard";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -26,6 +36,16 @@ export default function App() {
           <Route path="/clean-demo" component={CleanDemo} />
           <Route path="/service-guy-ai" component={ServiceGuyAI} />
           <Route path="/enterprise-demo" component={EnterpriseDemo} />
+          <Route path="/apply-funding" component={ApplyFunding} />
+          <Route path="/automated-funding-portal" component={AutomatedFundingPortal} />
+          <Route path="/laundromat-financial-group" component={LaundromatFinancialGroup} />
+          <Route path="/startup-funding" component={StartupFunding} />
+          <Route path="/tlfg-pricing" component={TlfgPricing} />
+          <Route path="/pos-system" component={PosSystem} />
+          <Route path="/customer-management" component={CustomerManagement} />
+          <Route path="/analytics-dashboard" component={AnalyticsDashboard} />
+          <Route path="/equipment-monitor" component={EquipmentMonitor} />
+          <Route path="/business-dashboard" component={BusinessDashboard} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
@@ -33,8 +53,15 @@ export default function App() {
                 <p className="text-slate-400 mb-4">Equipment Intelligence Platform</p>
                 <div className="space-y-2">
                   <div><a href="/" className="text-cyan-400 hover:text-cyan-300 underline">Main Platform</a></div>
-                  <div><a href="/enterprise-demo" className="text-cyan-400 hover:text-cyan-300 underline">Enterprise Demo</a></div>
+                  <div><a href="/enterprise-demo" className="text-cyan-400 hover:text-cyan-300 underline">AAdvantage Demo</a></div>
                   <div><a href="/service-guy-ai" className="text-cyan-400 hover:text-cyan-300 underline">Service Guy AI</a></div>
+                  <div><a href="/apply-funding" className="text-cyan-400 hover:text-cyan-300 underline">Apply for Funding</a></div>
+                  <div><a href="/laundromat-financial-group" className="text-cyan-400 hover:text-cyan-300 underline">Financial Group</a></div>
+                  <div><a href="/pos-system" className="text-cyan-400 hover:text-cyan-300 underline">POS System</a></div>
+                  <div><a href="/customer-management" className="text-cyan-400 hover:text-cyan-300 underline">Customer Management</a></div>
+                  <div><a href="/analytics-dashboard" className="text-cyan-400 hover:text-cyan-300 underline">Analytics Dashboard</a></div>
+                  <div><a href="/equipment-monitor" className="text-cyan-400 hover:text-cyan-300 underline">Equipment Monitor</a></div>
+                  <div><a href="/business-dashboard" className="text-cyan-400 hover:text-cyan-300 underline">Business Dashboard</a></div>
                 </div>
               </div>
             </div>
