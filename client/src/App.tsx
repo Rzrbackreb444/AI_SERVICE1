@@ -14,6 +14,8 @@ import CustomerManagement from "@/pages/customer-management";
 import AnalyticsDashboard from "@/pages/analytics-dashboard";
 import EquipmentMonitor from "@/pages/equipment-monitor";
 import BusinessDashboard from "@/pages/business-dashboard";
+import AtmDepotPartner from "@/pages/atm-depot-partner";
+import AadvantagePartner from "@/pages/aadvantage-partner";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -46,6 +48,8 @@ export default function App() {
           <Route path="/analytics-dashboard" component={AnalyticsDashboard} />
           <Route path="/equipment-monitor" component={EquipmentMonitor} />
           <Route path="/business-dashboard" component={BusinessDashboard} />
+          <Route path="/atm-depot-partner" component={AtmDepotPartner} />
+          <Route path="/aadvantage-partner" component={AadvantagePartner} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
@@ -62,6 +66,8 @@ export default function App() {
                   <div><a href="/analytics-dashboard" className="text-cyan-400 hover:text-cyan-300 underline">Analytics Dashboard</a></div>
                   <div><a href="/equipment-monitor" className="text-cyan-400 hover:text-cyan-300 underline">Equipment Monitor</a></div>
                   <div><a href="/business-dashboard" className="text-cyan-400 hover:text-cyan-300 underline">Business Dashboard</a></div>
+                  <div><a href="/atm-depot-partner" className="text-cyan-400 hover:text-cyan-300 underline">ATM Depot Partnership</a></div>
+                  <div><a href="/aadvantage-partner" className="text-cyan-400 hover:text-cyan-300 underline">AAdvantage Partnership</a></div>
                 </div>
               </div>
             </div>
