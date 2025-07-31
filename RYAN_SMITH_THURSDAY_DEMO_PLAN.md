@@ -2,12 +2,15 @@
 ## AAdvantage Laundry Systems Partnership Meeting
 
 ### MEETING OBJECTIVE
-Secure exclusive partnership with Ryan Smith at AAdvantage Laundry Systems (EVI Industries subsidiary) by demonstrating revolutionary AI-powered equipment intelligence platform.
+Secure exclusive partnership with Ryan Smith and Will Hunt at AAdvantage Laundry Systems (EVI Industries subsidiary) by demonstrating revolutionary AI-powered equipment intelligence platform.
+
+**ATTENDEES**: Ryan Smith + Will Hunt (indicates serious evaluation and internal support building)
 
 ### DEMO STRATEGY
 **Theme**: Transform AAdvantage from equipment seller to intelligence provider
 **Focus**: Show how AI technology drives equipment and parts sales
 **Positioning**: Exclusive first-mover advantage in commercial laundry AI
+**Multi-Stakeholder Approach**: Present both technical capabilities and business value for different evaluation perspectives
 
 ### TECHNICAL REQUIREMENTS TO COMPLETE BY THURSDAY
 
@@ -43,10 +46,11 @@ Secure exclusive partnership with Ryan Smith at AAdvantage Laundry Systems (EVI 
 5. **Partnership Opportunity** - Exclusive AAdvantage integration proposal
 
 ### SUCCESS METRICS
-- Ryan expresses serious interest in partnership
-- Discussion of implementation timeline
-- Agreement on next steps/pilot program
-- Positioning as exclusive technology provider
+- Both Ryan and Will Hunt express serious interest in partnership
+- Discussion of implementation timeline and internal approval process
+- Agreement on next steps/pilot program with AAdvantage
+- Positioning as exclusive technology provider for EVI Industries network
+- Internal champion development (Will Hunt supporting Ryan's recommendation)
 
 ### BACKUP PLANS
 - Demo recorded as backup if live technical issues
