@@ -18,13 +18,8 @@ import AIBusinessTools from "@/pages/ai-business-tools";
 import OwnerWalkthrough from "@/pages/owner-walkthrough";
 import IndustryAnalysis from "@/pages/industry-analysis";
 import EquipmentVendorIntegration from "@/pages/equipment-vendor-integration";
-import PremiumDemoDashboard from "@/pages/premium-demo-dashboard";
-import LiveDemo from "@/pages/live-demo";
 import MeetingNotes from "@/pages/meeting-notes";
 import EnterpriseIntelligence from "@/pages/enterprise-intelligence";
-import LiveDemoShowstopper from "@/pages/live-demo-showstopper";
-import RyanSmithDemo from "@/pages/ryan-smith-demo";
-import AdaptiveDemo from "@/pages/adaptive-demo";
 import CommandConsole from "@/pages/command-console";
 import DexterOptimizationSuite from "@/pages/dexter-optimization-suite";
 import EquipmentIntelligenceCenter from "@/pages/equipment-intelligence-center";
@@ -83,13 +78,8 @@ export default function App() {
           <Route path="/owner-walkthrough" component={OwnerWalkthrough} />
           <Route path="/industry-analysis" component={IndustryAnalysis} />
           <Route path="/equipment-vendor-integration" component={EquipmentVendorIntegration} />
-          <Route path="/premium-demo" component={PremiumDemoDashboard} />
-          <Route path="/live-demo" component={LiveDemo} />
           <Route path="/meeting-notes" component={MeetingNotes} />
           <Route path="/enterprise-intelligence" component={EnterpriseIntelligence} />
-          <Route path="/demo-showstopper" component={LiveDemoShowstopper} />
-          <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
-          <Route path="/adaptive-demo" component={AdaptiveDemo} />
           <Route path="/command-console" component={CommandConsole} />
           <Route path="/dexter-optimization-suite" component={DexterOptimizationSuite} />
           <Route path="/equipment-intelligence-center" component={EquipmentIntelligenceCenter} />
