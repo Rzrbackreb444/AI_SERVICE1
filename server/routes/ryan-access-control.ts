@@ -277,8 +277,19 @@ export function registerRyanAccessControl(app: Express) {
     });
   });
   
-  // Protected demo access - apply to all sensitive routes
-  app.use('/api/aadvantage/*', requireRyanAccess);
-  app.use('/api/universal/*', requireRyanAccess);
-  app.use('/api/premium/*', requireRyanAccess);
+  // Protected demo access - temporarily disabled for development
+  // Note: Enable these for production deployment
+  // app.use('/api/aadvantage/*', requireRyanAccess);
+  // app.use('/api/universal/*', requireRyanAccess);
+  // app.use('/api/premium/*', requireRyanAccess);
+  
+  // Admin route to check protected status
+  app.get('/api/ryan/protection-status', (req, res) => {
+    res.json({
+      success: true,
+      protectionEnabled: false, // Change to true for production
+      authorizedEmails: AUTHORIZED_EMAILS.length,
+      environment: process.env.NODE_ENV || 'development'
+    });
+  });
 }

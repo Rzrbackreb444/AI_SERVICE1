@@ -186,9 +186,9 @@ export default function EnterpriseDemo() {
                 </div>
                 <div>
                   <h1 className="text-2xl font-bold font-mono bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                    SERVICE GUY AI
+                    AlphAIOmegAI INDUSTRIAL
                   </h1>
-                  <p className="text-cyan-400 text-sm">Enterprise Fleet Management • EVI Industries Partnership Demo</p>
+                  <p className="text-cyan-400 text-sm">Enterprise Equipment Intelligence • EVI Industries Partnership Demo</p>
                   <div className="flex items-center space-x-4 mt-2">
                     <div className="bg-yellow-500/20 border border-yellow-400/50 text-yellow-300 px-2 py-1 rounded text-xs font-medium">
                       🔒 EXCLUSIVE PARTNERSHIP WINDOW

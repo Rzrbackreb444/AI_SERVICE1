@@ -38,6 +38,7 @@ import UnifiedHomepage from "@/pages/unified-homepage";
 import AlphAIOmegAIPublishing from "@/pages/kreaitorverse-marketplace";
 import LaundryGuys from "@/pages/laundry-guys";
 import EnterpriseDemo from "@/pages/enterprise-demo";
+import RyanLogin from "@/pages/ryan-login";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -87,6 +88,7 @@ export default function App() {
           <Route path="/service-guy-ai" component={ServiceGuyAI} />
           <Route path="/service-guy-ai-premium" component={ServiceGuyAIPremium} />
           <Route path="/enterprise-demo" component={EnterpriseDemo} />
+          <Route path="/ryan-login" component={RyanLogin} />
           <Route path="/laundromat-financial-group" component={LaundomatFinancialGroup} />
           <Route path="/platform-mastery-center" component={PlatformMasteryCenter} />
           <Route path="/stroke-recovery-ai" component={StrokeRecoveryAI} />

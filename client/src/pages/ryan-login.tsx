@@ -32,7 +32,7 @@ export default function RyanLogin() {
       if (data.success) {
         toast({
           title: "Access Granted",
-          description: "Welcome to the LaundryIQ Enterprise Demo",
+          description: "Welcome to AlphAIOmegAI Industrial Platform",
         });
         setLocation('/enterprise-demo');
       } else {
@@ -64,9 +64,9 @@ export default function RyanLogin() {
           </div>
           
           <div>
-            <CardTitle className="text-2xl text-white">LaundryIQ Enterprise</CardTitle>
+            <CardTitle className="text-2xl text-white">AlphAIOmegAI Industrial</CardTitle>
             <CardDescription className="text-slate-300 mt-2">
-              Restricted Access Demo Portal
+              Exclusive Partnership Demo Portal
             </CardDescription>
           </div>
         </CardHeader>
@@ -120,15 +120,15 @@ export default function RyanLogin() {
               <span className="text-sm font-medium">Protected Demo Environment</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              This platform demonstrates enterprise-grade AI equipment monitoring 
-              capabilities. Access is restricted to authorized AAdvantage personnel 
-              for partnership evaluation purposes.
+              AlphAIOmegAI Industrial demonstrates revolutionary AI-powered equipment 
+              intelligence capabilities. Access restricted to authorized AAdvantage 
+              personnel for exclusive partnership evaluation.
             </p>
           </div>
           
           <div className="mt-4 text-center">
             <p className="text-xs text-slate-500">
-              LaundryIQ™ Enterprise Platform | Confidential Demo
+              AlphAIOmegAI Industrial™ | Exclusive Partnership Demo
             </p>
           </div>
         </CardContent>
