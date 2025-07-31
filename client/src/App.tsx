@@ -25,7 +25,7 @@ import EnterprisePricing from "@/pages/enterprise-pricing";
 import DataIntegrationCenter from "@/pages/data-integration-center";
 import RealIntegrationsStatus from "@/pages/real-integrations-status";
 import UserDataInput from "@/pages/user-data-input";
-import RyanDemo from "@/pages/ryan-demo";
+import CompleteLaundrySuite from "@/pages/complete-laundry-suite";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -69,14 +69,14 @@ export default function App() {
           <Route path="/data-integration" component={DataIntegrationCenter} />
           <Route path="/real-integrations" component={RealIntegrationsStatus} />
           <Route path="/user-data-input" component={UserDataInput} />
-          <Route path="/ryan-demo" component={RyanDemo} />
+          <Route path="/complete-suite" component={CompleteLaundrySuite} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
                 <h1 className="text-2xl font-bold mb-4 text-white">AlphAIOmegAI Industrial</h1>
                 <p className="text-slate-400 mb-4">Equipment Intelligence Platform</p>
                 <div className="space-y-2">
-                  <div><a href="/ryan-demo" className="text-cyan-400 hover:text-cyan-300 underline font-bold">RYAN SMITH EQUIPMENT SALES DEMO</a></div>
+                  <div><a href="/complete-suite" className="text-cyan-400 hover:text-cyan-300 underline font-bold">COMPLETE LAUNDRY BUSINESS SUITE</a></div>
                   <div><a href="/service-guy-ai" className="text-cyan-400 hover:text-cyan-300 underline">Service Guy AI</a></div>
                   <div><a href="/user-data-input" className="text-cyan-400 hover:text-cyan-300 underline">Real Data Input</a></div>
                   <div><a href="/data-integration" className="text-cyan-400 hover:text-cyan-300 underline">Integration Center</a></div>
