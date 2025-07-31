@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import CleanDemo from "@/pages/clean-demo";
 import CoreDemo from "@/pages/core-demo";
+import LegendaryDemo from "@/pages/legendary-demo";
 import ServiceGuyAI from "@/pages/service-guy-ai";
 import EnterpriseDemo from "@/pages/enterprise-demo";
 import ApplyFunding from "@/pages/apply-funding";
@@ -38,7 +39,8 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen bg-slate-900">
         <Switch>
-          <Route path="/" component={CoreDemo} />
+          <Route path="/" component={LegendaryDemo} />
+          <Route path="/core-demo" component={CoreDemo} />
           <Route path="/legacy" component={CleanDemo} />
           <Route path="/clean-demo" component={CleanDemo} />
           <Route path="/service-guy-ai" component={ServiceGuyAI} />

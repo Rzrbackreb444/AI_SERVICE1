@@ -188,10 +188,10 @@ export async function registerLegitimateBackend(app: Express): Promise<Server> {
         items: [{ 
           price_data: {
             currency: 'usd',
-            product_data: { name: `AlphAIOmegAI Industrial ${plan}` },
+            product: `AlphAIOmegAI Industrial ${plan}`,
             unit_amount: planPrices[plan as keyof typeof planPrices] * 100,
             recurring: { interval: 'month' }
-          }
+          } as any
         }],
         payment_behavior: 'default_incomplete',
         expand: ['latest_invoice.payment_intent']
