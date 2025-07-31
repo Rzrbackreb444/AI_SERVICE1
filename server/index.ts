@@ -43,6 +43,14 @@ app.use((req, res, next) => {
   const { registerPOSRoutes } = await import("./pos-routes");
   registerPOSRoutes(app);
 
+  // Register AAdvantage Enterprise routes
+  const { registerAAdvantageEnterpriseRoutes } = await import("./routes/aadvantage-enterprise");
+  registerAAdvantageEnterpriseRoutes(app);
+
+  // Register WDF/PUD System
+  const { registerWDFPUDSystem } = await import("./wdf-pud-system");
+  registerWDFPUDSystem(app);
+
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
