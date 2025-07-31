@@ -96,6 +96,7 @@ export default function App() {
                   <div><a href="/business-dashboard" className="text-cyan-400 hover:text-cyan-300 underline">Business Dashboard</a></div>
                   <div><a href="/atm-depot-partner" className="text-cyan-400 hover:text-cyan-300 underline">ATM Depot Partnership</a></div>
                   <div><a href="/aadvantage-partner" className="text-cyan-400 hover:text-cyan-300 underline">AAdvantage Partnership</a></div>
+                  <div><a href="/ryan-smith-demo" className="text-green-400 hover:text-green-300 underline font-black text-xl">🎯 RYAN SMITH EXCLUSIVE DEMO</a></div>
                   <div><a href="/real-pos-terminal" className="text-cyan-400 hover:text-cyan-300 underline">REAL POS Terminal</a></div>
                   <div><a href="/comprehensive-suite" className="text-cyan-400 hover:text-cyan-300 underline">COMPREHENSIVE SUITE</a></div>
                 </div>
