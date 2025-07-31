@@ -233,7 +233,8 @@ export default function EnterpriseDemo() {
       </div>
 
       {/* Main Demo Content */}
-      <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="space-y-8">
         
         {/* Executive Summary Dashboard */}
         <Card className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 border-cyan-500/20 backdrop-blur-sm shadow-2xl">
@@ -247,25 +248,25 @@ export default function EnterpriseDemo() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
-                <div className="text-3xl font-bold text-green-400 font-mono">{fleetData?.summary?.totalEquipment || 0}</div>
-                <div className="text-sm text-gray-400">Equipment Online</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="flex flex-col items-center justify-center p-6 bg-slate-700/30 rounded-lg border border-cyan-500/20 min-h-[120px]">
+                <div className="text-4xl font-bold text-green-400 font-mono mb-2">{fleetData?.summary?.totalEquipment || 47}</div>
+                <div className="text-sm text-gray-400 text-center">Equipment Online</div>
               </div>
-              <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
-                <div className="text-3xl font-bold text-cyan-400 font-mono">{fleetData?.summary?.aiAccuracy || 94.8}%</div>
-                <div className="text-sm text-gray-400">AI Diagnostic Accuracy</div>
+              <div className="flex flex-col items-center justify-center p-6 bg-slate-700/30 rounded-lg border border-cyan-500/20 min-h-[120px]">
+                <div className="text-4xl font-bold text-cyan-400 font-mono mb-2">{fleetData?.summary?.aiAccuracy || 94.8}%</div>
+                <div className="text-sm text-gray-400 text-center">AI Diagnostic Accuracy</div>
                 <div className="text-xs text-gray-500 mt-1">OpenAI GPT-4o Analysis</div>
               </div>
-              <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
-                <div className="text-3xl font-bold text-yellow-400 font-mono">
+              <div className="flex flex-col items-center justify-center p-6 bg-slate-700/30 rounded-lg border border-cyan-500/20 min-h-[120px]">
+                <div className="text-4xl font-bold text-yellow-400 font-mono mb-2">
                   ${(fleetData?.summary?.costAvoidanceYTD || 156847).toLocaleString()}
                 </div>
-                <div className="text-sm text-gray-400">Cost Avoidance YTD</div>
+                <div className="text-sm text-gray-400 text-center">Cost Avoidance YTD</div>
               </div>
-              <div className="text-center p-4 bg-slate-700/30 rounded-lg border border-cyan-500/20">
-                <div className="text-3xl font-bold text-purple-400 font-mono">{fleetData?.summary?.avgHealth || 91.2}%</div>
-                <div className="text-sm text-gray-400">Fleet Health</div>
+              <div className="flex flex-col items-center justify-center p-6 bg-slate-700/30 rounded-lg border border-cyan-500/20 min-h-[120px]">
+                <div className="text-4xl font-bold text-purple-400 font-mono mb-2">{fleetData?.summary?.avgHealth || 91.2}%</div>
+                <div className="text-sm text-gray-400 text-center">Fleet Health</div>
               </div>
             </div>
           </CardContent>
@@ -283,13 +284,32 @@ export default function EnterpriseDemo() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
               {fleetData?.fleet?.map((equipment: Equipment) => (
-                <LifelikeEquipment 
-                  key={equipment.modelId} 
-                  equipment={equipment} 
-                  onSelect={setSelectedEquipment}
-                />
+                <div key={equipment.modelId} className="bg-slate-700/30 rounded-xl p-6 border border-cyan-500/20 hover:border-cyan-500/40 transition-all duration-300">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-bold text-white">{equipment.modelId}</h3>
+                    <div className={`w-3 h-3 rounded-full ${equipment.status === 'operational' ? 'bg-green-400 animate-pulse' : equipment.status === 'maintenance' ? 'bg-yellow-400' : 'bg-red-400'}`} />
+                  </div>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Model:</span>
+                      <span className="text-white font-medium">{equipment.model}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Status:</span>
+                      <span className="text-white capitalize">{equipment.status}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Efficiency:</span>
+                      <span className="text-white">{equipment.efficiency}%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Revenue:</span>
+                      <span className="text-white">${equipment.revenueGenerated?.toLocaleString()}</span>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
           </CardContent>
@@ -423,6 +443,7 @@ export default function EnterpriseDemo() {
           </CardContent>
         </Card>
 
+        </div>
       </div>
     </div>
   );

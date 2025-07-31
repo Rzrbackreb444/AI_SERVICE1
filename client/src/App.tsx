@@ -38,6 +38,7 @@ import UnifiedHomepage from "@/pages/unified-homepage";
 import AlphAIOmegAIPublishing from "@/pages/kreaitorverse-marketplace";
 import LaundryGuys from "@/pages/laundry-guys";
 import EnterpriseDemo from "@/pages/enterprise-demo";
+
 import RyanLogin from "@/pages/ryan-login";
 
 const queryClient = new QueryClient({
@@ -88,6 +89,7 @@ export default function App() {
           <Route path="/service-guy-ai" component={ServiceGuyAI} />
           <Route path="/service-guy-ai-premium" component={ServiceGuyAIPremium} />
           <Route path="/enterprise-demo" component={EnterpriseDemo} />
+
           <Route path="/ryan-login" component={RyanLogin} />
           <Route path="/laundromat-financial-group" component={LaundomatFinancialGroup} />
           <Route path="/platform-mastery-center" component={PlatformMasteryCenter} />
@@ -103,11 +105,11 @@ export default function App() {
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
-                <h1 className="text-2xl font-bold mb-4">LaundryIQ - Industrial Platform</h1>
+                <h1 className="text-2xl font-bold mb-4">AlphAIOmegAI Industrial - Enterprise Platform</h1>
                 <p className="text-gray-600 mb-4">Enterprise-grade laundromat management</p>
                 <div className="space-y-2">
                   <div><a href="/dashboard" className="text-blue-600 hover:text-blue-800 underline">Main Dashboard</a></div>
-                  <div><a href="/service-guy" className="text-blue-600 hover:text-blue-800 underline">Service Guy AI</a></div>
+                  <div><a href="/enterprise-demo" className="text-blue-600 hover:text-blue-800 underline">Enterprise Demo</a></div>
                   <div><a href="/utility-optimization" className="text-blue-600 hover:text-blue-800 underline">Utility Optimization</a></div>
                   <div><a href="/customer-intelligence" className="text-blue-600 hover:text-blue-800 underline">Customer Intelligence</a></div>
                   <div><a href="/pos" className="text-blue-600 hover:text-blue-800 underline">POS System</a></div>
