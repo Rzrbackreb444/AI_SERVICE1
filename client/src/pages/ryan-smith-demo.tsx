@@ -332,7 +332,7 @@ export default function RyanSmithDemo() {
               </CardTitle>
             </CardHeader>
             <CardContent className="bg-white">
-              {equipmentData ? (
+              {equipmentData?.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {equipmentData.map((equipment: any) => (
                     <Card key={equipment.id} className="bg-white border border-gray-200">
@@ -569,12 +569,12 @@ export default function RyanSmithDemo() {
               </CardTitle>
             </CardHeader>
             <CardContent className="bg-white">
-              {dashboardData ? (
+              {dashboardData?.business && dashboardData?.platform ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <Card className="bg-white border border-gray-200">
                     <CardContent className="p-4 text-center bg-white">
                       <div className="text-2xl font-bold text-green-600">
-                        ${dashboardData.business.totalRevenue}
+                        ${dashboardData.business.totalRevenue || '0'}
                       </div>
                       <div className="text-sm text-muted-foreground">Total Revenue</div>
                     </CardContent>
@@ -583,7 +583,7 @@ export default function RyanSmithDemo() {
                   <Card className="bg-white border border-gray-200">
                     <CardContent className="p-4 text-center bg-white">
                       <div className="text-2xl font-bold text-blue-600">
-                        {dashboardData.platform.activeSubscribers}
+                        {dashboardData.platform.activeSubscribers || '0'}
                       </div>
                       <div className="text-sm text-muted-foreground">Active Users</div>
                     </CardContent>
@@ -592,7 +592,7 @@ export default function RyanSmithDemo() {
                   <Card className="bg-white border border-gray-200">
                     <CardContent className="p-4 text-center bg-white">
                       <div className="text-2xl font-bold text-purple-600">
-                        {dashboardData.platform.totalDiagnoses}
+                        {dashboardData.platform.totalDiagnoses || '0'}
                       </div>
                       <div className="text-sm text-muted-foreground">AI Diagnoses</div>
                     </CardContent>
@@ -601,7 +601,7 @@ export default function RyanSmithDemo() {
                   <Card className="bg-white border border-gray-200">
                     <CardContent className="p-4 text-center bg-white">
                       <div className="text-2xl font-bold text-orange-600">
-                        ${dashboardData.business.avgTransactionValue}
+                        ${dashboardData.business.avgTransactionValue || '0'}
                       </div>
                       <div className="text-sm text-muted-foreground">Avg Transaction</div>
                     </CardContent>
