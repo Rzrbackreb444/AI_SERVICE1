@@ -11,11 +11,18 @@ interface SystemStatus {
   platform: string;
   status: string;
   services: {
-    ai_diagnostics: boolean;
+    dual_ai_diagnostics: boolean;
+    gpt4o_engine: boolean;
+    claude_sonnet4: boolean;
     payment_processing: boolean;
     database: boolean;
     email_automation: boolean;
     sms_notifications: boolean;
+  };
+  aiStatus?: {
+    openai: boolean;
+    anthropic: boolean;
+    dualAI: boolean;
   };
 }
 
@@ -256,19 +263,19 @@ export default function CoreDemo() {
                   <div className="space-y-1 text-xs">
                     <div className="flex justify-between">
                       <span>GPT-4o Engine:</span>
-                      <Badge className={systemStatus.aiStatus.openai ? 'bg-cyan-600' : 'bg-red-600'} size="sm">
+                      <Badge className={systemStatus.aiStatus.openai ? 'bg-cyan-600' : 'bg-red-600'}>
                         {systemStatus.aiStatus.openai ? 'Ready' : 'Offline'}
                       </Badge>
                     </div>
                     <div className="flex justify-between">
                       <span>Claude Sonnet 4.0:</span>
-                      <Badge className={systemStatus.aiStatus.anthropic ? 'bg-purple-600' : 'bg-red-600'} size="sm">
+                      <Badge className={systemStatus.aiStatus.anthropic ? 'bg-purple-600' : 'bg-red-600'}>
                         {systemStatus.aiStatus.anthropic ? 'Ready' : 'Offline'}
                       </Badge>
                     </div>
                     <div className="flex justify-between">
                       <span>Dual AI Mode:</span>
-                      <Badge className={systemStatus.aiStatus.dualAI ? 'bg-gradient-to-r from-cyan-600 to-purple-600' : 'bg-red-600'} size="sm">
+                      <Badge className={systemStatus.aiStatus.dualAI ? 'bg-gradient-to-r from-cyan-600 to-purple-600' : 'bg-red-600'}>
                         {systemStatus.aiStatus.dualAI ? 'Active' : 'Offline'}
                       </Badge>
                     </div>

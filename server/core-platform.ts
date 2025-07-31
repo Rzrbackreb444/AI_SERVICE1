@@ -238,6 +238,10 @@ export async function registerCorePlatform(app: Express): Promise<Server> {
 Provide helpful, accurate information about laundromat operations, equipment maintenance, and business management.
 ${context ? `Context: ${context}` : ''}`;
 
+      if (!openai) {
+        return res.status(503).json({ error: "OpenAI service not available" });
+      }
+
       const response = await openai.chat.completions.create({
         model: "gpt-4o",
         messages: [
