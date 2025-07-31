@@ -17,6 +17,7 @@ import BusinessDashboard from "@/pages/business-dashboard";
 import AtmDepotPartner from "@/pages/atm-depot-partner";
 import AadvantagePartner from "@/pages/aadvantage-partner";
 import RealPosTerminal from "@/pages/real-pos-terminal";
+import ComprehensiveLaundrySuite from "@/pages/comprehensive-laundry-suite";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="/atm-depot-partner" component={AtmDepotPartner} />
           <Route path="/aadvantage-partner" component={AadvantagePartner} />
           <Route path="/real-pos-terminal" component={RealPosTerminal} />
+          <Route path="/comprehensive-suite" component={ComprehensiveLaundrySuite} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
@@ -71,6 +73,7 @@ export default function App() {
                   <div><a href="/atm-depot-partner" className="text-cyan-400 hover:text-cyan-300 underline">ATM Depot Partnership</a></div>
                   <div><a href="/aadvantage-partner" className="text-cyan-400 hover:text-cyan-300 underline">AAdvantage Partnership</a></div>
                   <div><a href="/real-pos-terminal" className="text-cyan-400 hover:text-cyan-300 underline">REAL POS Terminal</a></div>
+                  <div><a href="/comprehensive-suite" className="text-cyan-400 hover:text-cyan-300 underline">COMPREHENSIVE SUITE</a></div>
                 </div>
               </div>
             </div>
