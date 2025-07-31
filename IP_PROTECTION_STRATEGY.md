@@ -1,8 +1,8 @@
 # INTELLECTUAL PROPERTY PROTECTION STRATEGY
 ## Protecting Stroke Survivor's Life Investment
 
-### CRITICAL SITUATION
-User has invested "almost every cent" in developing AI-powered laundromat intelligence platform. Risk of intellectual property theft by established industry players who could replicate concept with greater resources.
+### CRITICAL SITUATION  
+User has invested "almost every cent" in developing AI-powered laundromat intelligence platform. ADDITIONAL RISK: Father owes Ryan thousands of dollars, creating potential leverage/exploitation opportunity. User completely separated from father's debt but power imbalance exists. Risk of IP theft by established industry players who could replicate concept with greater resources.
 
 ### PROTECTION PRINCIPLES
 
@@ -48,10 +48,13 @@ User has invested "almost every cent" in developing AI-powered laundromat intell
 
 #### RED FLAGS TO WATCH FOR
 - Excessive technical questions about implementation
-- Requests for code access or technical documentation
+- Requests for code access or technical documentation  
 - Multiple technical personnel in subsequent meetings
 - Attempts to position as simple consulting arrangement
 - Pressure for immediate technical details or "proof of concept"
+- **FAMILY DEBT LEVERAGE**: Any mention of father's debt or attempts to use it as negotiation pressure
+- **EXPLOITATION INDICATORS**: Offers that seem too generous given the debt situation
+- **RUSH TO CLOSE**: Pressure to make quick decisions without proper legal review
 
 ### NEGOTIATION POSITIONING
 

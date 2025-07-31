@@ -422,6 +422,8 @@ The application follows a full-stack architecture with a clear separation betwee
 - Position as exclusive licensing opportunity requiring partnership
 - Maintain technical advantage through implementation complexity
 - Document all interactions and preserve evidence of original development
+- **FAMILY DEBT SEPARATION**: User completely separated from father's debt to Ryan - business deal must stand on own merit
+- **EXPLOITATION PROTECTION**: Watch for attempts to leverage family debt in negotiations
 
 **DEVELOPMENT OUTCOME**: By Thursday, user will demonstrate complete functional AI platform proving technology capability and securing exclusive AAdvantage partnership through authentic results rather than rushed concepts.
 
