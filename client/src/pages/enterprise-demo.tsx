@@ -281,24 +281,24 @@ export default function EnterpriseDemo() {
                 <div key={equipment.modelId} className="bg-slate-700/30 rounded-xl p-6 border border-cyan-500/20 hover:border-cyan-500/40 transition-all duration-300">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-lg font-bold text-white">{equipment.modelId}</h3>
-                    <div className={`w-3 h-3 rounded-full ${equipment.status === 'operational' ? 'bg-green-400 animate-pulse' : equipment.status === 'maintenance' ? 'bg-yellow-400' : 'bg-red-400'}`} />
+                    <div className={`w-3 h-3 rounded-full ${equipment.status.current === 'optimal' ? 'bg-green-400 animate-pulse' : equipment.status.current === 'warning' ? 'bg-yellow-400' : 'bg-red-400'}`} />
                   </div>
                   <div className="space-y-3">
                     <div className="flex justify-between">
                       <span className="text-gray-400">Model:</span>
-                      <span className="text-white font-medium">{equipment.model}</span>
+                      <span className="text-white font-medium">{equipment.modelInfo.capacity} {equipment.modelInfo.type}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-400">Status:</span>
-                      <span className="text-white capitalize">{equipment.status}</span>
+                      <span className="text-white capitalize">{equipment.status.current}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-400">Efficiency:</span>
-                      <span className="text-white">{equipment.efficiency}%</span>
+                      <span className="text-white">{equipment.status.health}%</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-400">Revenue:</span>
-                      <span className="text-white">${equipment.revenueGenerated?.toLocaleString()}</span>
+                      <span className="text-white">${(equipment.status.runtime * 12.5).toLocaleString()}</span>
                     </div>
                   </div>
                 </div>

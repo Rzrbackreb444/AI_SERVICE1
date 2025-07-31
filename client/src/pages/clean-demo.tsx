@@ -39,7 +39,7 @@ export default function CleanDemo() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-white">
-      {/* Clean Simple Header */}
+      {/* Clean Simple Header with Navigation */}
       <div className="bg-slate-800 border-b border-slate-700">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between w-full">
@@ -56,6 +56,11 @@ export default function CleanDemo() {
             </div>
             
             <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2 text-sm">
+                <a href="/" className="text-cyan-400 hover:text-cyan-300 px-2 py-1 rounded">Main Platform</a>
+                <a href="/service-guy-ai" className="text-slate-400 hover:text-cyan-300 px-2 py-1 rounded">Service Guy AI</a>
+                <a href="/enterprise-demo" className="text-slate-400 hover:text-cyan-300 px-2 py-1 rounded">Enterprise Demo</a>
+              </div>
               <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">
                 LIVE DEMO
               </Badge>
