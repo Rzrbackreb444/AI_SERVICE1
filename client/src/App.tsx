@@ -25,8 +25,7 @@ import EnterprisePricing from "@/pages/enterprise-pricing";
 import DataIntegrationCenter from "@/pages/data-integration-center";
 import RealIntegrationsStatus from "@/pages/real-integrations-status";
 import UserDataInput from "@/pages/user-data-input";
-import EnterpriseServiceGuyAI from "@/pages/enterprise-service-guy-ai";
-import AAdvantageEnterpriseDemo from "@/pages/aadvantage-enterprise-demo";
+import RealWorkingDemo from "@/pages/real-working-demo";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -70,18 +69,14 @@ export default function App() {
           <Route path="/data-integration" component={DataIntegrationCenter} />
           <Route path="/real-integrations" component={RealIntegrationsStatus} />
           <Route path="/user-data-input" component={UserDataInput} />
-          <Route path="/enterprise-service-guy-ai" component={EnterpriseServiceGuyAI} />
-          <Route path="/aadvantage-enterprise-demo" component={AAdvantageEnterpriseDemo} />
+          <Route path="/real-working-demo" component={RealWorkingDemo} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
                 <h1 className="text-2xl font-bold mb-4 text-white">AlphAIOmegAI Industrial</h1>
                 <p className="text-slate-400 mb-4">Equipment Intelligence Platform</p>
                 <div className="space-y-2">
-                  <div><a href="/" className="text-cyan-400 hover:text-cyan-300 underline">Main Platform</a></div>
-                  <div><a href="/enterprise-demo" className="text-cyan-400 hover:text-cyan-300 underline">AAdvantage Demo</a></div>
-                  <div><a href="/enterprise-service-guy-ai" className="text-cyan-400 hover:text-cyan-300 underline">Enterprise Service Guy AI</a></div>
-                  <div><a href="/aadvantage-enterprise-demo" className="text-cyan-400 hover:text-cyan-300 underline">AAdvantage Enterprise</a></div>
+                  <div><a href="/real-working-demo" className="text-cyan-400 hover:text-cyan-300 underline font-bold">REAL WORKING AI DIAGNOSTICS</a></div>
                   <div><a href="/service-guy-ai" className="text-cyan-400 hover:text-cyan-300 underline">Service Guy AI</a></div>
                   <div><a href="/user-data-input" className="text-cyan-400 hover:text-cyan-300 underline">Real Data Input</a></div>
                   <div><a href="/data-integration" className="text-cyan-400 hover:text-cyan-300 underline">Integration Center</a></div>
