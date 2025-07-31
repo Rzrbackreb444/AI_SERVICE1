@@ -192,37 +192,37 @@ export default function RyanSmithDemo() {
       narration: "Welcome to AlphAIOmegAI Industrial. I'm Service Guy AI, and I'll demonstrate our revolutionary equipment intelligence platform for AAdvantage Laundry Systems.",
       action: "highlight",
       target: "header",
-      duration: 3000
+      duration: 8000
     },
     {
       narration: "Notice we're monitoring three commercial washing machines in real-time. Washer #5 shows critical 45% health with multiple failure indicators.",
       action: "highlight",
       target: "equipment-critical",
-      duration: 4000
+      duration: 8000
     },
     {
       narration: "Traditional service waits for complete breakdown. We predict failures weeks in advance using advanced AI analysis.",
       action: "click",
       target: "diagnostic-button",
-      duration: 3000
+      duration: 7000
     },
     {
       narration: "Analyzing symptoms using OpenAI GPT-4o integration: low water temperature, high vibration, efficiency dropping. Cross-referencing against thousands of failure patterns.",
       action: "highlight",
       target: "ai-processing",
-      duration: 5000
+      duration: 10000
     },
     {
       narration: "Analysis complete. Diagnosis: Failing drum bearing with 85% confidence. Estimated repair cost $247 if addressed now. Without intervention, this becomes $800+ emergency replacement.",
       action: "highlight", 
       target: "results",
-      duration: 4000
+      duration: 9000
     },
     {
       narration: "For AAdvantage dealers, this represents complete market transformation. While competitors sell equipment, you sell intelligence.",
       action: "highlight",
       target: "competitive-advantages",
-      duration: 4000
+      duration: 8000
     }
   ];
 
@@ -239,7 +239,7 @@ export default function RyanSmithDemo() {
       // Speak the narration
       if ('speechSynthesis' in window) {
         const utterance = new SpeechSynthesisUtterance(step.narration);
-        utterance.rate = 0.9;
+        utterance.rate = 0.5; // Much slower speech for better comprehension
         utterance.pitch = 1.0;
         utterance.volume = 0.8;
         speechSynthesis.speak(utterance);
