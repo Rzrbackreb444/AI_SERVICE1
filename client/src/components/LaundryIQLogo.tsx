@@ -241,7 +241,7 @@ export function LaundryIQLogo({ className = '', showText = true, variant = 'defa
               fontWeight: 700
             }}
           >
-            Laundry<span style={{ color: theme.secondary }}>IQ</span>
+            AlphAIOmegAI<span style={{ color: theme.secondary }}> Industrial</span>
           </span>
           <span 
             className="text-xs font-semibold tracking-widest opacity-80 mt-1"
@@ -251,7 +251,7 @@ export function LaundryIQLogo({ className = '', showText = true, variant = 'defa
               letterSpacing: '0.15em'
             }}
           >
-            INTELLIGENT OPERATIONS
+            EQUIPMENT INTELLIGENCE
           </span>
         </div>
       )}
