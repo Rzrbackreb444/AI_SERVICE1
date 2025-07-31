@@ -1,5 +1,5 @@
 import express, { type Request, Response, NextFunction } from "express";
-import { registerCorePlatform } from "./core-platform";
+import { registerSimpleBackend } from "./simple-backend";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
@@ -37,7 +37,7 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  const server = await registerCorePlatform(app);
+  const server = await registerSimpleBackend(app);
   
   // Register POS routes
   const { registerPOSRoutes } = await import("./pos-routes");

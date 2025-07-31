@@ -170,13 +170,8 @@ export default function CoreDemo() {
                     </Badge>
                   </div>
                   <p className="text-sm text-slate-300 mb-2">{diagnosis.issue}</p>
-                  <div className="grid grid-cols-2 gap-2 mb-2 text-xs">
-                    <div className="bg-slate-800 p-2 rounded">
-                      <strong className="text-cyan-400">GPT-4o:</strong> Analysis complete
-                    </div>
-                    <div className="bg-slate-800 p-2 rounded">
-                      <strong className="text-purple-400">Claude:</strong> Analysis complete
-                    </div>
+                  <div className="bg-slate-800 p-2 rounded mb-2 text-xs">
+                    <strong className="text-cyan-400">AI Engine:</strong> GPT-4o Analysis Complete
                   </div>
                   <p className="text-sm mb-2">
                     <strong>Dual AI Confidence:</strong> {diagnosis.confidence}%
