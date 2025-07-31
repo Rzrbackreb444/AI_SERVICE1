@@ -27,7 +27,7 @@ import RealIntegrationsStatus from "@/pages/real-integrations-status";
 import UserDataInput from "@/pages/user-data-input";
 import CompleteLaundrySuite from "@/pages/complete-laundry-suite";
 import ComprehensivePOS from "@/pages/comprehensive-pos";
-import RyanSmithDemo from "@/pages/ryan-smith-demo";
+import RyanSmithDemo from "@/pages/ryan-smith-demo-immersive";
 import POSSystem from "@/pages/pos-system";
 
 const queryClient = new QueryClient({

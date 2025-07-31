@@ -32,6 +32,11 @@ export default function RyanSmithDemo() {
   const [aiNarration, setAiNarration] = useState("");
   const [currentDemoStep, setCurrentDemoStep] = useState(0);
   const [highlightZone, setHighlightZone] = useState("");
+  const [animatedData, setAnimatedData] = useState<any>({});
+  const [isProcessingAnimation, setIsProcessingAnimation] = useState(false);
+  const [liveDataStream, setLiveDataStream] = useState<string[]>([]);
+  const [currentSection, setCurrentSection] = useState(0);
+  const [visibleSections, setVisibleSections] = useState<number[]>([0]);
   const { toast } = useToast();
 
   // Load demo data on component mount
@@ -186,96 +191,138 @@ export default function RyanSmithDemo() {
     }
   };
 
-  // AI Demo Guide Script
-  const demoSteps = [
+  // Demo sections that Ryan can read at his own pace
+  const demoSections = [
     {
-      narration: "Welcome to AlphAIOmegAI Industrial. I'm Service Guy AI, and I'll demonstrate our revolutionary equipment intelligence platform for AAdvantage Laundry Systems.",
-      action: "highlight",
-      target: "header",
-      duration: 8000
+      title: "Welcome to AlphAIOmegAI Industrial",
+      content: "Revolutionary equipment intelligence platform exclusively for AAdvantage Laundry Systems partnership",
+      details: "This platform transforms how dealers sell equipment - from basic machines to intelligent business solutions."
     },
     {
-      narration: "Notice we're monitoring three commercial washing machines in real-time. Washer #5 shows critical 45% health with multiple failure indicators.",
-      action: "highlight",
-      target: "equipment-critical",
-      duration: 8000
+      title: "Real-Time Equipment Monitoring",
+      content: "Currently monitoring 3 commercial washing machines with live health scoring",
+      details: "Washer #5 shows critical 45% health with multiple failure indicators - perfect demonstration opportunity."
     },
     {
-      narration: "Traditional service waits for complete breakdown. We predict failures weeks in advance using advanced AI analysis.",
-      action: "click",
-      target: "diagnostic-button",
-      duration: 7000
+      title: "Predictive AI Analysis",
+      content: "Traditional service waits for breakdown. We predict failures 2-3 weeks in advance.",
+      details: "Using OpenAI GPT-4o integration with 94.8% diagnostic accuracy - no competitor has this technology."
     },
     {
-      narration: "Analyzing symptoms using OpenAI GPT-4o integration: low water temperature, high vibration, efficiency dropping. Cross-referencing against thousands of failure patterns.",
-      action: "highlight",
-      target: "ai-processing",
-      duration: 10000
+      title: "Live AI Processing",
+      content: "Watch real-time analysis: temperature patterns, vibration signatures, failure predictions",
+      details: "Cross-referencing against thousands of failure patterns to build diagnostic confidence matrix."
     },
     {
-      narration: "Analysis complete. Diagnosis: Failing drum bearing with 85% confidence. Estimated repair cost $247 if addressed now. Without intervention, this becomes $800+ emergency replacement.",
-      action: "highlight", 
-      target: "results",
-      duration: 9000
+      title: "Instant Business Impact",
+      content: "Diagnosis: Failing drum bearing, 85% confidence, $247 repair cost if addressed now",
+      details: "Without intervention: $800+ emergency replacement. This single diagnosis pays for platform subscription."
     },
     {
-      narration: "For AAdvantage dealers, this represents complete market transformation. While competitors sell equipment, you sell intelligence.",
-      action: "highlight",
-      target: "competitive-advantages",
-      duration: 8000
+      title: "AAdvantage Competitive Advantage",
+      content: "While competitors sell equipment, you sell intelligence and predictive business solutions",
+      details: "First-mover advantage in commercial laundry AI - exclusive partnership opportunity with proven ROI."
     }
   ];
 
-  const startAIGuide = async () => {
+  const startAIGuide = () => {
     setIsAIGuiding(true);
-    setCurrentDemoStep(0);
-    
-    for (let i = 0; i < demoSteps.length; i++) {
-      const step = demoSteps[i];
-      setCurrentDemoStep(i);
-      setAiNarration(step.narration);
-      setHighlightZone(step.target);
+    setCurrentSection(0);
+    setVisibleSections([0]);
+  };
+
+  const nextSection = () => {
+    const next = currentSection + 1;
+    if (next < demoSections.length) {
+      setCurrentSection(next);
+      setVisibleSections(prev => [...prev, next]);
       
-      // Speak the narration
-      if ('speechSynthesis' in window) {
-        const utterance = new SpeechSynthesisUtterance(step.narration);
-        utterance.rate = 0.5; // Much slower speech for better comprehension
-        utterance.pitch = 1.0;
-        utterance.volume = 0.8;
-        speechSynthesis.speak(utterance);
-      }
-      
-      // Perform action
-      if (step.action === "click" && step.target === "diagnostic-button") {
+      // Trigger special actions for certain sections
+      if (next === 3) { // AI Processing section
+        setIsProcessingAnimation(true);
+        animateDataProcessing();
+      } else if (next === 4) { // Results section
         const criticalEquipment = equipmentData?.find((eq: any) => eq.health === 45);
         if (criticalEquipment) {
-          setTimeout(() => runAIDiagnostic(criticalEquipment), 1000);
+          runAIDiagnostic(criticalEquipment);
         }
+        animateResultsBuilding();
       }
-      
-      // Wait for step duration
-      await new Promise(resolve => setTimeout(resolve, step.duration));
+    } else {
+      setIsAIGuiding(false);
+    }
+  };
+
+  const previousSection = () => {
+    if (currentSection > 0) {
+      setCurrentSection(currentSection - 1);
+    }
+  };
+
+  // Real-time data processing animation
+  const animateDataProcessing = async () => {
+    const processingSteps = [
+      "🔍 Connecting to OpenAI GPT-4o...",
+      "📊 Pulling sensor data streams...",
+      "⚡ Analyzing temperature patterns...",
+      "🌊 Processing vibration signatures...", 
+      "🔧 Cross-referencing failure patterns...",
+      "🧠 Building diagnostic confidence matrix...",
+      "📈 Calculating repair cost estimates...",
+      "✅ Compiling final diagnosis..."
+    ];
+
+    for (let i = 0; i < processingSteps.length; i++) {
+      setLiveDataStream(prev => [...prev, processingSteps[i]]);
+      await new Promise(resolve => setTimeout(resolve, 2500)); // Show each step for 2.5 seconds
     }
     
-    setIsAIGuiding(false);
-    setHighlightZone("");
-    setAiNarration("AI demonstration complete. Ready for your questions, Ryan.");
+    setIsProcessingAnimation(false);
+  };
+
+  // Animate results building piece by piece
+  const animateResultsBuilding = async () => {
+    const resultPieces = [
+      { key: "diagnosis", value: "Failing drum bearing assembly" },
+      { key: "confidence", value: "85%" },
+      { key: "urgency", value: "High Priority" },
+      { key: "cost", value: "$247 (if addressed now)" },
+      { key: "prevention", value: "$800+ emergency replacement avoided" }
+    ];
+
+    for (const piece of resultPieces) {
+      setAnimatedData(prev => ({ ...prev, [piece.key]: piece.value }));
+      await new Promise(resolve => setTimeout(resolve, 3000)); // 3 second delay between results
+    }
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      
-      {/* Header */}
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold">AlphAIOmegAI Industrial</h1>
-        <p className="text-lg text-muted-foreground">
-          Revolutionary Equipment Intelligence Platform - Exclusive Demo for AAdvantage Partnership
-        </p>
-        <div className="flex justify-center gap-4">
-          <Badge variant="outline" className="text-sm px-3 py-1">
-            <Brain className="h-4 w-4 mr-1" />
-            94.8% AI Accuracy
-          </Badge>
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+      {/* Immersive Header */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-blue-900 via-slate-900 to-blue-900 border-b-4 border-cyan-500">
+        <div className="absolute inset-0 opacity-20"></div>
+        
+        <div className="container mx-auto px-6 py-12 relative">
+          <div className="text-center space-y-6">
+            <div className="inline-block">
+              <h1 className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 tracking-tight">
+                AlphAIOmegAI
+              </h1>
+              <div className="text-2xl font-bold text-cyan-300 tracking-widest mt-2">
+                INDUSTRIAL
+              </div>
+            </div>
+            
+            <p className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed">
+              Revolutionary Equipment Intelligence Platform<br/>
+              <span className="text-cyan-400 font-semibold">Exclusive Partnership Demonstration for AAdvantage Laundry Systems</span>
+            </p>
+            
+            <div className="flex justify-center gap-6 flex-wrap">
+              <Badge className="bg-cyan-500/20 text-cyan-300 border-cyan-500 px-4 py-2 text-sm font-medium">
+                <Brain className="h-4 w-4 mr-1" />
+                94.8% AI Diagnostic Accuracy
+              </Badge>
           <Badge variant="outline" className="text-sm px-3 py-1">
             <Zap className="h-4 w-4 mr-1" />
             Real-Time Monitoring
