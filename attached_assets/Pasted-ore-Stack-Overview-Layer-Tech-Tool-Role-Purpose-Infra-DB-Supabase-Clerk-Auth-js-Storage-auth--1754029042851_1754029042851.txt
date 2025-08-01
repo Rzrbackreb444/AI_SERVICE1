@@ -1,0 +1,108 @@
+ore Stack Overview
+Layer	Tech/Tool	Role & Purpose
+Infra & DB	Supabase, Clerk/Auth.js	Storage, auth, scalable cloud infra
+Intelligence	Claude API, GPT-4-turbo	Conversational AI + diagnostic logic
+UI Framework	Next.js, Tailwind, ShadCN UI	App shell, styling, responsive components
+State & Logic	Zustand, TanStack Router	Repair flow control + persistent sessions
+Integration	Dexter, Girbau, RapidAPI	Real machine data + parts lookup
+Email & Comm	SendGrid, Twilio (optional)	Repair confirmations + escalation texting
+Payments	Stripe	Monetization via support tiering & upsells
+Hosting	Replit or Vercel	Scalable dev + production deployment
+🛠️ Supabase Schema
+sql
+TABLE users (
+  id UUID PRIMARY KEY,
+  name TEXT,
+  email TEXT,
+  role TEXT
+)
+
+TABLE sessions (
+  id UUID PRIMARY KEY,
+  user_id UUID,
+  start_time TIMESTAMP,
+  end_time TIMESTAMP,
+  emotional_tone TEXT,
+  status TEXT
+)
+
+TABLE equipment (
+  id UUID PRIMARY KEY,
+  brand TEXT,
+  model TEXT,
+  api_link TEXT
+)
+
+TABLE diagnostics (
+  id UUID PRIMARY KEY,
+  equipment_id UUID,
+  error_code TEXT,
+  fix_steps TEXT[],
+  ai_confidence FLOAT
+)
+
+TABLE escalation_requests (
+  id UUID PRIMARY KEY,
+  session_id UUID,
+  reason TEXT,
+  payment_status TEXT
+)
+🔄 Repair Flow Logic
+User enters brand/model/error
+
+AI maps issue → diagnostic fix → confidence score
+
+Fix steps shown in emotional-responsive cards
+
+Option to escalate → Stripe payment → human tech
+
+Session saved → downloadable summary sent via SendGrid
+
+💬 Emotional AI & UX
+Claude Logic (Custom Prompting)
+Detect frustration → modify tone
+
+Add “encouragement modules” when confidence < 70%
+
+Apologize & suggest alternate routes when looped
+
+Adaptive UI Example (Tailwind + ShadCN)
+tsx
+<div class="bg-white border rounded-lg p-6 shadow-md hover:ring-2 ring-teal-600 transition">
+  <h2 class="text-xl font-bold text-gray-800">Diagnosis: E29 Drain Sensor Fault</h2>
+  <p class="text-gray-600">Remove front panel. Inspect and clean drain sensor module. Use gloves.</p>
+  <div class="flex justify-between items-center mt-4">
+    <span class="text-sm text-amber-500">AI Confidence: 83%</span>
+    <button class="bg-teal-600 hover:bg-teal-700 text-white py-2 px-4 rounded">
+      Start Repair
+    </button>
+  </div>
+</div>
+📈 ROI Dashboard (Chart.js or Plotly)
+Uptime Graphs per machine
+
+Common Failures trends
+
+Repair Effectiveness (% fixed without escalation)
+
+User Satisfaction (sentiment tracking via AI)
+
+Affiliate Revenue Tracker from part APIs
+
+🛍️ Monetization & Premium Features
+Feature	Tier	Notes
+Basic Repair Flow	Free	Includes 3-step diagnostics
+Smart Diagnosis + Confidence	Pro	Uses Claude/GPT logic
+AI Escalation to Tech	Premium	Paid via Stripe
+Affiliate Parts Ordering	All	Rev share from partner APIs
+Session Recall + Docs	Pro+	Downloadable PDF summaries
+🚀 Ready for White-Labeling
+Logo swap via env variable or DB row
+
+Dynamic routing to custom domain
+
+Brand-specific tone setting (Claude)
+
+Session filtering per reseller or distributor
+
+Modular endpoints: HVAC, vending, etc.

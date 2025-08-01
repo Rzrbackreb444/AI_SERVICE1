@@ -1,0 +1,108 @@
+Service Guy AI—built to be modular, scalable, emotionally intelligent, and white-label ready. This goes deep, from backend components to frontend logic and styling.
+
+🧠 Core Architecture Overview
+Layer	Components	Role
+Backend (API + Infra)	Supabase, OpenAI API, Dexter & Girbau endpoints, Stripe, SendGrid	Data, logic, diagnostics, payments, email
+Frontend	Next.js, ShadCN (or Tailwind UI), Zustand (state), Clerk/Auth.js	UX/UI, session flow, state, auth
+Intelligence Layer	Claude API, GPT-4-turbo, sensor integrations	Conversational logic, emotional feedback, predictive maintenance
+Styling	Tailwind, Radix UI, custom variants	Clean styling, animations, theming
+Monetization	Stripe, affiliate APIs, white-label flags	Payments, subscription tiers, partner kickbacks
+Admin Ops	Supabase dashboard, webhook listeners, session storage	Logs, analytics, fallback control
+🛠️ Detailed Component Breakdown
+🔧 Backend
+Supabase
+
+DB: users, sessions, equipment, diagnostics, repairs, manual_links
+
+Auth: User sessions, tech logins, admin dashboard
+
+Storage: Repair images, guides, manuals
+
+SendGrid
+
+Repair confirmation emails, parts request forms
+
+Triggered by session completion
+
+OpenAI + Claude
+
+Emotional tone detection, repair logic scaffolding
+
+“Talk like a technician” setting with fallback empathy
+
+Dexter + Girbau APIs
+
+Fetch model specs, parts catalogs, error code insights
+
+Stripe
+
+Escalation payment, subscriptions, priority tiering
+
+🧠 Intelligence
+Repair flow builder
+
+equipment brand → model → error code → guidance → escalation
+
+Claude dynamically rephrases confusing user input
+
+Emotional hooks
+
+Detects user frustration → adapts tone + suggests “Call a tech?” fallback
+
+IoT-ready module
+
+Socket connection listener for real-time status
+
+🖥️ Frontend Logic & UX Flow
+⚙️ Page Flow (React/Next.js)
+jsx
+<Route path="/diagnose">
+  <DiagnoseLanding />
+  <StepSelector brand={brand} />
+  <ModelSelector model={model} />
+  <IssueSelector issue={issue} />
+  <FixSteps steps={steps} />
+  <EscalateButton />
+</Route>
+🧬 State Management (Zustand)
+tsx
+const useSessionStore = create((set) => ({
+  brand: null,
+  model: null,
+  issue: null,
+  steps: [],
+  setBrand: (b) => set({ brand: b }),
+  setModel: (m) => set({ model: m }),
+  // ...etc
+}));
+🎨 Styling Components (Tailwind + ShadCN)
+Repair Card UI
+html
+<div class="bg-white border shadow-lg rounded-lg p-6 hover:scale-[1.02] transition">
+  <h2 class="text-xl font-semibold text-gray-800">Fix: Drain Error E23</h2>
+  <p class="text-gray-600 mb-2">Unplug machine. Check drain pump.</p>
+  <button class="bg-teal-600 text-white px-4 py-2 rounded hover:bg-teal-700">
+    View Steps
+  </button>
+</div>
+Diagnosis Loader
+html
+<div class="animate-pulse bg-gray-200 h-6 rounded w-3/4 mb-4"></div>
+<div class="animate-pulse bg-gray-200 h-6 rounded w-full"></div>
+Theme
+Primary: teal-600
+
+Accent: amber-400
+
+Fonts: Inter, JetBrains Mono (code preview)
+
+Icons: Lucide Icons
+
+💡 Bonus: Service Guy AI Secret Sauce
+Session Rewind – Users can rewatch their repair session like a YouTube tutorial
+
+Progressive AI Confidence Indicator – Shows how confident the diagnosis is (“86% confident this will fix your issue”)
+
+Smart Escalation – Offers video call tech support or guides to nearby techs via location API
+
+White-Label Switch – Swap logos, domains, and conversation templates

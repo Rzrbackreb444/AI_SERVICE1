@@ -32,6 +32,10 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  
+  // Import and register Service Guy AI
+  const { registerServiceGuyAI } = await import('./service-guy-ai');
+  registerServiceGuyAI(app);
   app.use(express.json());
   
   // Setup authentication system

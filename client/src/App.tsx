@@ -4,7 +4,6 @@ import { Toaster } from "@/components/ui/toaster";
 import CleanDemo from "@/pages/clean-demo";
 import CoreDemo from "@/pages/core-demo";
 import LegendaryDemo from "@/pages/legendary-demo";
-import ServiceGuyAI from "@/pages/service-guy-ai";
 import EnterpriseDemo from "@/pages/enterprise-demo";
 import ApplyFunding from "@/pages/apply-funding";
 import AutomatedFundingPortal from "@/pages/automated-funding-portal";
@@ -29,6 +28,7 @@ import CompleteLaundrySuite from "@/pages/complete-laundry-suite";
 import ComprehensivePOS from "@/pages/comprehensive-pos";
 import RyanSmithDemo from "@/pages/ai-tech-demo";
 import ComprehensiveDashboard from "@/pages/comprehensive-dashboard";
+import ServiceGuyAI from "@/pages/service-guy-ai";
 import EnterpriseIntelligencePlatform from "@/pages/enterprise-intelligence-platform";
 import ImmersiveEquipmentMonitor from "@/pages/immersive-equipment-monitor";
 import POSSystem from "@/pages/pos-system";
@@ -77,6 +77,7 @@ export default function App() {
           <Route path="/user-data-input" component={UserDataInput} />
           <Route path="/complete-suite" component={CompleteLaundrySuite} />
           <Route path="/comprehensive-dashboard" component={ComprehensiveDashboard} />
+        <Route path="/service-guy-ai" component={ServiceGuyAI} />
           <Route path="/enterprise-intelligence" component={EnterpriseIntelligencePlatform} />
           <Route path="/immersive-equipment" component={ImmersiveEquipmentMonitor} />
           <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
