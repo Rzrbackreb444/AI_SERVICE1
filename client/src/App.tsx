@@ -36,6 +36,9 @@ import ImmersiveWDFPUD from "@/pages/immersive-wdf-pud";
 import EnterpriseIntelligencePlatform from "@/pages/enterprise-intelligence-platform";
 import ImmersiveEquipmentMonitor from "@/pages/immersive-equipment-monitor";
 import POSSystem from "@/pages/pos-system";
+import PremiumAnalyticsDashboard from "@/pages/premium-analytics-dashboard";
+import PremiumPOSSystem from "@/pages/premium-pos-system";
+import PremiumLaundryManagement from "@/pages/premium-laundry-management";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -91,6 +94,9 @@ export default function App() {
           <Route path="/ai-tech-demo" component={RyanSmithDemo} />
           <Route path="/comprehensive-pos" component={ComprehensivePOS} />
           <Route path="/pos-system" component={POSSystem} />
+          <Route path="/premium-analytics-dashboard" component={PremiumAnalyticsDashboard} />
+          <Route path="/premium-pos-system" component={PremiumPOSSystem} />
+          <Route path="/premium-laundry-management" component={PremiumLaundryManagement} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
@@ -99,8 +105,9 @@ export default function App() {
                 <div className="space-y-2">
                   <div><a href="/complete-suite" className="text-cyan-400 hover:text-cyan-300 underline font-bold">COMPLETE LAUNDRY BUSINESS SUITE</a></div>
                   <div><a href="/premium-service-guy-ai" className="text-blue-400 hover:text-blue-300 underline font-bold">🤖 PREMIUM SERVICE GUY AI</a></div>
-                  <div><a href="/premium-analytics" className="text-green-400 hover:text-green-300 underline font-bold">📊 PREMIUM ANALYTICS</a></div>
-                  <div><a href="/premium-pos" className="text-purple-400 hover:text-purple-300 underline font-bold">💳 PREMIUM POS SYSTEM</a></div>
+                  <div><a href="/premium-analytics-dashboard" className="text-green-400 hover:text-green-300 underline font-bold">📊 PREMIUM ANALYTICS DASHBOARD</a></div>
+                  <div><a href="/premium-pos-system" className="text-purple-400 hover:text-purple-300 underline font-bold">💳 PREMIUM POS SYSTEM</a></div>
+                  <div><a href="/premium-laundry-management" className="text-amber-400 hover:text-amber-300 underline font-bold">🧺 PREMIUM LAUNDRY MANAGEMENT</a></div>
                   <div><a href="/immersive-wdf-pud" className="text-orange-400 hover:text-orange-300 underline font-bold">🚚 IMMERSIVE WDF/PUD</a></div>
                   <div><a href="/service-guy-ai" className="text-cyan-400 hover:text-cyan-300 underline">Service Guy AI</a></div>
                   <div><a href="/user-data-input" className="text-cyan-400 hover:text-cyan-300 underline">Real Data Input</a></div>
