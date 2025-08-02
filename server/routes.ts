@@ -33,9 +33,16 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
-  // Import and register Service Guy AI
+  // Import and register premium systems
   const { registerServiceGuyAI } = await import('./service-guy-ai');
+  const { registerPremiumAnalytics } = await import('./premium-analytics-engine');
+  const { registerPremiumPOS } = await import('./premium-pos-system');
+  const { registerImmersiveWDFPUD } = await import('./immersive-wdf-pud-system');
+  
   registerServiceGuyAI(app);
+  registerPremiumAnalytics(app);
+  registerPremiumPOS(app);
+  registerImmersiveWDFPUD(app);
   app.use(express.json());
   
   // Setup authentication system

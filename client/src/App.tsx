@@ -29,6 +29,10 @@ import ComprehensivePOS from "@/pages/comprehensive-pos";
 import RyanSmithDemo from "@/pages/ai-tech-demo";
 import ComprehensiveDashboard from "@/pages/comprehensive-dashboard";
 import ServiceGuyAI from "@/pages/service-guy-ai";
+import PremiumServiceGuyAI from "@/pages/premium-service-guy-ai";
+import PremiumAnalytics from "@/pages/premium-analytics";
+import PremiumPOS from "@/pages/premium-pos";
+import ImmersiveWDFPUD from "@/pages/immersive-wdf-pud";
 import EnterpriseIntelligencePlatform from "@/pages/enterprise-intelligence-platform";
 import ImmersiveEquipmentMonitor from "@/pages/immersive-equipment-monitor";
 import POSSystem from "@/pages/pos-system";
@@ -77,13 +81,15 @@ export default function App() {
           <Route path="/user-data-input" component={UserDataInput} />
           <Route path="/complete-suite" component={CompleteLaundrySuite} />
           <Route path="/comprehensive-dashboard" component={ComprehensiveDashboard} />
-        <Route path="/service-guy-ai" component={ServiceGuyAI} />
+          <Route path="/premium-service-guy-ai" component={PremiumServiceGuyAI} />
+          <Route path="/premium-analytics" component={PremiumAnalytics} />
+          <Route path="/premium-pos" component={PremiumPOS} />
+          <Route path="/immersive-wdf-pud" component={ImmersiveWDFPUD} />
           <Route path="/enterprise-intelligence" component={EnterpriseIntelligencePlatform} />
           <Route path="/immersive-equipment" component={ImmersiveEquipmentMonitor} />
           <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
           <Route path="/ai-tech-demo" component={RyanSmithDemo} />
           <Route path="/comprehensive-pos" component={ComprehensivePOS} />
-          <Route path="/ryan-smith-demo" component={RyanSmithDemo} />
           <Route path="/pos-system" component={POSSystem} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
@@ -92,6 +98,10 @@ export default function App() {
                 <p className="text-slate-400 mb-4">Equipment Intelligence Platform</p>
                 <div className="space-y-2">
                   <div><a href="/complete-suite" className="text-cyan-400 hover:text-cyan-300 underline font-bold">COMPLETE LAUNDRY BUSINESS SUITE</a></div>
+                  <div><a href="/premium-service-guy-ai" className="text-blue-400 hover:text-blue-300 underline font-bold">🤖 PREMIUM SERVICE GUY AI</a></div>
+                  <div><a href="/premium-analytics" className="text-green-400 hover:text-green-300 underline font-bold">📊 PREMIUM ANALYTICS</a></div>
+                  <div><a href="/premium-pos" className="text-purple-400 hover:text-purple-300 underline font-bold">💳 PREMIUM POS SYSTEM</a></div>
+                  <div><a href="/immersive-wdf-pud" className="text-orange-400 hover:text-orange-300 underline font-bold">🚚 IMMERSIVE WDF/PUD</a></div>
                   <div><a href="/service-guy-ai" className="text-cyan-400 hover:text-cyan-300 underline">Service Guy AI</a></div>
                   <div><a href="/user-data-input" className="text-cyan-400 hover:text-cyan-300 underline">Real Data Input</a></div>
                   <div><a href="/data-integration" className="text-cyan-400 hover:text-cyan-300 underline">Integration Center</a></div>
