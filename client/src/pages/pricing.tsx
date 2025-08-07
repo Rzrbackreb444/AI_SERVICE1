@@ -56,7 +56,7 @@ const Pricing = () => {
       ],
       color: 'blue',
       popular: false,
-      stripePriceId: process.env.VITE_STRIPE_STARTER_PRICE_ID,
+      stripePriceId: import.meta.env.VITE_STRIPE_STARTER_PRICE_ID,
       targetMarket: 'Small laundromats and single-location operations',
     },
     {
@@ -84,7 +84,7 @@ const Pricing = () => {
       ],
       color: 'emerald',
       popular: true,
-      stripePriceId: process.env.VITE_STRIPE_PROFESSIONAL_PRICE_ID,
+      stripePriceId: import.meta.env.VITE_STRIPE_PROFESSIONAL_PRICE_ID,
       targetMarket: 'Multi-location operations and professional service companies',
     },
     {
@@ -110,7 +110,7 @@ const Pricing = () => {
       limitations: [],
       color: 'violet',
       popular: false,
-      stripePriceId: process.env.VITE_STRIPE_ENTERPRISE_PRICE_ID,
+      stripePriceId: import.meta.env.VITE_STRIPE_ENTERPRISE_PRICE_ID,
       targetMarket: 'EVI Industries scale operations and enterprise dealer networks',
     },
     {
@@ -137,7 +137,7 @@ const Pricing = () => {
       ],
       color: 'amber',
       popular: false,
-      stripePriceId: process.env.VITE_STRIPE_RESIDENTIAL_PRICE_ID,
+      stripePriceId: import.meta.env.VITE_STRIPE_RESIDENTIAL_PRICE_ID,
       targetMarket: 'Homeowners and residential appliance service market',
     },
   ];

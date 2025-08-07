@@ -16,6 +16,8 @@ import {
   CurrencyDollarIcon,
   ArrowRightIcon,
   PlayIcon,
+  ExclamationTriangleIcon,
+  CheckCircleIcon,
 } from '@heroicons/react/24/outline';
 
 /**
@@ -44,12 +46,147 @@ const Landing = () => {
           </Text>
           
           <Text className="text-xl text-slate-400 mb-8 max-w-4xl mx-auto">
-            Ryan Smith, this exclusive platform transforms your AAdvantage business with 
+            Ryan Smith, this exclusive platform transforms your business with 
             AI technology no other dealer in North America can access. Built from 30+ years 
             of commercial laundry expertise, Service Tech AI predicts equipment failures 
             weeks in advance with 94.8% accuracy.
           </Text>
         </div>
+
+        {/* The Hook - Service Technician Preparation */}
+        <Card className="bg-gradient-to-r from-red-900 to-orange-900 border-red-600 mb-16">
+          <div className="p-12">
+            <Title className="text-white text-4xl mb-8 text-center">
+              Welcome to Service Tech AI
+            </Title>
+            
+            <div className="max-w-6xl mx-auto">
+              <Text className="text-red-100 text-2xl mb-8 text-center font-semibold">
+                Your Service Technicians Will Know More About the Equipment Than the Owner - 
+                Before They Even Walk Through the Door
+              </Text>
+              
+              <Grid numItemsMd={2} className="gap-8 mb-8">
+                <Card className="bg-red-800 border-red-600">
+                  <div className="p-8">
+                    <Title className="text-white text-2xl mb-4">The Old Way: Reactive Service Calls</Title>
+                    <div className="space-y-4">
+                      <div className="flex items-start">
+                        <ExclamationTriangleIcon className="h-6 w-6 text-red-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-red-200 text-sm">
+                          Equipment breaks down unexpectedly, catching everyone off guard
+                        </Text>
+                      </div>
+                      <div className="flex items-start">
+                        <ExclamationTriangleIcon className="h-6 w-6 text-red-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-red-200 text-sm">
+                          Technician arrives without knowing what's wrong or which parts to bring
+                        </Text>
+                      </div>
+                      <div className="flex items-start">
+                        <ExclamationTriangleIcon className="h-6 w-6 text-red-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-red-200 text-sm">
+                          Multiple trips required: diagnosis visit, parts ordering, return for repair
+                        </Text>
+                      </div>
+                      <div className="flex items-start">
+                        <ExclamationTriangleIcon className="h-6 w-6 text-red-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-red-200 text-sm">
+                          Customer loses money during downtime, becomes frustrated with service delays
+                        </Text>
+                      </div>
+                      <div className="flex items-start">
+                        <ExclamationTriangleIcon className="h-6 w-6 text-red-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-red-200 text-sm">
+                          Technician looks unprofessional, customer questions your expertise
+                        </Text>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="bg-emerald-800 border-emerald-600">
+                  <div className="p-8">
+                    <Title className="text-white text-2xl mb-4">The Service Tech AI Way: Predictive Mastery</Title>
+                    <div className="space-y-4">
+                      <div className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-emerald-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-emerald-200 text-sm">
+                          AI detects equipment issues 2-3 weeks before failure occurs
+                        </Text>
+                      </div>
+                      <div className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-emerald-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-emerald-200 text-sm">
+                          Technician arrives with complete diagnostic history, performance analytics, and exact parts needed
+                        </Text>
+                      </div>
+                      <div className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-emerald-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-emerald-200 text-sm">
+                          Single trip resolution: preventive maintenance completed during scheduled visit
+                        </Text>
+                      </div>
+                      <div className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-emerald-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-emerald-200 text-sm">
+                          Customer never experiences downtime, equipment runs at peak efficiency
+                        </Text>
+                      </div>
+                      <div className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-emerald-400 mr-3 mt-1 flex-shrink-0" />
+                        <Text className="text-emerald-200 text-sm">
+                          Technician appears as equipment expert, customer trusts your advanced capabilities
+                        </Text>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </Grid>
+
+              <div className="bg-slate-800 p-8 rounded-lg">
+                <Title className="text-white text-2xl mb-6 text-center">
+                  How Service Tech AI Eliminates Unnecessary Service Trips
+                </Title>
+                
+                <Grid numItemsMd={3} className="gap-6">
+                  <div className="text-center">
+                    <div className="bg-blue-900 rounded-full p-4 mx-auto mb-4 w-16 h-16 flex items-center justify-center">
+                      <Text className="text-white font-bold text-2xl">1</Text>
+                    </div>
+                    <Title className="text-blue-300 text-lg mb-3">Continuous Monitoring</Title>
+                    <Text className="text-slate-300 text-sm">
+                      AI monitors vibration patterns, temperature fluctuations, cycle times, and electrical signatures 
+                      24/7, building comprehensive equipment health profiles that detect anomalies before they become failures.
+                    </Text>
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="bg-emerald-900 rounded-full p-4 mx-auto mb-4 w-16 h-16 flex items-center justify-center">
+                      <Text className="text-white font-bold text-2xl">2</Text>
+                    </div>
+                    <Title className="text-emerald-300 text-lg mb-3">Predictive Analysis</Title>
+                    <Text className="text-slate-300 text-sm">
+                      Using 30+ years of Nick's expertise, the AI recognizes failure patterns and predicts exactly 
+                      which components will fail, when they'll fail, and which replacement parts are needed.
+                    </Text>
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="bg-violet-900 rounded-full p-4 mx-auto mb-4 w-16 h-16 flex items-center justify-center">
+                      <Text className="text-white font-bold text-2xl">3</Text>
+                    </div>
+                    <Title className="text-violet-300 text-lg mb-3">Intelligent Dispatch</Title>
+                    <Text className="text-slate-300 text-sm">
+                      Technicians receive detailed service briefings with complete equipment history, diagnostic reports, 
+                      parts lists, and step-by-step repair procedures before leaving the shop.
+                    </Text>
+                  </div>
+                </Grid>
+              </div>
+            </div>
+          </div>
+        </Card>
 
         {/* What Service Tech AI Does - Complete Platform Description */}
         <Card className="bg-gradient-to-r from-blue-900 to-slate-800 border-blue-600 mb-16">
@@ -103,8 +240,9 @@ const Landing = () => {
                         <div>
                           <Text className="text-blue-200 font-semibold">Automated Service Scheduling</Text>
                           <Text className="text-blue-300 text-sm">
-                            Your technicians get advance notice with exact parts needed, 
-                            optimized routes, and detailed diagnostic information.
+                            Your technicians receive complete equipment briefings before arrival: exact parts needed, 
+                            failure history, repair procedures, and optimized service routes. They know more about 
+                            the equipment than the owner before walking through the door.
                           </Text>
                         </div>
                       </div>
@@ -148,8 +286,9 @@ const Landing = () => {
                       <div className="bg-blue-900 p-4 rounded-lg">
                         <Text className="text-blue-200 font-semibold mb-2">Technician Efficiency</Text>
                         <Text className="text-blue-300 text-sm">
-                          Your technicians become 60% more productive. Same staff, 
-                          more profitable service calls through AI-powered diagnostics.
+                          Your technicians become 60% more productive through predictive preparation. 
+                          They arrive knowing exactly what's wrong, which parts to bring, and how to fix it. 
+                          No diagnostic visits, no return trips, no surprises.
                         </Text>
                       </div>
 
