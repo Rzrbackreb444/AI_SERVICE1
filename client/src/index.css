@@ -415,21 +415,56 @@ html {
   align-self: stretch;
 }
 
-/* Ensure all pricing cards have same height */
+/* Ensure all pricing cards have same height and perfect button alignment */
 .pricing-card {
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 550px;
 }
 
-.pricing-card-content {
-  flex-grow: 1;
+.pricing-card > div {
   display: flex;
   flex-direction: column;
+  height: 100%;
+  flex-grow: 1;
 }
 
-.pricing-card-features {
+/* Features section grows to fill space */
+.pricing-card .space-y-3 {
   flex-grow: 1;
+}
+
+/* Button stays at bottom */
+.pricing-card button {
+  margin-top: auto;
+  height: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .pricing-card button {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pricing-card {
+    min-height: auto;
+  }
+  
+  .pricing-card button {
+    font-size: 12px;
+    height: 44px;
+    min-height: 44px;
+  }
 }
 
 /* Demo flow optimization */
