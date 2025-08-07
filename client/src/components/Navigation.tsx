@@ -38,9 +38,9 @@ const Navigation = () => {
       color: 'blue',
     },
     {
-      path: '/aadvantage-demo',
-      label: 'AAdvantage Partnership',
-      description: 'Your branded experience',
+      path: '/potential-partnership',
+      label: 'Potential Partnership',
+      description: 'Commercial opportunity',
       icon: BuildingOffice2Icon,
       color: 'red',
     },

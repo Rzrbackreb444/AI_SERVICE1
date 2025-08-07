@@ -55,13 +55,14 @@ const Landing = () => {
         <Card className="bg-gradient-to-r from-blue-900 to-slate-800 border-blue-600 mb-16">
           <div className="p-12">
             <Title className="text-white text-4xl mb-8 text-center">
-              What Service Tech AI Does for AAdvantage
+              What Service Tech AI Does for Potential Partners
             </Title>
             
             <div className="max-w-6xl mx-auto">
               <Text className="text-blue-100 text-lg mb-8 text-center">
-                Ryan, Service Tech AI transforms AAdvantage from traditional equipment dealer into the smartest 
-                service provider in your market. Here's exactly how it works and what it means for your business:
+                Ryan, Service Tech AI transforms traditional equipment dealers into the smartest 
+                service providers in their markets. Here's exactly how this revolutionary platform works 
+                and what it means for potential partnership opportunities:
               </Text>
 
               <Grid numItemsMd={2} className="gap-8 mb-12">
@@ -126,7 +127,7 @@ const Landing = () => {
 
                 <Card className="bg-slate-800 border-slate-600">
                   <div className="p-6">
-                    <Title className="text-white text-2xl mb-4">Benefits for AAdvantage</Title>
+                    <Title className="text-white text-2xl mb-4">Benefits for Potential Partners</Title>
                     <div className="space-y-4">
                       <div className="bg-green-900 p-4 rounded-lg">
                         <Text className="text-green-200 font-semibold mb-2">Competitive Separation</Text>
@@ -171,21 +172,21 @@ const Landing = () => {
         <Card className="bg-gradient-to-r from-emerald-900 to-slate-800 border-emerald-600 mb-16">
           <div className="p-12">
             <Title className="text-white text-4xl mb-8 text-center">
-              Complete ROI Analysis for AAdvantage Operations
+              Complete ROI Analysis for Commercial Laundry Operations
             </Title>
             
             <Text className="text-emerald-100 text-lg mb-8 text-center max-w-5xl mx-auto">
-              Ryan, these are real numbers based on your current AAdvantage customer base and 
+              Ryan, these are real numbers based on typical commercial laundry operations and 
               demonstrated Service Tech AI performance. Every projection includes conservative 
-              estimates to protect your investment decision.
+              estimates while showcasing the platform's transformative business potential.
             </Text>
 
             <Grid numItemsMd={3} className="gap-8 mb-12">
               <Card className="bg-emerald-800 border-emerald-600">
                 <div className="p-8 text-center">
                   <Metric className="text-emerald-300 text-5xl font-bold mb-2">847</Metric>
-                  <Text className="text-emerald-200 font-semibold">Current AAdvantage Customers</Text>
-                  <Text className="text-emerald-400 text-sm mb-4">Ready for AI upgrade</Text>
+                  <Text className="text-emerald-200 font-semibold">Potential Partner Customers</Text>
+                  <Text className="text-emerald-400 text-sm mb-4">Ready for AI transformation</Text>
                   <div className="bg-emerald-700 p-4 rounded-lg">
                     <Text className="text-emerald-200 text-sm font-semibold mb-2">Monthly Subscription Potential:</Text>
                     <Text className="text-emerald-100 text-lg">$297 - $1,497 per customer</Text>
@@ -224,7 +225,7 @@ const Landing = () => {
             {/* 5-Year Financial Projection */}
             <div className="bg-slate-800 p-8 rounded-lg">
               <Title className="text-white text-2xl mb-6 text-center">
-                AAdvantage 5-Year Revenue Projection with Service Tech AI
+                Commercial Partnership 5-Year Revenue Projection with Service Tech AI
               </Title>
               <Grid numItemsMd={5} className="gap-4 mb-6">
                 <Card className="bg-emerald-700 text-center">
@@ -489,14 +490,14 @@ const Landing = () => {
 
               <Card className="bg-slate-700 border-slate-600">
                 <div className="p-6 text-center">
-                  <Title className="text-white mb-3">AAdvantage Partnership</Title>
+                  <Title className="text-white mb-3">Potential Partnership</Title>
                   <Text className="text-slate-300 mb-4 text-sm">
-                    Branded AAdvantage experience showing exactly how your 
-                    customers interact with the AI platform.
+                    Commercial partnership experience showing exactly how 
+                    dealer customers interact with the AI platform.
                   </Text>
-                  <Link href="/aadvantage-demo">
+                  <Link href="/potential-partnership">
                     <Button className="w-full bg-red-600 hover:bg-red-700">
-                      AAdvantage Demo
+                      Partnership Demo
                       <ArrowRightIcon className="h-4 w-4 ml-2" />
                     </Button>
                   </Link>

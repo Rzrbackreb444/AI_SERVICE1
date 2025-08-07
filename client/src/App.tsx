@@ -69,7 +69,7 @@ export default function App() {
         <Switch>
           <Route path="/" component={Landing} />
           <Route path="/servicetech-demo" component={ServiceTechDemo} />
-          <Route path="/aadvantage-demo" component={AAdvantageDemo} />
+          <Route path="/potential-partnership" component={AAdvantageDemo} />
           <Route path="/handyguy-demo" component={HandyGuyDemo} />
           <Route path="/pricing" component={Pricing} />
           <Route path="/success" component={Success} />
