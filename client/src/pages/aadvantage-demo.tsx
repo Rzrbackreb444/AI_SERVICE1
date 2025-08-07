@@ -40,25 +40,25 @@ import {
 } from '@heroicons/react/24/outline';
 
 /**
- * Potential Partnership Demo - Commercial Laundry AI Partnership Opportunity
+ * Collaborative Opportunities Demo - Commercial Laundry AI Business Expansion
  * 
  * This demo showcases how Service Tech AI transforms traditional commercial laundry operations 
  * into smart, predictive maintenance powerhouses. Built specifically to demonstrate the 
- * partnership opportunity with Ryan Smith and similar dealers nationwide.
+ * collaborative business opportunities with Ryan Smith and similar dealers nationwide.
  */
 const AAdvantageDemo = () => {
   const [selectedView, setSelectedView] = useState('overview');
 
   // Partnership opportunity metrics - representing the commercial laundry transformation
   const partnershipData = {
-    potentialCustomers: 847,
-    equipmentUnits: 3247,
-    monthlyRevenue: 1800000,
-    predictiveAlerts: 47,
+    potentialCustomers: 185,
+    equipmentUnits: 890,
+    monthlyRevenue: 65000,
+    predictiveAlerts: 23,
     aiAccuracy: 94.8,
-    customerRetention: 98.7,
-    technicianEfficiency: 60,
-    annualSavings: 156000,
+    customerRetention: 96.4,
+    technicianEfficiency: 40,
+    annualSavings: 28500,
   };
 
   return (

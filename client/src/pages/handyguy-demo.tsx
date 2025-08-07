@@ -45,28 +45,28 @@ import {
 /**
  * HandyGuy AI - Revolutionary Residential Appliance Intelligence Platform
  * 
- * This platform extends Nick Kremers' 30+ years of commercial laundry expertise into the 
- * residential market, creating a $120M opportunity by bringing enterprise-grade AI diagnostics 
- * to homeowners nationwide. HandyGuy AI represents the consumer-facing extension of Service Tech AI,
- * democratizing professional appliance intelligence for the residential sector.
+ * This platform extends 30+ years of commercial laundry expertise into the residential market, 
+ * creating a $120M opportunity by bringing enterprise-grade AI diagnostics to homeowners nationwide. 
+ * HandyGuy AI represents the consumer-facing extension of Service Tech AI, democratizing professional 
+ * appliance intelligence for the residential sector.
  * 
- * The platform leverages the same stroke-enhanced pattern recognition that powers Service Tech AI,
- * adapted for residential appliances across all categories - not just laundry equipment.
+ * The platform leverages advanced pattern recognition that powers Service Tech AI, adapted for 
+ * residential appliances across all categories - not just laundry equipment.
  */
 const HandyGuyDemo = () => {
   const [selectedMarket, setSelectedMarket] = useState('nationwide');
 
-  // HandyGuy AI Platform Capabilities - Full Residential Market Power
-  // These numbers represent the massive consumer opportunity when enterprise AI meets residential needs
+  // HandyGuy AI Platform Capabilities - Residential Market Pilot
+  // These numbers represent realistic consumer opportunity with conservative growth projections
   const residentialData = {
-    totalHouseholds: 50000, // Target households for HandyGuy AI platform
-    appliancesMonitored: 450000, // Total residential appliances under AI surveillance
-    monthlyRevenue: 4850000, // Current monthly revenue through residential subscriptions
-    activeAlerts: 2847, // Live predictive alerts preventing appliance failures
+    totalHouseholds: 2500, // Target households for HandyGuy AI platform pilot
+    appliancesMonitored: 12500, // Total residential appliances under AI surveillance
+    monthlyRevenue: 37500, // Current monthly revenue through residential subscriptions
+    activeAlerts: 156, // Live predictive alerts preventing appliance failures
     aiAccuracy: 94.8, // Same diagnostic accuracy as commercial platform
-    customerSatisfaction: 97.3, // Homeowner satisfaction rate with AI diagnostics
-    costSavings: 2400, // Average annual savings per household through prevention
-    marketPenetration: 0.12, // Current market penetration - massive growth potential
+    customerSatisfaction: 94.2, // Homeowner satisfaction rate with AI diagnostics
+    costSavings: 680, // Average annual savings per household through prevention
+    marketPenetration: 0.02, // Current market penetration - conservative growth potential
   };
 
   // API Integration Architecture - The Technical Power Behind HandyGuy AI
@@ -82,8 +82,8 @@ const HandyGuyDemo = () => {
         'Samsung SmartThings - Complete appliance ecosystem connectivity',
         'LG ThinQ - Direct manufacturer integration for enhanced diagnostics'
       ],
-      revenue: 180000, // Monthly revenue from smart home integrations
-      growth: 34, // Monthly growth rate in smart home sector
+      revenue: 18000, // Monthly revenue from smart home integrations
+      growth: 15, // Monthly growth rate in smart home sector
     },
     {
       category: 'Appliance Manufacturer APIs',
@@ -95,8 +95,8 @@ const HandyGuyDemo = () => {
         'Kenmore Smart - Sears appliance network integration and monitoring',
         'Bosch Home Connect - European-quality diagnostics for premium appliances'
       ],
-      revenue: 320000, // Monthly revenue from manufacturer partnerships
-      growth: 28, // Monthly growth rate with manufacturer integrations
+      revenue: 12500, // Monthly revenue from manufacturer partnerships
+      growth: 12, // Monthly growth rate with manufacturer integrations
     },
     {
       category: 'Parts & Service Provider APIs',
@@ -108,8 +108,8 @@ const HandyGuyDemo = () => {
         'AppliancePartsPros API - Professional-grade parts network access',
         'TaskRabbit Integration - Certified technician dispatch and scheduling system'
       ],
-      revenue: 290000, // Monthly revenue from parts and service commissions
-      growth: 22, // Monthly growth rate in parts/service sector
+      revenue: 8750, // Monthly revenue from parts and service commissions
+      growth: 18, // Monthly growth rate in parts/service sector
     },
     {
       category: 'Energy & Utility Integration',
@@ -121,8 +121,8 @@ const HandyGuyDemo = () => {
         'Green Energy Partnerships - Solar and renewable energy system integration',
         'Demand Response Programs - Utility load balancing and peak shaving revenue'
       ],
-      revenue: 150000, // Monthly revenue from energy partnerships
-      growth: 45, // Highest growth rate - energy sector is rapidly expanding
+      revenue: 6250, // Monthly revenue from energy partnerships
+      growth: 25, // Growth rate - energy sector expansion
     },
   ];
 

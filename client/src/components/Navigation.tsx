@@ -39,8 +39,8 @@ const Navigation = () => {
     },
     {
       path: '/potential-partnership',
-      label: 'Potential Partnership',
-      description: 'Commercial opportunity',
+      label: 'Collaborative Opportunities',
+      description: 'Business expansion potential',
       icon: BuildingOffice2Icon,
       color: 'red',
     },
@@ -61,12 +61,12 @@ const Navigation = () => {
   ];
 
   return (
-    <Card className="bg-slate-800 border-slate-700 sticky top-6 z-50">
+    <Card className="bg-slate-800/95 backdrop-blur-sm border-slate-700 sticky top-6 z-50 shadow-2xl">
       <div className="p-4">
-        <Text className="text-white font-semibold mb-4 text-center">
+        <Text className="text-white font-semibold mb-4 text-center text-lg">
           Service Tech AI Demo Navigation
         </Text>
-        <div className="grid grid-cols-5 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {navigationItems.map((item) => {
             const IconComponent = item.icon;
             const isActive = location === item.path;

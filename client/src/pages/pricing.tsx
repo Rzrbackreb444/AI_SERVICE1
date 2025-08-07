@@ -174,7 +174,7 @@ const Pricing = () => {
         {/* Header */}
         <div className="text-center mb-12">
           <Title className="text-4xl font-bold text-white mb-4">
-            Service Tech AI Pricing
+            Service Tech AI - Proposed Pricing & ROI Analysis
           </Title>
           <Text className="text-xl text-slate-300 mb-6">
             Choose the Service Tech AI plan that transforms your business operations
@@ -217,7 +217,7 @@ const Pricing = () => {
           {pricingPlans.map((plan, index) => (
             <Card 
               key={index} 
-              className={`bg-slate-900 border-slate-700 relative ${
+              className={`pricing-card bg-slate-900 border-slate-700 relative ${
                 plan.popular ? 'border-emerald-500 border-2' : ''
               }`}
             >
