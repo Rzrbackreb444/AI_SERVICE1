@@ -39,6 +39,7 @@ import POSSystem from "@/pages/pos-system";
 import PremiumAnalyticsDashboard from "@/pages/premium-analytics-dashboard";
 import PremiumPOSSystem from "@/pages/premium-pos-system";
 import PremiumLaundryManagement from "@/pages/premium-laundry-management";
+import ServiceTechDemo from "@/pages/servicetech-demo";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -97,12 +98,14 @@ export default function App() {
           <Route path="/premium-analytics-dashboard" component={PremiumAnalyticsDashboard} />
           <Route path="/premium-pos-system" component={PremiumPOSSystem} />
           <Route path="/premium-laundry-management" component={PremiumLaundryManagement} />
+          <Route path="/servicetech-demo" component={ServiceTechDemo} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
                 <h1 className="text-2xl font-bold mb-4 text-white">AlphAIOmegAI Industrial</h1>
                 <p className="text-slate-400 mb-4">Equipment Intelligence Platform</p>
                 <div className="space-y-2">
+                  <div><a href="/servicetech-demo" className="text-emerald-400 hover:text-emerald-300 underline font-black text-xl">🎯 SERVICE TECH AI PLATFORM - RYAN SMITH EXCLUSIVE DEMO</a></div>
                   <div><a href="/complete-suite" className="text-cyan-400 hover:text-cyan-300 underline font-bold">COMPLETE LAUNDRY BUSINESS SUITE</a></div>
                   <div><a href="/premium-service-guy-ai" className="text-blue-400 hover:text-blue-300 underline font-bold">🤖 PREMIUM SERVICE GUY AI</a></div>
                   <div><a href="/premium-analytics-dashboard" className="text-green-400 hover:text-green-300 underline font-bold">📊 PREMIUM ANALYTICS DASHBOARD</a></div>
