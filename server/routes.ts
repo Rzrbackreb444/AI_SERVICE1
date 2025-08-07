@@ -53,6 +53,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register comprehensive backend systems
   registerComprehensiveBackend(app);
+
+  // Service Tech AI Stripe Checkout Routes
+  app.post('/api/create-checkout-session', async (req, res) => {
+    try {
+      const { priceId, planName, billingCycle } = req.body;
+      
+      const session = await stripe.checkout.sessions.create({
+        mode: 'subscription',
+        payment_method_types: ['card'],
+        line_items: [{
+          price: priceId,
+          quantity: 1,
+        }],
+        success_url: `${process.env.DOMAIN_URL || 'http://localhost:3000'}/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${process.env.DOMAIN_URL || 'http://localhost:3000'}/pricing`,
+        allow_promotion_codes: true,
+        metadata: {
+          plan_name: planName,
+          billing_cycle: billingCycle,
+        },
+      });
+
+      res.json({ url: session.url });
+    } catch (error) {
+      console.error('Error creating checkout session:', error);
+      res.status(500).json({ error: 'Failed to create checkout session' });
+    }
+  });
   
   // Register data integration systems  
   registerDataIntegrationBackend(app);

@@ -1,108 +1,102 @@
-import { Link, useLocation } from "wouter";
-import Logo from "./Logo";
-import { Button } from "./ui/button";
-import { 
-  LayoutDashboard, 
-  Wrench, 
-  Zap, 
-  Users, 
-  Settings,
-  BarChart3,
-  DollarSign,
-  ShoppingCart,
-  TrendingUp,
-  Package
-} from "lucide-react";
+import { Link, useLocation } from 'wouter';
+import {
+  Card,
+  Text,
+  Button,
+} from '@tremor/react';
+import {
+  HomeIcon,
+  CogIcon,
+  BuildingOffice2Icon,
+  CurrencyDollarIcon,
+  WrenchScrewdriverIcon,
+} from '@heroicons/react/24/outline';
 
-export default function Navigation() {
+/**
+ * Navigation Component for Service Tech AI Platform
+ * 
+ * This navigation system guides Ryan Smith through the complete demo experience,
+ * ensuring he sees every aspect of the Service Tech AI platform while maintaining
+ * clear understanding of the business value at each step.
+ */
+const Navigation = () => {
   const [location] = useLocation();
 
-  const navItems = [
-    { 
-      path: "/", 
-      label: "Dashboard", 
-      icon: LayoutDashboard,
-      active: location === "/"
+  const navigationItems = [
+    {
+      path: '/',
+      label: 'Home',
+      description: 'Start your journey',
+      icon: HomeIcon,
+      color: 'slate',
     },
-    { 
-      path: "/service-guy", 
-      label: "Service Guy AI", 
-      icon: Wrench,
-      active: location === "/service-guy"
+    {
+      path: '/servicetech-demo',
+      label: 'Service Tech AI Platform',
+      description: 'Complete AI system demo',
+      icon: CogIcon,
+      color: 'blue',
     },
-    { 
-      path: "/utility-optimization", 
-      label: "Utility Optimization", 
-      icon: Zap,
-      active: location === "/utility-optimization"
+    {
+      path: '/aadvantage-demo',
+      label: 'AAdvantage Partnership',
+      description: 'Your branded experience',
+      icon: BuildingOffice2Icon,
+      color: 'red',
     },
-    { 
-      path: "/customer-intelligence", 
-      label: "Customer Intelligence", 
-      icon: Users,
-      active: location === "/customer-intelligence"
+    {
+      path: '/handyguy-demo',
+      label: 'HandyGuy AI Residential',
+      description: '$120M market opportunity',
+      icon: WrenchScrewdriverIcon,
+      color: 'amber',
     },
-    { 
-      path: "/pos", 
-      label: "POS System", 
-      icon: ShoppingCart,
-      active: location === "/pos"
+    {
+      path: '/pricing',
+      label: 'Pricing & ROI',
+      description: 'Investment & returns',
+      icon: CurrencyDollarIcon,
+      color: 'emerald',
     },
-    { 
-      path: "/analytics", 
-      label: "Business Analytics", 
-      icon: TrendingUp,
-      active: location === "/analytics"
-    },
-    { 
-      path: "/inventory", 
-      label: "Inventory Management", 
-      icon: Package,
-      active: location === "/inventory"
-    },
-    { 
-      path: "/funding", 
-      label: "Business Funding", 
-      icon: DollarSign,
-      active: location === "/funding"
-    }
   ];
 
   return (
-    <div className="bg-gray-900 text-white p-4 border-b border-gray-700">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Logo variant="compact" size="lg" theme="dark" />
-        
-        <nav className="flex items-center space-x-6">
-          {navItems.map((item) => {
-            const Icon = item.icon;
+    <Card className="bg-slate-800 border-slate-700 sticky top-6 z-50">
+      <div className="p-4">
+        <Text className="text-white font-semibold mb-4 text-center">
+          Service Tech AI Demo Navigation
+        </Text>
+        <div className="grid grid-cols-5 gap-3">
+          {navigationItems.map((item) => {
+            const IconComponent = item.icon;
+            const isActive = location === item.path;
+            
             return (
               <Link key={item.path} href={item.path}>
-                <Button
-                  variant={item.active ? "default" : "ghost"}
-                  size="sm"
-                  className={`flex items-center space-x-2 ${
-                    item.active 
-                      ? "bg-blue-600 hover:bg-blue-700" 
-                      : "text-gray-300 hover:text-white hover:bg-gray-800"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                </Button>
+                <div className={`p-3 rounded-lg text-center cursor-pointer transition-all ${
+                  isActive 
+                    ? `bg-${item.color}-600 text-white` 
+                    : `bg-slate-700 hover:bg-${item.color}-800 text-slate-300 hover:text-white`
+                }`}>
+                  <IconComponent className="h-6 w-6 mx-auto mb-2" />
+                  <Text className={`text-xs font-medium ${
+                    isActive ? 'text-white' : 'text-slate-300'
+                  }`}>
+                    {item.label}
+                  </Text>
+                  <Text className={`text-xs ${
+                    isActive ? 'text-blue-200' : 'text-slate-500'
+                  }`}>
+                    {item.description}
+                  </Text>
+                </div>
               </Link>
             );
           })}
-        </nav>
-
-        <div className="flex items-center space-x-3">
-          <div className="text-right">
-            <div className="text-sm font-medium">LaundryIQ Platform</div>
-            <div className="text-xs text-gray-400">Industrial Intelligence</div>
-          </div>
-          <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
         </div>
       </div>
-    </div>
+    </Card>
   );
-}
+};
+
+export default Navigation;

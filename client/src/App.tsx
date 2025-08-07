@@ -1,6 +1,7 @@
 import { Route, Switch } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
+import Navigation from "@/components/Navigation";
 import CleanDemo from "@/pages/clean-demo";
 import CoreDemo from "@/pages/core-demo";
 import LegendaryDemo from "@/pages/legendary-demo";
@@ -40,6 +41,11 @@ import PremiumAnalyticsDashboard from "@/pages/premium-analytics-dashboard";
 import PremiumPOSSystem from "@/pages/premium-pos-system";
 import PremiumLaundryManagement from "@/pages/premium-laundry-management";
 import ServiceTechDemo from "@/pages/servicetech-demo";
+import AAdvantageDemo from "@/pages/aadvantage-demo";
+import HandyGuyDemo from "@/pages/handyguy-demo";
+import Pricing from "@/pages/pricing";
+import Landing from "@/pages/landing";
+import Success from "@/pages/success";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -57,8 +63,17 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen bg-slate-900">
+        <div className="container mx-auto px-6 py-6">
+          <Navigation />
+        </div>
         <Switch>
-          <Route path="/" component={LegendaryDemo} />
+          <Route path="/" component={Landing} />
+          <Route path="/servicetech-demo" component={ServiceTechDemo} />
+          <Route path="/aadvantage-demo" component={AAdvantageDemo} />
+          <Route path="/handyguy-demo" component={HandyGuyDemo} />
+          <Route path="/pricing" component={Pricing} />
+          <Route path="/success" component={Success} />
+          <Route path="/legendary-demo" component={LegendaryDemo} />
           <Route path="/core-demo" component={CoreDemo} />
           <Route path="/legacy" component={CleanDemo} />
           <Route path="/clean-demo" component={CleanDemo} />
