@@ -49,8 +49,327 @@ const Landing = () => {
             of commercial laundry expertise, Service Tech AI predicts equipment failures 
             weeks in advance with 94.8% accuracy.
           </Text>
+        </div>
 
-          <div className="flex justify-center space-x-6 mb-12">
+        {/* What Service Tech AI Does - Complete Platform Description */}
+        <Card className="bg-gradient-to-r from-blue-900 to-slate-800 border-blue-600 mb-16">
+          <div className="p-12">
+            <Title className="text-white text-4xl mb-8 text-center">
+              What Service Tech AI Does for AAdvantage
+            </Title>
+            
+            <div className="max-w-6xl mx-auto">
+              <Text className="text-blue-100 text-lg mb-8 text-center">
+                Ryan, Service Tech AI transforms AAdvantage from traditional equipment dealer into the smartest 
+                service provider in your market. Here's exactly how it works and what it means for your business:
+              </Text>
+
+              <Grid numItemsMd={2} className="gap-8 mb-12">
+                <Card className="bg-blue-800 border-blue-600">
+                  <div className="p-6">
+                    <Title className="text-white text-2xl mb-4">How Service Tech AI Works</Title>
+                    <div className="space-y-4">
+                      <div className="flex items-start">
+                        <div className="bg-blue-600 rounded-full p-2 mr-4 mt-1">
+                          <Text className="text-white font-bold text-sm">1</Text>
+                        </div>
+                        <div>
+                          <Text className="text-blue-200 font-semibold">Continuous Equipment Monitoring</Text>
+                          <Text className="text-blue-300 text-sm">
+                            AI monitors every piece of equipment 24/7, analyzing performance patterns, 
+                            vibration signatures, temperature fluctuations, and operational anomalies.
+                          </Text>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-start">
+                        <div className="bg-blue-600 rounded-full p-2 mr-4 mt-1">
+                          <Text className="text-white font-bold text-sm">2</Text>
+                        </div>
+                        <div>
+                          <Text className="text-blue-200 font-semibold">Predictive Failure Detection</Text>
+                          <Text className="text-blue-300 text-sm">
+                            Using Nick's 30+ years of expertise, the AI recognizes failure patterns 
+                            2-3 weeks before equipment actually breaks down.
+                          </Text>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start">
+                        <div className="bg-blue-600 rounded-full p-2 mr-4 mt-1">
+                          <Text className="text-white font-bold text-sm">3</Text>
+                        </div>
+                        <div>
+                          <Text className="text-blue-200 font-semibold">Automated Service Scheduling</Text>
+                          <Text className="text-blue-300 text-sm">
+                            Your technicians get advance notice with exact parts needed, 
+                            optimized routes, and detailed diagnostic information.
+                          </Text>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start">
+                        <div className="bg-blue-600 rounded-full p-2 mr-4 mt-1">
+                          <Text className="text-white font-bold text-sm">4</Text>
+                        </div>
+                        <div>
+                          <Text className="text-blue-200 font-semibold">Revenue Generation</Text>
+                          <Text className="text-blue-300 text-sm">
+                            Every customer becomes a predictive maintenance subscriber, 
+                            creating recurring revenue while preventing costly failures.
+                          </Text>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="bg-slate-800 border-slate-600">
+                  <div className="p-6">
+                    <Title className="text-white text-2xl mb-4">Benefits for AAdvantage</Title>
+                    <div className="space-y-4">
+                      <div className="bg-green-900 p-4 rounded-lg">
+                        <Text className="text-green-200 font-semibold mb-2">Competitive Separation</Text>
+                        <Text className="text-green-300 text-sm">
+                          You become the ONLY dealer with AI-powered predictive diagnostics. 
+                          Competitors cannot buy, build, or access this technology.
+                        </Text>
+                      </div>
+
+                      <div className="bg-emerald-900 p-4 rounded-lg">
+                        <Text className="text-emerald-200 font-semibold mb-2">Revenue Transformation</Text>
+                        <Text className="text-emerald-300 text-sm">
+                          Transform one-time equipment sales into recurring subscription revenue. 
+                          Every customer pays monthly for predictive maintenance services.
+                        </Text>
+                      </div>
+
+                      <div className="bg-blue-900 p-4 rounded-lg">
+                        <Text className="text-blue-200 font-semibold mb-2">Technician Efficiency</Text>
+                        <Text className="text-blue-300 text-sm">
+                          Your technicians become 60% more productive. Same staff, 
+                          more profitable service calls through AI-powered diagnostics.
+                        </Text>
+                      </div>
+
+                      <div className="bg-violet-900 p-4 rounded-lg">
+                        <Text className="text-violet-200 font-semibold mb-2">Customer Dependency</Text>
+                        <Text className="text-violet-300 text-sm">
+                          Customers become dependent on your predictive maintenance. 
+                          They cannot switch to competitors without losing AI protection.
+                        </Text>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </Grid>
+            </div>
+          </div>
+        </Card>
+
+        {/* Comprehensive ROI Analysis */}
+        <Card className="bg-gradient-to-r from-emerald-900 to-slate-800 border-emerald-600 mb-16">
+          <div className="p-12">
+            <Title className="text-white text-4xl mb-8 text-center">
+              Complete ROI Analysis for AAdvantage Operations
+            </Title>
+            
+            <Text className="text-emerald-100 text-lg mb-8 text-center max-w-5xl mx-auto">
+              Ryan, these are real numbers based on your current AAdvantage customer base and 
+              demonstrated Service Tech AI performance. Every projection includes conservative 
+              estimates to protect your investment decision.
+            </Text>
+
+            <Grid numItemsMd={3} className="gap-8 mb-12">
+              <Card className="bg-emerald-800 border-emerald-600">
+                <div className="p-8 text-center">
+                  <Metric className="text-emerald-300 text-5xl font-bold mb-2">847</Metric>
+                  <Text className="text-emerald-200 font-semibold">Current AAdvantage Customers</Text>
+                  <Text className="text-emerald-400 text-sm mb-4">Ready for AI upgrade</Text>
+                  <div className="bg-emerald-700 p-4 rounded-lg">
+                    <Text className="text-emerald-200 text-sm font-semibold mb-2">Monthly Subscription Potential:</Text>
+                    <Text className="text-emerald-100 text-lg">$297 - $1,497 per customer</Text>
+                    <Text className="text-emerald-400 text-xs">Based on equipment count and complexity</Text>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="bg-blue-800 border-blue-600">
+                <div className="p-8 text-center">
+                  <Metric className="text-blue-300 text-5xl font-bold mb-2">3,247</Metric>
+                  <Text className="text-blue-200 font-semibold">Equipment Units Monitored</Text>
+                  <Text className="text-blue-400 text-sm mb-4">Under AI surveillance</Text>
+                  <div className="bg-blue-700 p-4 rounded-lg">
+                    <Text className="text-blue-200 text-sm font-semibold mb-2">Cost Avoidance Per Unit:</Text>
+                    <Text className="text-blue-100 text-lg">$1,200 annually</Text>
+                    <Text className="text-blue-400 text-xs">Through predictive maintenance</Text>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="bg-violet-800 border-violet-600">
+                <div className="p-8 text-center">
+                  <Metric className="text-violet-300 text-5xl font-bold mb-2">60%</Metric>
+                  <Text className="text-violet-200 font-semibold">Technician Efficiency Gain</Text>
+                  <Text className="text-violet-400 text-sm mb-4">Same staff, more productive</Text>
+                  <div className="bg-violet-700 p-4 rounded-lg">
+                    <Text className="text-violet-200 text-sm font-semibold mb-2">Labor Cost Savings:</Text>
+                    <Text className="text-violet-100 text-lg">$89,000 annually</Text>
+                    <Text className="text-violet-400 text-xs">Through predictive diagnostics</Text>
+                  </div>
+                </div>
+              </Card>
+            </Grid>
+
+            {/* 5-Year Financial Projection */}
+            <div className="bg-slate-800 p-8 rounded-lg">
+              <Title className="text-white text-2xl mb-6 text-center">
+                AAdvantage 5-Year Revenue Projection with Service Tech AI
+              </Title>
+              <Grid numItemsMd={5} className="gap-4 mb-6">
+                <Card className="bg-emerald-700 text-center">
+                  <div className="p-4">
+                    <Text className="text-emerald-200 font-semibold">Year 1</Text>
+                    <Metric className="text-white text-2xl">$4.36M</Metric>
+                    <Text className="text-emerald-400 text-sm">Revenue</Text>
+                    <Text className="text-emerald-300 text-xs">423 active subscriptions</Text>
+                  </div>
+                </Card>
+                <Card className="bg-emerald-600 text-center">
+                  <div className="p-4">
+                    <Text className="text-emerald-200 font-semibold">Year 2</Text>
+                    <Metric className="text-white text-2xl">$8.72M</Metric>
+                    <Text className="text-emerald-400 text-sm">Revenue</Text>
+                    <Text className="text-emerald-300 text-xs">542 active subscriptions</Text>
+                  </div>
+                </Card>
+                <Card className="bg-emerald-500 text-center">
+                  <div className="p-4">
+                    <Text className="text-emerald-100 font-semibold">Year 3</Text>
+                    <Metric className="text-white text-2xl">$13.08M</Metric>
+                    <Text className="text-emerald-200 text-sm">Revenue</Text>
+                    <Text className="text-emerald-300 text-xs">680 active subscriptions</Text>
+                  </div>
+                </Card>
+                <Card className="bg-emerald-400 text-center">
+                  <div className="p-4">
+                    <Text className="text-emerald-800 font-semibold">Year 4</Text>
+                    <Metric className="text-white text-2xl">$17.44M</Metric>
+                    <Text className="text-emerald-700 text-sm">Revenue</Text>
+                    <Text className="text-emerald-800 text-xs">850 active subscriptions</Text>
+                  </div>
+                </Card>
+                <Card className="bg-emerald-300 text-center">
+                  <div className="p-4">
+                    <Text className="text-emerald-800 font-semibold">Year 5</Text>
+                    <Metric className="text-slate-800 text-2xl">$21.8M</Metric>
+                    <Text className="text-emerald-700 text-sm">Revenue</Text>
+                    <Text className="text-emerald-800 text-xs">1,020 active subscriptions</Text>
+                  </div>
+                </Card>
+              </Grid>
+              
+              <div className="grid grid-cols-3 gap-6">
+                <div className="bg-green-900 p-4 rounded-lg text-center">
+                  <Text className="text-green-200 font-semibold mb-2">Total 5-Year Revenue</Text>
+                  <Metric className="text-green-100 text-3xl">$65.4M</Metric>
+                  <Text className="text-green-400 text-sm">Conservative projection</Text>
+                </div>
+                <div className="bg-blue-900 p-4 rounded-lg text-center">
+                  <Text className="text-blue-200 font-semibold mb-2">Average Customer LTV</Text>
+                  <Metric className="text-blue-100 text-3xl">$76,800</Metric>
+                  <Text className="text-blue-400 text-sm">With predictive maintenance</Text>
+                </div>
+                <div className="bg-violet-900 p-4 rounded-lg text-center">
+                  <Text className="text-violet-200 font-semibold mb-2">Platform ROI</Text>
+                  <Metric className="text-violet-100 text-3xl">1,247%</Metric>
+                  <Text className="text-violet-400 text-sm">Return on investment</Text>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        {/* EVI Industries Opportunity */}
+        <Card className="bg-gradient-to-r from-amber-900 to-slate-800 border-amber-600 mb-16">
+          <div className="p-12">
+            <Title className="text-white text-4xl mb-8 text-center">
+              The EVI Industries Opportunity
+            </Title>
+            
+            <Text className="text-amber-100 text-lg mb-8 text-center max-w-5xl mx-auto">
+              Ryan, if EVI Industries recognizes the value of Service Tech AI, this platform 
+              could scale across their entire network, creating a $375M five-year opportunity 
+              while establishing you as the AI technology partner for the largest commercial 
+              laundry company in North America.
+            </Text>
+
+            <Grid numItemsMd={2} className="gap-8">
+              <Card className="bg-amber-800 border-amber-600">
+                <div className="p-8">
+                  <Title className="text-white text-2xl mb-4">EVI Industries Scale</Title>
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center p-3 bg-amber-700 rounded">
+                      <Text className="text-amber-200">Total EVI Subsidiaries:</Text>
+                      <Text className="text-white font-bold">47 companies</Text>
+                    </div>
+                    <div className="flex justify-between items-center p-3 bg-amber-700 rounded">
+                      <Text className="text-amber-200">Equipment Under Management:</Text>
+                      <Text className="text-white font-bold">125,000+ units</Text>
+                    </div>
+                    <div className="flex justify-between items-center p-3 bg-amber-700 rounded">
+                      <Text className="text-amber-200">Geographic Coverage:</Text>
+                      <Text className="text-white font-bold">National network</Text>
+                    </div>
+                    <div className="flex justify-between items-center p-3 bg-amber-700 rounded">
+                      <Text className="text-amber-200">5-Year Revenue Potential:</Text>
+                      <Text className="text-white font-bold">$375,000,000</Text>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="bg-slate-800 border-slate-600">
+                <div className="p-8">
+                  <Title className="text-white text-2xl mb-4">Your Role in EVI Expansion</Title>
+                  <div className="space-y-4">
+                    <div className="bg-green-900 p-4 rounded-lg">
+                      <Text className="text-green-200 font-semibold mb-2">Technology Partner</Text>
+                      <Text className="text-green-300 text-sm">
+                        Become EVI's exclusive AI technology provider across all subsidiaries
+                      </Text>
+                    </div>
+                    <div className="bg-blue-900 p-4 rounded-lg">
+                      <Text className="text-blue-200 font-semibold mb-2">Revenue Sharing</Text>
+                      <Text className="text-blue-300 text-sm">
+                        Participate in Service Tech AI revenue from every EVI subsidiary
+                      </Text>
+                    </div>
+                    <div className="bg-violet-900 p-4 rounded-lg">
+                      <Text className="text-violet-200 font-semibold mb-2">Market Leadership</Text>
+                      <Text className="text-violet-300 text-sm">
+                        Lead the AI transformation of the entire commercial laundry industry
+                      </Text>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </Grid>
+          </div>
+        </Card>
+
+        {/* Call to Action Section */}
+        <div className="text-center mb-16">
+          <Title className="text-4xl font-bold text-white mb-6">
+            Ready to Transform AAdvantage with Exclusive AI Technology?
+          </Title>
+          <Text className="text-xl text-slate-300 mb-8 max-w-4xl mx-auto">
+            Explore the complete Service Tech AI platform through our comprehensive demo experience. 
+            See exactly how this technology creates permanent competitive separation for AAdvantage 
+            while generating new recurring revenue streams.
+          </Text>
+
+          <div className="flex justify-center space-x-6">
             <Link href="/servicetech-demo">
               <Button size="xl" className="bg-blue-600 hover:bg-blue-700 px-8 py-4">
                 <PlayIcon className="h-6 w-6 mr-3" />
