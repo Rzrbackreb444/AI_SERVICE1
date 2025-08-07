@@ -5,6 +5,116 @@
 @tailwind components;
 @tailwind utilities;
 
+/* GLOBAL BUTTON STYLES - ABSOLUTELY NO TRANSPARENT BUTTONS */
+button, 
+.btn, 
+[role="button"], 
+input[type="button"], 
+input[type="submit"], 
+.Button,
+[class*="button"],
+[class*="Button"] {
+  background-color: rgb(71 85 105) !important;
+  border: 1px solid rgb(148 163 184) !important;
+  color: white !important;
+  opacity: 1 !important;
+}
+
+button:hover, 
+.btn:hover, 
+[role="button"]:hover,
+input[type="button"]:hover, 
+input[type="submit"]:hover,
+.Button:hover,
+[class*="button"]:hover,
+[class*="Button"]:hover {
+  background-color: rgb(51 65 85) !important;
+  opacity: 1 !important;
+}
+
+/* Specific button color overrides with solid backgrounds */
+.bg-blue-600, .bg-blue-700, button.bg-blue-600, button.bg-blue-700 {
+  background-color: rgb(37 99 235) !important;
+  color: white !important;
+  opacity: 1 !important;
+}
+
+.bg-blue-600:hover, .bg-blue-700:hover, button.bg-blue-600:hover, button.bg-blue-700:hover {
+  background-color: rgb(29 78 216) !important;
+}
+
+.bg-red-600, .bg-red-700, button.bg-red-600, button.bg-red-700 {
+  background-color: rgb(220 38 38) !important;
+  color: white !important;
+  opacity: 1 !important;
+}
+
+.bg-red-600:hover, .bg-red-700:hover, button.bg-red-600:hover, button.bg-red-700:hover {
+  background-color: rgb(185 28 28) !important;
+}
+
+.bg-emerald-600, .bg-emerald-700, button.bg-emerald-600, button.bg-emerald-700 {
+  background-color: rgb(5 150 105) !important;
+  color: white !important;
+  opacity: 1 !important;
+}
+
+.bg-emerald-600:hover, .bg-emerald-700:hover, button.bg-emerald-600:hover, button.bg-emerald-700:hover {
+  background-color: rgb(4 120 87) !important;
+}
+
+.bg-amber-600, .bg-amber-700, button.bg-amber-600, button.bg-amber-700 {
+  background-color: rgb(217 119 6) !important;
+  color: white !important;
+  opacity: 1 !important;
+}
+
+.bg-amber-600:hover, .bg-amber-700:hover, button.bg-amber-600:hover, button.bg-amber-700:hover {
+  background-color: rgb(180 83 9) !important;
+}
+
+.bg-violet-600, .bg-violet-700, button.bg-violet-600, button.bg-violet-700 {
+  background-color: rgb(124 58 237) !important;
+  color: white !important;
+  opacity: 1 !important;
+}
+
+.bg-violet-600:hover, .bg-violet-700:hover, button.bg-violet-600:hover, button.bg-violet-700:hover {
+  background-color: rgb(109 40 217) !important;
+}
+
+.bg-slate-600, .bg-slate-700, button.bg-slate-600, button.bg-slate-700 {
+  background-color: rgb(71 85 105) !important;
+  color: white !important;
+  opacity: 1 !important;
+}
+
+.bg-slate-600:hover, .bg-slate-700:hover, button.bg-slate-600:hover, button.bg-slate-700:hover {
+  background-color: rgb(51 65 85) !important;
+}
+
+/* Override any attempt at transparency */
+button[style*="background-color: transparent"],
+.btn[style*="background-color: transparent"],
+[role="button"][style*="background-color: transparent"] {
+  background-color: rgb(71 85 105) !important;
+}
+
+/* Tremor button overrides */
+.tremor-Button-root,
+[data-tremor="Button"] {
+  background-color: rgb(71 85 105) !important;
+  color: white !important;
+  opacity: 1 !important;
+  border: 1px solid rgb(148 163 184) !important;
+}
+
+.tremor-Button-root:hover,
+[data-tremor="Button"]:hover {
+  background-color: rgb(51 65 85) !important;
+  opacity: 1 !important;
+}
+
 /* FORCE ALL DROPDOWN AND DRAWER BACKGROUNDS SOLID - NO TRANSPARENCY */
 
 /* All Radix UI dropdown/select/popover content */
