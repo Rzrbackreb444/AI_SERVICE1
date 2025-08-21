@@ -45,6 +45,7 @@ import AAdvantageDemo from "@/pages/aadvantage-demo";
 import HandyGuyDemo from "@/pages/handyguy-demo";
 import Pricing from "@/pages/pricing";
 import DatingApp from "@/pages/dating-app-simplified";
+import About from "@/pages/about";
 import Landing from "@/pages/landing";
 import Success from "@/pages/success";
 
@@ -117,14 +118,15 @@ export default function App() {
           <Route path="/servicetech-demo" component={ServiceTechDemo} />
           <Route path="/dating" component={DatingApp} />
           <Route path="/meetanamerican" component={DatingApp} />
+          <Route path="/about" component={About} />
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
-                <h1 className="text-2xl font-bold mb-4 text-white">MeetAnAmerican.com</h1>
-                <p className="text-slate-400 mb-4">International Dating Platform</p>
-                <div className="space-y-2">
-                  <div><a href="/meetanamerican" className="text-pink-400 hover:text-pink-300 underline font-black text-3xl">💕 ENTER MEETANAMERICAN.COM</a></div>
-                  <div><a href="/servicetech-demo" className="text-emerald-400 hover:text-emerald-300 underline text-sm">🎯 Service Tech AI Platform</a></div>
+                <h1 className="text-4xl font-bold mb-4 text-white">Welcome to MeetAnAmerican</h1>
+                <p className="text-white/80 mb-8 text-xl">Connect with verified Americans worldwide</p>
+                <div className="space-y-4">
+                  <div><a href="/meetanamerican" className="text-pink-400 hover:text-pink-300 underline font-black text-3xl">💕 START DATING NOW</a></div>
+                  <div><a href="/pricing" className="text-yellow-400 hover:text-yellow-300 underline text-lg">⭐ View Premium Plans</a></div>
                   <div><a href="/complete-suite" className="text-cyan-400 hover:text-cyan-300 underline font-bold">COMPLETE LAUNDRY BUSINESS SUITE</a></div>
                   <div><a href="/premium-service-guy-ai" className="text-blue-400 hover:text-blue-300 underline font-bold">🤖 PREMIUM SERVICE GUY AI</a></div>
                   <div><a href="/premium-analytics-dashboard" className="text-green-400 hover:text-green-300 underline font-bold">📊 PREMIUM ANALYTICS DASHBOARD</a></div>

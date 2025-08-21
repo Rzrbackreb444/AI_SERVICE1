@@ -10,13 +10,13 @@ export default function Navigation() {
       </Link>
       <div className="flex items-center space-x-6">
         <Link href="/meetanamerican" className="text-white hover:text-pink-400 transition-colors font-bold">
-          💕 Dating
+          💕 Discover
         </Link>
         <Link href="/pricing" className="text-white hover:text-pink-400 transition-colors font-bold">
           Premium
         </Link>
-        <Link href="/servicetech-demo" className="text-white/60 hover:text-white/80 transition-colors text-sm">
-          Service Tech
+        <Link href="/about" className="text-white hover:text-pink-400 transition-colors font-bold">
+          About
         </Link>
       </div>
     </nav>
