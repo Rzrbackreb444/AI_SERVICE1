@@ -1,338 +1,403 @@
 import { Router } from 'express';
-import { eq, and, not, or, sql } from 'drizzle-orm';
 import { db } from '../db';
 import { datingProfiles, datingSwipes, datingMatches, datingMessages, users } from '@shared/schema';
-import type { InsertDatingProfile, InsertDatingSwipe, InsertDatingMatch, InsertDatingMessage } from '@shared/schema';
+import { eq, and, or, ne, desc, asc } from 'drizzle-orm';
+import { isAuthenticated } from '../replitAuth';
 
 const router = Router();
 
-// Get user's dating profile
-router.get('/profile', async (req: any, res) => {
+// Get potential matches for current user
+router.get('/api/dating/discover', isAuthenticated, async (req: any, res) => {
   try {
-    if (!req.user?.claims?.sub) {
-      return res.status(401).json({ message: 'Not authenticated' });
-    }
+    const userId = req.user.claims.sub;
+    
+    // Get users this person has already swiped on
+    const swipedUserIds = await db
+      .select({ swipedId: datingSwipes.swipedId })
+      .from(datingSwipes)
+      .where(eq(datingSwipes.swiperId, userId));
+    
+    const swipedIds = swipedUserIds.map(s => s.swipedId);
+    
+    // Get potential matches (users not swiped on, excluding self)
+    const potentialMatches = await db
+      .select({
+        id: datingProfiles.id,
+        userId: datingProfiles.userId,
+        age: datingProfiles.age,
+        bio: datingProfiles.bio,
+        location: datingProfiles.location,
+        photos: datingProfiles.photos,
+        interests: datingProfiles.interests,
+        occupation: datingProfiles.occupation,
+        education: datingProfiles.education,
+        height: datingProfiles.height,
+        lookingFor: datingProfiles.lookingFor,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        profileImageUrl: users.profileImageUrl
+      })
+      .from(datingProfiles)
+      .innerJoin(users, eq(datingProfiles.userId, users.id))
+      .where(
+        and(
+          ne(datingProfiles.userId, userId),
+          swipedIds.length > 0 ? 
+            // @ts-ignore
+            not(inArray(datingProfiles.userId, swipedIds)) : 
+            undefined
+        )
+      )
+      .limit(20);
+    
+    res.json(potentialMatches);
+  } catch (error) {
+    console.error('Error fetching potential matches:', error);
+    res.status(500).json({ error: 'Failed to fetch matches' });
+  }
+});
 
+// Handle swipe action
+router.post('/api/dating/swipe', isAuthenticated, async (req: any, res) => {
+  try {
+    const userId = req.user.claims.sub;
+    const { swipedUserId, direction } = req.body;
+    
+    if (!swipedUserId || !direction) {
+      return res.status(400).json({ error: 'Missing required fields' });
+    }
+    
+    // Record the swipe
+    const [swipe] = await db
+      .insert(datingSwipes)
+      .values({
+        swiperId: userId,
+        swipedId: swipedUserId,
+        isLike: direction === 'right'
+      })
+      .returning();
+    
+    let isMatch = false;
+    let matchId = null;
+    
+    // Check if this creates a match (both users swiped right on each other)
+    if (direction === 'right') {
+      const reciprocalSwipe = await db
+        .select()
+        .from(datingSwipes)
+        .where(
+          and(
+            eq(datingSwipes.swiperId, swipedUserId),
+            eq(datingSwipes.swipedId, userId),
+            eq(datingSwipes.isLike, true)
+          )
+        );
+      
+      if (reciprocalSwipe.length > 0) {
+        // Create a match
+        const [match] = await db
+          .insert(datingMatches)
+          .values({
+            user1Id: userId,
+            user2Id: swipedUserId
+          })
+          .returning();
+        
+        isMatch = true;
+        matchId = match.id;
+      }
+    }
+    
+    res.json({
+      swipeId: swipe.id,
+      isMatch,
+      matchId
+    });
+  } catch (error) {
+    console.error('Error handling swipe:', error);
+    res.status(500).json({ error: 'Failed to process swipe' });
+  }
+});
+
+// Get user's matches
+router.get('/api/dating/matches', isAuthenticated, async (req: any, res) => {
+  try {
+    const userId = req.user.claims.sub;
+    
+    const matches = await db
+      .select({
+        id: datingMatches.id,
+        createdAt: datingMatches.createdAt,
+        otherUserId: datingMatches.user2Id,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        profileImageUrl: users.profileImageUrl
+      })
+      .from(datingMatches)
+      .innerJoin(users, eq(datingMatches.user2Id, users.id))
+      .where(eq(datingMatches.user1Id, userId))
+      .union(
+        db
+          .select({
+            id: datingMatches.id,
+            createdAt: datingMatches.createdAt,
+            otherUserId: datingMatches.user1Id,
+            firstName: users.firstName,
+            lastName: users.lastName,
+            profileImageUrl: users.profileImageUrl
+          })
+          .from(datingMatches)
+          .innerJoin(users, eq(datingMatches.user1Id, users.id))
+          .where(eq(datingMatches.user2Id, userId))
+      )
+      .orderBy(desc(datingMatches.createdAt));
+    
+    res.json(matches);
+  } catch (error) {
+    console.error('Error fetching matches:', error);
+    res.status(500).json({ error: 'Failed to fetch matches' });
+  }
+});
+
+// Get or create user's dating profile
+router.get('/api/dating/profile', isAuthenticated, async (req: any, res) => {
+  try {
     const userId = req.user.claims.sub;
     
     const [profile] = await db
       .select()
       .from(datingProfiles)
-      .leftJoin(users, eq(datingProfiles.userId, users.id))
       .where(eq(datingProfiles.userId, userId));
-
+    
     if (!profile) {
-      return res.status(404).json({ message: 'Profile not found' });
-    }
-
-    res.json({
-      ...profile.dating_profiles,
-      user: profile.users,
-    });
-  } catch (error) {
-    console.error('Error fetching profile:', error);
-    res.status(500).json({ message: 'Failed to fetch profile' });
-  }
-});
-
-// Create or update dating profile
-router.put('/profile', async (req: any, res) => {
-  try {
-    if (!req.user?.claims?.sub) {
-      return res.status(401).json({ message: 'Not authenticated' });
-    }
-
-    const userId = req.user.claims.sub;
-    const profileData = req.body;
-
-    // Check if profile exists
-    const [existingProfile] = await db
-      .select()
-      .from(datingProfiles)
-      .where(eq(datingProfiles.userId, userId));
-
-    if (existingProfile) {
-      // Update existing profile
-      const [updatedProfile] = await db
-        .update(datingProfiles)
-        .set({
-          ...profileData,
-          updatedAt: new Date(),
-        })
-        .where(eq(datingProfiles.userId, userId))
-        .returning();
-
-      res.json(updatedProfile);
-    } else {
-      // Create new profile
+      // Create basic profile if none exists
       const [newProfile] = await db
         .insert(datingProfiles)
         .values({
           userId,
-          ...profileData,
+          age: 25,
+          bio: '',
+          location: '',
+          photos: [],
+          interests: [],
+          occupation: '',
+          education: '',
+          height: '',
+          lookingFor: 'relationship'
         })
         .returning();
-
-      res.json(newProfile);
+      
+      return res.json(newProfile);
     }
+    
+    res.json(profile);
+  } catch (error) {
+    console.error('Error fetching profile:', error);
+    res.status(500).json({ error: 'Failed to fetch profile' });
+  }
+});
+
+// Update user's dating profile
+router.put('/api/dating/profile', isAuthenticated, async (req: any, res) => {
+  try {
+    const userId = req.user.claims.sub;
+    const updates = req.body;
+    
+    // Remove id and userId from updates to prevent modification
+    delete updates.id;
+    delete updates.userId;
+    
+    const [updatedProfile] = await db
+      .update(datingProfiles)
+      .set({
+        ...updates,
+        updatedAt: new Date()
+      })
+      .where(eq(datingProfiles.userId, userId))
+      .returning();
+    
+    if (!updatedProfile) {
+      return res.status(404).json({ error: 'Profile not found' });
+    }
+    
+    res.json(updatedProfile);
   } catch (error) {
     console.error('Error updating profile:', error);
-    res.status(500).json({ message: 'Failed to update profile' });
+    res.status(500).json({ error: 'Failed to update profile' });
   }
 });
 
-// Get potential matches (discover)
-router.get('/discover', async (req: any, res) => {
+// Send message in a match
+router.post('/api/dating/message', isAuthenticated, async (req: any, res) => {
   try {
-    if (!req.user?.claims?.sub) {
-      return res.status(401).json({ message: 'Not authenticated' });
-    }
-
     const userId = req.user.claims.sub;
-
-    // Get user's profile for filtering preferences
-    const [userProfile] = await db
-      .select()
-      .from(datingProfiles)
-      .where(eq(datingProfiles.userId, userId));
-
-    if (!userProfile) {
-      return res.status(400).json({ message: 'Please complete your profile first' });
+    const { matchId, content } = req.body;
+    
+    if (!matchId || !content) {
+      return res.status(400).json({ error: 'Missing required fields' });
     }
-
-    // Get users already swiped on
-    const swipedUsers = await db
-      .select({ swipedId: datingSwipes.swipedId })
-      .from(datingSwipes)
-      .where(eq(datingSwipes.swiperId, userId));
-
-    const swipedUserIds = swipedUsers.map(s => s.swipedId);
-
-    // Get potential matches
-    const potentialMatches = await db
-      .select()
-      .from(datingProfiles)
-      .leftJoin(users, eq(datingProfiles.userId, users.id))
-      .where(
-        and(
-          not(eq(datingProfiles.userId, userId)), // Not the current user
-          eq(datingProfiles.isVisible, true), // Profile is visible
-          not(sql`${datingProfiles.userId} = ANY(${swipedUserIds.length > 0 ? swipedUserIds : ['']})`) // Not already swiped
-        )
-      )
-      .limit(20);
-
-    const formattedMatches = potentialMatches.map(match => ({
-      ...match.dating_profiles,
-      user: match.users,
-    }));
-
-    res.json(formattedMatches);
-  } catch (error) {
-    console.error('Error fetching discover profiles:', error);
-    res.status(500).json({ message: 'Failed to fetch profiles' });
-  }
-});
-
-// Swipe on a profile
-router.post('/swipe', async (req: any, res) => {
-  try {
-    if (!req.user?.claims?.sub) {
-      return res.status(401).json({ message: 'Not authenticated' });
-    }
-
-    const userId = req.user.claims.sub;
-    const { targetUserId, direction } = req.body;
-
-    if (!targetUserId || !direction) {
-      return res.status(400).json({ message: 'Target user ID and direction required' });
-    }
-
-    // Record the swipe
-    await db.insert(datingSwipes).values({
-      swiperId: userId,
-      swipedId: targetUserId,
-      direction,
-    });
-
-    let matched = false;
-    let match = null;
-
-    // Check for mutual right swipe (match)
-    if (direction === 'right') {
-      const [mutualSwipe] = await db
-        .select()
-        .from(datingSwipes)
-        .where(
-          and(
-            eq(datingSwipes.swiperId, targetUserId),
-            eq(datingSwipes.swipedId, userId),
-            eq(datingSwipes.direction, 'right')
-          )
-        );
-
-      if (mutualSwipe) {
-        // Create a match
-        const [newMatch] = await db
-          .insert(datingMatches)
-          .values({
-            user1Id: userId,
-            user2Id: targetUserId,
-          })
-          .returning();
-
-        // Get the other user's info for the match response
-        const [otherUser] = await db
-          .select()
-          .from(users)
-          .where(eq(users.id, targetUserId));
-
-        match = {
-          ...newMatch,
-          otherUser,
-        };
-
-        matched = true;
-      }
-    }
-
-    res.json({
-      success: true,
-      matched,
-      match,
-    });
-  } catch (error) {
-    console.error('Error processing swipe:', error);
-    res.status(500).json({ message: 'Failed to process swipe' });
-  }
-});
-
-// Get user's matches
-router.get('/matches', async (req: any, res) => {
-  try {
-    if (!req.user?.claims?.sub) {
-      return res.status(401).json({ message: 'Not authenticated' });
-    }
-
-    const userId = req.user.claims.sub;
-
-    const userMatches = await db
+    
+    // Verify user is part of this match
+    const [match] = await db
       .select()
       .from(datingMatches)
-      .leftJoin(users, 
-        or(
-          and(eq(datingMatches.user1Id, userId), eq(users.id, datingMatches.user2Id)),
-          and(eq(datingMatches.user2Id, userId), eq(users.id, datingMatches.user1Id))
-        )
-      )
       .where(
         and(
-          or(eq(datingMatches.user1Id, userId), eq(datingMatches.user2Id, userId)),
-          eq(datingMatches.isActive, true)
-        )
-      )
-      .orderBy(sql`${datingMatches.createdAt} DESC`);
-
-    const formattedMatches = userMatches.map(match => ({
-      ...match.dating_matches,
-      otherUser: match.users,
-    }));
-
-    res.json(formattedMatches);
-  } catch (error) {
-    console.error('Error fetching matches:', error);
-    res.status(500).json({ message: 'Failed to fetch matches' });
-  }
-});
-
-// Get messages for a match
-router.get('/matches/:matchId/messages', async (req: any, res) => {
-  try {
-    if (!req.user?.claims?.sub) {
-      return res.status(401).json({ message: 'Not authenticated' });
-    }
-
-    const userId = req.user.claims.sub;
-    const { matchId } = req.params;
-
-    // Verify user is part of this match
-    const [match] = await db
-      .select()
-      .from(matches)
-      .where(
-        and(
-          eq(matches.id, matchId),
-          or(eq(matches.user1Id, userId), eq(matches.user2Id, userId))
+          eq(datingMatches.id, matchId),
+          or(
+            eq(datingMatches.user1Id, userId),
+            eq(datingMatches.user2Id, userId)
+          )
         )
       );
-
+    
     if (!match) {
-      return res.status(403).json({ message: 'Not authorized to view this conversation' });
+      return res.status(403).json({ error: 'Not authorized for this match' });
     }
-
-    const matchMessages = await db
-      .select()
-      .from(messages)
-      .leftJoin(users, eq(messages.senderId, users.id))
-      .where(eq(messages.matchId, matchId))
-      .orderBy(sql`${messages.createdAt} ASC`);
-
-    const formattedMessages = matchMessages.map(msg => ({
-      ...msg.messages,
-      sender: msg.users,
-    }));
-
-    res.json(formattedMessages);
-  } catch (error) {
-    console.error('Error fetching messages:', error);
-    res.status(500).json({ message: 'Failed to fetch messages' });
-  }
-});
-
-// Send a message
-router.post('/matches/:matchId/messages', async (req: any, res) => {
-  try {
-    if (!req.user?.claims?.sub) {
-      return res.status(401).json({ message: 'Not authenticated' });
-    }
-
-    const userId = req.user.claims.sub;
-    const { matchId } = req.params;
-    const { content, messageType = 'text' } = req.body;
-
-    if (!content) {
-      return res.status(400).json({ message: 'Message content required' });
-    }
-
-    // Verify user is part of this match
-    const [match] = await db
-      .select()
-      .from(matches)
-      .where(
-        and(
-          eq(matches.id, matchId),
-          or(eq(matches.user1Id, userId), eq(matches.user2Id, userId))
-        )
-      );
-
-    if (!match) {
-      return res.status(403).json({ message: 'Not authorized to send messages to this match' });
-    }
-
-    const [newMessage] = await db
-      .insert(messages)
+    
+    const [message] = await db
+      .insert(datingMessages)
       .values({
         matchId,
         senderId: userId,
         content,
-        messageType,
+        messageType: 'text'
       })
       .returning();
-
-    res.json(newMessage);
+    
+    res.json(message);
   } catch (error) {
     console.error('Error sending message:', error);
-    res.status(500).json({ message: 'Failed to send message' });
+    res.status(500).json({ error: 'Failed to send message' });
+  }
+});
+
+// Get messages for a match
+router.get('/api/dating/match/:matchId/messages', isAuthenticated, async (req: any, res) => {
+  try {
+    const userId = req.user.claims.sub;
+    const { matchId } = req.params;
+    
+    // Verify user is part of this match
+    const [match] = await db
+      .select()
+      .from(datingMatches)
+      .where(
+        and(
+          eq(datingMatches.id, matchId),
+          or(
+            eq(datingMatches.user1Id, userId),
+            eq(datingMatches.user2Id, userId)
+          )
+        )
+      );
+    
+    if (!match) {
+      return res.status(403).json({ error: 'Not authorized for this match' });
+    }
+    
+    const messages = await db
+      .select({
+        id: datingMessages.id,
+        content: datingMessages.content,
+        messageType: datingMessages.messageType,
+        senderId: datingMessages.senderId,
+        createdAt: datingMessages.createdAt,
+        senderName: users.firstName
+      })
+      .from(datingMessages)
+      .innerJoin(users, eq(datingMessages.senderId, users.id))
+      .where(eq(datingMessages.matchId, matchId))
+      .orderBy(asc(datingMessages.createdAt));
+    
+    res.json(messages);
+  } catch (error) {
+    console.error('Error fetching messages:', error);
+    res.status(500).json({ error: 'Failed to fetch messages' });
+  }
+});
+
+// Create seed profiles for demo
+router.post('/api/dating/seed', async (req, res) => {
+  try {
+    // Create some demo American profiles
+    const seedProfiles = [
+      {
+        id: 'seed-user-1',
+        email: 'sarah.johnson@example.com',
+        firstName: 'Sarah',
+        lastName: 'Johnson',
+        profileImageUrl: 'https://images.unsplash.com/photo-1494790108755-2616b69b2ab3?w=400'
+      },
+      {
+        id: 'seed-user-2', 
+        email: 'mike.chen@example.com',
+        firstName: 'Michael',
+        lastName: 'Chen',
+        profileImageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400'
+      },
+      {
+        id: 'seed-user-3',
+        email: 'sophia.rodriguez@example.com', 
+        firstName: 'Sophia',
+        lastName: 'Rodriguez',
+        profileImageUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400'
+      }
+    ];
+    
+    // Insert seed users
+    for (const user of seedProfiles) {
+      await db.insert(users).values(user).onConflictDoNothing();
+    }
+    
+    // Create dating profiles
+    const profiles = [
+      {
+        userId: 'seed-user-1',
+        age: 28,
+        bio: 'Love exploring new places and trying different cuisines. Looking for someone to share adventures with!',
+        location: 'New York, NY',
+        photos: ['https://images.unsplash.com/photo-1494790108755-2616b69b2ab3?w=400'],
+        interests: ['Travel', 'Food', 'Photography', 'Hiking'],
+        occupation: 'Marketing Manager',
+        education: 'NYU',
+        height: '5\'6"',
+        lookingFor: 'relationship'
+      },
+      {
+        userId: 'seed-user-2',
+        age: 32,
+        bio: 'Entrepreneur and fitness enthusiast. Always up for a good conversation over coffee.',
+        location: 'Los Angeles, CA',
+        photos: ['https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400'],
+        interests: ['Fitness', 'Business', 'Coffee', 'Reading'],
+        occupation: 'CEO',
+        education: 'UCLA',
+        height: '6\'0"',
+        lookingFor: 'relationship'
+      },
+      {
+        userId: 'seed-user-3',
+        age: 26,
+        bio: 'Artist and dog lover. Looking for someone who appreciates creativity and good vibes.',
+        location: 'Austin, TX',
+        photos: ['https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400'],
+        interests: ['Art', 'Dogs', 'Music', 'Yoga'],
+        occupation: 'Graphic Designer',
+        education: 'UT Austin',
+        height: '5\'4"',
+        lookingFor: 'casual'
+      }
+    ];
+    
+    for (const profile of profiles) {
+      await db.insert(datingProfiles).values(profile).onConflictDoNothing();
+    }
+    
+    res.json({ message: 'Seed data created successfully' });
+  } catch (error) {
+    console.error('Error creating seed data:', error);
+    res.status(500).json({ error: 'Failed to create seed data' });
   }
 });
 
