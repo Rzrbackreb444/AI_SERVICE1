@@ -279,9 +279,19 @@ export const fundingApplicationsRelations = relations(fundingApplications, ({ on
   }),
 }));
 
+
+
 // Type definitions
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
+export type DatingProfile = typeof datingProfiles.$inferSelect;
+export type InsertDatingProfile = typeof datingProfiles.$inferInsert;
+export type DatingSwipe = typeof datingSwipes.$inferSelect;
+export type InsertDatingSwipe = typeof datingSwipes.$inferInsert;
+export type DatingMatch = typeof datingMatches.$inferSelect;
+export type InsertDatingMatch = typeof datingMatches.$inferInsert;
+export type DatingMessage = typeof datingMessages.$inferSelect;
+export type InsertDatingMessage = typeof datingMessages.$inferInsert;
 export type MagicToken = typeof magicTokens.$inferSelect;
 export type InsertMagicToken = typeof magicTokens.$inferInsert;
 export type TrialAttempt = typeof trialAttempts.$inferSelect;
@@ -387,6 +397,96 @@ export const insertFundingApplicationSchema = createInsertSchema(fundingApplicat
   businessExperience: z.string().optional(),
   collateral: z.string().optional(),
 });
+
+// Dating Platform Tables
+export const datingProfiles = pgTable("dating_profiles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  age: integer("age").notNull(),
+  bio: text("bio"),
+  location: varchar("location"),
+  photos: varchar("photos").array().default(sql`'{}'`),
+  interests: varchar("interests").array().default(sql`'{}'`),
+  occupation: varchar("occupation"),
+  education: varchar("education"),
+  height: varchar("height"),
+  lookingFor: varchar("looking_for"), // relationship, casual, friends
+  ageRangeMin: integer("age_range_min").default(18),
+  ageRangeMax: integer("age_range_max").default(50),
+  maxDistance: integer("max_distance").default(50), // km
+  isVisible: boolean("is_visible").default(true),
+  isPremium: boolean("is_premium").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const datingSwipes = pgTable("dating_swipes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  swiperId: varchar("swiper_id").references(() => users.id).notNull(),
+  swipedId: varchar("swiped_id").references(() => users.id).notNull(),
+  direction: varchar("direction").notNull(), // 'left', 'right', 'super'
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const datingMatches = pgTable("dating_matches", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  user1Id: varchar("user1_id").references(() => users.id).notNull(),
+  user2Id: varchar("user2_id").references(() => users.id).notNull(),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const datingMessages = pgTable("dating_messages", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  matchId: varchar("match_id").references(() => datingMatches.id).notNull(),
+  senderId: varchar("sender_id").references(() => users.id).notNull(),
+  content: text("content").notNull(),
+  messageType: varchar("message_type").default("text"), // text, image, gif
+  isRead: boolean("is_read").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Dating platform relations  
+export const datingProfilesRelations = relations(datingProfiles, ({ one }) => ({
+  user: one(users, {
+    fields: [datingProfiles.userId],
+    references: [users.id],
+  }),
+}));
+
+export const datingSwipesRelations = relations(datingSwipes, ({ one }) => ({
+  swiper: one(users, {
+    fields: [datingSwipes.swiperId],
+    references: [users.id],
+  }),
+  swiped: one(users, {
+    fields: [datingSwipes.swipedId],
+    references: [users.id],
+  }),
+}));
+
+export const datingMatchesRelations = relations(datingMatches, ({ one, many }) => ({
+  user1: one(users, {
+    fields: [datingMatches.user1Id],
+    references: [users.id],
+  }),
+  user2: one(users, {
+    fields: [datingMatches.user2Id],
+    references: [users.id],
+  }),
+  messages: many(datingMessages),
+}));
+
+export const datingMessagesRelations = relations(datingMessages, ({ one }) => ({
+  match: one(datingMatches, {
+    fields: [datingMessages.matchId],
+    references: [datingMatches.id],
+  }),
+  sender: one(users, {
+    fields: [datingMessages.senderId],
+    references: [users.id],
+  }),
+}));
 
 export const insertTrialAttemptSchema = createInsertSchema(trialAttempts).omit({
   id: true,

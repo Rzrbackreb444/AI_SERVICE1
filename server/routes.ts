@@ -53,6 +53,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register comprehensive backend systems
   registerComprehensiveBackend(app);
+  
+  // Dating app routes
+  const datingRoutes = await import('./routes/dating');
+  app.use('/api/dating', datingRoutes.default);
 
   // Service Tech AI Stripe Checkout Routes
   app.post('/api/create-checkout-session', async (req, res) => {
