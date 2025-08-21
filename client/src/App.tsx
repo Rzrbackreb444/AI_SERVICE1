@@ -68,7 +68,7 @@ export default function App() {
           <Navigation />
         </div>
         <Switch>
-          <Route path="/" component={Landing} />
+          <Route path="/" component={DatingApp} />
           <Route path="/servicetech-demo" component={ServiceTechDemo} />
           <Route path="/potential-partnership" component={AAdvantageDemo} />
           <Route path="/handyguy-demo" component={HandyGuyDemo} />
@@ -120,11 +120,11 @@ export default function App() {
           <Route>
             <div className="min-h-screen flex items-center justify-center">
               <div className="text-center">
-                <h1 className="text-2xl font-bold mb-4 text-white">AlphAIOmegAI Industrial</h1>
-                <p className="text-slate-400 mb-4">Equipment Intelligence Platform</p>
+                <h1 className="text-2xl font-bold mb-4 text-white">MeetAnAmerican.com</h1>
+                <p className="text-slate-400 mb-4">International Dating Platform</p>
                 <div className="space-y-2">
-                  <div><a href="/meetanamerican" className="text-pink-400 hover:text-pink-300 underline font-black text-xl">💕 MEETANAMERICAN.COM - INTERNATIONAL DATING PLATFORM</a></div>
-                  <div><a href="/servicetech-demo" className="text-emerald-400 hover:text-emerald-300 underline font-black text-xl">🎯 SERVICE TECH AI PLATFORM - RYAN SMITH EXCLUSIVE DEMO</a></div>
+                  <div><a href="/meetanamerican" className="text-pink-400 hover:text-pink-300 underline font-black text-3xl">💕 ENTER MEETANAMERICAN.COM</a></div>
+                  <div><a href="/servicetech-demo" className="text-emerald-400 hover:text-emerald-300 underline text-sm">🎯 Service Tech AI Platform</a></div>
                   <div><a href="/complete-suite" className="text-cyan-400 hover:text-cyan-300 underline font-bold">COMPLETE LAUNDRY BUSINESS SUITE</a></div>
                   <div><a href="/premium-service-guy-ai" className="text-blue-400 hover:text-blue-300 underline font-bold">🤖 PREMIUM SERVICE GUY AI</a></div>
                   <div><a href="/premium-analytics-dashboard" className="text-green-400 hover:text-green-300 underline font-bold">📊 PREMIUM ANALYTICS DASHBOARD</a></div>
